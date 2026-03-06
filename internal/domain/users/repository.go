@@ -4,15 +4,9 @@ import (
 	"context"
 	"database/sql"
 
+	"github.com/RevoTale/go-cms-rewrite/internal/db/queries"
 	"github.com/uptrace/bun"
 )
-
-const getByIDSQL = `
-SELECT id, email, name
-FROM users
-WHERE id = ?
-LIMIT 1
-`
 
 type Repository interface {
 	GetByID(ctx context.Context, id string) (*User, error)
@@ -28,7 +22,7 @@ func NewRepository(db *bun.DB) Repository {
 
 func (r *repository) GetByID(ctx context.Context, id string) (*User, error) {
 	var row User
-	err := r.db.NewRaw(getByIDSQL, id).Scan(ctx, &row)
+	err := r.db.NewRaw(queries.UsersGetByID, id).Scan(ctx, &row)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil
