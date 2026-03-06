@@ -3,11 +3,11 @@ version: '3'
 tasks:
   gen:gql:
     cmds:
-      - go run ../humming-cms/cmd/humming gen bun-scaffold
+      - go run ../humming-cms/cmd/humming gen gql
 
   gen:migrations:
     cmds:
-      - atlas migrate lint --env local
+      - go run ../humming-cms/cmd/humming gen atlas
 
   gen:queries:
     cmds:
