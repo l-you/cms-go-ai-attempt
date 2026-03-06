@@ -1,3 +1,7 @@
 package image_generation
 
-type Service interface{}
+import "context"
+
+type Service interface {
+	GenerateForPost(ctx context.Context, postID string) (mediaID string, err error)
+}
