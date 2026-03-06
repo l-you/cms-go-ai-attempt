@@ -2,4 +2,34 @@ scalar DateTime
 
 type Query {
   health: String!
+  user(id: ID!): User
+  authorBySlug(slug: String!): Author
+  availableTagsByMicroPostType(locale: String!, postType: String): [Tag!]!
+  microPostBySlug(locale: String!, slug: String!): MicroPost
+}
+
+type User {
+  id: ID!
+  email: String!
+  name: String!
+}
+
+type Author {
+  id: ID!
+  slug: String!
+  name: String!
+}
+
+type Tag {
+  id: ID!
+  name: String!
+  title: String!
+}
+
+type MicroPost {
+  id: ID!
+  slug: String!
+  title: String
+  content: String
+  status: String!
 }
