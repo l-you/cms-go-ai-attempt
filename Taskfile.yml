@@ -1,0 +1,22 @@
+version: '3'
+
+tasks:
+  gen:gql:
+    cmds:
+      - go run ../humming-cms/cmd/humming gen bun-scaffold
+
+  gen:migrations:
+    cmds:
+      - atlas migrate lint --env local
+
+  gen:queries:
+    cmds:
+      - go run ../humming-cms/cmd/humming gen staticql --in ./internal/db/sql --out ./internal/db/queries/generated.go
+
+  test:
+    cmds:
+      - go test ./...
+
+  validate:
+    deps:
+      - test
