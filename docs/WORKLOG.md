@@ -555,3 +555,48 @@ added. Woodpecker config lint passes; remote execution remains unverified.
 **Gate:** P03.01 complete locally. P03.02 must implement real sessions, application authorization
 and the explicit public auth proxy. Browser/SMTP/import/rehash/protected-memory acceptance remain
 pending. No account, production action, push, image or container startup occurred.
+
+## 2026-10-28 — Request authentication task and cancellation contract
+
+**What:** Decomposed P03.02 into credential/scope, actual provider, public proxy and runtime/schema
+slices with concrete acceptance commands. Recorded the request-scope cancellation/cache contract.
+
+**Why:** A fresh-context adversarial review found first-resolver context coupling and uncancelable
+sync.Once waiters. The revised contract uses the bounded shared operation context, one completion
+channel and independently cancelable waits; permission decisions are never cached across aliases.
+Transactional actor revalidation remains mandatory for writes.
+
+**Verification:** Both initial findings were actionable. A second review of the revised artifact
+and cancellation contract found no concrete issue; review stopped at two cycles. Cross-model was
+skipped under the explicit autonomous execution instruction, with no external CLI invocation.
+Runtime acceptance is not claimed by a design review.
+
+**Gate:** P03.02 tasks recorded within the approved task gate; start RED credential/application
+tests next. No implementation, session or resource claim is inferred from this design record.
+
+## 2026-10-28 — Opaque credentials and bounded request authentication
+
+**What:** Added typed opaque cookie/bearer credentials, narrow session/user ports, local principal
+mapping, redacted infrastructure failures and request-scoped authentication callbacks. Only the
+principal/error is cached; each capability is checked independently. One bounded worker and
+completion channel allow cancelable waits without coupling field deadlines. Panic values are
+discarded and become a stable internal fault.
+
+**Why:** Prevent header/diagnostic credential leaks and alias-driven privilege reuse while keeping
+public reads independent of provider failures. Stable Ory identity UUID determines the mapping;
+a mutable email is validated but never used to transfer authority. Long-lived services/cache have
+no context fields; request-local callbacks capture the explicit bounded operation lifetime and
+pass it into worker I/O, preserving the strict containedctx rule without an exclusion.
+
+**Verification:** Credential/service/scope RED failed on absent types/functions. Application tests
+pass with race over five runs and 95.4% statement coverage, plus default-all ordinary/integration
+lint, source/architecture and build. Tests cover both roles, malformed/disabled/missing/wrong
+mapping, provider/storage error formatting, cancellation, no public authentication I/O, separate
+request freshness, per-alias permissions, independent waiter deadlines, operation cancellation,
+canceled cache hits and panic redaction. Virtual time is used only for internal concurrency;
+actual Ory/SQL session and resource checks remain pending. No additional explicit any type or
+linter exception was introduced.
+
+**Gate:** P03.02a complete at the application/unit boundary. P03.02b must verify actual native
+login/session behavior and implement the public HTTP adapter. No protected API/browser/load
+acceptance is claimed.
