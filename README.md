@@ -20,6 +20,8 @@ The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databa
 | `task test:coverage` | Report coverage; threshold enforcement is still pending |
 | `task lint:go` | Pinned golangci-lint 2.15.0 with `default: all` |
 | `task format:check` | Check Go formatting without changing files |
+| `task check:architecture` | Check real core dependency graph and forbidden-import fixtures |
+| `task check:source` | Enforce Go 120-column/80-function/400-file limits |
 | `task fix` | Format Go source |
 
 Go tooling has a separate pinned module at `tools/go.mod` and runs through `go tool -modfile`.

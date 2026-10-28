@@ -32,7 +32,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Execute P01.03–04: repeatable architecture and source-size checks with negative fixtures.
+1. Complete P01.04–05: TypeScript/Biome toolchain and TS source limits alongside existing Go checks.
 2. Complete strict tooling and architecture/size checks, then the real API resource probe.
 3. Continue the task ledger with actual per-task and phase evidence.
 

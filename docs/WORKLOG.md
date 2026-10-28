@@ -136,3 +136,19 @@ Testify made lint fail specifically with depguard and formatting return nonzero.
 removed; no suppression or disabled linter was introduced.
 
 **Gate:** P01.01–02 complete; architecture/size enforcement follows. No API/RSS completion claim.
+
+## 2026-10-28 — Core boundaries and Go source limits
+
+**What:** Added dependency-boundary fixtures plus the actual core dependency graph check, and an
+AST-based physical source limit scanner wired to Taskfile. Included Go function literals,
+Unicode columns, malformed source, file boundaries, and generated convention fixtures.
+
+**Why:** Strictness must reject violations mechanically. Quality scanning stays outside API/core
+runtime. A separate CLI is unnecessary while Taskfile can invoke the complete check directly.
+
+**Verification:** Each checker first failed before implementation. Default-all lint has zero
+findings without disabled linters. Source/architecture tasks and race pass. Statement coverage is
+100% for core content and 96.3% for quality. Deprecated-linter warnings remain visible.
+
+**Gate:** P01.03 complete; Go part of P01.04 verified. TypeScript size/tooling follows. A first
+documentation patch failed due to a wrapped path; this follow-up records the code commit evidence.
