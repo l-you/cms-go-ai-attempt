@@ -14,6 +14,13 @@ readiness draining, then allows 5 seconds for active requests. A missed shutdown
 connection close/cancellation and is returned as an error. Pool cleanup follows HTTP shutdown.
 Live health remains independent of storage; readiness does not contact providers or workers.
 
+The process accepts SIGUSR1 from an authorized local process owner and emits one bounded
+`api.memory` JSON event with a typed `snapshot`. It contains heap alloc/in-use/Sys/released,
+runtime Sys-minus-released, total allocation, GC count/pause, goroutines, current processors,
+GC percentage and Go soft limit. It does not force GC, expose a URL, dump heap/stack/content or
+substitute runtime counters for kernel RSS. pprof remains disabled. Observer registration is
+complete before listening, and shutdown unregisters the signal and joins the observer goroutine.
+
 API-only runtime defaults are one Go scheduler processor and GC percentage 25. Explicit standard
 `GOMAXPROCS`/`GOGC` overrides remain supported, but must pass the unchanged process memory gate.
 These defaults do not change host resources or worker settings. No soft memory limit is used as

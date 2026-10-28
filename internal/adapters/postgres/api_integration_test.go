@@ -3,7 +3,6 @@
 package postgres_test
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -15,6 +14,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
 	"syscall"
 	"testing"
 	"time"
@@ -42,7 +42,7 @@ func TestAPIProcess(t *testing.T) {
 	command.Dir = root
 	command.Env = apiEnvironment(os.Getenv("CMS_TEST_DATABASE_URL"), address)
 
-	var logs bytes.Buffer
+	logs := apiLogs{mutex: sync.Mutex{}, data: nil, memory: make(chan struct{}, 1)}
 
 	command.Stdout = &logs
 	command.Stderr = &logs
@@ -75,10 +75,19 @@ func TestAPIProcess(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, http.StatusOK, status)
 	assert.Contains(t, body, `"code":"EN_US"`)
+	require.NoError(t, command.Process.Signal(syscall.SIGUSR1))
+
+	select {
+	case <-logs.memory:
+	case <-time.After(time.Second):
+		t.Fatal("owned API process did not emit its private memory snapshot")
+	}
+
 	require.NoError(t, command.Process.Signal(syscall.SIGTERM))
 	require.NoError(t, command.Wait())
 	assert.NotContains(t, logs.String(), os.Getenv("CMS_TEST_DATABASE_URL"))
 	assert.Contains(t, logs.String(), "api.listening")
+	assertMemorySnapshot(t, logs.String())
 }
 
 func TestAPIRefusesUnknownSchema(t *testing.T) {

@@ -391,3 +391,21 @@ at 15 processors reached 18820 KiB and 589 GC cycles and was rejected. The unpac
 **Gate:** P02.05 complete locally. P02.06 must add reproducible complete-duration load/runtime
 evidence; no final-mix or full CMS completion is asserted. No container lifecycle or production
 operation occurred.
+
+## 2026-10-28 — Private aggregate memory observation
+
+**What:** Added typed runtime memory counters and a private SIGUSR1 observer in the API command.
+No new HTTP route, pprof endpoint, heap dump or forced collection is introduced. Added a
+thread-safe test log collector and actual process-signal/counter assertions.
+
+**Why:** The Linux peak gate needs real heap/GC context to distinguish live data, allocator
+headroom and scheduling overhead. Runtime metrics are supporting evidence, never a replacement
+for API `/proc/<pid>/status` peak.
+
+**Verification:** RED failed because a real API process emitted no memory event. GREEN observes
+the actual signal, decodes typed counters and checks nonempty/internally valid runtime values.
+Real process/race, ordinary/integration default-all lint and physical source checks pass. Camel
+JSON tags follow the strict linter; no exception was added. Only owned child processes were used.
+
+**Gate:** P02.06a complete. Kernel parser, workload invariants and the complete-duration gate remain
+pending; no additional resource acceptance is claimed here.

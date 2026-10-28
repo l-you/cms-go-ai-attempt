@@ -30,6 +30,9 @@ func exitCode() int {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
+	stopMemory := observeMemory(ctx, logger)
+	defer stopMemory()
+
 	err = api.Run(ctx, configuration, logger)
 	if err != nil {
 		logger.Error("api.failed", "error", err.Error())
