@@ -251,3 +251,16 @@ The standard Atlas Pro-gated lint was not bypassed; official Community 1.3.0 per
 
 **Gate:** P02.02 complete locally. P02.03 gqlgen transport is next. No push, production access,
 write enablement or container/image lifecycle operation was performed.
+
+## 2026-10-28 — Required gqlgen interface signature
+
+**What:** Recorded Q-002 before applying a narrow golangci `ireturn` applicability exception.
+
+**Why:** gqlgen's generated ResolverRoot requires Query to return the exact QueryResolver
+interface. A concrete return cannot implement the framework signature. The actual default-all
+diagnostic identifies that one method. Application/core returns are not exempted.
+
+**Verification:** Read the generated interface and actual lint diagnostic. This is an isolated,
+non-runnable documentation decision; the uncommitted GraphQL slice still requires full checks.
+
+**Gate:** P02.03 continues. Owner's strictness policy authorizes demonstrated narrow exceptions.

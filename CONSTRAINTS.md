@@ -137,3 +137,16 @@ allowed CLI and rejected browser import before accepting this exception's config
 
 Future rows require: ID, exact rule/tool, narrow path, evidence, owner, approval reference, and
 expiry no later than 90 days.
+
+Q-002: golangci `ireturn`, only `Query` in `internal/transport/graphql/resolver.go`.
+
+- Evidence: generated `ResolverRoot` requires `Query() generated.QueryResolver`; returning a
+  concrete type does not implement that interface in Go. Default-all lint reports this exact
+  required signature. Resolver methods return concrete values everywhere else.
+- Scope: exact path and diagnostic beginning `Query returns interface`; no inline suppression.
+- Authority: owner's strict default-all policy permits demonstrably harmful applicability changes;
+  autonomous implementation is approved. This is a transport framework signature, not a core port.
+- Owner: project maintainer. Expiry: 2026-11-27.
+
+This isolated documentation decision does not prove GraphQL acceptance. The implementation and
+lint configuration must be verified in the following slice; no unverified code is committed here.
