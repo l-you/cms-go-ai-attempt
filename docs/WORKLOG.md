@@ -186,3 +186,21 @@ removed. Q-001 is limited to the Node CLI; no suppression comments were introduc
 stdin Biome attempt produced a generic error, so actual-file diagnostics were used as evidence.
 
 **Gate:** P01.04–05 complete. Woodpecker and full-product coverage/integration/RSS gates remain open.
+
+## 2026-10-28 — Woodpecker foundation workflow
+
+**What:** Added a configuration-first quality DAG with official Go/Node/CLI/native clone images
+pinned to registry manifest digests. Pinned the CLI in a separate development module and added
+`task ci:check` to the foundation aggregate. Recursive legacy submodule checkout is disabled.
+
+**Why:** Available quality gates must run reproducibly before application work expands. Explicit
+native workflow commands avoid hidden remote composition and shell wrappers. CLI dependencies
+remain outside the API runtime graph.
+
+**Verification:** Official Woodpecker 3.18.1 strict lint accepts the workflow. A temporary malformed
+boolean command fixture is rejected and removed. `task validate:foundation` passes. Registry
+metadata was read without pulling/running images. Remote CI and merge protection are unverified;
+no push or lifecycle operation was performed.
+
+**Gate:** P01 complete locally; P02.01 is next. Coverage thresholds, security scans, product
+integration, codegen, browser and full RSS acceptance remain pending, not silently passing.

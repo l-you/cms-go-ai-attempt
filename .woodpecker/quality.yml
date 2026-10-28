@@ -1,0 +1,40 @@
+# Foundation gates only. Product acceptance is tracked in docs/tasks/.
+when:
+  - event: [push, pull_request, manual]
+
+clone:
+  git:
+    image: woodpeckerci/plugin-git:2.10.1@sha256:550075c844fcec0af41d9d28f9860aa5d8c43e1e9419be4b9266dc02c2f29804
+    settings:
+      recursive: false
+
+steps:
+  - name: configuration
+    image: woodpeckerci/woodpecker-cli:v3.18.1-alpine@sha256:7eac3c4254befc1ba1e65269c3304c370b6032530b7386fc0c7648378fdd0516
+    commands:
+      - woodpecker-cli --disable-update-check lint --strict .woodpecker/quality.yml
+
+  - name: go
+    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
+    depends_on: [configuration]
+    commands:
+      - test "$(go env GOVERSION)" = go1.27.3
+      - go mod download
+      - go tool -modfile=tools/go.mod golangci-lint config verify
+      - go tool -modfile=tools/go.mod golangci-lint fmt --diff
+      - go tool -modfile=tools/go.mod golangci-lint run ./...
+      - go test -count=1 ./...
+      - go test -race -count=1 ./...
+      - go build ./...
+
+  - name: typescript
+    image: node:26.8.1-trixie@sha256:f5d1cc40abc10c2843339a2134d07817cf33c405cb16bfd052b0ed790254c3a3
+    depends_on: [configuration]
+    commands:
+      - npm install --global pnpm@11.22.0
+      - pnpm install --frozen-lockfile
+      - pnpm exec biome format .
+      - pnpm exec biome check --error-on-warnings .
+      - node tools/frontend/check.ts
+      - pnpm exec tsc --noEmit --project tsconfig.json
+      - pnpm exec vitest run admin/src tools/frontend

@@ -4,7 +4,7 @@ Last updated: 2026-10-28
 
 ## Current gate
 
-Stage 5: implementation, starting P01 quality foundation.
+Stage 5: implementation, P01 foundation verified locally; starting P02 API feasibility.
 
 - Capability map: approved.
 - Specifications and constraints: approved on 2026-10-28; baseline `d22b1fe`.
@@ -33,9 +33,12 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Execute P01.06: pinned Woodpecker quality workflow and config validation.
-2. Start the real API/PostgreSQL resource probe after the foundation checkpoint.
+1. Execute P02.01: strict, redacted API configuration with failing/passing tests.
+2. Add the first Atlas/sqlc/PostgreSQL read and gqlgen resource probe.
 3. Continue the task ledger with actual per-task and phase evidence.
+
+Woodpecker configuration is locally validated; a remote run and merge protection are unverified.
+No images/containers were created or started, and no push was performed.
 
 Approval evidence: after the specification summary, the owner replied "так" and confirmed
 continuation with "ьак". No implementation or production cutover approval is inferred from this.

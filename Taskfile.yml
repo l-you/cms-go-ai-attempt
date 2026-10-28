@@ -1,6 +1,11 @@
 version: '3'
 
 tasks:
+  ci:check:
+    desc: Validate Woodpecker configuration locally without executing containers.
+    cmds:
+      - go tool -modfile=tools/ci/go.mod cli --disable-update-check lint --strict .woodpecker/quality.yml
+
   go:version:
     internal: true
     preconditions:
@@ -92,6 +97,7 @@ tasks:
   validate:foundation:
     desc: Verify the implemented foundation only; full product acceptance remains pending.
     cmds:
+      - task: ci:check
       - task: format:check
       - task: lint
       - task: typecheck:admin

@@ -26,10 +26,15 @@ The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databa
 | `task typecheck:admin` | Strictly typecheck current admin and quality TS files |
 | `task test:admin` | Run current Vitest tests |
 | `task validate:foundation` | Verify only the currently implemented foundation |
+| `task ci:check` | Strict Woodpecker lint without executing containers |
 | `task fix` | Format Go source |
 
 Go tooling has a separate pinned module at `tools/go.mod` and runs through `go tool -modfile`.
 Tool dependencies do not become API dependencies. Testify is a test-only dependency.
+
+`.woodpecker/quality.yml` checks the current foundation on push, pull request and manual events.
+Official images and the native clone plugin are pinned by digest; recursive submodules are disabled.
+The CLI validator is independently locked in `tools/ci/`. Remote CI execution is not yet verified.
 
 The complete `task validate`, codegen, migration replay, service integrations, load tests,
 production admin build, and browser checks are specified but not yet implemented. Do not treat current
