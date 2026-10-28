@@ -1,7 +1,7 @@
 # RevoTale CMS Go
 
 A strict Go CMS with a static Next.js administration application. The rewrite is in its foundation
-stage; a runnable CMS API, production admin, and importer are not yet available.
+stage; a read-only locale/health API probe runs, while the production admin and importer are pending.
 
 ## Development
 
@@ -31,6 +31,7 @@ The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databa
 | `task migration:replay` | Integrity and real empty replay/lint on disposable atlas_dev |
 | `task migration:apply` | Explicit pending migration apply on local cms database |
 | `task generate:sql` | Generate real sqlc query types from SQL |
+| `task build:api` | Build the current read-only API probe with production linking flags |
 | `task generate:graphql` | Regenerate schema-derived gqlgen executable/model output |
 | `task generate:check` | Detect SQL/GraphQL output and Atlas checksum drift |
 | `task test:integration` | Execute real PostgreSQL locale/constraint/cancellation tests |
@@ -50,11 +51,14 @@ checks as proof of production readiness.
 See [database development](docs/runbooks/database-development.md) for exact migration and CI scope.
 
 GraphQL currently exposes a tested public locale read through real PostgreSQL. It is an internal
-handler until the lifecycle gate is complete. Request budgets and redacted error handling pass
+handler and runnable probe. Request budgets, lifecycle and redacted error handling pass
 locally; see [request boundary](docs/runbooks/graphql-requests.md). gqlgen output is isolated from
 handwritten resolvers and core/application types. `generate:check` regenerates GraphQL and compares
 with the Git index; fresh intended generated changes must be staged as their baseline. CI compares
 against the clean checkout. SQL drift uses sqlc's non-mutating diff command.
+
+See [API process](docs/runbooks/api-process.md) for configuration/lifecycle and early measured RAM
+experiments. Short subset results do not prove the complete-duration or final CMS workload gate.
 
 ## Architecture and continuation
 

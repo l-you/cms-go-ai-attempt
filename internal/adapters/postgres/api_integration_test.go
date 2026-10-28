@@ -1,0 +1,163 @@
+//go:build integration
+
+package postgres_test
+
+import (
+	"bytes"
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"net/url"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"syscall"
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+func TestAPIProcess(t *testing.T) {
+	t.Parallel()
+
+	root, err := filepath.Abs("../../..")
+	require.NoError(t, err)
+	buildAPI(t, root)
+
+	var listen net.ListenConfig
+
+	reservation, err := listen.Listen(t.Context(), "tcp", "127.0.0.1:0")
+	require.NoError(t, err)
+
+	address := reservation.Addr().String()
+	require.NoError(t, reservation.Close())
+
+	command := exec.CommandContext(t.Context(), "bin/cms-api")
+	command.Dir = root
+	command.Env = apiEnvironment(os.Getenv("CMS_TEST_DATABASE_URL"), address)
+
+	var logs bytes.Buffer
+
+	command.Stdout = &logs
+	command.Stderr = &logs
+	require.NoError(t, command.Start())
+	t.Cleanup(func() {
+		if command.ProcessState == nil {
+			killErr := command.Process.Kill()
+			if !errors.Is(killErr, os.ErrProcessDone) {
+				assert.NoError(t, killErr)
+			}
+
+			waitErr := command.Wait()
+			_, expectedExit := errors.AsType[*exec.ExitError](waitErr)
+			assert.True(t, waitErr == nil || expectedExit)
+		}
+	})
+
+	const (
+		startupDeadline = 5 * time.Second
+		pollInterval    = 10 * time.Millisecond
+	)
+
+	assert.Eventually(t, func() bool {
+		status, _, err := apiRequest(t.Context(), "http://"+address+"/health/ready", "")
+
+		return err == nil && status == http.StatusOK
+	}, startupDeadline, pollInterval)
+
+	status, body, err := apiRequest(t.Context(), "http://"+address+"/graphql", `{"query":"{publicLocales{code}}"}`)
+	require.NoError(t, err)
+	assert.Equal(t, http.StatusOK, status)
+	assert.Contains(t, body, `"code":"EN_US"`)
+	require.NoError(t, command.Process.Signal(syscall.SIGTERM))
+	require.NoError(t, command.Wait())
+	assert.NotContains(t, logs.String(), os.Getenv("CMS_TEST_DATABASE_URL"))
+	assert.Contains(t, logs.String(), "api.listening")
+}
+
+func TestAPIRefusesUnknownSchema(t *testing.T) {
+	t.Parallel()
+
+	root, err := filepath.Abs("../../..")
+	require.NoError(t, err)
+	buildAPI(t, root)
+
+	databaseURL := os.Getenv("CMS_TEST_DATABASE_URL")
+	require.NotEmpty(t, databaseURL)
+	parsed, err := url.Parse(databaseURL)
+	require.NoError(t, err)
+
+	parsed.Path = "/atlas_dev"
+	command := exec.CommandContext(t.Context(), "bin/cms-api")
+	command.Dir = root
+	command.Env = apiEnvironment(parsed.String(), "127.0.0.1:18081")
+	output, err := command.CombinedOutput()
+	require.Error(t, err)
+	assert.Contains(t, string(output), "verify API schema")
+	assert.NotContains(t, string(output), "api.listening")
+	assert.NotContains(t, string(output), parsed.String())
+}
+
+func buildAPI(t *testing.T, root string) {
+	t.Helper()
+
+	build := exec.CommandContext(t.Context(), "go", "build", "-trimpath", "-ldflags=-s -w",
+		"-o", "bin/cms-api", "./cmd/cms-api")
+	build.Dir = root
+
+	build.Env = append(os.Environ(), "CGO_ENABLED=0")
+	output, err := build.CombinedOutput()
+	require.NoError(t, err, "%s", output)
+}
+
+func apiEnvironment(databaseURL, address string) []string {
+	values := make([]string, 0)
+
+	for _, value := range os.Environ() {
+		if !strings.HasPrefix(value, "CMS_") {
+			values = append(values, value)
+		}
+	}
+
+	return append(values, "CMS_ENV=production", "CMS_LISTEN="+address, "CMS_DATABASE_URL="+databaseURL,
+		"CMS_ALLOWED_ORIGINS=https://cms.example.test")
+}
+
+func apiRequest(parent context.Context, url, body string) (int, string, error) {
+	const deadline = time.Second
+
+	ctx, cancel := context.WithTimeout(parent, deadline)
+	defer cancel()
+
+	method := http.MethodGet
+	if body != "" {
+		method = http.MethodPost
+	}
+
+	request, err := http.NewRequestWithContext(ctx, method, url, strings.NewReader(body))
+	if err != nil {
+		return 0, "", fmt.Errorf("create API request: %w", err)
+	}
+
+	request.Header.Set("Content-Type", "application/json")
+
+	response, err := http.DefaultClient.Do(request)
+	if err != nil {
+		return 0, "", fmt.Errorf("perform API request: %w", err)
+	}
+
+	data, readErr := io.ReadAll(response.Body)
+
+	closeErr := response.Body.Close()
+	if readErr != nil || closeErr != nil {
+		return 0, "", fmt.Errorf("read API response: %w", errors.Join(readErr, closeErr))
+	}
+
+	return response.StatusCode, string(data), nil
+}

@@ -16,7 +16,8 @@ Stage 5: implementation, P01 foundation verified locally; starting P02 API feasi
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
 - Schema: first Atlas locale migration and real sqlc/pgx adapter pass locally.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
-- Runnable API/admin: not started; full product acceptance remains pending.
+- Runnable API: read-only locale/health process passes startup/query/refusal/SIGTERM tests.
+- Admin/content/identity/worker/importer: not started; full product acceptance remains pending.
 
 ## Working tree
 
@@ -35,8 +36,8 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Execute P02.05b: HTTP health and runnable API lifecycle; pool/schema adapter checks pass.
-2. Execute P02.06: early Linux process/resource probe against the real stack.
+1. Execute P02.06: reproducible Linux load harness and actual runtime/peak metrics.
+2. Require the complete-duration subset gate before dependent identity/admin feature work.
 3. Continue the task ledger with actual per-task and phase evidence.
 
 Woodpecker configuration is locally validated; a remote run and merge protection are unverified.
@@ -44,6 +45,9 @@ No images/containers were created or started, and no push was performed.
 P02.02 verifies real SQL constraints, cancellation and generation drift. Atlas Community is pinned
 locally because the preinstalled standard distribution required Pro for migration lint. The next
 owner-controlled container rebuild will select Community; current work uses verified `bin/` tooling.
+Short standard-runtime probes exceeded 16 MiB. One API scheduler processor + GC 25 produced
+15136/15032/15044 KiB in three five-second paced runs; complete-duration and final-mix acceptance
+remain unverified. See the API process runbook for every kept/rejected experiment.
 
 Approval evidence: after the specification summary, the owner replied "так" and confirmed
 continuation with "ьак". No implementation or production cutover approval is inferred from this.

@@ -366,3 +366,28 @@ the body. Ordinary/integration default-all lint, source limits and codegen drift
 
 **Gate:** P02.05b1 complete. TCP lifecycle/API command and early RAM experiments remain the next
 working slice; no full API memory or product acceptance is asserted by this commit.
+
+## 2026-10-28 — Runnable API lifecycle and early memory experiments
+
+**What:** Added thin API CLI/composition, storage/schema verification before bind, bounded HTTP
+settings, graceful draining and force-close on deadline. Added production-flags build and real
+binary startup/query/SIGTERM/unknown-schema tests. API defaults to one scheduler processor and
+GC 25 unless explicit standard Go overrides are supplied; worker/host settings are unchanged.
+
+**Why:** The real stack must run and demonstrate failure boundaries before identity/admin work.
+Initial memory probes exceeded 16 MiB even at 100 req/s. GC traces identified 15 default processors
+and small live heap; measured scheduler/GC overhead warranted a small-process API profile.
+
+**Verification:** TCP lifecycle and API process first failed before their implementations. Real
+in-flight graceful completion, forced cancellation, startup refusal before listening and SIGTERM
+pass. Foundation, strict ordinary/integration lint, race, replay, drift and stripped CGO-free API
+build pass. Process tests scrub inherited CMS test keys and close/reap only owned children.
+
+Fresh five-second paced probes: standard 19844 KiB; GC 25 alone 17968; one processor alone 16984;
+combined environment 14768; combined binary defaults 15136/15032/15044. The 8 MiB soft-limit attempt
+at 15 processors reached 18820 KiB and 589 GC cycles and was rejected. The unpaced 1000-request
+340 ms burst reached 20600 KiB. Full experiment context is in the API process runbook.
+
+**Gate:** P02.05 complete locally. P02.06 must add reproducible complete-duration load/runtime
+evidence; no final-mix or full CMS completion is asserted. No container lifecycle or production
+operation occurred.

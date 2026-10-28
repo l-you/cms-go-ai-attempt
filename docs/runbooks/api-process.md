@@ -1,0 +1,49 @@
+# API process and early resource feasibility
+
+The current command is a read-only P02 probe: GraphQL locales and health. Static administration,
+identity, content and worker features are still pending. It is not a full CMS release.
+
+Run `task build:api` inside the existing Dev Container. It builds `bin/cms-api` with Go 1.27.3,
+CGO disabled, trimmed paths and stripped debug/symbol tables. Supply the required `CMS_` settings
+from the configuration runbook. Database values stay in environment/mounted secrets, never CLI
+arguments. API startup verifies the expected Atlas revision before binding the listener.
+
+HTTP has a 5-second body/header read budget, 30-second idle timeout, configured execution deadline
+plus 5-second write allowance and an 8 KiB configured header budget. SIGTERM/interrupt first marks
+readiness draining, then allows 5 seconds for active requests. A missed shutdown deadline forces
+connection close/cancellation and is returned as an error. Pool cleanup follows HTTP shutdown.
+Live health remains independent of storage; readiness does not contact providers or workers.
+
+API-only runtime defaults are one Go scheduler processor and GC percentage 25. Explicit standard
+`GOMAXPROCS`/`GOGC` overrides remain supported, but must pass the unchanged process memory gate.
+These defaults do not change host resources or worker settings. No soft memory limit is used as
+proof of RSS compliance.
+
+## Early experiments, not the final acceptance workload
+
+Linux arm64, real PostgreSQL, production linking flags, fresh API process for each run. Parent
+Node load generation is excluded from API `/proc/<pid>/status`. All child processes stopped via
+SIGTERM with exit zero. Inputs were real locale queries and live/ready reads with body invariants.
+
+| Short scenario | API VmHWM KiB | Outcome |
+| --- | ---: | --- |
+| 1000 requests, concurrency 20, unpaced 340 ms burst | 20600 | Exceeds budget; much faster than target rate |
+| 500 requests / 5 s, waves of 20, standard runtime | 19844 | Exceeds budget at 100 req/s |
+| Same, GC 25 only | 17968 | Improved but insufficient; not kept alone |
+| Same, one scheduler processor only | 16984 | Improved but insufficient; not kept alone |
+| Same, one processor + GC 25, external environment | 14768 | Short candidate passes |
+| Same, GC 25 + 8 MiB soft limit, default 15 processors | 18820 | Rejected: 589 GC cycles, 11% reported GC CPU |
+| Same, binary defaults, three fresh runs | 15136 / 15032 / 15044 | Reproducible short candidate below 16384 |
+
+Built-in GC traces showed the standard runtime using 15 processors with live heap around or below
+1 MiB. The combined scheduler/GC setting reduces allocator and GC headroom for this small process;
+it preserves all request validation, SQL and concurrency. Official Go guidance distinguishes
+runtime memory limits and heap from RSS: [GC guide](https://go.dev/doc/gc-guide).
+
+These five-second subsets are not the required 10-second warm-up + 60-second gate and contain no
+posts/search/authenticated mutations. P02.06 must record achieved throughput, correctness,
+latencies, kernel peak and runtime metrics. P14 must repeat the complete approved feature mix.
+The 16 MiB limit remains unchanged; later features cannot inherit a claim of acceptance from here.
+
+What: real executable lifecycle and a measured small-process runtime candidate.
+Why: establish storage/startup/cancellation and memory feasibility before expanding CMS features.

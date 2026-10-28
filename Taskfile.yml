@@ -158,6 +158,14 @@ tasks:
     cmds:
       - go build ./...
 
+  build:api:
+    desc: Build the current read-only API probe with production linking flags; admin is pending.
+    env:
+      CGO_ENABLED: '0'
+    cmds:
+      - task: go:version
+      - go build -trimpath -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
+
   validate:foundation:
     desc: Verify the implemented foundation only; full product acceptance remains pending.
     cmds:
