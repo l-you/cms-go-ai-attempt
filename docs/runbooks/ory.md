@@ -1,0 +1,58 @@
+# Private Ory configuration and local fixture
+
+What: pinned Kratos configuration and a real native-process integration fixture.
+Why: verify the provider's own behavior and database authority before wiring CMS authentication.
+
+Run task ory:install, task ory:check and task test:integration:ory -- -race inside the existing
+cms-go Dev Container. The fixture validates the local cms database target, copies/hash-verifies
+the exact executable into its owned directory, uses constant process arguments and bounded file
+roots, and creates only uniquely named temporary roles/database. Secrets are generated at runtime;
+they are not committed or printed. Startup diagnostic redaction includes split DSN password values.
+
+The test requires the existing local administrative test database account to create fixture
+resources. Ory and API fixture accounts are non-superusers without create-role/create-database
+authority. Ory owns only its isolated database; API can read current CMS tables. Both cross-database
+denials are exercised with real logins. Cleanup stops/reaps the native process, drops only owned
+resources and revokes/removes fixture roles. The CMS tables contain no fixture identity accounts.
+
+Each fixture runs Ory's upstream migrations separately from Atlas CMS migrations. Migration has
+a 30-second deadline, startup 15 seconds, the owned server 2 minutes and graceful cleanup 5 seconds.
+The server uses no --dev shortcut. CLI/environment opt-out disables provider telemetry. The SMTP
+fixture address is deliberately closed loopback and no courier is started; sending mail and
+browser recovery/verification remain unverified.
+
+## Runtime configuration
+
+deploy/ory/kratos.json defaults both listeners to loopback, disables registration/profile editing,
+uses secure Lax cookies, explicit password/code settings, bcrypt cost 12, redacted JSON logs and a
+strict email-only identity schema. Roles are never identity traits. DSN, cookie and 32-byte cipher
+secrets must be injected at runtime. Deployment must replace example public/UI/SMTP URLs and bind
+only the intended private service interfaces. SMTP credentials, TLS/private-network deployment and
+production secrets remain separate operator-controlled configuration.
+
+Public and private provider endpoint behavior is verified with native v26.2.0 on Linux arm64:
+private identity listing works, missing session returns 401 and disabled registration returns 400
+with error ID self_service_flow_disabled.
+
+Kratos deliberately returns 307 from public /admin/identities (and legacy /identities) to its
+private Admin URL. An HTTP client inside the private network can follow that redirect and see 200.
+The fixture disables redirects and checks the exact destination. This is verified in the pinned
+[redirect implementation](https://github.com/ory/kratos/blob/v26.2.0/x/redir/port_redirect.go) and
+[route registration](https://github.com/ory/kratos/blob/v26.2.0/identity/handler.go).
+
+The CMS /auth proxy must explicitly allow only required public self-service/session/schema routes,
+deny both Admin and legacy identity paths before forwarding, and never follow provider redirects
+to Admin. Raw Ory public listeners are not an Internet-facing gateway. The proxy and protected
+request client remain P03.02; this fixture does not prove their behavior before they exist.
+
+## Actual verification
+
+The real configuration/role test passes with race detection, including three repeated runs.
+Full implemented foundation, ordinary/integration default-all lint, source/architecture checks,
+PostgreSQL integration and codegen drift pass. Post-run catalog counts show zero owned fixture
+roles/databases. Woodpecker configuration lints and contains the real provider check; remote CI
+execution is unverified because no push was authorized.
+
+No container/image was started or rebuilt. Ory resource sizing, credentials import/rehash, login,
+sessions, browser flows, SMTP delivery and the protected API memory probe remain pending.
+The upstream fixture binary uses Go 1.26.0; production vulnerability/image acceptance is pending.

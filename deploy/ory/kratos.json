@@ -1,0 +1,142 @@
+{
+  "version": "v26.2.0",
+  "serve": {
+    "public": {
+      "host": "127.0.0.1",
+      "port": 4433,
+      "base_url": "https://cms.example.test/auth/",
+      "cors": {
+        "enabled": false
+      }
+    },
+    "admin": {
+      "host": "127.0.0.1",
+      "port": 4434,
+      "base_url": "http://127.0.0.1:4434/"
+    }
+  },
+  "selfservice": {
+    "default_browser_return_url": "https://cms.example.test/admin/",
+    "allowed_return_urls": [
+      "https://cms.example.test/admin/"
+    ],
+    "methods": {
+      "password": {
+        "enabled": true
+      },
+      "profile": {
+        "enabled": false
+      },
+      "code": {
+        "enabled": true,
+        "passwordless_enabled": false,
+        "mfa_enabled": false,
+        "config": {
+          "max_submissions": 5,
+          "missing_credential_fallback_enabled": false
+        }
+      },
+      "link": {
+        "enabled": false
+      },
+      "totp": {
+        "enabled": false
+      },
+      "lookup_secret": {
+        "enabled": false
+      },
+      "webauthn": {
+        "enabled": false
+      },
+      "passkey": {
+        "enabled": false
+      },
+      "oidc": {
+        "enabled": false
+      }
+    },
+    "flows": {
+      "registration": {
+        "enabled": false
+      },
+      "login": {
+        "ui_url": "https://cms.example.test/admin/login",
+        "lifespan": "10m"
+      },
+      "settings": {
+        "ui_url": "https://cms.example.test/admin/account",
+        "privileged_session_max_age": "15m",
+        "required_aal": "aal1"
+      },
+      "logout": {
+        "after": {
+          "default_browser_return_url": "https://cms.example.test/admin/login"
+        }
+      },
+      "recovery": {
+        "enabled": true,
+        "ui_url": "https://cms.example.test/admin/recovery",
+        "use": "code"
+      },
+      "verification": {
+        "enabled": true,
+        "ui_url": "https://cms.example.test/admin/verification",
+        "use": "code"
+      },
+      "error": {
+        "ui_url": "https://cms.example.test/admin/auth-error"
+      }
+    }
+  },
+  "cookies": {
+    "path": "/",
+    "secure": "true",
+    "same_site": "Lax"
+  },
+  "session": {
+    "lifespan": "24h",
+    "earliest_possible_extend": "1h",
+    "cookie": {
+      "path": "/",
+      "secure": "true",
+      "same_site": "Lax",
+      "persistent": false
+    }
+  },
+  "identity": {
+    "default_schema_id": "cms",
+    "schemas": [
+      {
+        "id": "cms",
+        "url": "file:///etc/cms/ory/identity.schema.json",
+        "selfservice_selectable": false
+      }
+    ]
+  },
+  "hashers": {
+    "algorithm": "bcrypt",
+    "bcrypt": {
+      "cost": 12
+    }
+  },
+  "ciphers": {
+    "algorithm": "xchacha20-poly1305"
+  },
+  "log": {
+    "level": "info",
+    "format": "json",
+    "leak_sensitive_values": false
+  },
+  "security": {
+    "account_enumeration": {
+      "mitigate": true
+    }
+  },
+  "courier": {
+    "smtp": {
+      "connection_uri": "smtps://smtp.example.test:465/?skip_ssl_verify=false",
+      "from_address": "noreply@example.test",
+      "from_name": "RevoTale CMS"
+    }
+  }
+}

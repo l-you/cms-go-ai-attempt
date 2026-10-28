@@ -93,6 +93,14 @@ tasks:
     cmds:
       - go test -tags=integration -count=1 {{.CLI_ARGS}} ./internal/adapters/postgres
 
+  test:integration:ory:
+    desc: Test the real native Ory provider with owned temporary roles/database inside the existing container.
+    env:
+      CMS_TEST_DATABASE_URL: '{{.DATABASE_URL}}'
+    cmds:
+      - task: ory:check
+      - go test -tags=integration -count=1 {{.CLI_ARGS}} ./internal/adapters/ory
+
   ci:check:
     desc: Validate Woodpecker configuration locally without executing containers.
     cmds:
@@ -128,6 +136,7 @@ tasks:
       - go tool -modfile=tools/go.mod golangci-lint config verify
       - go tool -modfile=tools/go.mod golangci-lint run ./...
       - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/postgres/...
+      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/ory/...
 
   format:check:
     desc: Check Go formatting without changing files.

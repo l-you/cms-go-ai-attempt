@@ -525,3 +525,33 @@ Container hook parses and retains all existing settings; no rebuild was performe
 
 **Gate:** P03.01c1 complete. Real private Ory configuration, isolated roles/database and session
 integration remain pending; no credentials/accounts or browser flow acceptance is claimed.
+
+## 2026-10-28 — Real private Ory configuration and database boundaries
+
+**What:** Added strict provider configuration/identity schema, a checksum-verified native-process
+fixture with owned files, ephemeral roles/database, real endpoint/privilege checks and Woodpecker
+integration wiring. No container lifecycle action is performed. Migration/startup/shutdown are
+bounded; test cleanup reaps the child and removes only owned database resources.
+
+**Why:** Provider routing and privilege isolation cannot be established from configuration text
+or mocks. The native provider intentionally redirects public Admin paths to the private listener,
+so the CMS gateway must explicitly deny Admin and legacy identity routes before forwarding.
+
+**Verification:** RED first failed on the missing fixture. The initial 404 assumptions failed:
+automatic client redirects reached private Admin (200), and registration-disabled is 400. Pinned
+source confirms the actual 307 redirect and stable self_service_flow_disabled contract. The test
+now checks those semantics without following redirects; it does not claim a public gateway exists.
+A first cleanup was killed because testing cancels t.Context before cleanup; an independently
+bounded owned-process context now allows real SIGTERM/exit-zero cleanup. Startup redaction first
+failed on split DSN password output; the corrected test uses boolean assertions to avoid printing
+synthetic secrets on failure.
+
+Real Ory/SQL isolation passes, including three race runs and both cross-database denials. Full
+implemented foundation, strict ordinary/integration lint, source/architecture, PostgreSQL
+integration and codegen drift pass. Post-run catalogs contain zero fixture roles/databases.
+Executable/config copies use bounded roots and constant process arguments; no lint exception was
+added. Woodpecker config lint passes; remote execution remains unverified.
+
+**Gate:** P03.01 complete locally. P03.02 must implement real sessions, application authorization
+and the explicit public auth proxy. Browser/SMTP/import/rehash/protected-memory acceptance remain
+pending. No account, production action, push, image or container startup occurred.
