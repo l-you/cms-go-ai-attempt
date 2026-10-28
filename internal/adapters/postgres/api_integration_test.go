@@ -39,7 +39,11 @@ func TestAPIProcess(t *testing.T) {
 	address := reservation.Addr().String()
 	require.NoError(t, reservation.Close())
 
-	command := exec.CommandContext(t.Context(), "./cms-api")
+	processContext, cancelProcess := context.WithTimeout(t.Context(), 10*time.Second)
+	t.Cleanup(cancelProcess)
+
+	command := exec.CommandContext(processContext, "./cms-api")
+	command.WaitDelay = time.Second
 	command.Dir = directory
 	command.Env = apiEnvironment(os.Getenv("CMS_TEST_DATABASE_URL"), address)
 
@@ -104,7 +108,11 @@ func TestAPIRefusesUnknownSchema(t *testing.T) {
 	require.NoError(t, err)
 
 	parsed.Path = "/atlas_dev"
-	command := exec.CommandContext(t.Context(), "./cms-api")
+	processContext, cancelProcess := context.WithTimeout(t.Context(), 10*time.Second)
+	t.Cleanup(cancelProcess)
+
+	command := exec.CommandContext(processContext, "./cms-api")
+	command.WaitDelay = time.Second
 	command.Dir = directory
 	command.Env = apiEnvironment(parsed.String(), "127.0.0.1:18081")
 	output, err := command.CombinedOutput()
@@ -128,8 +136,12 @@ func buildAPI(t *testing.T, root string) string {
 
 	defer func() { assert.NoError(t, executable.Close()) }()
 
-	build := exec.CommandContext(t.Context(), "go", "build", "-trimpath", "-ldflags=-s -w",
+	buildContext, cancelBuild := context.WithTimeout(t.Context(), time.Minute)
+	defer cancelBuild()
+
+	build := exec.CommandContext(buildContext, "go", "build", "-trimpath", "-ldflags=-s -w",
 		"-o", "/dev/stdout", "./cmd/cms-api")
+	build.WaitDelay = time.Second
 	build.Dir = root
 
 	build.Env = append(os.Environ(), "CGO_ENABLED=0")

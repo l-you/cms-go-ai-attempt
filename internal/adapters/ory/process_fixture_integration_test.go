@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sync"
 	"syscall"
 	"testing"
 	"time"
@@ -44,7 +45,9 @@ func startOryFixture(t *testing.T) *oryFixture {
 
 	database := createFixtureDatabase(t)
 
-	publicAddress, adminAddress := fixtureAddresses(t)
+	publicAddress, adminAddress, releaseAddresses := fixtureAddresses(t)
+	defer releaseAddresses()
+
 	environment := fixtureEnvironment(t, database.oryURL, publicAddress, adminAddress)
 
 	migrateFixture(t, directory, environment)
@@ -59,6 +62,8 @@ func startOryFixture(t *testing.T) *oryFixture {
 	var logs fixtureLogs
 
 	command.Stdout, command.Stderr = &logs, &logs
+
+	releaseAddresses()
 	require.NoError(t, command.Start())
 
 	done := make(chan struct{})
@@ -114,21 +119,33 @@ func fixtureEnvironment(t *testing.T, dsn, publicAddress, adminAddress string) [
 	}
 }
 
-func fixtureAddresses(t *testing.T) (string, string) {
+func fixtureAddresses(t *testing.T) (string, string, func()) {
 	t.Helper()
 
 	var listen net.ListenConfig
 
 	public, err := listen.Listen(t.Context(), "tcp", "127.0.0.1:0")
 	require.NoError(t, err)
+
 	admin, err := listen.Listen(t.Context(), "tcp", "127.0.0.1:0")
+	if err != nil {
+		require.NoError(t, public.Close())
+	}
+
 	require.NoError(t, err)
 
 	publicAddress, adminAddress := public.Addr().String(), admin.Addr().String()
-	require.NoError(t, public.Close())
-	require.NoError(t, admin.Close())
 
-	return publicAddress, adminAddress
+	var release sync.Once
+
+	closeReservations := func() {
+		release.Do(func() {
+			assert.NoError(t, public.Close())
+			assert.NoError(t, admin.Close())
+		})
+	}
+
+	return publicAddress, adminAddress, closeReservations
 }
 
 func stopFixture(t *testing.T, command *exec.Cmd, done <-chan struct{}, waitError *error) {

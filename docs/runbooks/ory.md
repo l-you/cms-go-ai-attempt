@@ -13,7 +13,8 @@ The test requires the existing local administrative test database account to cre
 resources. Ory and API fixture accounts are non-superusers without create-role/create-database
 authority. Ory owns only its isolated database; API can read current CMS tables. Both cross-database
 denials are exercised with real logins. Cleanup stops/reaps the native process, drops only owned
-resources and revokes/removes fixture roles. The native protocol tests create identities only in their isolated Ory database.
+resources and revokes/removes fixture roles. Native identities live only in the isolated Ory database. The mapping test temporarily commits
+one owned synthetic CMS mapping for restricted cross-connection reads, then removes it.
 
 Each fixture runs Ory's upstream migrations separately from Atlas CMS migrations. Migration has
 a 30-second deadline, startup 15 seconds, the owned server 2 minutes and graceful cleanup 5 seconds.
@@ -54,7 +55,7 @@ roles/databases. Woodpecker configuration lints and contains the real provider c
 execution is unverified because no push was authorized.
 
 No container/image was started or rebuilt. Ory resource sizing, credentials import/rehash,
-CMS session adapter integration, browser flows, SMTP delivery and the protected API memory probe remain pending.
+signed-cookie/browser flows, proxy/runtime integration, SMTP delivery and the protected API memory probe remain pending.
 The upstream fixture binary uses Go 1.26.0; production vulnerability/image acceptance is pending.
 
 ## Native session protocol proof
@@ -73,3 +74,8 @@ Concurrent fixture ACL changes use advisory lock (763002, 2); only shared GRANT 
 are serialized. Provider startup and session tests remain parallel. Both fixture files alone
 allow external snake-case DTO keys; only the Password/password G117 fixture diagnostic is scoped.
 Other JSON keys and other paths remain checked, as verified with restored negative probes.
+
+The real mapping/state checkpoint passes joint Ory/PostgreSQL race suites ten times, then three
+more after cleanup corrections. Native port reservations remain open throughout migration and
+release immediately before process start. This narrows the CLI release-to-bind handoff without
+retrying or skipping tests. Post-run owned mapping/role/database counts are zero.

@@ -80,3 +80,18 @@ Actual native-token verification/revocation and adversarial real HTTP transport 
 cookie forwarding test checks transport bytes only; actual signed-cookie/browser acceptance and
 protected API resource acceptance remain pending. Private Admin adapters must live in a separate
 package and must never become API dependencies.
+
+## Actual CMS authority evidence
+
+The real session/mapping fixture uses a restricted PostgreSQL API account and the production
+public verifier/application service. Missing mapping denies. Committed role changes take effect
+on the next authentication; changing local email does not transfer or remove UUID authority.
+Local active=false denies even while the provider accepts the session. Provider identity
+deactivation through private JSON Patch and actual expiry in the owned Ory database also deny.
+These are real service/SQL checks; protected GraphQL request acceptance remains pending.
+
+Only synthetic local fixture mappings are committed temporarily for cross-connection visibility.
+Cleanup registers before INSERT, deletes only the owned external UUID through a fresh connection,
+and removes that row before dropping fixture roles. A session advisory lock coordinates existing
+destructive SQL fixtures; no SQL transaction remains open during provider HTTP calls. Post-run
+CMS user/owned role/database counts are zero. Never apply this fixture to external databases.

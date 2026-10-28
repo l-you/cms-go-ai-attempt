@@ -691,3 +691,33 @@ fix, both suites pass together five times; PostgreSQL 2.946s and native Ory 6.70
 ordinary/integration lint and source limits pass. No production behavior or requirement changed.
 
 **Gate:** Test reliability correction found by real concurrent verification; P03 remains active.
+
+## 2026-10-28 — Actual CMS authority and provider session state
+
+**What:** Added real Ory-to-PostgreSQL authentication tests using the restricted API role. A
+missing CMS mapping denies, EDITOR maps correctly, committed OWNER/email changes are read on the
+next authentication, and local disablement denies while Ory still accepts the same session.
+Real private identity deactivation and a fixture-only expired session also deny.
+
+**Why:** Provider credentials do not confer CMS authority; stable identity UUID, not mutable
+email, determines the mapping. These checks exercise the actual application service and both
+external boundaries without a production bypass or mock. The isolated Ory session row is expired
+only in its owned fixture database so whoami expiry is verified without simulated network time.
+
+**Verification:** Joint Ory/PostgreSQL race suites pass ten times after fixing the port reservation
+lifetime (13.303s Ory / 4.948s PostgreSQL), then three more times after final cleanup corrections
+(4.679s / 2.365s). Default-all ordinary/integration lint and source limits pass. Post-run catalog
+counts are zero for CMS users, owned fixture roles and owned fixture databases. Privacy assertions
+remain enabled for deactivated/expired sessions. An earlier repeated run exposed a real bind
+collision: both ports had been released before migrations. They now remain reserved through
+migration until immediately before Start; no test retry or weakened assertion was added.
+
+**Review:** Registered owned mapping cleanup before INSERT and keyed it by external UUID; a fresh
+connection cleans even a committed INSERT whose original response is lost. Shared destructive SQL
+fixtures coordinate through an advisory lock without holding a transaction across provider I/O.
+API test processes now have 10-second contexts and one-second WaitDelay; builds have one-minute
+contexts. If the second native port reservation fails, the first is closed before test exit.
+The CLI still requires a small release-to-bind handoff; socket activation is not available here.
+
+**Gate:** P03.02b3 actual authority/provider-state proof complete. Signed-cookie/browser, public
+proxy, protected GraphQL/runtime and resource acceptance remain pending. No production writes.
