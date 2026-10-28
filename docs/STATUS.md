@@ -8,6 +8,7 @@ Stage 3: implementation plan.
 
 - Capability map: approved.
 - Specifications and constraints: approved on 2026-10-28; baseline `d22b1fe`.
+- Owner-requested numeric-kind, metadata-history, and search refinements: recorded in ADR-0008.
 - ADRs: accepted records of the approved architecture, not evidence of implementation.
 - Implementation plan: drafted for owner review in `docs/plans/implementation.md`.
 - Atomic task breakdown: follows plan approval; not created yet.

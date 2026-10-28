@@ -82,3 +82,22 @@ runtime or implementation is claimed.
 
 **Gate:** Specifications accepted. Plan awaits owner review. Atomic tasks and application code
 are not created at this gate. Commits are authorized locally; push/deployment remains separate.
+
+## 2026-10-28 — Research-backed metadata and search refinement
+
+**What:** Kept post kind numeric/derived, removed it from AI output, added typed immutable metadata
+history without drafts, and specified transactionally synchronized all-locale search projections,
+stored generated vectors, and rebuild/write serialization. Added ADR-0008 with official sources
+and updated requirements, API/admin/job/migration contracts and plan coverage.
+
+**Why:** The owner requested research and adaptation of the three reported design conflicts.
+History and draft workflows are independent CMS capabilities; recoverable metadata and explicit
+cross-table projection ownership meet the existing strictness and correctness requirements.
+
+**Verification:** Read official Payload, Directus, PostgreSQL 18, and GraphQL references and the
+pinned legacy collection/history paths. The Node documentation check inside the matching running
+Dev Container passed for 22 files: relative links, 120-column limits, unique requirement IDs, and
+all 12 requirement-group ranges. `git diff --check` passed. No application schema or runtime
+behavior is implemented or claimed.
+
+**Gate:** Authorized specification refinement; the implementation plan still awaits owner review.

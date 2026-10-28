@@ -110,6 +110,12 @@ No network call occurs inside a database transaction. External effects are repre
 durable job or outbox event first. A worker stores provider results before applying conditional
 domain changes.
 
+Post global publication updates every published locale's search row under the same post lock and
+transaction. Metadata writes append typed history and update their own projection atomically.
+The PostgreSQL projection vector is generated from its same-row text; domain joins and publication
+policy remain explicit application work. Rebuild uses the same entity lock and projection builder
+as normal writes so an old rebuild snapshot cannot overwrite a newer publication.
+
 ## Hooks replacement
 
 There is no generic runtime hook or plugin framework. Legacy hooks map to explicit ownership:

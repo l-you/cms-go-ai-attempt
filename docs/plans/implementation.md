@@ -6,6 +6,9 @@ Specification baseline: `d22b1fe`, accepted by the owner in this chat. Decisions
 [ADRs](../adr/README.md). This plan covers the full rewrite and production handoff. It is not a
 task checklist or authorization to execute production actions.
 
+Owner-requested research refinements in ADR-0008 are included: numeric derived post kind,
+restorable immediate metadata, and consistent all-locale search updates/rebuild.
+
 ## Delivery rules
 
 Each phase is decomposed at the next gate into small tasks with at most about five handwritten
@@ -95,10 +98,11 @@ the required local services. No agent container lifecycle action is implicit in 
 
 Scope: static Next export, semantic style tokens, shadcn shell, typed GraphQL fetch/cache, login
 flow UI, authors, tags, and external links. Preserve required author-user links, global tag names,
-localized titles, HTTPS targets, and explicit author-default query.
+localized titles, HTTPS targets, and explicit author-default query. Introduce typed immutable
+metadata history, immediate save, and optimistic restore without drafts.
 
 Exit evidence: exported shell served by Go, real-browser login/logout, metadata CRUD and locale
-editing, stale-row conflicts, keyboard navigation, and public/private read boundaries. CSS follows
+editing, immutable history/restore, stale-row conflicts, keyboard navigation, and read boundaries. CSS follows
 pinned legacy examples without bringing in Payload runtime. GraphQL operation types regenerate.
 
 Dependencies: P03. Areas: `admin/`, metadata use cases/adapters/schema, integration/browser tests.
@@ -108,7 +112,7 @@ Dependencies: P03. Areas: `admin/`, metadata use cases/adapters/schema, integrat
 Scope: canonical Markdown validation/reference tokens, derived kind, split global/local revisions,
 creation defaults, typed edit commands, idempotency, Lexical editor, and three-second autosave.
 
-Exit evidence: boundary values including Unicode; Markdown semantic round trips; create/save and
+Exit evidence: numeric kind mapping and 254/255 Unicode boundaries; Markdown round trips; create/save and
 duplicate command behavior; expected-global/locale conflicts; one in-flight autosave; two-editor
 conflict UI. DB rejects cross-post/locale pointers and duplicate relation order. No silent fallback.
 
@@ -134,7 +138,8 @@ media metadata, shared blobs, attachment/avatar/SEO selection, delayed deletion,
 Exit evidence: actual S3-compatible upload/head/copy/read/delete; 20 MiB limit, false MIME,
 truncation, excessive pixels, URL expiry/replay, verification/copy race, interruption, repeated
 finalize, and multiple media records sharing a blob. Every retained-reference delete is rejected.
-API memory does not grow with upload body size; validation is worker-owned. Admin reports progress.
+API memory does not grow with upload body size; validation is worker-owned. Admin reports progress
+and editable-text history/restore; text history cannot resurrect deleted object bytes.
 
 Dependencies: P03 job primitives and P06 references. Areas: media core/application, S3/PostgreSQL,
 worker, upload UI. Stable object versions/conditional operations must bind verification to copied
@@ -142,12 +147,14 @@ bytes on the selected storage provider.
 
 ## P08: Locale-aware public delivery and search
 
-Scope: typed post/author/tag search union, transactional projections, deterministic cursors and
+Scope: typed post/author/tag search union, transactional projections, generated stored vectors,
+all-locale refresh on shared publish, rebuild serialization, deterministic cursors and
 filters, bounded loaders, resolved content links, sitemap/feed lists, media/CDN presentation.
 
 Exit evidence: requested-locale isolation, missing-translation behavior, multilingual fixtures,
 ranking/cursor stability, source projection rebuild equality, author/tag edits, query counts,
-deleted/unpublished exclusion, and public response redaction. Consumer-shaped contract fixtures
+deleted/unpublished exclusion, rollback on projection failure, global-publish/rebuild races,
+consistent result snapshots, and public redaction. Consumer-shaped contract fixtures
 exercise published content without changing repositories outside cms-go.
 
 Dependencies: P06–P07. Areas: projection SQL, search/public use cases, GraphQL, contract fixtures.
@@ -166,8 +173,9 @@ GraphQL and diagnostics UI. Check durable control behavior before adding provide
 
 ## P10: Typed AI translation
 
-Scope: versioned prompts/structured output, POST/AUTHOR/TAG/MEDIA payloads, immutable source or row
-version checks, all eight locales, auto-publish parity, manual override provenance, and job UI.
+Scope: versioned prompts/structured output, POST/AUTHOR/TAG/MEDIA payloads, immutable source and row
+version checks, locally derived numeric post kind, all eight locales, auto-publish parity, manual
+override provenance, and job UI.
 
 Exit evidence: fixed multilingual fixtures preserve code/placeholders/link IDs; malformed,
 missing, overlong, stale and conflicting output is rejected. Published-source translation updates
@@ -211,6 +219,9 @@ resume, changed-source incremental import, canonical hashes/counts/object checks
 writes, deterministic owner, and authenticated/public smoke. Reports enumerate every supported
 entity and all anomalies. Rehearsal uses explicit access to snapshots and storage.
 
+Import starts metadata history from the actual source snapshot. It never invents earlier changes
+for legacy collections that did not record revisions.
+
 Dependencies: P03 credential proof and all persisted features through P12. Areas: importer,
 legacy read adapter, fixtures, reports and migration runbooks. Pin the legacy revision; any need
 to advance it returns to source review rather than silently changing the gitlink.
@@ -250,9 +261,9 @@ separate scope authorization; document those exact handoffs before cutover.
 | --- | --- | --- |
 | CMS-CONT-001–012 | P05–P06 | command, SQL, browser and history tests |
 | CMS-I18N-001–005 | P04–P08, P10, P13 | locale/projection and import fixtures |
-| CMS-META-001–006 | P04, P06–P08 | metadata, defaults, relation and SEO tests |
+| CMS-META-001–007 | P04, P06–P08 | metadata history/restore, defaults, relations and SEO |
 | CMS-MEDIA-001–006 | P07, P11, P13 | actual S3 lifecycle and restore references |
-| CMS-SEARCH-001–004 | P08 | typed results, ranking and rebuild equivalence |
+| CMS-SEARCH-001–006 | P08 | typed results, all-locale refresh, rebuild races and vectors |
 | CMS-AUTH-001–010 | P03–P04, P12–P14 | Ory/browser/matrix/private-network checks |
 | CMS-GQL-001–008 | P02–P12 | schema drift, budgets, commands and query counts |
 | CMS-ADMIN-001–009 | P04–P12 | static build, browser, round-trip and axe reports |

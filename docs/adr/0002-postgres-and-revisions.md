@@ -2,6 +2,10 @@
 
 Status: Accepted with the specification baseline `d22b1fe` on 2026-10-28.
 
+Refinement: [ADR-0008](0008-metadata-history-and-search-consistency.md) adds typed metadata
+snapshots and explicit search consistency rules; it supersedes the mutable-only interpretation of
+non-post history below.
+
 ## Context
 
 Legacy posts combine global relations/attachment and localized content/SEO. Per-locale publishing

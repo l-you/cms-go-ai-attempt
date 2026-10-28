@@ -93,12 +93,16 @@ lifecycle rules provide defense in depth but do not replace application reconcil
 Translation accepts only the numeric `POST`, `AUTHOR`, `TAG`, and `MEDIA` subjects. This replaces
 the legacy arbitrary collection name with a closed contract. The translated fields are:
 
-- post: title, Markdown content, post kind, SEO title, and SEO description;
+- post: title, Markdown content, SEO title, and SEO description;
 - author: name and biography;
 - tag: display title;
 - media: alt text, description, and caption.
 
 External links are not AI-translated because legacy did not expose `AutoTranslate` for them.
+
+`post_kind` is never an AI output field. After translation, Go derives its numeric value from
+target content and validates the matching title rule. A translation crossing the 255-scalar
+boundary changes kind; the worker cannot preserve a source kind that no longer matches.
 
 ### Input
 
@@ -115,10 +119,11 @@ The worker re-reads the immutable revision and current pointers. It does not tru
 blob stored in job payload.
 
 Author, tag, and media translation jobs instead store subject ID, source locale, target locale,
-expected source row version, and expected target row version. The worker re-reads both localized
-rows before dispatch and uses compare-and-set when applying the result. These entities preserve
-legacy immediate visibility but record origin and AI provenance; a changed row produces a typed
-stale result.
+immutable source metadata revision ID, and expected source/target row versions. The worker reads
+the immutable source and checks both current localized rows before dispatch and apply. Successful
+compare-and-set atomically appends a typed metadata snapshot, moves current state, updates search
+where applicable, and records provenance. These entities preserve immediate visibility without
+drafts; a changed source/target produces a typed stale result.
 
 ### Provider request
 
@@ -148,6 +153,9 @@ The worker validates before any content pointer moves:
 A valid result creates an immutable AI-origin revision. When the source revision remains published
 and the queued intent is auto-publish, the transaction publishes the target revision immediately,
 updates search, and records audit/provenance. Otherwise it becomes the current target draft.
+
+The preceding draft/publication rule applies to posts. Non-post metadata applies immediately with
+its own immutable history under the version checks above; it has no publication pointer.
 
 No AI result overwrites a newer human revision. A stale result finishes with a typed stale outcome
 and remains inspectable without becoming current.

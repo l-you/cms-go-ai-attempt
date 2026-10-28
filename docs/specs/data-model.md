@@ -32,6 +32,7 @@ Values are stable once released:
 | `job_kind` | numbered list below |
 | `translation_subject` | `1 POST`, `2 AUTHOR`, `3 TAG`, `4 MEDIA` |
 | `search_subject` | `1 POST`, `2 AUTHOR`, `3 TAG` |
+| `metadata_action` | `1 CREATE`, `2 UPDATE`, `3 RESTORE`, `4 DELETE` |
 | `upload_state` | `1 CREATED`, `2 UPLOADED`, `3 FINALIZED`, `4 EXPIRED`, `5 REJECTED` |
 | `social_provider` | `1 X` |
 | `social_state` | `1 PENDING`, `2 RUNNING`, `3 PUBLISHED`, `4 FAILED`, `5 OUTCOME_UNKNOWN` |
@@ -52,6 +53,12 @@ Values are stable once released:
 
 Database checks reject zero and unknown values. Adding a value requires a migration, domain code,
 GraphQL schema, tests, and documentation in the same change.
+
+`post_kind` is a PostgreSQL `smallint` and a named Go `PostKind` backed by `int16`. Values `1` and
+`2` mean `SHORT` and `LONG`. It is derived in Go from the validated content of each translation;
+translations may therefore have different kinds. A SQL check also rejects a kind inconsistent
+with `char_length(content) < 255`. GraphQL exposes a closed named enum, not an unrestricted `Int`
+or `String`; numeric storage and a readable schema are separate concerns.
 
 ## Locale registry
 
@@ -94,6 +101,45 @@ timestamps. `tag_translations` stores `(tag_id, locale)`, required display title
 version, origin, and optional AI call ID.
 
 Translation tables have primary or unique keys on `(entity_id, locale)`.
+
+## Metadata history without drafts
+
+Authors, tags, external links, and editable media metadata use current rows plus typed append-only
+snapshots. A revision history does not imply a draft/publish workflow: saving or restoring valid
+metadata makes it immediately current. Post history continues to use independent global/locale
+publication pointers.
+
+`metadata_changes` groups one accepted command with actor, command ID, action, origin, optional AI
+call ID, restored-from change ID, and timestamp. Typed snapshot tables mirror only their owning
+editable fields, with real column types and foreign keys:
+
+- `author_revisions`: slug, user reference, avatar reference, deletion state;
+- `author_translation_revisions`: locale, name, bio;
+- `tag_revisions`: identifier and deletion state;
+- `tag_translation_revisions`: locale and display title;
+- `external_link_revisions`: HTTPS URL and deletion state;
+- `external_link_translation_revisions`: locale and title;
+- `media_translation_revisions`: locale, alt, description, caption.
+
+Every snapshot has revision ID, entity ID, scope-local monotonic version, change ID, and timestamp.
+Localized snapshots include locale in ownership constraints. Current global/localized rows carry
+their corresponding version and current revision ID. Current pointer, snapshot, audit event,
+idempotency result, and affected search rows commit together. Identical accepted retries create
+neither new history nor a second effect. A no-op edit returns current state without a new revision.
+
+Restore accepts the expected current version for each scope it changes. It copies selected
+historical fields into a newly validated revision, never edits an old snapshot, and fails with a
+typed conflict when a slug/URL/tag identifier has been claimed or a target is no longer usable.
+Global and locale restores are explicit; restoring a post does not rewind linked authors/tags.
+
+Metadata snapshots are retained permanently under the existing manual-revision policy. Referenced
+avatars and other media needed by retained metadata history remain protected. Media history covers
+editable text, not S3 bytes: restoring text cannot resurrect a deleted binary. Blob deletion still
+requires that no active media or retained external history needs it.
+
+The history is scoped to editorial content. Passwords, Ory flows, tokens, provider secrets, raw
+provider payloads, and operational job updates never enter these snapshots. Audit remains a
+redacted record of actions, not the backing store for content restore.
 
 The legacy author's unused plaintext `twitter.apiKey` field is not migrated into `authors`.
 Provider credentials, if X publication is enabled, are owner-managed secret references in
@@ -180,21 +226,62 @@ idempotency rather than relying on content deduplication.
 `media_translations` stores `(media_id, locale)`, required alt text, optional description,
 optional caption, monotonic row version, origin, and optional AI call ID.
 
-Deleting media referenced by any retained revision or current author avatar is rejected so
-history remains restorable. Blob deletion follows a recoverable delayed job only after no media
-row references it; the job rechecks this invariant immediately before S3 deletion.
+Deleting media referenced by any retained post/author revision or current author avatar is rejected
+so history remains restorable. Media text history does not itself retain the binary. Blob deletion
+follows a recoverable delayed job only after no active media row or protected history reference
+needs it; the job rechecks this invariant immediately before S3 deletion.
 
 ## Search projection
 
 `search_documents` contains one row per searchable `(search_subject, subject_id, locale)`. Post
 rows reference the exact published global and translation revisions; author and tag rows reference
-their optimistic localized row versions. Each row stores typed display fields, weighted
-`tsvector`, subject priority, and deterministic timestamps.
+their current global and localized metadata revision IDs. Subject ownership is enforced using
+typed nullable post/author/tag foreign keys and a check requiring exactly the key for the selected
+subject. A free polymorphic UUID without a corresponding foreign key is insufficient.
 
-Post publish/unpublish and author/tag localized writes update their own projection transactionally.
-GIN indexes the vector; `pg_trgm` may index normalized text for locales using `simple`. Search
-ordering is rank descending, subject priority descending, timestamp descending, then subject type
-and ID ascending. The API maps rows to an explicit post/author/tag result union.
+Each row stores display title, plain text, SEO text for posts, explicit `regconfig`, subject
+priority, deterministic timestamps, and source revision IDs. A weighted `tsvector` is a
+`GENERATED ALWAYS AS (...) STORED` expression over these same-row fields with an explicit
+two-argument `to_tsvector`. GIN indexes the vector. Joined domain state cannot be referenced by a
+generated expression; application commands build the projection text explicitly.
+
+Post text indexes only its own title/content/SEO fields. Author/tag names are searchable through
+their separate typed results; related-post filtering uses current published relation IDs. Do not
+copy author/tag text into every post row: that creates unbounded rename fan-out without a legacy
+requirement. Result mapping resolves display metadata from the canonical linked records.
+
+The synchronous update scope is:
+
+| Command | Projection rows changed before commit |
+| --- | --- |
+| Save a post draft | none |
+| Publish shared post fields | all currently published locales of that post, at most eight |
+| Publish one translation | that locale, plus all published locales if shared fields also publish |
+| Unpublish one translation | delete that locale row |
+| Delete/unpublish entire post | delete every locale row of that post |
+| Edit/restore author or tag global fields | its existing localized rows, at most eight |
+| Edit/restore author or tag localized fields | that entity and locale |
+| Delete author or tag | delete its own rows; reject if canonical references forbid deletion |
+
+All writers, import, and rebuild lock the owning entity row first. Post operations lock `posts`
+before translation rows; when several entity locks are necessary they use a fixed documented
+type/ID order. After obtaining the lock, re-read current pointers and rebuild from canonical
+state, not from a payload captured before the lock. Post global publish updates the global pointer
+and all affected rows in one transaction; failure rolls back both.
+
+Rebuild processes bounded batches and one locked entity transaction at a time using the same
+projection builder as normal writes. It upserts current rows and removes obsolete locale rows
+under that lock, checkpoints progress, and is safe to repeat after interruption. It never truncates
+the live projection or applies a stale full-table snapshot. Projection schema/config changes use
+an explicit migration and write-compatible rebuild policy before release.
+
+Each public result reads its projection and published source data from one SQL snapshot. Prefer a
+single bounded query; when loaders need several statements, use a bounded read-only repeatable-read
+transaction for that operation so it cannot combine old projection IDs with newly published data.
+No database transaction spans an Ory/provider HTTP call.
+
+Search ordering is rank descending, subject priority descending, timestamp descending, then
+subject type and ID ascending. The API returns an explicit post/author/tag result union.
 
 ## Jobs, outbox, and idempotency
 

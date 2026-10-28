@@ -31,6 +31,8 @@ administration query roots are grouped clearly, for example `publicPostBySlug` a
 - Timestamps use RFC 3339 with UTC normalization.
 - Locale uses a GraphQL enum matching the seeded locale registry.
 - Closed states use GraphQL enums mapped explicitly to domain numeric values.
+- `PostKind` is a read/filter enum mapped to stored `smallint` values. Content-edit inputs do not
+  accept it; the application derives it from each translation's validated content.
 - URLs and Markdown are validated custom scalars only when the scalar adds real validation;
   otherwise input objects carry field-specific errors.
 
@@ -50,6 +52,7 @@ Every mutation includes:
 
 - `commandId: UUID!` for durable idempotency;
 - expected global and/or translation revision IDs for every pointer it may move;
+- expected scope-local row versions for immediate metadata updates/restores;
 - one bounded typed input object;
 - a typed result union.
 
@@ -114,6 +117,7 @@ Administration covers:
 - post creation defaults;
 - post drafts, autosave, publish, unpublish, restore, and revision history;
 - authors, tags, external links, and media;
+- typed metadata history, comparison, and optimistic restore without a draft/publish action;
 - upload creation/finalization;
 - job creation, inspection, cancellation, and allowed retry;
 - AI call summaries;

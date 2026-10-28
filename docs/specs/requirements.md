@@ -10,7 +10,8 @@ tests, implementation tasks, and migration evidence.
 - **CMS-CONT-002**: A post translation contains canonical Markdown content between 2 and
   10,000 Unicode scalar values.
 - **CMS-CONT-003**: Content below 255 Unicode scalar values is `SHORT`; content at or above
-  255 is `LONG`.
+  255 is `LONG`. Persist `post_kind` as `smallint` (`1 SHORT`, `2 LONG`), mapped to a named Go
+  integer type. Go derives it from validated target content; neither editors nor AI assign it.
 - **CMS-CONT-004**: A non-empty title of at most 100 Unicode scalar values is required for
   `LONG` content and optional for `SHORT` content.
 - **CMS-CONT-005**: Each locale has its own required slug. A slug is unique within that locale.
@@ -56,6 +57,10 @@ tests, implementation tasks, and migration evidence.
   defaults; the create mutation still receives explicit author IDs.
 - **CMS-META-006**: SEO image presentation falls back to the attachment when no explicit SEO
   image exists, without persisting duplicate state.
+- **CMS-META-007**: Author, tag, external-link, and editable media metadata changes become visible
+  immediately and atomically append typed immutable history. These entities have no draft/publish
+  workflow. Editors can compare and restore metadata using optimistic concurrency; restore creates
+  a new revision and revalidates current uniqueness and references.
 
 ## Media
 
@@ -79,6 +84,12 @@ tests, implementation tasks, and migration evidence.
 - **CMS-SEARCH-003**: Publication updates the search projection transactionally. A rebuild job
   can reproduce the projection entirely from canonical tables.
 - **CMS-SEARCH-004**: Search ranking and cursor ordering are deterministic.
+- **CMS-SEARCH-005**: Publishing a shared post revision updates the projections of all its
+  published locales in the same transaction. Locale publication changes only that locale unless
+  the command also publishes shared fields. Unpublish/delete removes affected public rows.
+- **CMS-SEARCH-006**: Search vectors are database-generated from same-row canonical projection
+  text with an explicit search configuration. Rebuild serializes with normal writers per entity
+  and cannot replace newer data with an older snapshot.
 
 ## Identity and authorization
 

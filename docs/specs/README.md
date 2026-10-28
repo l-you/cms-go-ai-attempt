@@ -6,6 +6,9 @@ Approval covers the specification baseline in commit `d22b1fe`. The owner replie
 the specification summary and confirmed continuation with "ьак". Implementation planning is now
 authorized. This approval does not authorize production deployment or container lifecycle actions.
 
+The owner subsequently requested research and adaptation of metadata history and search consistency.
+[ADR-0008](../adr/0008-metadata-history-and-search-consistency.md) records that authorized refinement.
+
 These documents define the required behavior and boundaries of the RevoTale CMS rewrite.
 They are implementation-neutral where possible and become the source of truth after approval.
 
@@ -69,7 +72,8 @@ authorization, import, deployment, backup, restore, and one production cutover.
 - PostgreSQL is the system of record.
 - Markdown is canonical content; Lexical is an editor adapter.
 - Locale is an explicit column and foreign key, not a JSON object key.
-- Every content change creates an immutable revision.
+- Every accepted post or editable metadata change creates an immutable revision. Draft/publish
+  applies to posts; other metadata becomes current immediately with restorable history.
 - Ory Kratos owns identity and sessions; CMS owns roles and authorization.
 - The first imported user by `(created_at, id)` is `OWNER`; all others are `EDITOR`.
 - The Ory Admin API is reachable only from private service networks and migration tooling.

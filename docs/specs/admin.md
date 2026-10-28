@@ -130,6 +130,12 @@ creates/selects an external-link record and stores `external_link://<uuid>`.
 - Users: owner-only provisioning, disablement, and role change.
 - Audit: owner/editor-filtered event list without secret or content-body exposure.
 
+Metadata editors expose immediate Save plus typed history/compare/restore. They do not show post
+publication controls. Restore shows the affected global/localized fields and uses expected row
+versions; uniqueness or missing-reference conflicts leave current data unchanged. Media text
+history cannot restore a deleted file. Post restore changes its own snapshot and references only,
+not the current name/bio/title of referenced authors or tags.
+
 ## Accessibility
 
 - All functionality is keyboard reachable.

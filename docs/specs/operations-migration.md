@@ -101,11 +101,19 @@ It is not included in or hidden behind the API budget.
 ## Test strategy
 
 - Core: table/property tests for all invariants and state transitions.
+- Post kind: numeric mappings, 254/255 Unicode boundaries, translated content crossing the kind
+  boundary, and rejection of a mismatching SQL value; edit/AI schemas do not accept derived kind.
+- Metadata: immutable history and current-row atomicity, immediate visibility, optimistic restore,
+  uniqueness/reference conflicts, and no secret-bearing snapshots.
 - Application: TDD use-case tests with strict in-memory fakes at ports.
 - PostgreSQL: real PostgreSQL integration tests for queries, constraints, isolation, leases, and
   migration replay.
 - GraphQL: schema snapshots plus transport tests for authorization, limits, typed failures, and
   N+1 query counts.
+- Search: global publish refreshes all published locales, drafts remain excluded, metadata rename
+  and restore update only the owning entity, and concurrent rebuild cannot overwrite a newer
+  revision. Injected projection failure rolls publication back; multi-statement reads use one
+  consistent snapshot. Assert the vector is a stored generated column with GIN indexing.
 - Ory/S3: real service integration in CI, not mocks as final evidence.
 - Admin: unit/component tests plus real-browser keyboard, conflict, login, and Markdown round-trip
   flows.
@@ -160,6 +168,8 @@ resolution, key rotation, rollback before write enablement, and failed cutover.
 - tags and localized values;
 - media metadata and objects;
 - micro-post current data and version history;
+- one initial metadata snapshot per imported current global/localized row; legacy metadata has no
+  historical revisions to reconstruct, so report history coverage from import onward;
 - authors/tags/internal/external relations;
 - SEO, publication timestamps, social state, and AI provenance/log metadata where safe.
 
