@@ -50,7 +50,8 @@ checks as proof of production readiness.
 See [database development](docs/runbooks/database-development.md) for exact migration and CI scope.
 
 GraphQL currently exposes a tested public locale read through real PostgreSQL. It is an internal
-handler until request-budget and lifecycle gates are complete. gqlgen output is isolated from
+handler until the lifecycle gate is complete. Request budgets and redacted error handling pass
+locally; see [request boundary](docs/runbooks/graphql-requests.md). gqlgen output is isolated from
 handwritten resolvers and core/application types. `generate:check` regenerates GraphQL and compares
 with the Git index; fresh intended generated changes must be staged as their baseline. CI compares
 against the clean checkout. SQL drift uses sqlc's non-mutating diff command.

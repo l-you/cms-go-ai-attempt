@@ -305,3 +305,26 @@ callback requires the framework's exact `any` signature; the opaque value must b
 approved only this argument. This isolated documentation commit does not claim recovery tests pass.
 
 **Gate:** P02.04 request budgets continue under the narrowly approved floor exception.
+
+## 2026-10-28 — Bounded GraphQL request execution
+
+**What:** Added explicit handler budgets, strict unique-key JSON envelopes, bounded bodies/variables,
+lexer preflight, bounded fragment/AST traversal and official weighted complexity calculation.
+Added configured operation deadlines, POST/media enforcement, server-generated request IDs,
+redacted error/panic presentation and nosniff. Q-003 discards the one approved opaque argument.
+
+**Why:** Untrusted input crosses the HTTP/parser/application boundary. Abuse can allocate memory,
+multiply SQL work or leak credentials through framework default errors/recovery. Rejections must
+precede resolvers and preserve safe protocol metadata on every transport path.
+
+**Verification:** RED lacked handler options/types. GREEN initially exposed additional duplicate-key
+and HTTP-200 limit gaps; regression tests then drove strict parsing and canonical protocol errors.
+A valid-JSON unsupported-media test exposed framework errors missing code/request ID; explicit
+transport rejection fixes it. Tests cover numeric boundaries, chunked-style unknown lengths,
+fragment expansion, parser limits, introspection, deadline and secret-bearing error/panic fixtures.
+Real pgx tracing proves a rejected query does not start SQL. Real HTTP-to-blocked-SQL cancellation
+still passes. Full foundation, generation drift and integration race pass. Handwritten GraphQL
+transport statement coverage is 86.1%. No lint rule, assertion or threshold was weakened.
+
+**Gate:** P02.04 complete for the current read schema. First real mutation will verify the wired
+write deadline. P02.05 starts the runnable API; no RSS or full-product acceptance is claimed yet.

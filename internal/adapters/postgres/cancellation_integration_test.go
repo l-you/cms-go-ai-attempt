@@ -16,7 +16,6 @@ import (
 
 	"github.com/RevoTale/cms-go/internal/adapters/postgres"
 	"github.com/RevoTale/cms-go/internal/application"
-	"github.com/RevoTale/cms-go/internal/transport/graphql"
 )
 
 func TestPublicLocalesGraphQLCancellation(t *testing.T) {
@@ -28,7 +27,7 @@ func TestPublicLocalesGraphQLCancellation(t *testing.T) {
 
 	trace := cancellationTrace{started: make(chan struct{}), finished: make(chan error, 1)}
 	service := application.NewLocales(postgres.NewLocaleReader(localeConnection(t, trace)))
-	server := httptest.NewServer(graphql.NewHandler(service))
+	server := httptest.NewServer(localeGraphQLHandler(t, service))
 	closeCancellationServer(t, server, transaction)
 
 	const deadline = 5 * time.Second

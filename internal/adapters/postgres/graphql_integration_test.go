@@ -4,6 +4,7 @@ package postgres_test
 
 import (
 	"encoding/json"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -14,6 +15,7 @@ import (
 
 	"github.com/RevoTale/cms-go/internal/adapters/postgres"
 	"github.com/RevoTale/cms-go/internal/application"
+	"github.com/RevoTale/cms-go/internal/config"
 	"github.com/RevoTale/cms-go/internal/transport/graphql"
 )
 
@@ -21,7 +23,7 @@ func TestPublicLocalesGraphQL(t *testing.T) {
 	t.Parallel()
 
 	service := application.NewLocales(postgres.NewLocaleReader(localeConnection(t)))
-	handler := graphql.NewHandler(service)
+	handler := localeGraphQLHandler(t, service)
 	body := `{"query":"{ publicLocales { code displayName isDefault } }"}`
 	request := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/graphql", strings.NewReader(body))
 	request.Header.Set("Content-Type", "application/json")
@@ -48,4 +50,28 @@ func TestPublicLocalesGraphQL(t *testing.T) {
 	assert.Equal(t, "English", decoded.Data.PublicLocales[0].DisplayName)
 	assert.True(t, decoded.Data.PublicLocales[0].IsDefault)
 	assert.Equal(t, "UK_UA", decoded.Data.PublicLocales[1].Code)
+}
+
+func localeGraphQLHandler(t *testing.T, service *application.Locales) *graphql.Handler {
+	t.Helper()
+
+	endpoint, err := graphql.NewHandler(service, localeGraphQLOptions(t))
+	require.NoError(t, err)
+
+	return endpoint
+}
+
+func localeGraphQLOptions(t *testing.T) graphql.Options {
+	t.Helper()
+
+	configuration, err := config.Load([]string{
+		"CMS_ENV=test", "CMS_LISTEN=:8080", "CMS_DATABASE_URL=postgres://postgres/cms",
+		"CMS_ALLOWED_ORIGINS=http://localhost:8080",
+	})
+	require.NoError(t, err)
+
+	return graphql.Options{
+		Limits: configuration.Limits, Introspection: true,
+		Logger: slog.New(slog.DiscardHandler),
+	}
 }

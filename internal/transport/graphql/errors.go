@@ -1,0 +1,118 @@
+package graphql
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"log/slog"
+	"net/http"
+
+	gql "github.com/99designs/gqlgen/graphql"
+	"github.com/99designs/gqlgen/graphql/errcode"
+	"github.com/vektah/gqlparser/v2/gqlerror"
+)
+
+type requestIDKey struct{}
+
+type internalFaultError struct{}
+
+func (internalFaultError) Error() string { return "internal server error" }
+
+func recoverError(_ context.Context, _ any) error { return internalFaultError{} }
+
+func requestID(ctx context.Context) string {
+	id, _ := ctx.Value(requestIDKey{}).(string)
+
+	return id
+}
+
+func presentError(logger *slog.Logger) gql.ErrorPresenterFunc {
+	return func(ctx context.Context, err error) *gqlerror.Error {
+		code := safeErrorCode(err)
+		if code == codeInternal {
+			logger.ErrorContext(ctx, "graphql.internal_error", "request_id", requestID(ctx))
+		}
+
+		result := protocolError(code)
+		result.Path = gql.GetPath(ctx)
+		result.Extensions["requestId"] = requestID(ctx)
+
+		return result
+	}
+}
+
+func safeErrorCode(err error) string {
+	if errors.Is(err, context.DeadlineExceeded) {
+		return "REQUEST_TIMEOUT"
+	}
+
+	if errors.Is(err, context.Canceled) {
+		return "REQUEST_CANCELED"
+	}
+
+	graphError, ok := errors.AsType[*gqlerror.Error](err)
+	if !ok {
+		return codeInternal
+	}
+
+	code, _ := graphError.Extensions["code"].(string)
+
+	budget, _ := graphError.Extensions["rejectionCode"].(string)
+	if budget == codeQueryLimit || budget == codeComplexityLimit {
+		return budget
+	}
+
+	switch code {
+	case errcode.ParseFailed, errcode.ValidationFailed:
+		return codeBadRequest
+	case codeQueryLimit, codeComplexityLimit:
+		return code
+	case "COMPLEXITY_LIMIT_EXCEEDED":
+		return codeComplexityLimit
+	default:
+		return codeInternal
+	}
+}
+
+func protocolError(code string) *gqlerror.Error {
+	result := gqlerror.Errorf("request rejected")
+	errcode.Set(result, code)
+
+	return result
+}
+
+func budgetError(code string) *gqlerror.Error {
+	result := protocolError(errcode.ValidationFailed)
+	result.Extensions["rejectionCode"] = code
+
+	return result
+}
+
+type clientErrorMetadata struct {
+	Code      string `json:"code"`
+	RequestID string `json:"requestId"`
+}
+
+type clientErrorDetail struct {
+	Message    string              `json:"message"`
+	Extensions clientErrorMetadata `json:"extensions"`
+}
+
+type clientErrorEnvelope struct {
+	Errors []clientErrorDetail `json:"errors"`
+}
+
+func (handler *Handler) reject(writer http.ResponseWriter, request *http.Request, code string, status int) {
+	writer.Header().Set("Content-Type", "application/graphql-response+json")
+	writer.WriteHeader(status)
+
+	envelope := clientErrorEnvelope{Errors: []clientErrorDetail{{
+		Message: "request rejected", Extensions: clientErrorMetadata{Code: code, RequestID: requestID(request.Context())},
+	}}}
+
+	err := json.NewEncoder(writer).Encode(envelope)
+	if err != nil {
+		handler.options.Logger.DebugContext(request.Context(), "graphql.response_write_failed", "request_id",
+			requestID(request.Context()))
+	}
+}
