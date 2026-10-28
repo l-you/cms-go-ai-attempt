@@ -1,0 +1,36 @@
+# RevoTale CMS Go
+
+A strict Go CMS with a static Next.js administration application. The rewrite is in its foundation
+stage; a runnable CMS API, production admin, and importer are not yet available.
+
+## Development
+
+Open this repository in its VS Code Dev Container. The user controls container startup/rebuild.
+Run commands from `/workspaces/cms-go` inside the already-running container.
+
+The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databases `cms` and
+`atlas_dev`. Exact versions are recorded in `.devcontainer/` and `docs/STATUS.md`.
+
+## Available checks
+
+| Command | Current behavior |
+| --- | --- |
+| `task test` | Run all Go tests; append focused flags after `--` |
+| `task test:race` | Run tests with the race detector |
+| `task test:coverage` | Report coverage; threshold enforcement is still pending |
+| `task lint:go` | Pinned golangci-lint 2.15.0 with `default: all` |
+| `task format:check` | Check Go formatting without changing files |
+| `task fix` | Format Go source |
+
+Go tooling has a separate pinned module at `tools/go.mod` and runs through `go tool -modfile`.
+Tool dependencies do not become API dependencies. Testify is a test-only dependency.
+
+The complete `task validate`, frontend checks, codegen, migration replay, service integrations,
+load tests, and browser checks are specified but not yet implemented. Do not treat the current
+checks as proof of production readiness.
+
+## Architecture and continuation
+
+Read [AGENTS.md](AGENTS.md), [constraints](CONSTRAINTS.md), [status](docs/STATUS.md), and the
+[task ledger](docs/tasks/README.md) before changing code. [Specifications](docs/specs/README.md)
+and [ADRs](docs/adr/README.md) own the accepted design. `cms/` is pinned read-only legacy evidence.

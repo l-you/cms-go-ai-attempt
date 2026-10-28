@@ -1,0 +1,44 @@
+version: '3'
+
+tasks:
+  go:version:
+    internal: true
+    preconditions:
+      - sh: test "$(go env GOVERSION)" = go1.27.3
+        msg: Use the project's Go 1.27.3 Dev Container.
+    cmds:
+      - go version
+
+  test:
+    desc: Run all handwritten Go tests; optional flags follow --.
+    cmds:
+      - task: go:version
+      - go test -count=1 {{.CLI_ARGS}} ./...
+
+  test:race:
+    desc: Run Go tests with the race detector.
+    cmds:
+      - task: go:version
+      - go test -race -count=1 {{.CLI_ARGS}} ./...
+
+  lint:go:
+    desc: Run all Go linters with no repository exclusions.
+    cmds:
+      - task: go:version
+      - go tool -modfile=tools/go.mod golangci-lint config verify
+      - go tool -modfile=tools/go.mod golangci-lint run ./...
+
+  format:check:
+    desc: Check Go formatting without changing files.
+    cmds:
+      - go tool -modfile=tools/go.mod golangci-lint fmt --diff
+
+  fix:
+    desc: Format Go source through the pinned formatter.
+    cmds:
+      - go tool -modfile=tools/go.mod golangci-lint fmt
+
+  test:coverage:
+    desc: Report current Go coverage; threshold enforcement follows in the quality slice.
+    cmds:
+      - go test -cover {{.CLI_ARGS}} ./...

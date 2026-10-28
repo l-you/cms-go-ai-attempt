@@ -115,3 +115,24 @@ Tasks preserve the full CMS/recovery/cutover scope while keeping increments inde
 and golangci-lint 2.15.0 are available. Ledger commands are future contracts until actually added.
 
 **Gate:** Implementation authorized. Production and container lifecycle boundaries remain intact.
+
+## 2026-10-28 — Go foundation and first TDD slice
+
+**What:** Added the Go 1.27.3 module, Taskfile test/race/coverage commands, numeric `PostKind int16`
+derivation, external-package Testify boundary tests, and initial Go service instructions. Added
+golangci-lint 2.15.0 in an isolated tools module with all linters enabled and explicit import rules.
+
+**Why:** A real domain invariant provides meaningful early tooling evidence. Unicode scalar counts
+preserve the approved content contract; test/tool dependencies must not inflate the API module.
+
+**Verification:** RED failed because the implementation did not exist. GREEN and race passed.
+Statement coverage for the content package is 100%. Initial lint reported depguard/assertion
+diagnostics, which were corrected through explicit architecture configuration and assertions;
+subsequent lint reported zero issues with no disabled linters. Deprecation warnings are retained.
+
+**Verification extension:** All available Taskfile lint, format, test, race, and coverage commands
+passed through the pinned isolated tools module. A temporary unformatted core file importing
+Testify made lint fail specifically with depguard and formatting return nonzero. The fixture was
+removed; no suppression or disabled linter was introduced.
+
+**Gate:** P01.01–02 complete; architecture/size enforcement follows. No API/RSS completion claim.

@@ -12,7 +12,8 @@ Stage 5: implementation, starting P01 quality foundation.
 - ADRs: accepted records of the approved architecture, not evidence of implementation.
 - Implementation plan: approved by the explicit autonomous implementation request on 2026-10-28.
 - Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
-- Application code/schema: not started.
+- Application code: numeric Unicode post-kind derivation with boundary/race tests is implemented.
+- Application schema/API/admin: not started; full product acceptance remains pending.
 
 ## Working tree
 
@@ -31,7 +32,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Execute P01.01: Go module, Taskfile test entrypoint, and numeric Unicode post-kind tests.
+1. Execute P01.03–04: repeatable architecture and source-size checks with negative fixtures.
 2. Complete strict tooling and architecture/size checks, then the real API resource probe.
 3. Continue the task ledger with actual per-task and phase evidence.
 
