@@ -619,3 +619,24 @@ lint remains red until the narrowly recorded applicability rules and routine sty
 
 **Gate:** Isolated documentation-only quality decision under the owner's existing harmful-rule
 policy; this commit does not claim the implementation slice passes its final checks.
+
+## 2026-10-28 — Real native session protocol and log privacy
+
+**What:** Added real private synthetic identity creation, native password login, public whoami,
+invalid token/password and private session revocation tests. Actual captured provider logs must
+contain neither correct/rejected passwords, email, session ID nor token. Applied exact Q-004/005
+scopes. Serialized only shared fixture ACL catalog mutations with an advisory lock.
+
+**Why:** Public session integration needs actual provider evidence. The pinned login hook writes
+raw session_id at info despite sensitive-value redaction; warning level avoids those success
+events while retaining warnings/errors. Parallel GRANT on the same schema caused PostgreSQL
+tuple-concurrently-updated errors; short catalog locking preserves parallel provider execution.
+
+**Verification:** task test:integration:ory -- -race -count=5 passes (5.969s); task lint:go and
+task check:source pass. Negative temporary probes confirmed tagliatelle still rejects another
+fixture path and G117 still rejects Password with JSON key secret_password in the allowed path;
+all probe changes were restored. Captures stay below the ring limit, preventing truncated-log
+false success. No external credentials or production data were used.
+
+**Gate:** P03.02b1 native protocol proof complete; public HTTP adapter, CMS mapping integration,
+cookie/browser flows and protected-resource acceptance remain pending.

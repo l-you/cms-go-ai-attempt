@@ -17,7 +17,7 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Schema: Atlas locale and strict CMS user mapping migrations/readers pass against real PostgreSQL.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: read-only locale/health process passes startup/query/refusal/SIGTERM and full-duration load.
-- Identity: core/SQL mapping and real Ory private configuration/database isolation pass; sessions pending.
+- Identity: core/SQL mapping and real Ory private configuration/database isolation and native login/revocation pass; CMS session adapter pending.
 - Admin/content/worker/importer: not started; full product acceptance remains pending.
 
 ## Working tree

@@ -59,11 +59,7 @@ func createFixtureDatabase(t *testing.T) fixtureDatabase {
 
 	_, err = admin.Exec(t.Context(), "REVOKE ALL ON DATABASE "+pgx.Identifier{databaseName}.Sanitize()+" FROM PUBLIC")
 	require.NoError(t, err)
-	_, err = admin.Exec(t.Context(), "GRANT USAGE ON SCHEMA public TO "+pgx.Identifier{apiRole}.Sanitize())
-	require.NoError(t, err)
-	_, err = admin.Exec(t.Context(), "GRANT SELECT ON public.locales, public.cms_users TO "+
-		pgx.Identifier{apiRole}.Sanitize())
-	require.NoError(t, err)
+	grantFixtureReadAccess(t, admin, apiRole)
 
 	return fixtureDatabase{
 		admin: admin, oryURL: fixtureDatabaseURL(t, address, databaseName, oryRole, oryPassword),
@@ -85,6 +81,9 @@ func createFixtureRole(t *testing.T, admin *pgx.Conn, prefix string) (string, st
 	t.Cleanup(func() {
 		ctx, cancel := cleanupContext(t)
 		defer cancel()
+
+		unlock := fixtureCatalogLock(ctx, t, admin)
+		defer unlock()
 
 		_, cleanupErr := admin.Exec(ctx, "DROP OWNED BY "+pgx.Identifier{name}.Sanitize())
 		assert.NoError(t, cleanupErr)
@@ -111,4 +110,35 @@ func cleanupContext(t *testing.T) (context.Context, context.CancelFunc) {
 	t.Helper()
 
 	return context.WithTimeout(context.WithoutCancel(t.Context()), fixtureCleanupTimeout)
+}
+
+func grantFixtureReadAccess(t *testing.T, admin *pgx.Conn, role string) {
+	t.Helper()
+
+	unlock := fixtureCatalogLock(t.Context(), t, admin)
+	defer unlock()
+
+	_, err := admin.Exec(t.Context(), "GRANT USAGE ON SCHEMA public TO "+pgx.Identifier{role}.Sanitize())
+	require.NoError(t, err)
+	_, err = admin.Exec(t.Context(), "GRANT SELECT ON public.locales, public.cms_users TO "+
+		pgx.Identifier{role}.Sanitize())
+	require.NoError(t, err)
+}
+
+func fixtureCatalogLock(parent context.Context, t *testing.T, admin *pgx.Conn) func() {
+	t.Helper()
+
+	ctx, cancel := context.WithTimeout(parent, fixtureCleanupTimeout)
+	defer cancel()
+
+	_, err := admin.Exec(ctx, "SELECT pg_advisory_lock(763002, 2)")
+	require.NoError(t, err)
+
+	return func() {
+		cleanup, stop := context.WithTimeout(context.WithoutCancel(parent), fixtureCleanupTimeout)
+		defer stop()
+
+		_, unlockErr := admin.Exec(cleanup, "SELECT pg_advisory_unlock(763002, 2)")
+		assert.NoError(t, unlockErr)
+	}
 }

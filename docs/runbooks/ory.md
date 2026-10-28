@@ -13,7 +13,7 @@ The test requires the existing local administrative test database account to cre
 resources. Ory and API fixture accounts are non-superusers without create-role/create-database
 authority. Ory owns only its isolated database; API can read current CMS tables. Both cross-database
 denials are exercised with real logins. Cleanup stops/reaps the native process, drops only owned
-resources and revokes/removes fixture roles. The CMS tables contain no fixture identity accounts.
+resources and revokes/removes fixture roles. The native protocol tests create identities only in their isolated Ory database.
 
 Each fixture runs Ory's upstream migrations separately from Atlas CMS migrations. Migration has
 a 30-second deadline, startup 15 seconds, the owned server 2 minutes and graceful cleanup 5 seconds.
@@ -53,6 +53,23 @@ PostgreSQL integration and codegen drift pass. Post-run catalog counts show zero
 roles/databases. Woodpecker configuration lints and contains the real provider check; remote CI
 execution is unverified because no push was authorized.
 
-No container/image was started or rebuilt. Ory resource sizing, credentials import/rehash, login,
-sessions, browser flows, SMTP delivery and the protected API memory probe remain pending.
+No container/image was started or rebuilt. Ory resource sizing, credentials import/rehash,
+CMS session adapter integration, browser flows, SMTP delivery and the protected API memory probe remain pending.
 The upstream fixture binary uses Go 1.26.0; production vulnerability/image acceptance is pending.
+
+## Native session protocol proof
+
+Real private synthetic identity creation and public native password login produce a token whose
+whoami response identifies the correct active identity. Invalid tokens/passwords fail; private
+DELETE /admin/sessions/{id} invalidates the actual token. Both listeners use owned loopback ports.
+
+Log level is warning: the pinned [login hook](https://github.com/ory/kratos/blob/v26.2.0/selfservice/flow/login/hook.go)
+logs raw session_id at info even with sensitive-value leakage disabled. Success info events are
+therefore omitted. Complete captures for tested success/rejection/revocation paths assert absence
+of correct/rejected passwords, email, session ID and token. This is scenario evidence, not a
+claim about every possible upstream error path. Five race-enabled suite runs and strict lint pass.
+
+Concurrent fixture ACL changes use advisory lock (763002, 2); only shared GRANT and role cleanup
+are serialized. Provider startup and session tests remain parallel. Both fixture files alone
+allow external snake-case DTO keys; only the Password/password G117 fixture diagnostic is scoped.
+Other JSON keys and other paths remain checked, as verified with restored negative probes.

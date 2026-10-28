@@ -73,6 +73,13 @@ linters:
         text: '^Query returns interface'
         linters:
           - ireturn
+      - path: '^internal/adapters/ory/(session_fixture_integration_test|session_protocol_integration_test)\.go$'
+        linters:
+          - tagliatelle
+      - path: '^internal/adapters/ory/session_fixture_integration_test\.go$'
+        text: '^G117: Marshaled struct field "Password" \(JSON key "password"\) matches secret pattern$'
+        linters:
+          - gosec
 
 formatters:
   enable:

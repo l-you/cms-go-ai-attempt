@@ -65,3 +65,17 @@ func redactFixtureDSN(text, address string) string {
 
 	return result
 }
+
+func (logs *fixtureLogs) contains(value string) bool {
+	logs.mutex.Lock()
+	defer logs.mutex.Unlock()
+
+	return strings.Contains(string(logs.data), value)
+}
+
+func (logs *fixtureLogs) size() int {
+	logs.mutex.Lock()
+	defer logs.mutex.Unlock()
+
+	return len(logs.data)
+}

@@ -31,6 +31,7 @@ type oryFixture struct {
 	publicURL string
 	adminURL  string
 	database  fixtureDatabase
+	logs      *fixtureLogs
 }
 
 func startOryFixture(t *testing.T) *oryFixture {
@@ -72,7 +73,10 @@ func startOryFixture(t *testing.T) *oryFixture {
 
 	t.Cleanup(func() { stopFixture(t, command, done, &waitError) })
 
-	fixture := &oryFixture{publicURL: "http://" + publicAddress, adminURL: "http://" + adminAddress, database: database}
+	fixture := &oryFixture{
+		publicURL: "http://" + publicAddress, adminURL: "http://" + adminAddress,
+		database: database, logs: &logs,
+	}
 
 	ctx, cancel := context.WithTimeout(t.Context(), fixtureStartupTimeout)
 	defer cancel()

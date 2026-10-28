@@ -55,6 +55,10 @@ func fixtureResponse(parent context.Context, address string) (fixtureReply, erro
 		return fixtureReply{}, fmt.Errorf("create fixture request: %w", err)
 	}
 
+	return sendFixtureRequest(request)
+}
+
+func sendFixtureRequest(request *http.Request) (fixtureReply, error) {
 	var client http.Client
 
 	client.CheckRedirect = func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse }
