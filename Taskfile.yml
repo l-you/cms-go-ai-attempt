@@ -1,6 +1,15 @@
 version: '3'
 
 tasks:
+  test:load:probe:
+    desc: Measure the real local read-only API for 10 s warm-up plus 60 s at 100 req/s.
+    preconditions:
+      - sh: test "$(go env GOOS)" = linux
+        msg: The memory gate requires Linux process counters inside the existing Dev Container.
+    cmds:
+      - task: build:api
+      - go run ./cmd/cms-load
+
   atlas:install:
     desc: Download the pinned Community CLI inside the current workspace, never a container.
     status:

@@ -35,15 +35,7 @@ func TestProbeResponseInvariants(t *testing.T) {
 func TestCompleteLocaleResponse(t *testing.T) {
 	t.Parallel()
 
-	body := []byte(`{"data":{"publicLocales":[
- {"code":"EN_US","displayName":"English","isDefault":true},
- {"code":"UK_UA","displayName":"Українська","isDefault":false},
- {"code":"DE_DE","displayName":"Deutsch","isDefault":false},
- {"code":"HI_IN","displayName":"हिन्दी","isDefault":false},
- {"code":"JA_JP","displayName":"\u65e5\u672c\u8a9e","isDefault":false},
- {"code":"RU_RU","displayName":"Русский","isDefault":false},
- {"code":"FR_FR","displayName":"Français","isDefault":false},
- {"code":"ES_ES","displayName":"Español","isDefault":false}]}}`)
+	body := []byte(completeLocaleResponse)
 	require.NoError(t, load.ValidateResponse(load.ProbeRequest(2), http.StatusOK, body))
 
 	for _, altered := range []string{
@@ -56,3 +48,13 @@ func TestCompleteLocaleResponse(t *testing.T) {
 
 	require.Error(t, load.ValidateResponse(load.ProbeRequest(0), http.StatusOK, []byte(`{`)))
 }
+
+const completeLocaleResponse = `{"data":{"publicLocales":[
+ {"code":"EN_US","displayName":"English","isDefault":true},
+ {"code":"UK_UA","displayName":"Українська","isDefault":false},
+ {"code":"DE_DE","displayName":"Deutsch","isDefault":false},
+ {"code":"HI_IN","displayName":"हिन्दी","isDefault":false},
+ {"code":"JA_JP","displayName":"\u65e5\u672c\u8a9e","isDefault":false},
+ {"code":"RU_RU","displayName":"Русский","isDefault":false},
+ {"code":"FR_FR","displayName":"Français","isDefault":false},
+ {"code":"ES_ES","displayName":"Español","isDefault":false}]}}`

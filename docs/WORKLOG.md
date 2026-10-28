@@ -424,3 +424,26 @@ corrupted response data. Ordinary/integration default-all lint and physical sour
 
 **Gate:** P02.06b complete locally. No load-duration, throughput or peak acceptance is claimed;
 owned-process execution and report generation remain P02.06c.
+
+## 2026-10-28 — Complete-duration owned API resource gate
+
+**What:** Added local-only owned-child execution, private kernel/runtime snapshots, a fixed mixed
+real HTTP schedule, response validation, latency/actual throughput reporting, JSON artifacts and
+Taskfile/Woodpecker wiring. Exact 16 MiB is accepted; a one-byte excess is rejected.
+
+**Why:** Short probes cannot establish the approved complete-duration feasibility checkpoint.
+Malformed responses, missing counters, late completions and failed child shutdown must fail,
+while load-generator memory must remain outside API accounting.
+
+**Verification:** Local-only/environment tests first failed on missing functions; invalid duration
+first panicked before validation. Exact peak test first failed on the absent gate function.
+Real HTTP mixed-success/failure, virtual-time cancellation and parser/response tests pass with
+race detection. Full foundation, PostgreSQL integration/race, Community replay and generated drift
+pass. Two real 10+60-second probes pass with peaks 15310848 and 15220736 bytes. Latest run: 1000
+warm-up plus 6000 measurement responses, zero errors/late completions, maximum concurrency 20,
+99.9926 observed req/s including final scheduler overhead, p99 11.523 ms. Full raw counters and
+scope are committed in docs/reports/. No API/runtime setting was changed after the first full run.
+
+**Gate:** P02 complete locally; P03 identity is next. This is the read-only feasibility subset,
+not full CMS acceptance. Woodpecker config lint passes; no remote run, push, production operation,
+container/image creation/start or legacy modification occurred.

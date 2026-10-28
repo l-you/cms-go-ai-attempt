@@ -54,3 +54,26 @@ The 16 MiB limit remains unchanged; later features cannot inherit a claim of acc
 
 What: real executable lifecycle and a measured small-process runtime candidate.
 Why: establish storage/startup/cancellation and memory feasibility before expanding CMS features.
+
+## Reproducible P02 load gate
+
+Run `task test:load:probe` in the existing cms-go Dev Container with its local DATABASE_URL.
+The command builds the production-flags API and runs a separate Go generator for exactly 10 seconds
+of warm-up plus a 60-second measurement window. There is no flag to reduce duration/rate/concurrency.
+Only postgres/127.0.0.1/::1 on port 5432 with database cms is accepted; query host overrides fail.
+Do not point this tool at production or use it to start containers.
+
+The generator owns a loopback-bound child, validates every mixed response, captures private runtime
+snapshots and reads only that child's Linux status. It stops/reaps the child after the run. JSON is
+written to docs/reports/p02-resource.json and printed even when the completed measurement fails.
+Unsuccessful responses, late completions, unavailable counters, startup/shutdown errors or peak
+above 16 MiB return failure. Ctrl-C cancels the generator and its child.
+
+See [actual checkpoint](../reports/p02-resource.md) for measured scope and remaining gates.
+Woodpecker runs the same Go runner after its real PostgreSQL integration suite; its remote result
+is unverified until an authorized push/run. The full-product task test:load is still pending.
+
+Implementation references: [Linux process status](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html),
+[HTTP transport](https://pkg.go.dev/net/http#Transport), [bounded file roots](https://pkg.go.dev/os#Root),
+and [synctest](https://pkg.go.dev/testing/synctest). Virtual time tests only internal cancellation;
+real HTTP, PostgreSQL and process memory run on actual time.

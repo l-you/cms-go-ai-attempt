@@ -95,3 +95,16 @@ func memoryCounter(fields []string) (uint64, error) {
 
 	return value * bytesPerKiB, nil
 }
+
+// ValidateAPIPeak enforces the accepted kernel peak ceiling, including exact-boundary semantics.
+func ValidateAPIPeak(memory ProcessMemory) error {
+	if memory.PeakBytes == 0 || memory.RSSBytes == 0 || memory.PeakBytes < memory.RSSBytes {
+		return errProcessMemory
+	}
+
+	if memory.PeakBytes > apiPeakLimit {
+		return errPeak
+	}
+
+	return nil
+}
