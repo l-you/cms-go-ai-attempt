@@ -22,6 +22,7 @@ type fixtureReply struct {
 	status   int
 	location string
 	body     []byte
+	cookies  []*http.Cookie
 }
 
 func (fixture *oryFixture) probeReady(ctx context.Context) error {
@@ -76,5 +77,8 @@ func sendFixtureRequest(request *http.Request) (fixtureReply, error) {
 		return fixtureReply{}, fmt.Errorf("read fixture response: %w", errors.Join(readErr, closeErr))
 	}
 
-	return fixtureReply{status: response.StatusCode, location: response.Header.Get("Location"), body: body}, nil
+	return fixtureReply{
+		status: response.StatusCode, location: response.Header.Get("Location"),
+		body: body, cookies: response.Cookies(),
+	}, nil
 }

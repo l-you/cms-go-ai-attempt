@@ -21,6 +21,8 @@ import (
 
 const fixtureLoginTimeout = 5 * time.Second
 
+const fixturePasswordMethod = "password"
+
 type fixtureAccount struct {
 	id       string
 	email    string
@@ -92,7 +94,7 @@ func (fixture *oryFixture) passwordLoginReply(t *testing.T, account fixtureAccou
 		Method     string `json:"method"`
 		Identifier string `json:"identifier"`
 		Password   string `json:"password"`
-	}{Method: "password", Identifier: account.email, Password: account.password}
+	}{Method: fixturePasswordMethod, Identifier: account.email, Password: account.password}
 
 	encoded, err := json.Marshal(input)
 	require.NoError(t, err)
@@ -199,4 +201,126 @@ func (fixture *oryFixture) revokeSession(t *testing.T, session fixtureSession) {
 	response, err := sendFixtureRequest(request)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusNoContent, response.status)
+}
+
+func (fixture *oryFixture) browserRequest(
+	t *testing.T, method, path string, body []byte, cookies []*http.Cookie,
+) fixtureReply {
+	t.Helper()
+
+	ctx, cancel := context.WithTimeout(t.Context(), fixtureLoginTimeout)
+	defer cancel()
+
+	request, err := http.NewRequestWithContext(ctx, method, fixture.publicURL+path, bytes.NewReader(body))
+	require.NoError(t, err)
+	request.Header.Set("Content-Type", "application/json")
+	request.Header.Set("Accept", "application/json")
+	request.Header.Set("Origin", "https://cms.example.test")
+
+	for _, cookie := range cookies {
+		request.AddCookie(cookie)
+	}
+
+	response, err := sendFixtureRequest(request)
+	require.NoError(t, err)
+
+	return response
+}
+
+func browserFlowValues(t *testing.T, body []byte) (string, string) {
+	t.Helper()
+
+	var flow struct {
+		ID string `json:"id"`
+		UI struct {
+			Nodes []struct {
+				Attributes struct {
+					Name  string          `json:"name"`
+					Value json.RawMessage `json:"value"`
+				} `json:"attributes"`
+			} `json:"nodes"`
+		} `json:"ui"`
+	}
+
+	require.NoError(t, json.Unmarshal(body, &flow))
+
+	_, err := identifier.Parse(flow.ID)
+	require.NoError(t, err)
+
+	for _, node := range flow.UI.Nodes {
+		if node.Attributes.Name == "csrf_token" {
+			var csrf string
+
+			require.NoError(t, json.Unmarshal(node.Attributes.Value, &csrf))
+			present := csrf != ""
+			require.True(t, present, "browser flow must supply a CSRF token")
+
+			return flow.ID, csrf
+		}
+	}
+
+	t.Fatal("browser flow did not supply a CSRF node")
+
+	return "", ""
+}
+
+func (fixture *oryFixture) loginBrowser(t *testing.T, account fixtureAccount) fixtureSession {
+	t.Helper()
+
+	flow := fixture.browserRequest(t, http.MethodGet, "/self-service/login/browser", nil, nil)
+	require.Equal(t, http.StatusOK, flow.status)
+
+	flowID, csrf := browserFlowValues(t, flow.body)
+	input := struct {
+		Method     string `json:"method"`
+		Identifier string `json:"identifier"`
+		Password   string `json:"password"`
+		CSRFToken  string `json:"csrf_token"`
+	}{Method: fixturePasswordMethod, Identifier: account.email, Password: account.password, CSRFToken: csrf}
+
+	encoded, err := json.Marshal(input)
+	require.NoError(t, err)
+	rejected := fixture.browserRequest(t, http.MethodPost,
+		"/self-service/login?flow="+url.QueryEscape(flowID), encoded, nil)
+	require.Equal(t, http.StatusForbidden, rejected.status, "browser login must require the matching CSRF cookie")
+
+	response := fixture.browserRequest(t, http.MethodPost,
+		"/self-service/login?flow="+url.QueryEscape(flowID), encoded, flow.cookies)
+	require.Equal(t, http.StatusOK, response.status)
+
+	csrfExposed := fixture.logs.contains(csrf)
+	assert.False(t, csrfExposed, "provider logs must redact the browser CSRF token")
+
+	for _, cookie := range flow.cookies {
+		exposed := fixture.logs.contains(cookie.Value)
+		assert.False(t, exposed, "provider logs must redact browser flow cookies")
+	}
+
+	var authenticated struct {
+		Session struct {
+			ID string `json:"id"`
+		} `json:"session"`
+	}
+
+	require.NoError(t, json.Unmarshal(response.body, &authenticated))
+	_, err = identifier.Parse(authenticated.Session.ID)
+	require.NoError(t, err)
+
+	for _, cookie := range response.cookies {
+		if cookie.Name == "ory_kratos_session" {
+			assert.True(t, cookie.Secure)
+			assert.True(t, cookie.HttpOnly)
+			assert.Equal(t, http.SameSiteLaxMode, cookie.SameSite)
+			assert.Equal(t, "/", cookie.Path)
+
+			present := cookie.Value != ""
+			require.True(t, present, "browser login must issue a real signed session cookie")
+
+			return fixtureSession{id: authenticated.Session.ID, token: cookie.Value}
+		}
+	}
+
+	t.Fatal("browser login did not issue a session cookie")
+
+	return fixtureSession{id: "", token: ""}
 }

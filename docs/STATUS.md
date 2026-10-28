@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-10-28
+Last updated: 2026-10-29
 
 ## Current gate
 
@@ -17,7 +17,7 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Schema: Atlas locale and strict CMS user mapping migrations/readers pass against real PostgreSQL.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: read-only locale/health process passes startup/query/refusal/SIGTERM and full-duration load.
-- Identity: core/SQL mapping and real Ory private configuration/database isolation, native sessions and actual CMS authority pass; cookie/proxy wiring pending.
+- Identity: core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions and actual CMS authority pass; proxy/runtime pending.
 - Admin/content/worker/importer: not started; full product acceptance remains pending.
 
 ## Working tree
@@ -37,9 +37,9 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Execute P03.02: real Ory session verification and fail-closed application authorization.
-2. Add an explicit public /auth allowlist; deny native Admin/identity redirects before proxying.
-3. Repeat the protected read resource gate after session integration; retain the final P14 mix.
+1. Execute P03.02c: explicit public /auth allowlist; deny Admin/identity redirects before proxying.
+2. Execute P03.02d: protected GraphQL/runtime wiring with actual role/disablement checks.
+3. Complete provisioning/import and repeat the protected resource gate; retain the final P14 mix.
 
 Woodpecker configuration is locally validated; a remote run and merge protection are unverified.
 No images/containers were created or started, and no push was performed.

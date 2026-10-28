@@ -55,7 +55,7 @@ roles/databases. Woodpecker configuration lints and contains the real provider c
 execution is unverified because no push was authorized.
 
 No container/image was started or rebuilt. Ory resource sizing, credentials import/rehash,
-signed-cookie/browser flows, proxy/runtime integration, SMTP delivery and the protected API memory probe remain pending.
+real browser enforcement, proxy/runtime integration, SMTP delivery and the protected API memory probe remain pending.
 The upstream fixture binary uses Go 1.26.0; production vulnerability/image acceptance is pending.
 
 ## Native session protocol proof
@@ -79,3 +79,8 @@ The real mapping/state checkpoint passes joint Ory/PostgreSQL race suites ten ti
 more after cleanup corrections. Native port reservations remain open throughout migration and
 release immediately before process start. This narrows the CLI release-to-bind handoff without
 retrying or skipping tests. Post-run owned mapping/role/database counts are zero.
+
+Actual browser-flow CSRF and signed-cookie verification now pass: missing CSRF cookie returns
+403, correct login issues secure HTTP-only Lax cookies, tampering and revocation deny. Flow CSRF
+and cookie values are absent from captured logs. This is loopback HTTP protocol evidence; actual
+browser enforcement, HTTPS proxy and admin UI acceptance remain pending.

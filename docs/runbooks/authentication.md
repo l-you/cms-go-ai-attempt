@@ -76,9 +76,9 @@ the pinned [session model](https://github.com/ory/kratos/blob/v26.2.0/session/se
 future expiry and active identity, plus CMS schema/UUID/mailbox validation. 401/403 deny; other
 failures report redacted authentication-unavailable. No cross-request cache is used.
 
-Actual native-token verification/revocation and adversarial real HTTP transport tests pass. The
-cookie forwarding test checks transport bytes only; actual signed-cookie/browser acceptance and
-protected API resource acceptance remain pending. Private Admin adapters must live in a separate
+Actual native-token verification/revocation and adversarial real HTTP transport tests pass.
+Actual browser-flow CSRF and signed-cookie verification also pass; browser enforcement, HTTPS
+proxy/admin UI and protected API resource acceptance remain pending. Private Admin adapters must live in a separate
 package and must never become API dependencies.
 
 ## Actual CMS authority evidence
@@ -95,3 +95,16 @@ Cleanup registers before INSERT, deletes only the owned external UUID through a 
 and removes that row before dropping fixture roles. A session advisory lock coordinates existing
 destructive SQL fixtures; no SQL transaction remains open during provider HTTP calls. Post-run
 CMS user/owned role/database counts are zero. Never apply this fixture to external databases.
+
+## Signed-cookie protocol evidence
+
+The fixture initializes /self-service/login/browser with JSON accept, reads the real UI CSRF node
+and submits the password plus token. Omitting the matching CSRF cookie returns 403. Correct
+submission yields an actual signed ory_kratos_session cookie with Secure/HttpOnly/Lax/path flags.
+The production verifier accepts it and rejects a changed value or the same cookie after private
+session revocation. CSRF and flow/session cookie values must not appear in captured logs.
+
+The [pinned browser flow handler](https://github.com/ory/kratos/blob/v26.2.0/selfservice/flow/login/handler.go)
+requires browser CSRF; native API flows cannot replace this admin login protocol. This fixture
+manually sends cookies over loopback HTTP and does not prove real browser cookie enforcement,
+public HTTPS routing, proxy-origin policy or rendered admin behavior. Those checks remain required.

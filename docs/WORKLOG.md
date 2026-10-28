@@ -721,3 +721,25 @@ The CLI still requires a small release-to-bind handoff; socket activation is not
 
 **Gate:** P03.02b3 actual authority/provider-state proof complete. Signed-cookie/browser, public
 proxy, protected GraphQL/runtime and resource acceptance remain pending. No production writes.
+
+## 2026-10-29 — Actual signed browser-session cookie
+
+**What:** Added the real browser login HTTP protocol to the existing native fixture: initialize
+browser flow, read its CSRF node, reject submission without the matching CSRF cookie, then submit
+the actual password/CSRF pair and use the provider-issued signed session cookie with the public
+verifier. Secure, HTTP-only, Lax and root-path flags are checked. Tampering and private session
+revocation both deny. Captured logs must omit the CSRF token and flow/session cookies as well as
+the existing password/email/session identifier checks. No additional quality exception was added.
+
+**Why:** Native bearer tokens alone do not prove browser-session verification. This exercises the
+pinned provider's real browser CSRF and cookie-signing behavior rather than fabricating a cookie.
+The test manually transports cookies over owned loopback HTTP; browser enforcement, HTTPS/proxy
+and admin UI acceptance remain separate. Native API login is never substituted for browser login.
+
+**Verification:** Initial RED failed on the absent browser-flow helper. Actual issued cookie
+passes; missing CSRF cookie returns 403; tampered/revoked cookies deny. Joint native Ory/PostgreSQL
+suites pass five race-enabled repetitions (6.953s / 3.108s); all strict lint and source limits pass.
+No mock provider, production access, container/image lifecycle or new lint suppression was used.
+
+**Gate:** P03.02b4 and public session adapter acceptance complete locally. Next is the explicit
+public auth proxy allowlist, then protected GraphQL/runtime and resource acceptance.
