@@ -1,0 +1,40 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "files": {
+    "includes": [
+      "admin/**",
+      "tools/frontend/**",
+      "package.json",
+      "tsconfig.json",
+      "biome.json",
+      "!!cms",
+      "!!.pnpm-store",
+      "!admin/src/generated"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
+  "overrides": [
+    {
+      "includes": ["tools/frontend/check.ts"],
+      "linter": { "rules": { "correctness": { "noNodejsModules": "off" } } }
+    }
+  ],
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "all",
+      "complexity": {
+        "noExcessiveLinesPerFunction": {
+          "level": "error",
+          "options": { "maxLines": 80, "skipBlankLines": false, "skipIifes": false }
+        }
+      },
+      "style": {
+        "noExcessiveLinesPerFile": {
+          "level": "error",
+          "options": { "maxLines": 250, "skipBlankLines": false }
+        }
+      }
+    }
+  }
+}

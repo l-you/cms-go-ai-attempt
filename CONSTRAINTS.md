@@ -113,16 +113,23 @@ not silently converted into a pass/fail number before the benchmark exists.
 
 ## Current enforcement status
 
-The repository is at the planning gate and has no application scaffold. Commands named above
-are contracts to implement in the foundation slice before production code begins. Today only the
-Dev Container JSON/Compose syntax and tool/database availability are executable. Do not describe
-the full constraint set as enforced until every named command exists and passes.
+The repository is implementing the approved foundation. `task validate:foundation` checks actual
+Go/TS code with formatting, default-all Go lint, stable-all Biome, strict TypeScript, architecture,
+physical source sizes, meaningful unit tests, race checks, and compilation of existing Go packages.
+Coverage is currently reported; automated coverage thresholds remain pending.
+
+Full `task validate`, generation drift, service integration, migration replay, browser journeys,
+production images, and the API memory/load gate remain contracts until their features exist.
+Passing the foundation gate does not prove full-product acceptance.
 
 ## Exceptions
 
-| ID | Rule/tool | Scope | Evidence and authority | Expiry |
-| --- | --- | --- | --- | --- |
-| Q-001 | Biome `noNodejsModules` | `tools/frontend/check.ts` only | Node-only source CLI needs fs/path/process; browser prohibition stays enabled. Owner authorizes strict tooling with evidence-based applicability choices. | 2026-11-27 |
+Q-001: Biome `noNodejsModules`, limited to `tools/frontend/check.ts`.
+
+- Evidence: the Node-only CLI requires fs/path/process; the browser prohibition remains enabled.
+- Authority: the owner's strict-tooling policy and autonomous implementation request permit
+  demonstrated applicability choices, with written explanation.
+- Owner: project maintainer. Expiry: 2026-11-27.
 
 Q-001 changes applicability of a browser-only rule for the Node development entrypoint. It does
 not allow Node APIs in browser code or introduce a production Node runtime. Verify both the

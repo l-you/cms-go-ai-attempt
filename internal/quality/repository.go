@@ -46,7 +46,9 @@ func CheckRepository(repository fs.FS) ([]Finding, error) {
 
 func directoryAction(path string) error {
 	switch path {
-	case ".git", "cms", "vendor", "node_modules", "admin/node_modules", "admin/.next", "admin/out", "bin", "coverage":
+	case ".git", ".pnpm-store", "cms", "vendor", "node_modules", "admin/node_modules":
+		return fs.SkipDir
+	case "admin/.next", "admin/out", "bin", "coverage":
 		return fs.SkipDir
 	default:
 		return nil

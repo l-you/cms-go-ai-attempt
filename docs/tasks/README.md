@@ -30,7 +30,7 @@ Generated outputs and the mandatory status/worklog entry are recorded alongside 
 
 ## Execution
 
-Current: P01.04–05; P01.01–03 are complete. After every 2–3 tasks, run available gates and record
+Current: P01.06; P01.01–05 are complete. After every 2–3 tasks, run available gates and record
 missing later gates honestly. Update task status, actual commands/results, and next action in the
 same commit. Each phase checkpoint requires its plan exit evidence and owner visibility through
 status/worklog, not another approval already granted by this request.

@@ -14,6 +14,7 @@ tasks:
     cmds:
       - task: go:version
       - go test -count=1 {{.CLI_ARGS}} ./...
+      - task: test:admin
 
   test:race:
     desc: Run Go tests with the race detector.
@@ -32,6 +33,7 @@ tasks:
     desc: Check Go formatting without changing files.
     cmds:
       - go tool -modfile=tools/go.mod golangci-lint fmt --diff
+      - pnpm exec biome format .
 
   fix:
     desc: Format Go source through the pinned formatter.
@@ -52,3 +54,47 @@ tasks:
     desc: Check Go source physical line, file, and function limits.
     cmds:
       - go test -count=1 ./internal/quality -run TestRepositorySourceLimits
+
+  test:admin:
+    desc: Run current TypeScript unit tests; UI/browser tests are a later slice.
+    cmds:
+      - pnpm exec vitest run admin/src tools/frontend {{.CLI_ARGS}}
+
+  typecheck:admin:
+    desc: Strictly typecheck current admin and quality-tool TypeScript sources.
+    cmds:
+      - pnpm exec tsc --noEmit --project tsconfig.json
+
+  lint:admin:
+    desc: Check all stable Biome rules with warnings treated as errors.
+    cmds:
+      - pnpm exec biome check --error-on-warnings .
+      - task: check:source:admin
+
+  check:source:admin:
+    desc: Enforce complete physical TS limits, TS-only source, and no suppressions.
+    cmds:
+      - node tools/frontend/check.ts
+
+  lint:
+    desc: Run all currently implemented static and architecture checks.
+    cmds:
+      - task: lint:go
+      - task: lint:admin
+      - task: check:architecture
+      - task: check:source
+
+  build:go:
+    desc: Compile current Go packages; this is not the production CMS release build.
+    cmds:
+      - go build ./...
+
+  validate:foundation:
+    desc: Verify the implemented foundation only; full product acceptance remains pending.
+    cmds:
+      - task: format:check
+      - task: lint
+      - task: typecheck:admin
+      - task: test
+      - task: test:race
+      - task: build:go

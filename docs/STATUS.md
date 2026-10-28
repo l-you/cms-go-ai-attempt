@@ -12,7 +12,8 @@ Stage 5: implementation, starting P01 quality foundation.
 - ADRs: accepted records of the approved architecture, not evidence of implementation.
 - Implementation plan: approved by the explicit autonomous implementation request on 2026-10-28.
 - Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
-- Application code: numeric Unicode post-kind derivation with boundary/race tests is implemented.
+- Application code: numeric Unicode post kind and the approved locale registry are implemented.
+- Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
 - Application schema/API/admin: not started; full product acceptance remains pending.
 
 ## Working tree
@@ -32,8 +33,8 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Complete P01.04–05: TypeScript/Biome toolchain and TS source limits alongside existing Go checks.
-2. Complete strict tooling and architecture/size checks, then the real API resource probe.
+1. Execute P01.06: pinned Woodpecker quality workflow and config validation.
+2. Start the real API/PostgreSQL resource probe after the foundation checkpoint.
 3. Continue the task ledger with actual per-task and phase evidence.
 
 Approval evidence: after the specification summary, the owner replied "так" and confirmed

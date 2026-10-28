@@ -15,20 +15,24 @@ The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databa
 
 | Command | Current behavior |
 | --- | --- |
-| `task test` | Run all Go tests; append focused flags after `--` |
+| `task test` | Run Go and TS tests; optional Go flags follow `--` |
 | `task test:race` | Run tests with the race detector |
 | `task test:coverage` | Report coverage; threshold enforcement is still pending |
 | `task lint:go` | Pinned golangci-lint 2.15.0 with `default: all` |
 | `task format:check` | Check Go formatting without changing files |
 | `task check:architecture` | Check real core dependency graph and forbidden-import fixtures |
 | `task check:source` | Enforce Go 120-column/80-function/400-file limits |
+| `task lint:admin` | All stable Biome rules plus physical TS/source-language checks |
+| `task typecheck:admin` | Strictly typecheck current admin and quality TS files |
+| `task test:admin` | Run current Vitest tests |
+| `task validate:foundation` | Verify only the currently implemented foundation |
 | `task fix` | Format Go source |
 
 Go tooling has a separate pinned module at `tools/go.mod` and runs through `go tool -modfile`.
 Tool dependencies do not become API dependencies. Testify is a test-only dependency.
 
-The complete `task validate`, frontend checks, codegen, migration replay, service integrations,
-load tests, and browser checks are specified but not yet implemented. Do not treat the current
+The complete `task validate`, codegen, migration replay, service integrations, load tests,
+production admin build, and browser checks are specified but not yet implemented. Do not treat current
 checks as proof of production readiness.
 
 ## Architecture and continuation

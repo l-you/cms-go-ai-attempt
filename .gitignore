@@ -4,3 +4,4 @@
 /admin/.next/
 /admin/out/
 /node_modules/
+/.pnpm-store/

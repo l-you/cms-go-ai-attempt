@@ -168,3 +168,21 @@ CLI. Verify acceptance of the CLI and rejection of the same imports under admin 
 P01.05. Source-size/any/type protections remain enabled.
 
 **Gate:** Documented applicability decision; full frontend tooling verification continues.
+
+## 2026-10-28 — Strict TypeScript foundation
+
+**What:** Added exact workspace packages and frozen lockfile, all-stable Biome, strict TypeScript,
+the approved locale whitelist, and parser-based full physical size/suppression/TS-only checks.
+Added `task validate:foundation` to run meaningful existing gates without pretending later product
+features already exist. TypeScript 6.0.3 provides the stable compiler API used by source tooling.
+
+**Why:** Biome's body-only function limit cannot alone enforce the whole-function physical limit.
+Parser-aware comments avoid false positives in template fixtures. Tooling remains outside the API.
+
+**Verification:** TDD exposed missing implementations and a template-interpolation false positive,
+then all ten TS tests passed. Frozen install and `task validate:foundation` passed. Actual temporary
+fixtures were rejected by TS7006, Biome noExplicitAny/noNodejsModules, and the JS source gate, then
+removed. Q-001 is limited to the Node CLI; no suppression comments were introduced. The initial
+stdin Biome attempt produced a generic error, so actual-file diagnostics were used as evidence.
+
+**Gate:** P01.04–05 complete. Woodpecker and full-product coverage/integration/RSS gates remain open.

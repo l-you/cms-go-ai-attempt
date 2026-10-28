@@ -1,0 +1,4 @@
+packages:
+  - admin
+minimumReleaseAge: 10080
+minimumReleaseAgeIgnoreMissingTime: false
