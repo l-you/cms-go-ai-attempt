@@ -675,3 +675,19 @@ channels, avoiding timing-based ordering. No fixture substitutes for native acce
 
 **Gate:** P03.02b2 public client complete. Real SQL mapping, actual signed-cookie/browser flow,
 protected GraphQL/runtime wiring and resource probe remain pending.
+
+## 2026-10-28 — Parallel API fixture executable ownership
+
+**What:** Each actual API process test now builds its own temporary executable and runs fixed
+./cms-api from that owned directory. Build output uses constant /dev/stdout into an os.Root-created
+exclusive executable descriptor; no variable executable/build-output argument or lint exclusion.
+
+**Why:** Joint repeated Ory/PostgreSQL testing reproduced ETXTBSY: parallel API tests overwrote
+the same bin/cms-api while another test executed it. Independent files eliminate the shared-write
+race and isolate tests from development/load builds without serializing all API tests.
+
+**Verification:** Original joint -race -count=3 run failed with text file busy. After ownership
+fix, both suites pass together five times; PostgreSQL 2.946s and native Ory 6.701s. All default-all
+ordinary/integration lint and source limits pass. No production behavior or requirement changed.
+
+**Gate:** Test reliability correction found by real concurrent verification; P03 remains active.

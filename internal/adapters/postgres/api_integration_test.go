@@ -3,6 +3,7 @@
 package postgres_test
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -28,7 +29,7 @@ func TestAPIProcess(t *testing.T) {
 
 	root, err := filepath.Abs("../../..")
 	require.NoError(t, err)
-	buildAPI(t, root)
+	directory := buildAPI(t, root)
 
 	var listen net.ListenConfig
 
@@ -38,8 +39,8 @@ func TestAPIProcess(t *testing.T) {
 	address := reservation.Addr().String()
 	require.NoError(t, reservation.Close())
 
-	command := exec.CommandContext(t.Context(), "bin/cms-api")
-	command.Dir = root
+	command := exec.CommandContext(t.Context(), "./cms-api")
+	command.Dir = directory
 	command.Env = apiEnvironment(os.Getenv("CMS_TEST_DATABASE_URL"), address)
 
 	logs := apiLogs{mutex: sync.Mutex{}, data: nil, memory: make(chan struct{}, 1)}
@@ -95,7 +96,7 @@ func TestAPIRefusesUnknownSchema(t *testing.T) {
 
 	root, err := filepath.Abs("../../..")
 	require.NoError(t, err)
-	buildAPI(t, root)
+	directory := buildAPI(t, root)
 
 	databaseURL := os.Getenv("CMS_TEST_DATABASE_URL")
 	require.NotEmpty(t, databaseURL)
@@ -103,8 +104,8 @@ func TestAPIRefusesUnknownSchema(t *testing.T) {
 	require.NoError(t, err)
 
 	parsed.Path = "/atlas_dev"
-	command := exec.CommandContext(t.Context(), "bin/cms-api")
-	command.Dir = root
+	command := exec.CommandContext(t.Context(), "./cms-api")
+	command.Dir = directory
 	command.Env = apiEnvironment(parsed.String(), "127.0.0.1:18081")
 	output, err := command.CombinedOutput()
 	require.Error(t, err)
@@ -113,16 +114,34 @@ func TestAPIRefusesUnknownSchema(t *testing.T) {
 	assert.NotContains(t, string(output), parsed.String())
 }
 
-func buildAPI(t *testing.T, root string) {
+func buildAPI(t *testing.T, root string) string {
 	t.Helper()
 
+	directory := t.TempDir()
+	filesystem, err := os.OpenRoot(directory)
+	require.NoError(t, err)
+
+	defer func() { assert.NoError(t, filesystem.Close()) }()
+
+	executable, err := filesystem.OpenFile("cms-api", os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o700)
+	require.NoError(t, err)
+
+	defer func() { assert.NoError(t, executable.Close()) }()
+
 	build := exec.CommandContext(t.Context(), "go", "build", "-trimpath", "-ldflags=-s -w",
-		"-o", "bin/cms-api", "./cmd/cms-api")
+		"-o", "/dev/stdout", "./cmd/cms-api")
 	build.Dir = root
 
 	build.Env = append(os.Environ(), "CGO_ENABLED=0")
-	output, err := build.CombinedOutput()
-	require.NoError(t, err, "%s", output)
+	build.Stdout = executable
+
+	var diagnostics bytes.Buffer
+
+	build.Stderr = &diagnostics
+	err = build.Run()
+	require.NoError(t, err, "%s", diagnostics.String())
+
+	return directory
 }
 
 func apiEnvironment(databaseURL, address string) []string {
