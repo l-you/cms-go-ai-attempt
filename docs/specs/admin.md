@@ -1,0 +1,158 @@
+# Static administration application
+
+This document defines the browser application boundary and editor behavior. The application is a
+client of GraphQL and Ory, not a second backend.
+
+## Stack
+
+- Next.js with `output: "export"`.
+- React and strict TypeScript only.
+- pnpm with an exact package-manager version.
+- Biome for formatting and linting.
+- shadcn/ui source components and Radix primitives where shadcn uses them.
+- Lexical and official Lexical packages for rich editing.
+- TanStack Query for server-state caching.
+- GraphQL Code Generator for operation result/input types.
+- Native `fetch`; Apollo Client is excluded.
+
+Dependencies require an explicit use case, size review, active maintenance check, and exact lockfile
+resolution. Runtime packages are not added for trivial utilities available in the platform.
+
+## Static routing
+
+All application entry points are known at build time. Entity IDs and filters use query parameters:
+
+```text
+/admin/
+/admin/login/
+/admin/posts/
+/admin/posts/edit/?id=<uuid>&locale=<locale>
+/admin/authors/
+/admin/authors/edit/?id=<uuid>
+/admin/tags/
+/admin/media/
+/admin/jobs/
+/admin/ai-calls/
+/admin/users/
+/admin/audit/
+```
+
+No runtime dynamic route, Next.js middleware, API route, route handler, Server Action, image
+optimizer, draft-mode API, or server-only authentication helper is allowed.
+
+## Visual system
+
+The existing CMS supplies visual evidence only. Reuse its neutral OKLCH palette, compact density,
+sidebar proportions, typography hierarchy, focus treatment, and form rhythm. Do not copy Payload
+runtime components or generated CSS wholesale.
+
+Design tokens live in one CSS layer and support light/dark themes. Components consume semantic
+tokens, not raw color values. The UI keeps RevoTale's lightweight, privacy-respecting positioning
+and avoids marketing copy that narrows the company to web applications.
+
+## Application boundaries
+
+Feature folders own operations, validation adapters, views, and tests. Shared UI contains only
+generic primitives. GraphQL documents are colocated with their feature but generated output is
+isolated and never manually edited.
+
+Browser code never reconstructs authorization rules. It hides unavailable actions for usability,
+while the API remains authoritative.
+
+## Login and session
+
+The login page renders Ory browser-flow nodes using an explicit allowlist of node types and
+attributes. Unknown nodes fail visibly rather than injecting arbitrary HTML. Password and recovery
+forms submit directly to the Ory flow action.
+
+Application startup queries a lightweight authenticated principal operation. A `401` clears
+server-state caches and starts a fresh login flow. It never stores session tokens in localStorage.
+
+## Post list and editor
+
+The post list supports search, locale, publication state, post kind, author, and tag filters with
+URL-backed state. Pagination uses server cursors. Bulk actions are excluded until their atomic and
+authorization semantics are specified.
+
+The editor loads one locale translation plus its current global and translation draft/published
+pointers. It tracks:
+
+- last confirmed global and translation revision IDs;
+- local dirty state;
+- autosave state and error;
+- current locale and missing translations;
+- revision origin/provenance;
+- pending jobs affecting the translation.
+
+Autosave waits three seconds after the last edit and sends every expected revision ID for pointers
+the change may move. Only one autosave is in flight per editor. A newer local edit queues one next
+save rather than parallel writes.
+
+On conflict, autosave stops. The UI displays current server content, local content, and revision
+metadata. The editor may copy local Markdown, reload current, or deliberately create a new revision
+after explicit comparison. It never silently overwrites.
+
+## Lexical and Markdown
+
+Markdown is canonical. The supported reversible subset includes:
+
+- paragraphs and hard/soft line breaks;
+- headings;
+- bold, italic, strikethrough, and inline code;
+- ordered and unordered lists;
+- block quotes;
+- fenced code blocks with optional language;
+- links using normal HTTP(S), `micro_post://`, and `external_link://` targets.
+
+Tables, embedded HTML, arbitrary decorators, and custom nodes are excluded until a complete
+Markdown round-trip and sanitization contract is approved.
+
+The adapter has property tests and fixtures proving:
+
+```text
+Markdown -> Lexical -> Markdown -> Lexical
+```
+
+preserves the supported semantic tree. A raw Markdown view is always available. Unsupported input
+is preserved as plain Markdown or rejected with a precise location; it is never silently dropped.
+
+Internal-link UI searches posts but stores stable `micro_post://<uuid>` targets. External-link UI
+creates/selects an external-link record and stores `external_link://<uuid>`.
+
+## Other administration areas
+
+- Authors: localized name/bio, stable slug, linked user, avatar, and referenced-post visibility.
+- Tags: global identifier, localized display title, and referenced-post visibility.
+- Media: direct upload progress, verified metadata, localized alt/description/caption, references.
+- Jobs: state, attempt history, lease-safe cancellation, failure class, and allowed retry action.
+- AI calls: redacted provider/model/policy/usage metadata; full content only with owner permission
+  and within retention.
+- Users: owner-only provisioning, disablement, and role change.
+- Audit: owner/editor-filtered event list without secret or content-body exposure.
+
+## Accessibility
+
+- All functionality is keyboard reachable.
+- Focus is visible and restored after dialogs/navigation.
+- Icon buttons have accessible names.
+- Validation errors are associated with fields and summarized after submission.
+- Status is not communicated by color alone.
+- Dialogs, menus, comboboxes, and tooltips follow shadcn/Radix keyboard patterns.
+- Motion honors `prefers-reduced-motion`.
+- Automated axe checks have zero critical or serious violations; keyboard workflows also have
+  browser tests.
+
+## Client security
+
+- Rendered Markdown is sanitized; raw HTML is not enabled.
+- External links use safe protocols and appropriate `rel` values.
+- Presigned URLs are treated as secrets and never persisted in browser storage or analytics.
+- GraphQL errors are displayed through stable safe codes; raw server/provider messages are not
+  inserted into the DOM.
+- The Content Security Policy is compatible with static assets and excludes unsafe inline script.
+
+## Offline and caching behavior
+
+The admin is not offline-first. Static assets may be cached, but authenticated GraphQL responses,
+editor drafts, Ory flows, and presigned URLs are not stored by a service worker. TanStack Query
+caches in memory only and clears on logout or principal change.

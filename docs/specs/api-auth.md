@@ -1,0 +1,190 @@
+# GraphQL, identity, and authorization
+
+This document defines stable interface rules and security boundaries. Schema details are created
+after approval, but implementations must preserve these contracts.
+
+## Endpoint ownership
+
+- `POST /graphql`: GraphQL queries and mutations.
+- `GET /graphql`: disabled in production except an explicitly approved persisted-query mode.
+- `GET /health/live`: process liveness only.
+- `GET /health/ready`: database and schema readiness.
+- `/admin/*`: embedded static export.
+- `/auth/*`: reverse-proxied Ory Kratos **public** self-service API.
+- Ory Admin API: private network only; never routed by `cms-api`.
+
+GraphQL introspection is enabled in development and CI. Production access is owner-only or
+disabled according to deployment configuration. GraphiQL is never served publicly.
+
+## Schema ownership
+
+Schema-first gqlgen files are hand-authored public contracts. gqlgen output is isolated under
+transport packages and regenerated deterministically. Domain packages never expose generated
+types.
+
+The schema uses explicit nouns and operations, not Payload-style generic CRUD names. Public and
+administration query roots are grouped clearly, for example `publicPostBySlug` and `adminPost`.
+
+## Scalars and identifiers
+
+- IDs use a UUID scalar and are never exposed as database integers.
+- Timestamps use RFC 3339 with UTC normalization.
+- Locale uses a GraphQL enum matching the seeded locale registry.
+- Closed states use GraphQL enums mapped explicitly to domain numeric values.
+- URLs and Markdown are validated custom scalars only when the scalar adds real validation;
+  otherwise input objects carry field-specific errors.
+
+## Pagination and filtering
+
+Connections use opaque base64url cursors containing a version, sort value, and UUID. Cursors are
+signed or validated strictly and cannot inject arbitrary SQL order expressions.
+
+Default page size is 20; maximum is 100. Every list has a fixed set of typed sort and filter
+fields. Empty, negative, oversized, or unknown pagination input is rejected before storage calls.
+
+Ordering is total and stable. ID is always the final tie-breaker.
+
+## Mutation contract
+
+Every mutation includes:
+
+- `commandId: UUID!` for durable idempotency;
+- expected global and/or translation revision IDs for every pointer it may move;
+- one bounded typed input object;
+- a typed result union.
+
+The idempotency record is claimed in the same transaction as local effects. A repeated identical
+request returns the original stable result. Reusing a command ID with different normalized input
+returns `CommandConflict`.
+
+Expected failures are data, not generic GraphQL errors:
+
+- validation failure with field paths and stable codes;
+- authorization denial;
+- not found;
+- stale revision conflict including safe current revision metadata;
+- job already active;
+- provider outcome unknown.
+
+Unexpected errors expose only a stable internal-error code and request ID. Stack traces, SQL,
+provider bodies, and secrets remain server-side and redacted.
+
+## Query budgets
+
+Before resolver execution, the server enforces configurable hard limits with production defaults:
+
+- request body: 256 KiB;
+- depth: 12;
+- aliases: 20;
+- root fields: 20;
+- calculated complexity: 600;
+- variables JSON nesting: 20;
+- batch GraphQL requests: disabled;
+- resolver deadline: 10 seconds for reads, 15 seconds for local writes.
+
+Long-running translation, image, search rebuild, and social work is always a job mutation that
+returns quickly.
+
+## Resolver behavior
+
+Resolvers map inputs, call one application use case, and map results. They contain no SQL,
+authorization matrix, slug policy, provider call, or transaction orchestration.
+
+Per-request loaders batch only immutable or request-scoped reads. Loader caches are never global.
+Batch sizes are bounded, preserve input order, and return per-key errors.
+
+## Public operations
+
+Public operations expose only published localized projections:
+
+- post by locale and slug;
+- paginated posts by kind, author, or tag;
+- authors and tags needed by public pages;
+- locale-aware search;
+- public media metadata;
+- sitemap/feed-oriented listing fields.
+
+No public response exposes draft pointers, user identities, job details, audit metadata, provider
+diagnostics, or raw object-storage credentials.
+
+## Administration operations
+
+Administration covers:
+
+- post creation defaults;
+- post drafts, autosave, publish, unpublish, restore, and revision history;
+- authors, tags, external links, and media;
+- upload creation/finalization;
+- job creation, inspection, cancellation, and allowed retry;
+- AI call summaries;
+- audit-event inspection;
+- local user/role management and private identity-provisioning jobs for owners;
+- system readiness and migration status for owners.
+
+Schema-level grouping does not replace application authorization.
+
+## Ory browser flow
+
+The static `/admin/login` page initiates or resumes an Ory browser login flow through `/auth`.
+It renders Ory flow nodes safely, submits to the Ory-provided action, and never handles passwords
+through GraphQL.
+
+Browser session cookies are same-site, secure in production, HTTP-only, and scoped according to
+the same-origin reverse proxy. The admin application uses `credentials: include` for GraphQL.
+
+For each authenticated GraphQL request, the API calls the Ory public session endpoint using the
+incoming cookie/header. A short bounded in-process cache may coalesce identical session checks,
+but revocation delay must be documented and remain below 30 seconds. Cache keys are hashes, never
+raw cookies.
+
+## CMS user mapping
+
+After Ory confirms a session, the API loads `cms_users` by Ory identity UUID and requires an
+active row. Missing mapping, disabled user, unknown role, or malformed traits fails closed.
+
+The principal passed to application use cases contains only CMS user ID, role, and request audit
+context. Domain code does not receive Ory payloads.
+
+## Permission matrix
+
+| Capability | OWNER | EDITOR | Public |
+| --- | --- | --- | --- |
+| Read published content/media | yes | yes | yes |
+| Read drafts/revisions | yes | yes | no |
+| Create/edit/publish/unpublish/delete content | yes | yes | no |
+| Upload/delete unreferenced media | yes | yes | no |
+| Queue/cancel owned content jobs | yes | yes | no |
+| Retry safe failed jobs | yes | yes | no |
+| Resolve `OUTCOME_UNKNOWN` | yes | no | no |
+| Rebuild search | yes | yes | no |
+| View redacted AI/audit records | yes | yes | no |
+| Manage users/roles/system configuration | yes | no | no |
+| Run migration or destructive maintenance | yes | no | no |
+
+Content permissions intentionally preserve legacy behavior for all authenticated users. The new
+role split protects identity and operational control without silently reducing editor capability.
+
+## Identity provisioning
+
+Public registration is disabled. An owner mutation writes a durable `PROVISION_IDENTITY` job and
+returns without calling Ory. The API binary does not include the Ory Admin adapter. A worker on the
+private service network creates the Ory identity using a stable external command ID, then creates
+the CMS mapping transactionally. Retries first resolve that external ID, so they cannot create a
+second identity. A partial outcome remains visible and repairable; it is never reported as success.
+
+Disabling a CMS user takes effect locally in the owner mutation and fails closed immediately. A
+separate `DEACTIVATE_IDENTITY` job mirrors the state to Ory Admin. Reactivation requires the local
+mapping and Ory state to succeed before an authenticated session is accepted.
+
+Migration may import verified credentials through the Ory Admin API. Runtime GraphQL never
+accepts or returns password hashes.
+
+## Security requirements
+
+- CSRF protection follows Ory browser-flow requirements and same-site cookie rules.
+- Mutations reject cross-origin requests outside the configured exact origin allowlist.
+- Login, session lookup, job creation, and expensive queries have separate rate limits.
+- Security-sensitive actions write audit events.
+- Email, session IDs, cookies, authorization headers, provider keys, presigned URLs, and raw
+  GraphQL variables are redacted from logs.
+- GraphQL field suggestions may be disabled in production if they disclose owner-only names.

@@ -1,0 +1,65 @@
+# Worklog
+
+This append-only log preserves compact session recovery evidence. Each non-trivial repository
+change records **What**, **Why**, verification, and approval/gate state. It does not replace Git,
+specifications, ADRs, plans, or task tracking.
+
+## 2026-10-27 — Dev Container bootstrap
+
+**What:** Added a Debian Trixie Dev Container with pinned Go, Node/pnpm, Task, Atlas, Docker CLI,
+and ephemeral PostgreSQL databases `cms` and `atlas_dev`.
+
+**Why:** Project commands must run inside a matching container, but `cms-go` had no development
+environment and could not progress beyond research.
+
+**Verification:** After the user-run rebuild, the container parsed Compose, connected to PostgreSQL
+18.6 databases `cms` and `atlas_dev`, and reported Go 1.27.3, Node 26.8.1, pnpm 11.22.0,
+Task 3.54.0, and Atlas 1.3.0.
+
+**Gate:** Runtime-verified; ready for an atomic bootstrap commit.
+
+## 2026-10-27 — Rewrite specification draft
+
+**What:** Added requirements, architecture, data, API/auth, admin, jobs/media/AI,
+operations/migration, and enforceable constraint drafts.
+
+**Why:** The approved capability map requires a complete owner-approved specification before any
+plan or implementation. Durable files prevent architectural decisions from living only in chat.
+
+**Verification:** Markdown/source consistency review and repository checks are pending after all
+draft files are complete.
+
+**Gate:** Awaiting owner specification approval; a documentation-only commit is allowed, but no
+plan or implementation is authorized.
+
+## 2026-10-27 — Legacy metadata parity audit
+
+**What:** Corrected author, tag, external-link, media-localization, and typed AI-translation
+contracts from the pinned legacy collection definitions and history.
+
+**Why:** The first draft incorrectly localized the tag identifier, allowed HTTP external links,
+and did not distinguish post revision translation from non-versioned localized entities. The
+unused plaintext author Twitter key is intentionally replaced by deployment-owned secret
+references.
+
+**Verification:** Compared the specifications with pinned author, tag, media, external-link,
+search-plugin, and social-field source plus the introducing Git commit.
+
+**Gate:** Included in the unapproved specification draft.
+
+## 2026-10-28 — Specification consistency audit
+
+**What:** Separated media identity from deduplicated blobs, made upload verification worker-only,
+added typed author/tag search results, required both global/translation concurrency tokens, and
+routed Ory Admin operations through private durable jobs. Clarified the verified Payload PBKDF2
+conversion and legacy credential handling.
+
+**Why:** The prior draft could reject duplicate media records, let image decoding affect the API
+RSS budget, omitted legacy author/tag search results, and contradicted its own rule that the API
+binary cannot reach Ory Admin.
+
+**Verification:** Compared the pinned Payload 3.82.1 password implementation and collection/search
+behavior with current Ory credential-import documentation; completed a cross-document contract
+review. The rebuilt project environment and databases are verified separately above.
+
+**Gate:** Included in the unapproved specification draft; no plan or application code created.

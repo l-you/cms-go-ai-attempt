@@ -1,32 +1,104 @@
-# AGENTS.md
+# Overview
 
-## Project purpose
-- This repository is a Go rewrite of the upstream RevoTale CMS.
-- The `cms/` directory is a git submodule pointing to `https://github.com/RevoTale/cms`.
-- Treat `cms/` as the source reference for product behavior, data models, routes, content rules, redirects, and deployment assumptions.
+RevoTale CMS is a strict, lightweight Go rewrite of the upstream Payload CMS. PostgreSQL is the
+system of record; gqlgen exposes GraphQL; Ory Kratos owns identity/session; CMS owns RBAC; S3 owns
+objects; a static Next.js application provides administration.
 
-## Working rules
-- Be concise.
-- Ask when requirements or reasoning are ambiguous.
-- Do not assume missing details that affect architecture, data compatibility, or public behavior.
-- Keep changes scoped to the request; avoid unrelated refactors.
-- Do not edit files inside `cms/` unless the user explicitly asks to change the upstream source checkout.
+The `cms/` git submodule is read-only evidence for behavior and Git history. Never reproduce
+Payload framework structure when an explicit Go domain model is clearer.
 
-## Rewrite guidance
-- Before implementing a Go feature, inspect the matching implementation in `cms/` and preserve externally visible behavior unless a deliberate change is requested.
-- Prefer clear Go code, the standard library, and stable, maintained packages.
-- Model domain concepts explicitly instead of mirroring framework-specific Payload or Next.js structure when Go has a simpler shape.
-- Keep compatibility notes near the ported code or in docs when behavior intentionally differs from `cms/`.
-- Add focused tests for ported behavior, especially routes, validation, serialization, redirects, and permission-sensitive logic.
+# Base Policy Links (Load First)
 
-## Source CMS submodule
-- Initialize with `git submodule update --init --recursive`.
-- Check the pinned source revision with `git submodule status`.
-- Update the source reference only when requested, using `git submodule update --remote cms`, then review upstream changes before porting.
-- When reviewing changes, include `.gitmodules` and the `cms` gitlink if the submodule pointer changed.
+- https://github.com/RevoTale/agent-docs/blob/main/doc.md
+- https://github.com/RevoTale/agent-docs/blob/main/modules/common/doc.md
+- https://github.com/RevoTale/agent-docs/blob/main/modules/taskfile/doc.md
+- https://github.com/RevoTale/agent-docs/blob/main/awesome/index.md
 
-## Expected checks
-- For Go code, run `gofmt` on edited files.
-- Run `go test ./...` when a Go module exists.
-- Run `go vet ./...` for shared or behavior-sensitive changes when practical.
-- If checks cannot run because the project is not scaffolded yet, say that clearly.
+Load matching Go, Node.js, TypeScript, React, and Next.js modules when those source boundaries
+exist. Local rules and owner-approved specifications remain authoritative for this repository.
+
+# Project structure
+
+```text
+<repo-root>/
+  AGENTS.md
+  CONSTRAINTS.md
+  docs/
+    STATUS.md
+    WORKLOG.md
+    specs/
+    adr/
+    plans/
+    tasks/
+    runbooks/
+  cmd/
+  internal/
+  db/
+  admin/
+  cms/                  # read-only submodule
+```
+
+Directories after `docs/specs/` are created only when their workflow gate opens. Add nested
+`AGENTS.md` files for `admin/`, Go services, and migration tooling once those boundaries exist.
+
+# Strict rules
+
+## Session start and recovery
+
+1. Read `CONSTRAINTS.md`, `docs/STATUS.md`, and the narrow owning specification.
+2. Inspect `git status`, the pinned `cms/` revision, and recorded verification evidence.
+3. Resume the exact current gate; conversation summaries are not authority.
+4. Do not infer approval from code or intent. Approval must be recorded in durable status/specs.
+
+## Gated workflow
+
+The mandatory order is capability map -> specifications -> plan -> atomic tasks -> TDD
+implementation -> verification -> migration/cutover.
+
+Stop after each gate and obtain explicit owner approval. Do not create artifacts belonging to a
+later gate. Current state is recorded in `docs/STATUS.md`.
+
+## Architecture and quality
+
+- Follow `docs/specs/` and `CONSTRAINTS.md`; never weaken them to pass a change.
+- Keep `internal/core` independent of gqlgen, pgx/sqlc, Ory, S3, providers, and Next.js.
+- Use strict Go, TypeScript, and PostgreSQL types. Closed internal sets are numeric/enums.
+- Canonical content is Markdown; Lexical is a reversible editor adapter.
+- Use Atlas Community/self-hosted, pgx, sqlc, gqlgen, shadcn/ui, Lexical, and Woodpecker.
+- No GitHub Actions, generic Bash wrappers, hidden workflow extensions, or Node production runtime.
+- Keep API `VmHWM` at or below 16 MiB under the specified workload. Report, never hide, misses.
+- Use `testing/synctest` only for deterministic internal concurrency, never real I/O substitution.
+
+## Source CMS
+
+- Never edit files inside `cms/` or advance its gitlink unless explicitly requested.
+- Before porting behavior, inspect matching code and relevant Git history.
+- Record every intentional compatibility difference in the owning specification or ADR.
+- Avoid recursive submodule initialization because legacy repositories contain nested references;
+  initialize only the required pinned `cms` submodule unless explicitly directed.
+
+## Development and checks
+
+- Run project commands inside the matching `cms-go` Dev Container.
+- Do not create, start, rebuild, replace, or remove containers/images without explicit permission.
+- Use Taskfile commands once they exist. Until then, report unavailable checks precisely.
+- Generated files are regenerated and drift-checked, never manually edited.
+- Use TDD for behavior changes and real PostgreSQL/S3/Ory integration evidence at boundaries.
+
+## Documentation and Git
+
+- Every non-trivial change updates `docs/WORKLOG.md` with **What**, **Why**, verification, and gate.
+- Update the canonical specification, ADR, runbook, plan, or task in the same change when affected.
+- Commits are small and atomic. Commit bodies include `What:` and `Why:`.
+- The owner has authorized commits in this repository. Never push without separate permission.
+- Never commit a change whose required verification is missing unless the commit and status clearly
+  mark a non-runnable documentation-only gate.
+
+# Working Agreements
+
+- Be brief, factual, and explicit about verified versus proposed behavior.
+- Ask only when ambiguity materially changes architecture, security, data, public behavior, or scope.
+- Preserve unrelated user changes and report exact files changed and checks run.
+- Do not use Python or create Python scripts without explicit permission and justification.
+- Do not modify legacy CMS, push, deploy, migrate production, or cross an irreversible cutover
+  boundary without explicit authorization.

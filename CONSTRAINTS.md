@@ -1,0 +1,126 @@
+# Constraints
+
+Status: **draft with the specifications**
+
+Read this file before writing code. Do not weaken it to make a change pass. A changed constraint
+requires an isolated owner-approved change with measurements or concrete diagnostics.
+
+## Floor
+
+- No secrets, credentials, session values, presigned URLs, or production content in source/tests.
+- No new suppression comments or directives without an exception row below.
+- No `any`, `@ts-ignore`, `biome-ignore`, `nolint`, skipped tests, empty catches, or unimplemented
+  production stubs.
+- No deleted/weakened assertion, test, limit, or gate merely to obtain green output.
+- No manual edits to generated gqlgen, sqlc, or GraphQL client output.
+- No application policy in generated code, resolvers, database adapters, or UI visibility checks.
+- No generic repository Bash wrappers; Taskfile commands invoke tools directly.
+- No modification of the `cms/` submodule content.
+- No change may lower this file in the same commit as the code that fails the existing rule.
+
+## Architecture
+
+| Rule | Enforcement |
+| --- | --- |
+| `internal/core` imports only standard library and core packages | architecture test plus import scan |
+| GraphQL/generated/adapter types do not enter core | architecture test |
+| API never performs AI/social calls inline | application tests and dependency boundary |
+| API never buffers media bodies | integration memory test |
+| Network calls never occur inside DB transactions | application/adapter tests and review |
+| Ory Admin API is absent from public API binary wiring | composition test and deployment config review |
+
+## Go
+
+| Dimension | Rule | Command |
+| --- | --- | --- |
+| Toolchain | Go 1.27.3 exactly until a dedicated upgrade | `go version` plus `go.mod`/CI check |
+| Format | zero drift | `gofmt`/`goimports` check through Taskfile |
+| Lint | golangci-lint `default: all`, zero findings | `task lint:go` |
+| Line length | maximum 120, generated/vendor excluded | golangci configuration |
+| Function length | maximum 80 physical lines | golangci `funlen` configuration |
+| File length | maximum 400 physical lines, generated excluded | lint configuration |
+| Complexity | no undocumented linter exception | golangci configuration |
+| Race safety | race suite passes for eligible packages | `task test:race` |
+| Vulnerabilities | no reachable known Go vulnerability | `govulncheck ./...` |
+| Coverage | core at least 90%, all handwritten Go at least 80% | pinned `go-test-coverage` report |
+
+`default: all` exclusions are added only when a specific diagnostic demonstrably harms clarity or
+correctness. Every exclusion names the linter, evidence, scope, owner, and expiry in this file.
+
+## TypeScript and administration UI
+
+| Dimension | Rule | Command |
+| --- | --- | --- |
+| Language | TypeScript/TSX only; no JavaScript source | `task lint:admin` |
+| Types | strict TypeScript, zero errors, no `any` | `task typecheck:admin` |
+| Format/lint | Biome strict, zero warnings/errors | `task lint:admin` |
+| Line length | maximum 100 | Biome configuration |
+| Function length | maximum 80 physical lines | Biome/custom supported rule in Task |
+| File length | maximum 250 physical lines, generated excluded | Task validation |
+| Tests | statements/lines/functions at least 80%; branches at least 75% | Vitest coverage thresholds |
+| Accessibility | zero critical/serious axe findings | browser test suite |
+| Bundle | measured per route and ratcheted before first release | `task admin:bundle-report` |
+
+Generated GraphQL types live in one excluded directory and are drift-checked. Exclusion from size
+or lint rules never exempts generated output from reproducibility.
+
+## PostgreSQL
+
+- Every table has primary key, explicit nullability, and ownership/documentation.
+- Every foreign key names update/delete behavior.
+- Closed numeric values have database checks and matching Go/GraphQL tests.
+- Locale values have foreign keys; slugs have normalized uniqueness constraints.
+- Canonical revision rows are append-only and protected by tests/permissions.
+- Queries are sqlc-authored and parameterized. Dynamic SQL is limited to reviewed typed builders.
+- Migration replay from empty and latest-release fixture is blocking.
+- Atlas checksum drift is blocking.
+- Destructive schema change uses expand/migrate/contract and backup evidence.
+
+## Security
+
+| Dimension | Rule | Gate |
+| --- | --- | --- |
+| Dependency risk | no high/critical known vulnerability without exception | govulncheck and OSV scanner in CI |
+| Secrets | no detected secret; output always redacted | gitleaks CI step |
+| GraphQL abuse | all documented size/depth/complexity limits tested | transport integration suite |
+| Authorization | every command has OWNER/EDITOR/public matrix tests | application suite |
+| Browser | exact-origin mutation policy and Ory CSRF flow tested | integration/browser suite |
+| Objects | MIME/signature/size/pixel/path validation tested | S3 integration suite |
+
+## Performance and durability
+
+| Metric | Rule | Command |
+| --- | --- | --- |
+| API peak RSS | `VmHWM <= 16 MiB` | `task test:load` |
+| Workload | 10 s warm-up + 60 s at 100 req/s, concurrency 20 | `task test:load` |
+| HTTP correctness | zero unexpected responses in the fixed mix | load harness assertions |
+| Worker memory | measured and reported separately; no hidden API attribution | worker load report |
+| Job durability | reclaim, duplicate claim, crash, and stale lease scenarios pass | PostgreSQL integration tests |
+| Migration durability | resume/repeat import is identical | migration integration suite |
+
+Latency percentiles are reported and ratcheted after the first production-shaped baseline. They are
+not silently converted into a pass/fail number before the benchmark exists.
+
+## CI and release
+
+- Woodpecker only; no GitHub Actions.
+- Official images and native plugins are digest-pinned.
+- No config extension dependency or hidden remote workflow composition.
+- Codegen drift, unit, race, integration, migration replay, build, and memory/load are blocking.
+- Production image is non-root, contains no Node runtime, and is scanned before release.
+- No push, deployment, migration, cutover, or container lifecycle action without explicit user
+  authorization.
+
+## Current enforcement status
+
+The repository is at the specification gate and has no application scaffold. Commands named above
+are contracts to implement in the foundation slice before production code begins. Today only the
+Dev Container JSON/Compose syntax and tool/database availability are executable. Do not describe
+the full constraint set as enforced until every named command exists and passes.
+
+## Exceptions
+
+No exceptions are approved.
+
+Future rows require: ID, exact rule/tool, narrow path, evidence, owner, approval reference, and
+expiry no later than 90 days.

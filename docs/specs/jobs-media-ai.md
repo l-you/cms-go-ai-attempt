@@ -1,0 +1,234 @@
+# Jobs, media, and AI
+
+This document defines external-effect workflows. These paths are durable, bounded, and isolated
+from the API memory budget.
+
+## Job lifecycle
+
+Valid transitions are:
+
+```text
+QUEUED -> RUNNING -> SUCCEEDED
+                  -> FAILED
+                  -> OUTCOME_UNKNOWN
+QUEUED -> CANCELED
+RUNNING -> CANCELED only before external dispatch
+```
+
+`FAILED` means the effect is known not to have completed or the returned result was rejected.
+`OUTCOME_UNKNOWN` means an external paid or non-idempotent effect may have completed but the system
+cannot prove which result belongs to the attempt. It is never retried automatically.
+
+Workers claim ready rows using `FOR UPDATE SKIP LOCKED`, assign a unique lease owner, increment the
+attempt number, and commit before doing work. Heartbeats extend leases with compare-and-set on job
+and owner. Completion also uses compare-and-set so an expired worker cannot overwrite a reclaimed
+job.
+
+## Retry classification
+
+- Validation, authorization, moderation, unsupported input, and ordinary provider `4xx` are
+  permanent.
+- `429` and explicit provider responses proving no generation occurred are retryable with bounded
+  exponential backoff and `Retry-After` support.
+- Network loss, timeout after dispatch, process crash after dispatch, or ambiguous provider `5xx`
+  for a paid generation becomes `OUTCOME_UNKNOWN` unless the provider documents and accepts a
+  stable idempotency key for that exact endpoint.
+- Local projection/index jobs are idempotent and may be reclaimed automatically.
+
+The OpenAI Go SDK is configured with `WithMaxRetries(0)` for paid generation. Application policy,
+not SDK defaults, owns every retry and records every attempt.
+
+## Worker concurrency
+
+Initial per-process limits are configurable but default to:
+
+- translations: 1;
+- image generation: 1;
+- SEO text generation: 1;
+- social publication: 1;
+- identity administration: 1;
+- local maintenance/search/media verification: 2.
+
+A semantic resource lock prevents concurrent translation of the same source revision and target
+locale. Limits may increase only after provider-rate, correctness, cost, and worker-memory evidence.
+
+## Media upload flow
+
+1. `createMediaUpload` validates actor, filename, declared MIME, and byte length.
+2. The API inserts a `CREATED` upload with a random temporary key and 15-minute expiry.
+3. The API returns a short-lived presigned PUT URL restricted to the expected key, content length,
+   checksum when supported, and MIME metadata. S3 may technically accept replay before expiry;
+   only one successful application finalization is accepted.
+4. The browser uploads directly to S3 and calls `finalizeMediaUpload` with the command ID.
+5. Finalize performs `HEAD`, checks length/metadata, atomically marks `UPLOADED`, and enqueues one
+   `VERIFY_MEDIA_UPLOAD` job. It never reads the object body in the API process.
+6. The worker streams the object through size, signature, decoder, dimension, pixel, and checksum
+   bounds, then copies it to a content-addressed final key outside a database transaction.
+7. One transaction creates or reuses the verified blob, creates the media record and initial
+   localized metadata, and marks the upload `FINALIZED`. A failed transaction leaves a detectable
+   unreferenced object for cleanup.
+8. The browser observes job/media state and receives stable metadata, never storage credentials.
+
+The API never proxies upload/download bodies. Multipart upload is excluded initially because the
+20 MiB cap does not require it. Raising the cap requires a multipart lifecycle and abandoned-part
+cleanup specification.
+
+## Media validation and deletion
+
+Declared MIME is untrusted. Validation checks magic bytes, supported decoder, dimensions, total
+decoded pixel bound, and metadata limits. SVG is excluded initially because it is active content.
+
+Object reads use bounded buffers and timeouts. Generated and uploaded files share the same
+verification pipeline.
+
+Delete first checks all retained revision and author references. An accepted delete marks the media
+unavailable. When no media record references its blob, it emits a blob-deletion job with a recovery
+delay. The job rechecks references before deleting. Failure remains visible and retryable.
+
+Expired temporary uploads are listed from database state, not an unbounded bucket scan. S3
+lifecycle rules provide defense in depth but do not replace application reconciliation.
+
+## Translation workflow
+
+Translation accepts only the numeric `POST`, `AUTHOR`, `TAG`, and `MEDIA` subjects. This replaces
+the legacy arbitrary collection name with a closed contract. The translated fields are:
+
+- post: title, Markdown content, post kind, SEO title, and SEO description;
+- author: name and biography;
+- tag: display title;
+- media: alt text, description, and caption.
+
+External links are not AI-translated because legacy did not expose `AutoTranslate` for them.
+
+### Input
+
+A post translation job contains IDs only:
+
+- source translation revision ID;
+- target locale;
+- expected target revision ID, nullable when missing;
+- prompt policy version;
+- requester CMS user ID;
+- publication intent derived from the source at queue time.
+
+The worker re-reads the immutable revision and current pointers. It does not trust a raw document
+blob stored in job payload.
+
+Author, tag, and media translation jobs instead store subject ID, source locale, target locale,
+expected source row version, and expected target row version. The worker re-reads both localized
+rows before dispatch and uses compare-and-set when applying the result. These entities preserve
+legacy immediate visibility but record origin and AI provenance; a changed row produces a typed
+stale result.
+
+### Provider request
+
+Only translatable fields are sent. Internal IDs, users, audit data, provider credentials, job
+diagnostics, and unrelated relations are excluded.
+
+The Responses API uses strict Structured Outputs with a generated JSON Schema matching exactly the
+allowed fields. Model and reasoning settings are explicit configuration recorded on the attempt.
+Migration parity starts with the legacy model behavior; model upgrades require a fixed multilingual
+fixture evaluation and separate documented change.
+
+### Validation
+
+The worker validates before any content pointer moves:
+
+- output schema and exact field set;
+- required/non-empty values;
+- Unicode scalar length limits;
+- Markdown parser acceptance and reversible subset;
+- unchanged code spans, fenced code, placeholders, and stable link tokens;
+- every `micro_post://` and `external_link://` target exists;
+- source revision remains the expected source;
+- target draft/published pointer has not moved beyond the expected target revision.
+
+### Apply
+
+A valid result creates an immutable AI-origin revision. When the source revision remains published
+and the queued intent is auto-publish, the transaction publishes the target revision immediately,
+updates search, and records audit/provenance. Otherwise it becomes the current target draft.
+
+No AI result overwrites a newer human revision. A stale result finishes with a typed stale outcome
+and remains inspectable without becoming current.
+
+## AI SEO text workflow
+
+The job references an immutable translation revision, expected current pointer, requested field,
+locale, and prompt policy. It sends only title, Markdown content, and resolved author display names.
+
+Structured output returns the requested plain-text fields only. Local validation enforces:
+
+- title length 30–60 Unicode scalar values;
+- description target 100–155 and hard maximum 160;
+- no Markdown or surrounding quotes;
+- one line per field;
+- prompt-policy tone and punctuation invariants covered by fixed fixtures.
+
+Applying accepted output creates a new translation revision. If the expected pointer moved, the
+result is stale and remains inspectable without changing content.
+
+## AI image workflow
+
+The job references an immutable translation revision, its expected current pointer, and expected
+SEO media. The worker:
+
+1. derives a bounded prompt input from canonical content;
+2. asks the configured text model for an image prompt using a versioned policy;
+3. records the prompt-generation response;
+4. invokes the configured image model with automatic retries disabled;
+5. accepts base64 output only;
+6. rejects decoded data above 20 MiB before allocation/copy growth;
+7. validates signature, MIME, dimensions, and pixel bound;
+8. stores the object by content hash through the media pipeline;
+9. creates localized media metadata;
+10. creates a new translation revision carrying the generated SEO media only when the expected
+    pointer is unchanged;
+11. publishes that revision only when the referenced source is still the current published
+    revision; otherwise it becomes a draft or a typed stale result.
+
+No provider-supplied URL is fetched. This removes the legacy SSRF and unbounded-download path.
+Filenames and keys are deterministic; wall-clock milliseconds are not identity.
+
+## AI retention
+
+Default retention:
+
+- provider IDs, model, policy, usage, hashes, size, timing, and outcome: durable audit metadata;
+- full prompt and output: 30 days, encrypted at rest when stored;
+- secrets, auth headers, cookies, and raw HTTP dumps: never stored;
+- rejected image bytes: never retained unless an owner starts a time-bounded diagnostic capture.
+
+Changing retention is an owner-level configuration and audit event. Cleanup is a durable job with
+counts and failure reporting.
+
+## Social publication
+
+Social intent is captured in an explicit publication record tied to a published revision. The
+worker uses the immutable revision, stores the provider external ID, and never marks success before
+receiving a positive provider result.
+
+Ambiguous delivery becomes `OUTCOME_UNKNOWN`; only an owner may resolve or retry it. Publishing a
+new revision does not silently republish unless a new publication intent exists.
+
+## Identity administration
+
+`PROVISION_IDENTITY` and `DEACTIVATE_IDENTITY` run only in a worker that can reach the private Ory
+Admin endpoint. Payloads contain stable IDs and normalized traits, never plaintext passwords. Ory
+recovery/invitation flows establish credentials. Provider responses are redacted, and retries
+resolve the stable external command ID before creating anything.
+
+Local user disablement is synchronous and authoritative for CMS access. Ory deactivation is a
+durable follow-up effect; failure keeps the job visible but cannot re-enable CMS access.
+
+## Cancellation
+
+Cancellation is cooperative. A queued job cancels immediately. A running job may cancel before
+external dispatch. After dispatch, cancellation cannot claim the effect did not occur; the attempt
+must reach success, failure, or unknown based on evidence.
+
+## Observability
+
+Each job and attempt logs stable IDs, kind, state transition, lease timing, provider request ID when
+safe, duration, retry class, and bounded usage. Logs never include full content or prompt bodies.
+Metrics use bounded labels: job kind/state/error class, never entity IDs or locale-generated text.
