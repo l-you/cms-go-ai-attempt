@@ -52,7 +52,8 @@ func TestHealthSchemaMismatch(t *testing.T) {
 
 	for _, statement := range []string{
 		"DELETE FROM atlas_schema_revisions.atlas_schema_revisions",
-		"UPDATE atlas_schema_revisions.atlas_schema_revisions SET version = '0'",
+		`UPDATE atlas_schema_revisions.atlas_schema_revisions SET version = '0'
+ WHERE version = (SELECT max(version) FROM atlas_schema_revisions.atlas_schema_revisions)`,
 		"UPDATE atlas_schema_revisions.atlas_schema_revisions SET applied = 0",
 		"UPDATE atlas_schema_revisions.atlas_schema_revisions SET error = 'fixture diagnostic'",
 	} {

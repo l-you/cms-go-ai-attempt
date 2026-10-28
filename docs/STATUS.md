@@ -14,10 +14,10 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
 - Application code: Unicode post kind, strict API configuration and persisted locale registry.
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
-- Schema: first Atlas locale migration and real sqlc/pgx adapter pass locally.
+- Schema: Atlas locale and strict CMS user mapping migrations/readers pass against real PostgreSQL.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: read-only locale/health process passes startup/query/refusal/SIGTERM and full-duration load.
-- Identity core: numeric roles and capability matrix pass; mapping/Ory integration pending.
+- Identity: numeric roles, capabilities, UUID/email values and real SQL mapping pass; Ory integration pending.
 - Admin/content/worker/importer: not started; full product acceptance remains pending.
 
 ## Working tree

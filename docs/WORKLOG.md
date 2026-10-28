@@ -482,3 +482,26 @@ layout, extra/missing hyphens, malformed hex, nil, invalid variant/version and c
 Race and 100% statement coverage pass, as do strict ordinary/integration lint/source/architecture.
 
 **Gate:** P03.01b1 complete. SQL mapping, ID generation and session validation remain pending.
+
+## 2026-10-28 — Strict persisted CMS identity mapping
+
+**What:** Added validated core email/user bindings, cms_users with strict UUID/role/email/time
+constraints, a sqlc lookup and domain reader. Bumped required schema version with the migration.
+Inactive mappings remain inactive; not-found and unavailable storage are distinct results.
+
+**Why:** Ory owns external identities and credentials while CMS owns local transactional authority.
+Plain mailbox normalization follows Ory's lowercase identifier rule without treating email as
+authentication. NULL-safe UUID checks prevent PostgreSQL's unknown-variant result from silently
+passing a CHECK.
+
+**Verification:** Core/lookup tests first failed on missing implementations; real SQL first failed
+with 42P01 before migration. Community lint/replay/apply, complete PostgreSQL integration/race,
+strict ordinary/integration lint, source/architecture, generated drift and API build pass.
+Core identity/UUID coverage is 100%. Real SQL rejects invalid UUID variants, roles, duplicate
+identity/email, malformed/case/length email values and invalid timestamps. Lookup cancellation
+and disabled-state preservation pass. A prior fixture set every migration version to zero;
+with two rows that collided on the PK. It now changes only the latest row and still asserts
+readiness failure/HTTP 503, without weakening the requirement.
+
+**Gate:** P03.01b complete locally. Real Ory configuration, role/database isolation and session
+validation remain pending; no credential import or protected API acceptance is claimed.
