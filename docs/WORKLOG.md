@@ -600,3 +600,22 @@ linter exception was introduced.
 **Gate:** P03.02a complete at the application/unit boundary. P03.02b must verify actual native
 login/session behavior and implement the public HTTP adapter. No protected API/browser/load
 acceptance is claimed.
+
+## 2026-10-28 — Narrow Ory wire diagnostic decisions
+
+**What:** Recorded Q-004 for exact native-fixture snake-case DTO paths and Q-005 for the exact
+G117 Password/password serialization diagnostic in the local login fixture. Configuration/code
+application follows separately; no inline suppression or global disabled linter is authorized.
+
+**Why:** The pinned provider requires snake-case keys. A real native login also requires typed
+password serialization into an HTTP request; treating that intentional transport as a log leak
+would force untyped/manual encoding and reduce reviewability without preventing a real leak.
+Runtime-generated fixture secrets, fixed loopback ownership and actual log privacy assertions
+remain mandatory. Internal/application wire naming and all unrelated gosec checks remain strict.
+
+**Verification:** Default-all lint produced the concrete tagliatelle and G117 diagnostics on the
+real protocol fixture. Native valid/invalid-password/revocation/privacy behavior passes; strict
+lint remains red until the narrowly recorded applicability rules and routine style fixes land.
+
+**Gate:** Isolated documentation-only quality decision under the owner's existing harmful-rule
+policy; this commit does not claim the implementation slice passes its final checks.

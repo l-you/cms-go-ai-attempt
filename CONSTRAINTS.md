@@ -160,3 +160,32 @@ Q-003: Go `any`, exclusively the ignored second argument of the gqlgen recovery 
   Never inspect, assert, log, stringify or return that argument. No other use of `any` is permitted.
 - Authority: explicit owner approval on 2026-10-28: "Так, лише цей аргумент".
 - Owner: project maintainer. Review: 2026-11-27.
+
+Q-004: golangci tagliatelle, only the current pinned Ory wire DTOs in
+internal/adapters/ory/session_fixture_integration_test.go and
+internal/adapters/ory/session_protocol_integration_test.go.
+
+- Evidence: native v26.2.0 requires schema_id, session_token and expires_at. Default camel-case
+  diagnostics demand different keys, which break the verified external protocol. Hand-authored
+  internal/application/GraphQL JSON remains camel-case; only this external DTO boundary is scoped.
+- Scope: exact two fixture paths and tagliatelle only. New provider DTO paths require their own
+  demonstrated diagnostic and isolated scope update; no global exclusion or inline suppression.
+- Authority: owner's default-all policy allows demonstrably harmful applicability changes, with
+  written reasons; autonomous implementation/task gates are approved. No floor is relaxed.
+- Owner: project maintainer. Expiry: 2026-11-27.
+
+Q-005: golangci gosec G117, only Password/password JSON serialization in
+internal/adapters/ory/session_fixture_integration_test.go.
+
+- Evidence: G117 flags the typed native login payload at json.Marshal(input). Login and private
+  synthetic identity creation must transmit a password to the actual owned local provider; this
+  is intentional credential transport, not diagnostic serialization.
+- Scope: exact fixture path and diagnostic matching G117 plus struct field Password and JSON key
+  password. No other gosec finding is excluded. Passwords are generated at runtime, held only by
+  the owned fixture and sent to loopback endpoints; they are never source literals, committed,
+  returned by CMS GraphQL, or logged. Real protocol tests assert password/token/session-ID/email
+  absence from complete captured provider logs. Normal and Go-syntax fixture formatting redacts.
+- Authority: owner's harmful-applicability policy and autonomous implementation authorization.
+  This does not permit logging secrets, importing production credentials or sending to arbitrary
+  external endpoints; those existing floor/access boundaries stay mandatory.
+- Owner: project maintainer. Expiry: 2026-11-27.
