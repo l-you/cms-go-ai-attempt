@@ -264,3 +264,32 @@ diagnostic identifies that one method. Application/core returns are not exempted
 non-runnable documentation decision; the uncommitted GraphQL slice still requires full checks.
 
 **Gate:** P02.03 continues. Owner's strictness policy authorizes demonstrated narrow exceptions.
+
+## 2026-10-28 — Schema-first real GraphQL locale read
+
+**What:** Added a public locale application port/use case, explicit GraphQL schema/enums,
+handwritten mapping resolvers and generated gqlgen executable/models. Enabled only POST transport.
+Pinned generator/runtime 0.17.97 in separate dependency graphs; 0.17.98 was younger than seven days.
+gqlgen's required dependency graph advances test-only Testify to 1.12.1, released 2026-08-17.
+
+**Why:** A real vertical read verifies architecture and generator behavior before expanding the
+schema. Application owns enabled-locale visibility; resolvers map values without SQL/policy.
+The generator does not rewrite handwritten resolvers or add CLI dependencies to the runtime.
+
+**Verification:** Application RED failed before implementation; GREEN has 100% unit statement
+coverage. Real PostgreSQL-to-GraphQL data/enum assertions pass. The initial cancellation test
+incorrectly expected a response after request cancellation; its JSON assertions failed. A stronger
+real-network test holds a PostgreSQL table lock, observes query start, cancels the HTTP client and
+asserts the actual pgx query terminates with context.Canceled. Three full integration race runs
+pass. Cleanup unlocks before closing the server to avoid hanging the failure path.
+
+Default-all ordinary/integration lint, complete foundation, generation drift and compilation pass.
+Q-002 is scoped to one exact mandatory framework signature. Corrected depguard globs to include
+root-level adapter/transport/application files. An initial blank-import fixture produced other
+same-line diagnostics, so it was not counted; isolated depguard with a normal import proves the
+application rejects adapters. Temporary schema documentation drift changes generated output and
+fails the actual Git-baseline comparison; restoration regenerates cleanly. No generated file was
+hand-edited. Remote CI remains unrun; its configuration now includes the real codegen checks.
+
+**Gate:** P02.03 complete locally. Request budgets/redacted errors and runnable lifecycle are next;
+no production-ready API, memory result or full-product acceptance is claimed.

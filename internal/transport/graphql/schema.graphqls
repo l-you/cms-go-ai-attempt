@@ -1,0 +1,20 @@
+enum Locale {
+  EN_US
+  UK_UA
+  DE_DE
+  HI_IN
+  JA_JP
+  RU_RU
+  FR_FR
+  ES_ES
+}
+
+type LocaleDefinition {
+  code: Locale!
+  displayName: String!
+  isDefault: Boolean!
+}
+
+type Query {
+  publicLocales: [LocaleDefinition!]!
+}

@@ -1,0 +1,12 @@
+schema:
+  - internal/transport/graphql/*.graphqls
+exec:
+  filename: internal/transport/graphql/generated/executable.go
+  package: generated
+  worker_limit: 20
+model:
+  filename: internal/transport/graphql/model/models_gen.go
+  package: model
+omit_root_models: true
+omit_slice_element_pointers: true
+skip_mod_tidy: true

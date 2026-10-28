@@ -13,7 +13,8 @@ linters:
           files:
             - '$all'
             - '!$test'
-            - '!**/internal/adapters/postgres/**/*.go'
+            - '!**/internal/adapters/postgres/**'
+            - '!**/internal/transport/graphql/**'
           allow:
             - '$gostd'
             - github.com/RevoTale/cms-go
@@ -34,12 +35,29 @@ linters:
             - github.com/jackc/pgx/v5
         postgres:
           files:
-            - '**/internal/adapters/postgres/**/*.go'
+            - '**/internal/adapters/postgres/**'
             - '!$test'
           allow:
             - '$gostd'
             - github.com/RevoTale/cms-go
             - github.com/jackc/pgx/v5
+        graphql:
+          files:
+            - '**/internal/transport/graphql/**'
+            - '!$test'
+          allow:
+            - '$gostd'
+            - github.com/RevoTale/cms-go
+            - github.com/99designs/gqlgen
+            - github.com/vektah/gqlparser/v2
+        application:
+          files:
+            - '**/internal/application/**'
+            - '!$test'
+          allow:
+            - '$gostd'
+            - github.com/RevoTale/cms-go/internal/application
+            - github.com/RevoTale/cms-go/internal/core
     funlen:
       lines: 80
       statements: 40
@@ -50,6 +68,11 @@ linters:
   exclusions:
     generated: strict
     presets: []
+    rules:
+      - path: '^internal/transport/graphql/resolver\.go$'
+        text: '^Query returns interface'
+        linters:
+          - ireturn
 
 formatters:
   enable:

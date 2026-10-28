@@ -56,12 +56,19 @@ func TestLocalesDomainAdapter(t *testing.T) {
 	require.Error(t, err)
 }
 
-func localeConnection(t *testing.T) *pgx.Conn {
+func localeConnection(t *testing.T, tracers ...pgx.QueryTracer) *pgx.Conn {
 	t.Helper()
 
 	databaseURL := os.Getenv("CMS_TEST_DATABASE_URL")
 	require.NotEmpty(t, databaseURL, "explicit disposable test database is mandatory")
-	connection, err := pgx.Connect(t.Context(), databaseURL)
+	configuration, err := pgx.ParseConfig(databaseURL)
+	require.NoError(t, err)
+
+	if len(tracers) != 0 {
+		configuration.Tracer = tracers[0]
+	}
+
+	connection, err := pgx.ConnectConfig(t.Context(), configuration)
 	require.NoError(t, err)
 	t.Cleanup(func() {
 		ctx, cancel := context.WithTimeout(context.WithoutCancel(t.Context()), time.Second)

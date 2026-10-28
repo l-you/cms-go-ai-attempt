@@ -15,7 +15,8 @@ Stage 5: implementation, P01 foundation verified locally; starting P02 API feasi
 - Application code: Unicode post kind, strict API configuration and persisted locale registry.
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
 - Schema: first Atlas locale migration and real sqlc/pgx adapter pass locally.
-- API/admin: not started; full product acceptance remains pending.
+- API: real gqlgen publicLocales query and HTTP-to-SQL cancellation pass locally.
+- Runnable API/admin: not started; full product acceptance remains pending.
 
 ## Working tree
 
@@ -34,8 +35,8 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Execute P02.03: first schema-first gqlgen query through application and PostgreSQL.
-2. Add request budgets, lifecycle/readiness and the early Linux resource probe.
+1. Execute P02.04: request/body/AST/complexity budgets and redacted GraphQL failures.
+2. Add API lifecycle/readiness and the early Linux resource probe.
 3. Continue the task ledger with actual per-task and phase evidence.
 
 Woodpecker configuration is locally validated; a remote run and merge protection are unverified.

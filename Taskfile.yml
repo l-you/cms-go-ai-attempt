@@ -21,11 +21,25 @@ tasks:
     cmds:
       - go tool -modfile=tools/sql/go.mod sqlc generate
 
+  generate:graphql:
+    desc: Regenerate schema-derived GraphQL executable and models; resolvers remain handwritten.
+    cmds:
+      - go tool -modfile=tools/graphql/go.mod gqlgen generate
+
+  generate:
+    desc: Regenerate all current schema-derived artifacts.
+    cmds:
+      - task: generate:sql
+      - task: generate:graphql
+
   generate:check:
-    desc: Check actual sqlc output and Atlas checksums for drift without editing output.
+    desc: Check SQL drift and regenerate GraphQL against its Git index baseline.
     cmds:
       - task: atlas:check
       - go tool -modfile=tools/sql/go.mod sqlc diff
+      - task: generate:graphql
+      - git diff --exit-code -- internal/transport/graphql/generated internal/transport/graphql/model
+      - test -z "$(git ls-files --others --exclude-standard -- internal/transport/graphql/generated internal/transport/graphql/model)"
       - bin/atlas-community migrate validate --env local
 
   migration:apply:

@@ -31,7 +31,8 @@ The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databa
 | `task migration:replay` | Integrity and real empty replay/lint on disposable atlas_dev |
 | `task migration:apply` | Explicit pending migration apply on local cms database |
 | `task generate:sql` | Generate real sqlc query types from SQL |
-| `task generate:check` | Detect sqlc output and Atlas checksum drift |
+| `task generate:graphql` | Regenerate schema-derived gqlgen executable/model output |
+| `task generate:check` | Detect SQL/GraphQL output and Atlas checksum drift |
 | `task test:integration` | Execute real PostgreSQL locale/constraint/cancellation tests |
 | `task fix` | Format Go source |
 
@@ -47,6 +48,12 @@ production admin build, and browser checks are specified but not yet implemented
 checks as proof of production readiness.
 
 See [database development](docs/runbooks/database-development.md) for exact migration and CI scope.
+
+GraphQL currently exposes a tested public locale read through real PostgreSQL. It is an internal
+handler until request-budget and lifecycle gates are complete. gqlgen output is isolated from
+handwritten resolvers and core/application types. `generate:check` regenerates GraphQL and compares
+with the Git index; fresh intended generated changes must be staged as their baseline. CI compares
+against the clean checkout. SQL drift uses sqlc's non-mutating diff command.
 
 ## Architecture and continuation
 
