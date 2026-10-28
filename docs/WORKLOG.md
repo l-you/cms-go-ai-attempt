@@ -349,3 +349,20 @@ back. Strict ordinary/integration lint, source sizes, codegen drift, full integr
 compilation pass. No server container or production process was altered.
 
 **Gate:** P02.05a complete. P02.05b HTTP health/service lifecycle and release binary are next.
+
+## 2026-10-28 — HTTP health and shared correlation
+
+**What:** Added the application readiness port, HTTP live/ready routes, atomic draining state and
+short probe context. Shared trusted request correlation and JSON-safe headers now cover GraphQL,
+health and standard router responses. Incoming request IDs never become trusted correlation.
+
+**Why:** Process health must remain independent of PostgreSQL, while readiness must reflect local
+schema/storage and shutdown. One correlation source avoids conflicting IDs across HTTP layers.
+
+**Verification:** Health RED initially lacked implementation. Unit live/ready/drain, existing
+GraphQL and transport race checks pass. Real PostgreSQL healthy/mismatch/terminated-owned-session
+states produce 200/503 through the actual HTTP health handler, with no underlying diagnostic in
+the body. Ordinary/integration default-all lint, source limits and codegen drift pass.
+
+**Gate:** P02.05b1 complete. TCP lifecycle/API command and early RAM experiments remain the next
+working slice; no full API memory or product acceptance is asserted by this commit.

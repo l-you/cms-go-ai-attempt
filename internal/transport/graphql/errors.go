@@ -10,9 +10,9 @@ import (
 	gql "github.com/99designs/gqlgen/graphql"
 	"github.com/99designs/gqlgen/graphql/errcode"
 	"github.com/vektah/gqlparser/v2/gqlerror"
-)
 
-type requestIDKey struct{}
+	"github.com/RevoTale/cms-go/internal/transport/requestmeta"
+)
 
 type internalFaultError struct{}
 
@@ -21,9 +21,7 @@ func (internalFaultError) Error() string { return "internal server error" }
 func recoverError(_ context.Context, _ any) error { return internalFaultError{} }
 
 func requestID(ctx context.Context) string {
-	id, _ := ctx.Value(requestIDKey{}).(string)
-
-	return id
+	return requestmeta.ID(ctx)
 }
 
 func presentError(logger *slog.Logger) gql.ErrorPresenterFunc {

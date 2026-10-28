@@ -3,15 +3,19 @@
 package postgres_test
 
 import (
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"sort"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/RevoTale/cms-go/internal/adapters/postgres"
+	"github.com/RevoTale/cms-go/internal/transport"
 )
 
 func TestHealthSchemaVersionFromFiles(t *testing.T) {
@@ -40,6 +44,7 @@ func TestHealthSchemaReady(t *testing.T) {
 
 	probe := postgres.NewReadiness(localeConnection(t))
 	require.NoError(t, probe.Ready(t.Context()))
+	assert.Equal(t, http.StatusOK, readinessHTTPStatus(t, probe))
 }
 
 func TestHealthSchemaMismatch(t *testing.T) {
@@ -57,6 +62,7 @@ func TestHealthSchemaMismatch(t *testing.T) {
 		err = postgres.NewReadiness(transaction).Ready(t.Context())
 		require.Error(t, err)
 		require.EqualError(t, err, "database schema is not ready")
+		assert.Equal(t, http.StatusServiceUnavailable, readinessHTTPStatus(t, postgres.NewReadiness(transaction)))
 		require.NoError(t, transaction.Rollback(t.Context()))
 	}
 }
@@ -91,4 +97,17 @@ func TestHealthBackendLoss(t *testing.T) {
 	require.NoError(t, err)
 	require.True(t, terminated, "terminate only the session created and owned by this test")
 	require.Error(t, probe.Ready(t.Context()))
+	assert.Equal(t, http.StatusServiceUnavailable, readinessHTTPStatus(t, probe))
+}
+
+func readinessHTTPStatus(t *testing.T, probe *postgres.Readiness) int {
+	t.Helper()
+
+	request := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/health/ready", nil)
+	response := httptest.NewRecorder()
+	transport.NewHealth(probe, time.Second).ServeHTTP(response, request)
+	assert.NotEmpty(t, response.Header().Get("X-Request-ID"))
+	assert.NotContains(t, response.Body.String(), "fixture diagnostic")
+
+	return response.Code
 }

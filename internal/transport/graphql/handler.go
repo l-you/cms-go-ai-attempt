@@ -3,8 +3,6 @@ package graphql
 
 import (
 	"bytes"
-	"context"
-	"crypto/rand"
 	"io"
 	"log/slog"
 	"net/http"
@@ -16,6 +14,7 @@ import (
 	"github.com/RevoTale/cms-go/internal/application"
 	"github.com/RevoTale/cms-go/internal/config"
 	"github.com/RevoTale/cms-go/internal/transport/graphql/generated"
+	"github.com/RevoTale/cms-go/internal/transport/requestmeta"
 )
 
 // Options contains explicit composition-root budgets and diagnostic policy.
@@ -63,12 +62,7 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 
 // ServeHTTP validates bounded input, assigns an untrusted-input-independent request ID and executes.
 func (handler *Handler) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
-	id := rand.Text()
-	writer.Header().Set("X-Request-ID", id)
-	writer.Header().Set("X-Content-Type-Options", "nosniff")
-
-	ctx := context.WithValue(request.Context(), requestIDKey{}, id)
-	request = request.WithContext(ctx)
+	request = requestmeta.Begin(writer, request)
 
 	if request.Method != http.MethodPost {
 		writer.Header().Set("Allow", http.MethodPost)
