@@ -1,6 +1,28 @@
 version: '3'
 
 tasks:
+  ory:install:
+    desc: Install the checksum-pinned native Ory fixture tool; never start a server or container.
+    vars:
+      ORY_RELEASE_ARCH: '{{if eq ARCH "amd64"}}64bit{{else}}{{ARCH}}{{end}}'
+    preconditions:
+      - sh: test "{{OS}}" = linux
+        msg: The Ory fixture tool requires the existing Linux Dev Container.
+    status:
+      - sha256sum --check tools/ory/{{OS}}-{{ARCH}}.binary.sha256
+    cmds:
+      - mkdir -p bin
+      - curl --fail --silent --show-error --location --output bin/kratos-{{OS}}-{{ARCH}}.tar.gz https://github.com/ory/kratos/releases/download/v26.2.0/kratos_26.2.0-linux_{{.ORY_RELEASE_ARCH}}.tar.gz
+      - sha256sum --check tools/ory/{{OS}}-{{ARCH}}.archive.sha256
+      - tar -xzf bin/kratos-{{OS}}-{{ARCH}}.tar.gz -C bin kratos
+      - task: ory:check
+
+  ory:check:
+    desc: Verify the exact Ory executable before private local integration.
+    cmds:
+      - sha256sum --check tools/ory/{{OS}}-{{ARCH}}.binary.sha256
+      - bin/kratos version
+
   test:load:probe:
     desc: Measure the real local read-only API for 10 s warm-up plus 60 s at 100 req/s.
     preconditions:

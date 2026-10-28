@@ -3,7 +3,9 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/workspaces/cms-go",
-  "runServices": ["postgres"],
+  "runServices": [
+    "postgres"
+  ],
   "features": {
     "ghcr.io/devcontainers/features/go:1": {
       "version": "1.27.3"
@@ -36,9 +38,15 @@
         "taskfile.path": "task",
         "taskfile.updateOn": "save",
         "yaml.schemas": {
-          "https://taskfile.dev/schema.json": ["**/Taskfile.yml"]
+          "https://taskfile.dev/schema.json": [
+            "**/Taskfile.yml"
+          ]
         }
       }
     }
-  }
+  },
+  "postCreateCommand": [
+    "task",
+    "ory:install"
+  ]
 }

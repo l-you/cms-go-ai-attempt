@@ -505,3 +505,23 @@ readiness failure/HTTP 503, without weakening the requirement.
 
 **Gate:** P03.01b complete locally. Real Ory configuration, role/database isolation and session
 validation remain pending; no credential import or protected API acceptance is claimed.
+
+## 2026-10-28 — Reproducible native Ory fixture tooling
+
+**What:** Pinned official Ory Kratos v26.2.0 Linux arm64/amd64 archive and extracted executable
+hashes, repeatable Task install/check and future Dev Container post-create installation. No server
+or container is started by these tasks. Only the named executable is extracted into ignored bin/.
+
+**Why:** Real identity tests need the actual provider in the existing container, without violating
+the owner-controlled Docker lifecycle. The release is older than the quarantine period; the
+upstream executable reports Go 1.26.0, so this fixture pin does not establish production security
+acceptance. Future release/vulnerability gates remain explicit.
+
+**Verification:** Official release metadata is dated 2026-03-20 and identifies commit 9d7085948039.
+Both archive checksums and extracted binary hashes verify. Arm64 task --force ory:install and
+ory:check execute successfully and report v26.2.0. Native migration/serve CLI flags were inspected;
+no migration/server action was run. Amd64 executable bytes were hashed, not executed. The Dev
+Container hook parses and retains all existing settings; no rebuild was performed.
+
+**Gate:** P03.01c1 complete. Real private Ory configuration, isolated roles/database and session
+integration remain pending; no credentials/accounts or browser flow acceptance is claimed.
