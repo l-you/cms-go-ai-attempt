@@ -293,3 +293,15 @@ hand-edited. Remote CI remains unrun; its configuration now includes the real co
 
 **Gate:** P02.03 complete locally. Request budgets/redacted errors and runnable lifecycle are next;
 no production-ready API, memory result or full-product acceptance is claimed.
+
+## 2026-10-28 — Approved opaque panic argument
+
+**What:** Recorded Q-003 for the ignored argument required by gqlgen's recovery callback.
+
+**Why:** The default recovery prints the panic value and stack to stderr. A custom redacted
+callback requires the framework's exact `any` signature; the opaque value must be discarded.
+
+**Verification:** Read the pinned RecoverFunc/default implementation. The owner explicitly
+approved only this argument. This isolated documentation commit does not claim recovery tests pass.
+
+**Gate:** P02.04 request budgets continue under the narrowly approved floor exception.

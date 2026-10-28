@@ -150,3 +150,13 @@ Q-002: golangci `ireturn`, only `Query` in `internal/transport/graphql/resolver.
 
 This isolated documentation decision does not prove GraphQL acceptance. The implementation and
 lint configuration must be verified in the following slice; no unverified code is committed here.
+
+Q-003: Go `any`, exclusively the ignored second argument of the gqlgen recovery callback in
+`internal/transport/graphql/errors.go`.
+
+- Evidence: gqlgen RecoverFunc requires `func(context.Context, any) error`. Its default callback
+  prints the panic value and stack to stderr, which can expose sensitive data.
+- Decision: discard the opaque panic argument and return a stable internal error with request ID.
+  Never inspect, assert, log, stringify or return that argument. No other use of `any` is permitted.
+- Authority: explicit owner approval on 2026-10-28: "Так, лише цей аргумент".
+- Owner: project maintainer. Review: 2026-11-27.
