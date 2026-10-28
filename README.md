@@ -27,6 +27,12 @@ The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databa
 | `task test:admin` | Run current Vitest tests |
 | `task validate:foundation` | Verify only the currently implemented foundation |
 | `task ci:check` | Strict Woodpecker lint without executing containers |
+| `task atlas:install` | Checksum-verified, repository-local Atlas Community binary |
+| `task migration:replay` | Integrity and real empty replay/lint on disposable atlas_dev |
+| `task migration:apply` | Explicit pending migration apply on local cms database |
+| `task generate:sql` | Generate real sqlc query types from SQL |
+| `task generate:check` | Detect sqlc output and Atlas checksum drift |
+| `task test:integration` | Execute real PostgreSQL locale/constraint/cancellation tests |
 | `task fix` | Format Go source |
 
 Go tooling has a separate pinned module at `tools/go.mod` and runs through `go tool -modfile`.
@@ -36,9 +42,11 @@ Tool dependencies do not become API dependencies. Testify is a test-only depende
 Official images and the native clone plugin are pinned by digest; recursive submodules are disabled.
 The CLI validator is independently locked in `tools/ci/`. Remote CI execution is not yet verified.
 
-The complete `task validate`, codegen, migration replay, service integrations, load tests,
+The complete `task validate`, Ory/S3 integrations, load tests,
 production admin build, and browser checks are specified but not yet implemented. Do not treat current
 checks as proof of production readiness.
+
+See [database development](docs/runbooks/database-development.md) for exact migration and CI scope.
 
 ## Architecture and continuation
 

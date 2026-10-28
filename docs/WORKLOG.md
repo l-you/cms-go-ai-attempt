@@ -223,3 +223,31 @@ The first focused command exposed inherited Task CLI arguments; explicit empty c
 the error and the same focused command then ran both intended suites successfully.
 
 **Gate:** P02.01 complete. Server composition, real database/gqlgen transport and RSS remain P02.
+
+## 2026-10-28 — Atlas Community and real locale SQL path
+
+**What:** Added the strict locale registry migration, sqlc query/output, pgx adapter, core locale
+type and real DB constraints/cancellation tests. Added deterministic SQL drift/replay tasks and
+Woodpecker PostgreSQL workflow. Verified official Community checksums and persisted the correct
+Dev Container flavor without rebuilding. Scoped pgx imports to its adapter and integration tests.
+
+**Why:** The first working path must prove database and generator behavior before expanding the
+schema. Legacy CMS regional codes differ from website short paths; source/history confirm the
+approved eight-code registry. Exactly-one-default includes commit-time and truncate protection.
+
+**Verification:** RED first lacked generated queries, then the real DB returned relation-missing
+42P01. Community replay/lint/apply, seeded reads, SQL checks/FK/default triggers, adapter cancellation,
+ordinary/integration lint, complete foundation gate and generation drift pass. Core locale coverage
+is 100%. Copied-directory checksum drift and temporarily changed authored SQL fail as expected;
+applied/generated files were not edited. First FK fixture exposed PostgreSQL's temp/permanent
+restriction and was corrected to rollback-scoped DDL. A race run exposed a shared-fixture deadlock;
+reduced/full retries did not reproduce it. Transaction fixture isolation then passed ten race runs.
+
+**CI boundary:** Automatic review rejected secret-provided migration URLs because they could point
+at shared/production databases. The accepted safer configuration fixes targets to the isolated CI
+postgres service; only its disposable password is secret. Fixed-target PGPASSWORD authentication
+was verified locally with migration status. Both workflow configs lint; remote CI remains unrun.
+The standard Atlas Pro-gated lint was not bypassed; official Community 1.3.0 performed the check.
+
+**Gate:** P02.02 complete locally. P02.03 gqlgen transport is next. No push, production access,
+write enablement or container/image lifecycle operation was performed.

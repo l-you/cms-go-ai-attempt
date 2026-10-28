@@ -13,6 +13,7 @@ linters:
           files:
             - '$all'
             - '!$test'
+            - '!**/internal/adapters/postgres/**/*.go'
           allow:
             - '$gostd'
             - github.com/RevoTale/cms-go
@@ -30,6 +31,15 @@ linters:
             - '$gostd'
             - github.com/RevoTale/cms-go
             - github.com/stretchr/testify
+            - github.com/jackc/pgx/v5
+        postgres:
+          files:
+            - '**/internal/adapters/postgres/**/*.go'
+            - '!$test'
+          allow:
+            - '$gostd'
+            - github.com/RevoTale/cms-go
+            - github.com/jackc/pgx/v5
     funlen:
       lines: 80
       statements: 40

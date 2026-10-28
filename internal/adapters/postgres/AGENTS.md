@@ -1,0 +1,10 @@
+# PostgreSQL adapter
+
+Only this boundary imports pgx and sqlc-generated `sqlgen` types. Map generated rows to explicit
+core/application types before returning them. Queries are authored in db/queries and regenerated.
+Do not place authorization, publication or transaction orchestration policy here.
+
+Integration tests use an explicit disposable `CMS_TEST_DATABASE_URL`; absent access is a failure,
+never a skipped test. Runtime credentials and underlying connection strings are not log output.
+Close connections with a fresh bounded cleanup context because testing contexts are canceled
+before cleanup callbacks run.

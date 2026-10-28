@@ -1,10 +1,57 @@
 version: '3'
 
 tasks:
+  atlas:install:
+    desc: Download the pinned Community CLI inside the current workspace, never a container.
+    status:
+      - sha256sum --check tools/atlas/{{OS}}-{{ARCH}}.sha256
+    cmds:
+      - mkdir -p bin
+      - curl --fail --silent --show-error --location --output bin/atlas-community https://atlasbinaries.com/atlas/atlas-community-{{OS}}-{{ARCH}}-v1.3.0
+      - sha256sum --check tools/atlas/{{OS}}-{{ARCH}}.sha256
+      - chmod 755 bin/atlas-community
+
+  atlas:check:
+    internal: true
+    cmds:
+      - sha256sum --check tools/atlas/{{OS}}-{{ARCH}}.sha256
+
+  generate:sql:
+    desc: Generate pgx query types from checked-in SQL with pinned sqlc.
+    cmds:
+      - go tool -modfile=tools/sql/go.mod sqlc generate
+
+  generate:check:
+    desc: Check actual sqlc output and Atlas checksums for drift without editing output.
+    cmds:
+      - task: atlas:check
+      - go tool -modfile=tools/sql/go.mod sqlc diff
+      - bin/atlas-community migrate validate --env local
+
+  migration:apply:
+    desc: Apply pending Atlas migrations only to the explicit local database.
+    cmds:
+      - task: atlas:check
+      - bin/atlas-community migrate apply --env local --tx-mode file
+
+  migration:replay:
+    desc: Replay all migrations against the existing disposable Atlas dev database.
+    cmds:
+      - task: atlas:check
+      - bin/atlas-community migrate validate --env local
+      - bin/atlas-community migrate lint --env local --latest 1
+
+  test:integration:
+    desc: Run real PostgreSQL integration tests against the explicit local database.
+    env:
+      CMS_TEST_DATABASE_URL: '{{.DATABASE_URL}}'
+    cmds:
+      - go test -tags=integration -count=1 {{.CLI_ARGS}} ./internal/adapters/postgres
+
   ci:check:
     desc: Validate Woodpecker configuration locally without executing containers.
     cmds:
-      - go tool -modfile=tools/ci/go.mod cli --disable-update-check lint --strict .woodpecker/quality.yml
+      - go tool -modfile=tools/ci/go.mod cli --disable-update-check lint --strict .woodpecker/
 
   go:version:
     internal: true
@@ -35,6 +82,7 @@ tasks:
       - task: go:version
       - go tool -modfile=tools/go.mod golangci-lint config verify
       - go tool -modfile=tools/go.mod golangci-lint run ./...
+      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/postgres/...
 
   format:check:
     desc: Check Go formatting without changing files.

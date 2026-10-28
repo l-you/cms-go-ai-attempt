@@ -12,9 +12,10 @@ Stage 5: implementation, P01 foundation verified locally; starting P02 API feasi
 - ADRs: accepted records of the approved architecture, not evidence of implementation.
 - Implementation plan: approved by the explicit autonomous implementation request on 2026-10-28.
 - Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
-- Application code: numeric Unicode post kind and the approved locale registry are implemented.
+- Application code: Unicode post kind, strict API configuration and persisted locale registry.
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
-- Application schema/API/admin: not started; full product acceptance remains pending.
+- Schema: first Atlas locale migration and real sqlc/pgx adapter pass locally.
+- API/admin: not started; full product acceptance remains pending.
 
 ## Working tree
 
@@ -33,12 +34,15 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Execute P02.02: first Atlas migration and sqlc read against real PostgreSQL.
-2. Wire the validated configuration into the gqlgen API resource probe.
+1. Execute P02.03: first schema-first gqlgen query through application and PostgreSQL.
+2. Add request budgets, lifecycle/readiness and the early Linux resource probe.
 3. Continue the task ledger with actual per-task and phase evidence.
 
 Woodpecker configuration is locally validated; a remote run and merge protection are unverified.
 No images/containers were created or started, and no push was performed.
+P02.02 verifies real SQL constraints, cancellation and generation drift. Atlas Community is pinned
+locally because the preinstalled standard distribution required Pro for migration lint. The next
+owner-controlled container rebuild will select Community; current work uses verified `bin/` tooling.
 
 Approval evidence: after the specification summary, the owner replied "так" and confirmed
 continuation with "ьак". No implementation or production cutover approval is inferred from this.

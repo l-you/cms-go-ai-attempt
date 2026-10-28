@@ -1,0 +1,47 @@
+# Local database verification
+
+Run inside the existing cms-go Dev Container. These commands use the configured disposable `cms`
+and `atlas_dev` databases. They do not start PostgreSQL, Docker or production migrations.
+
+1. `task atlas:install` downloads the exact Atlas Community 1.3.0 binary into ignored `bin/` and
+   verifies the checked-in official Linux arm64/amd64 SHA-256. No global tool is replaced.
+2. `task migration:replay` checks integrity and replays migrations against disposable `atlas_dev`.
+3. `task migration:apply` applies pending files to the explicit local `DATABASE_URL`.
+4. `task generate:sql` regenerates pgx query types using pinned sqlc 1.31.1.
+5. `task generate:check` compares real generated output and validates Atlas checksums.
+6. `task test:integration` runs real PostgreSQL queries/constraints. Missing test access fails.
+
+Never point local tooling variables at production. Migration apply is an explicit operator action;
+the API does not migrate on startup. Applied migration files are immutable. Add a new file and
+regenerate the Atlas checksum for each future change. Do not re-hash away an unexpected mismatch.
+
+The installed standard Atlas binary rejected migration lint behind Pro. The repository-local
+Community binary was verified to perform lint/replay without login or Cloud. The Dev Container
+Dockerfile now selects `--community` for the next owner-controlled rebuild; no rebuild was run.
+Atlas CE does not inspect every function/trigger object as a declarative schema feature. Real
+PostgreSQL integration tests verify the locale triggers and their deferred commit behavior.
+
+Locale evidence: pinned legacy `cms/src/i18n-config.ts` defines eight regional CMS codes with
+`en-US` as default. `cms/src/src/i18n/config.ts` has short public website path codes; those are a
+different boundary. Relevant author history includes `36cb7b8`, `38e4602`, and `d040e2e`. The new
+registry preserves CMS codes, order and default. Native display names and explicit PostgreSQL
+dictionaries are new storage metadata defined by the approved data model.
+
+Constraint fixtures mutate shared seeded rows in rolled-back transactions. A transaction advisory
+lock isolates these destructive fixtures; it is not evidence of concurrent application behavior.
+One race run exposed SQLSTATE `40P01`; reduced and full ten-run attempts did not reproduce it before
+the fix. After isolating the shared fixtures, ten full real-database race runs passed. All SQLSTATE
+assertions remain intact. The FK fixture uses rollback-scoped regular DDL because PostgreSQL
+forbids temporary tables from referencing permanent tables.
+
+## Woodpecker connection
+
+The declarative postgres workflow depends on quality and targets only its fixed private `postgres`
+service with separate `cms` and `atlas_dev` databases. Configure the CI-only secret
+`cms_ci_postgres_password`; it authenticates this disposable service through `PGPASSWORD`.
+No database URL can be supplied by a secret in the CI Atlas environment. Never reuse production
+credentials. Both workflow configurations pass strict local CLI lint, but remote execution and
+repository merge protection remain unverified because no push/CI connection action was authorized.
+
+What: reproducible SQL generation, Community migration checks, and real local DB evidence.
+Why: database constraints and generator drift require actual tools and PostgreSQL, not fake ports.
