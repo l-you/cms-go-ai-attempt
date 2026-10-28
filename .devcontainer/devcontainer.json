@@ -1,0 +1,44 @@
+{
+  "name": "RevoTale CMS Go",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/cms-go",
+  "runServices": ["postgres"],
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "1.27.3"
+    },
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "moby": false
+    },
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "26.8.1",
+      "pnpmVersion": "11.22.0",
+      "npmVersion": "none"
+    },
+    "ghcr.io/eitsupi/devcontainer-features/go-task:1": {
+      "version": "3.54.0"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "biomejs.biome",
+        "golang.go",
+        "GraphQL.vscode-graphql",
+        "GraphQL.vscode-graphql-syntax",
+        "redhat.vscode-yaml",
+        "task.vscode-task"
+      ],
+      "settings": {
+        "biome.requireConfiguration": true,
+        "editor.formatOnSave": true,
+        "taskfile.path": "task",
+        "taskfile.updateOn": "save",
+        "yaml.schemas": {
+          "https://taskfile.dev/schema.json": ["**/Taskfile.yml"]
+        }
+      }
+    }
+  }
+}
