@@ -34,6 +34,18 @@ the fix. After isolating the shared fixtures, ten full real-database race runs p
 assertions remain intact. The FK fixture uses rollback-scoped regular DDL because PostgreSQL
 forbids temporary tables from referencing permanent tables.
 
+The API pool explicitly enforces the configured maximum, zero minimum/idle minimum, 32-entry
+statement/description caches, 3-second connect timeout and 1-second ping timeout. URL pool hints
+cannot increase these limits. Startup errors format without the DSN or underlying diagnostic.
+The pool itself is verified with real PostgreSQL; it is not yet a running standalone API.
+
+Readiness uses generated SQL against Atlas-owned revision metadata. `db/external/atlas.sql` is a
+sqlc-only projection of the fields used, never an application migration or a replacement table.
+Expected version must match the latest migration filename; all revisions must be fully applied and
+have no nonempty error. Atlas 1.3.0 stores successful error as an empty string, and NULL is also
+accepted. Real tests terminate only their own newly created session to prove loss fails closed;
+all revision-corruption fixtures roll back without changing committed Atlas history.
+
 ## Woodpecker connection
 
 The declarative postgres workflow depends on quality and targets only its fixed private `postgres`

@@ -328,3 +328,24 @@ transport statement coverage is 86.1%. No lint rule, assertion or threshold was 
 
 **Gate:** P02.04 complete for the current read schema. First real mutation will verify the wired
 write deadline. P02.05 starts the runnable API; no RSS or full-product acceptance is claimed yet.
+
+## 2026-10-28 — Bounded PostgreSQL pool and schema readiness
+
+**What:** Added verified API pool construction with explicit small connection/cache limits and
+DSN-redacted failures. Added sqlc readiness against the exact expected Atlas version, complete
+applied counts and empty/null error state. A sqlc-only external metadata contract reflects fields
+verified from the running Atlas table; it is never applied as an app migration.
+
+**Why:** API startup must fail before listening when storage is unavailable or revision state is
+incompatible. URL pool hints cannot bypass the memory-bound composition settings. Runtime checks
+must not migrate the database or depend on worker/provider availability.
+
+**Verification:** RED lacked pool/readiness adapters. Real PostgreSQL GREEN covers overridden pool
+hints, cache/connect/ping settings, redacted parse/dial failures, missing/wrong/partial/error Atlas
+states and compiled-version/filename consistency. Initial healthy tests exposed Atlas success
+using empty string rather than NULL; the actual row confirmed it and both absence forms now pass.
+Only a test-owned backend PID is terminated to verify session loss. All metadata fixtures roll
+back. Strict ordinary/integration lint, source sizes, codegen drift, full integration race and Go
+compilation pass. No server container or production process was altered.
+
+**Gate:** P02.05a complete. P02.05b HTTP health/service lifecycle and release binary are next.

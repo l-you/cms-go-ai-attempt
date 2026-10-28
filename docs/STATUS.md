@@ -35,7 +35,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Execute P02.05: bounded pgx pool, schema readiness and runnable API lifecycle.
+1. Execute P02.05b: HTTP health and runnable API lifecycle; pool/schema adapter checks pass.
 2. Execute P02.06: early Linux process/resource probe against the real stack.
 3. Continue the task ledger with actual per-task and phase evidence.
 
