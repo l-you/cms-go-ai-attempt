@@ -447,3 +447,21 @@ scope are committed in docs/reports/. No API/runtime setting was changed after t
 **Gate:** P02 complete locally; P03 identity is next. This is the read-only feasibility subset,
 not full CMS acceptance. Woodpecker config lint passes; no remote run, push, production operation,
 container/image creation/start or legacy modification occurred.
+
+## 2026-10-28 — Closed CMS roles and capability matrix
+
+**What:** Added standard-library-only identity core with explicit OWNER=1 / EDITOR=2 storage
+values and the full approved role/public capability matrix. Unknown values fail closed; public
+access is separate from an invalid authenticated role. No Ory/session type enters the core.
+
+**Why:** Preserve legacy editorial permissions while restricting identity/system control to owners.
+Pinned legacy Users collection and its a283fda/36cb7b8 history retain authenticated collection
+access; the narrower owner boundary is the explicit ADR-0003 decision, not assumed legacy behavior.
+Capability grants do not replace checks on job ownership or resource state.
+
+**Verification:** RED failed with no identity implementation. GREEN covers every matrix cell,
+unknown roles/capabilities and exact stored role values, with race and 100% statement coverage.
+Ordinary/integration default-all lint, physical source and core architecture checks pass.
+
+**Gate:** P03.01a complete; SQL mapping and real Ory configuration remain pending. No sessions,
+login, credential import or protected-load result is claimed.

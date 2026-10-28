@@ -17,7 +17,8 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Schema: first Atlas locale migration and real sqlc/pgx adapter pass locally.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: read-only locale/health process passes startup/query/refusal/SIGTERM and full-duration load.
-- Admin/content/identity/worker/importer: not started; full product acceptance remains pending.
+- Identity core: numeric roles and capability matrix pass; mapping/Ory integration pending.
+- Admin/content/worker/importer: not started; full product acceptance remains pending.
 
 ## Working tree
 
