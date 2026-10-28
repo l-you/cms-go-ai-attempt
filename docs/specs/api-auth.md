@@ -192,3 +192,55 @@ accepts or returns password hashes.
 - Email, session IDs, cookies, authorization headers, provider keys, presigned URLs, and raw
   GraphQL variables are redacted from logs.
 - GraphQL field suggestions may be disabled in production if they disclose owner-only names.
+
+## Explicit browser auth gateway
+
+What: /auth is a narrow browser gateway to the configured private-network Ory public origin.
+Why: native Ory public routes deliberately redirect some Admin paths; unrestricted forwarding
+would cross the private boundary. The API never receives an Ory Admin origin or follows redirects.
+
+| Gateway path after /auth | Methods | Purpose |
+| --- | --- | --- |
+| /self-service/{login,settings,recovery,verification,logout}/browser | GET | Browser flow initialization |
+| /self-service/{login,settings,recovery,verification}/flows | GET | Browser flow retrieval |
+| /self-service/login | POST | Browser credential submission |
+| /self-service/{settings,recovery,verification} | GET, POST | Settings and code/link callbacks |
+| /self-service/logout | GET | Consume browser logout nonce |
+| /sessions/whoami | GET | Current session |
+| /self-service/errors | GET | Public flow error |
+| /schemas/cms | GET | The single configured identity schema |
+
+Braces above enumerate exact paths, not wildcard matching. Native /api initialization, registration,
+Admin/legacy identities, session management/listing and all other methods/paths are denied before
+upstream I/O. Native bearer validation remains supported; native login is not the static admin
+browser protocol. Encoded/noncanonical path spellings are denied rather than normalized into an
+allowed route. Unknown route/method denial uses 404 without exposing upstream route inventory.
+
+Gateway implementation bounds: admission of at most 20 active requests before body allocation,
+16 KiB incoming body, 64 KiB response body/headers and five-second request lifetime. Enforce actual
+read/write deadlines as well as context cancellation; context alone does not stop a blocked body
+read. No wait queue, proxy environment or retry is allowed. Stateful flow-init/logout GETs require
+HTTP/1 with keepalive disabled so automatic reused-connection retries cannot duplicate effects.
+Read the full bounded upstream response before forwarding headers; partial/oversized failures
+return a redacted gateway error without cookies or body fragments. This is planned until verified.
+
+POST requires the canonical configured Origin; any supplied Origin must match exactly. Originless
+email callback GETs remain supported under Ory code/CSRF controls. Drop client forwarded headers
+and fix upstream Host/public URL context from configuration. Allow only exact session, continuity
+and derived CSRF cookie names in both directions. The pinned provider derives csrf_token_ plus
+SHA-256 of its normalized public base URL ending /auth/; the native signed-cookie test verifies
+that trailing slash. Preserve expiry/deletion cookies and required Secure/HttpOnly/SameSite/path
+semantics. Reject private/foreign/noncanonical Location values; allow only the canonical public
+origin with exactly /admin or /admin/... or an allowed /auth path. JSON action/redirect/logout
+URLs require independent admin validation; Location filtering alone is insufficient.
+
+Abuse controls are process-local and bounded to 256 RemoteAddr IP entries, with no trust in XFF.
+Saturation denies new keys rather than evicting live limits. Idle expiry is two minutes, longer
+than a full bucket refill. Session/read buckets allow 200 requests/s with burst 20; flow-init
+10/minute burst 10, login submit 30/minute burst 5, account/recovery/verification 10/minute burst 3,
+logout 30/minute burst 5. These operational defaults preserve the 100 requests/s acceptance target
+without sharing credential-submit limits. Behind ingress, its IP deliberately shares a bucket
+until an explicit trusted-proxy policy is designed. Do not silently trust client forwarded IPs.
+Gateway admission/rate rejection is 429; invalid origin is 403; oversized body is 413; malformed
+request is 400; upstream/redirect/protocol failure is a redacted 502. Provider public 4xx flow JSON
+remains visible for the static UI. Responses are no-store and nosniff; payloads/headers are not logs.

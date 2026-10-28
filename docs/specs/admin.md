@@ -25,6 +25,10 @@ All application entry points are known at build time. Entity IDs and filters use
 ```text
 /admin/
 /admin/login/
+/admin/account/
+/admin/recovery/
+/admin/verification/
+/admin/auth-error/
 /admin/posts/
 /admin/posts/edit/?id=<uuid>&locale=<locale>
 /admin/authors/
@@ -63,7 +67,10 @@ while the API remains authoritative.
 
 The login page renders Ory browser-flow nodes using an explicit allowlist of node types and
 attributes. Unknown nodes fail visibly rather than injecting arbitrary HTML. Password and recovery
-forms submit directly to the Ory flow action.
+forms submit directly to the Ory flow action. Password settings after recovery, verification
+and public flow errors have dedicated static routes. Validate every provider ui.action, logout
+and redirect URL against the canonical same-origin /auth or /admin boundary before submitting
+credentials or navigating; provider JSON is untrusted data, not authority.
 
 Application startup queries a lightweight authenticated principal operation. A `401` clears
 server-state caches and starts a fresh login flow. It never stores session tokens in localStorage.

@@ -6,6 +6,8 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"net/http"
 	"net/url"
@@ -270,6 +272,8 @@ func (fixture *oryFixture) loginBrowser(t *testing.T, account fixtureAccount) fi
 	flow := fixture.browserRequest(t, http.MethodGet, "/self-service/login/browser", nil, nil)
 	require.Equal(t, http.StatusOK, flow.status)
 
+	assertBrowserCookieScope(t, flow.cookies)
+
 	flowID, csrf := browserFlowValues(t, flow.body)
 	input := struct {
 		Method     string `json:"method"`
@@ -323,4 +327,20 @@ func (fixture *oryFixture) loginBrowser(t *testing.T, account fixtureAccount) fi
 	t.Fatal("browser login did not issue a session cookie")
 
 	return fixtureSession{id: "", token: ""}
+}
+
+func assertBrowserCookieScope(t *testing.T, cookies []*http.Cookie) {
+	t.Helper()
+
+	digest := sha256.Sum256([]byte("https://cms.example.test/auth/"))
+	expected := "csrf_token_" + hex.EncodeToString(digest[:])
+	found := false
+
+	for _, cookie := range cookies {
+		if cookie.Name == expected {
+			found = true
+		}
+	}
+
+	assert.True(t, found, "CSRF cookie name must match the configured public base URL hash")
 }

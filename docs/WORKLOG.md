@@ -743,3 +743,26 @@ No mock provider, production access, container/image lifecycle or new lint suppr
 
 **Gate:** P03.02b4 and public session adapter acceptance complete locally. Next is the explicit
 public auth proxy allowlist, then protected GraphQL/runtime and resource acceptance.
+
+## 2026-10-29 — Explicit browser gateway contract and route policy
+
+**What:** Added the exact public /auth method/path classifier with closed numeric rate classes.
+Documented the bounded forwarding/admission/rate contract and missing required static account,
+recovery, verification and auth-error routes. Native browser fixture now verifies exact CSRF
+cookie derivation from normalized public /auth/ URL. No network gateway is wired yet.
+
+**Why:** Pinned Ory exposes private redirects and additional methods; a deny-by-default gateway
+needs actual route evidence. Recovery/password settings and GET callbacks must remain usable.
+Fresh-context review identified missing error retrieval, unbounded queued handler buffers, implicit
+GET retries, incomplete JSON URL validation and read deadlines; these are now explicit next-slice
+acceptance requirements. Map expiry cannot reset a bucket before full refill.
+
+**Verification:** Route-policy RED failed on absent implementation; race tests now pass with
+100% policy statement coverage, scoped default-all lint and source limits. Real signed-cookie
+test rejected the initial hash without trailing slash and passes the normalized /auth/ hash;
+integration lint/source pass. Required route/cookie behavior was checked against pinned upstream
+login/logout/settings/recovery/verification/error/schema/nosurfx/continuity source. Two review
+cycles were completed; corrections are recorded rather than treated as gateway implementation.
+
+**Gate:** P03.02c1 complete for policy only. P03.02c2-c4 forwarding/admission/native gateway proof
+and protected GraphQL/runtime/resource acceptance remain pending. No production surface changed.
