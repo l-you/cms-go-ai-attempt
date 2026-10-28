@@ -120,7 +120,13 @@ the full constraint set as enforced until every named command exists and passes.
 
 ## Exceptions
 
-No exceptions are approved.
+| ID | Rule/tool | Scope | Evidence and authority | Expiry |
+| --- | --- | --- | --- | --- |
+| Q-001 | Biome `noNodejsModules` | `tools/frontend/check.ts` only | Node-only source CLI needs fs/path/process; browser prohibition stays enabled. Owner authorizes strict tooling with evidence-based applicability choices. | 2026-11-27 |
+
+Q-001 changes applicability of a browser-only rule for the Node development entrypoint. It does
+not allow Node APIs in browser code or introduce a production Node runtime. Verify both the
+allowed CLI and rejected browser import before accepting this exception's configuration.
 
 Future rows require: ID, exact rule/tool, narrow path, evidence, owner, approval reference, and
 expiry no later than 90 days.

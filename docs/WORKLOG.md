@@ -152,3 +152,19 @@ findings without disabled linters. Source/architecture tasks and race pass. Stat
 
 **Gate:** P01.03 complete; Go part of P01.04 verified. TypeScript size/tooling follows. A first
 documentation patch failed due to a wrapped path; this follow-up records the code commit evidence.
+
+## 2026-10-28 — Biome Node CLI rule applicability
+
+**What:** Recorded Q-001, a single-file applicability exception for Biome `noNodejsModules` in
+`tools/frontend/check.ts`. Browser/admin source retains the rule and all other stable rules.
+
+**Why:** The all-stable preset rejects Node fs/path/process imports even in an explicitly Node-only
+development CLI. These are required to scan source files; the exception does not relax the static
+admin or production-runtime contract. The owner's strictness policy allows demonstrated harmful
+checks to be scoped with written evidence; no source suppression is added.
+
+**Verification:** The unscoped configuration reports exactly three builtin-import warnings in that
+CLI. Verify acceptance of the CLI and rejection of the same imports under admin before completing
+P01.05. Source-size/any/type protections remain enabled.
+
+**Gate:** Documented applicability decision; full frontend tooling verification continues.
