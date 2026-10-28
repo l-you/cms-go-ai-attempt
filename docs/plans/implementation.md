@@ -1,6 +1,6 @@
 # CMS implementation plan
 
-Status: Draft for owner review, 2026-10-28.
+Status: Approved for autonomous execution by the owner on 2026-10-28.
 
 Specification baseline: `d22b1fe`, accepted by the owner in this chat. Decisions are indexed in
 [ADRs](../adr/README.md). This plan covers the full rewrite and production handoff. It is not a
@@ -15,7 +15,7 @@ Each phase is decomposed at the next gate into small tasks with at most about fi
 files, at most three acceptance criteria, named tests, dependencies, and a bounded result. A phase
 below is larger than a task and must not be implemented in one commit. Track atomic tasks only
 under `docs/tasks/`; do not create a competing root `tasks/` list or external tracker without a
-new project decision. No atomic tasks are created before this plan is approved.
+new project decision. The owner has now approved both plan and task gates; see `docs/tasks/`.
 
 Use TDD for domain/application behavior. Add only the schema, adapter, transport, and UI changes
 required by a working path. At each checkpoint, update status/worklog with What, Why, commands,

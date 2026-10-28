@@ -101,3 +101,17 @@ all 12 requirement-group ranges. `git diff --check` passed. No application schem
 behavior is implemented or claimed.
 
 **Gate:** Authorized specification refinement; the implementation plan still awaits owner review.
+
+## 2026-10-28 — Autonomous implementation authorization and task ledger
+
+**What:** Recorded explicit plan/task-gate approval and created the full phase/task ledger with
+acceptance, dependencies, owning paths, and verification contracts. Selected P01.01 as the first
+TDD slice.
+
+**Why:** The owner requested complete implementation and removed repeated plan/task confirmations.
+Tasks preserve the full CMS/recovery/cutover scope while keeping increments independently testable.
+
+**Verification:** Inspected clean cms-go Git state and the matching running container; Go 1.27.3
+and golangci-lint 2.15.0 are available. Ledger commands are future contracts until actually added.
+
+**Gate:** Implementation authorized. Production and container lifecycle boundaries remain intact.

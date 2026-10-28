@@ -4,14 +4,14 @@ Last updated: 2026-10-28
 
 ## Current gate
 
-Stage 3: implementation plan.
+Stage 5: implementation, starting P01 quality foundation.
 
 - Capability map: approved.
 - Specifications and constraints: approved on 2026-10-28; baseline `d22b1fe`.
 - Owner-requested numeric-kind, metadata-history, and search refinements: recorded in ADR-0008.
 - ADRs: accepted records of the approved architecture, not evidence of implementation.
-- Implementation plan: drafted for owner review in `docs/plans/implementation.md`.
-- Atomic task breakdown: follows plan approval; not created yet.
+- Implementation plan: approved by the explicit autonomous implementation request on 2026-10-28.
+- Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
 - Application code/schema: not started.
 
 ## Working tree
@@ -31,11 +31,12 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Obtain owner approval for `docs/plans/implementation.md`.
-2. Create atomic tasks with acceptance criteria, dependencies, file scope, and verification.
-3. Obtain task-gate approval, then implement the first foundation task using TDD.
+1. Execute P01.01: Go module, Taskfile test entrypoint, and numeric Unicode post-kind tests.
+2. Complete strict tooling and architecture/size checks, then the real API resource probe.
+3. Continue the task ledger with actual per-task and phase evidence.
 
 Approval evidence: after the specification summary, the owner replied "так" and confirmed
 continuation with "ьак". No implementation or production cutover approval is inferred from this.
 
-Do not create implementation tasks or application code before the corresponding gate opens.
+The owner explicitly authorized passing the plan and task gates without further confirmations.
+Production deployment/access/write enablement and Docker lifecycle remain separately controlled.

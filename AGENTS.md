@@ -58,6 +58,10 @@ implementation -> verification -> migration/cutover.
 Stop after each gate and obtain explicit owner approval. Do not create artifacts belonging to a
 later gate. Current state is recorded in `docs/STATUS.md`.
 
+The owner explicitly approved the current rewrite plan/task gates and autonomous TDD execution on
+2026-10-28. Continue the ledger without repeatedly requesting those approvals. Material requirement
+changes, production access/deploy/write enablement, and Docker lifecycle retain their boundaries.
+
 ## Architecture and quality
 
 - Follow `docs/specs/` and `CONSTRAINTS.md`; never weaken them to pass a change.
