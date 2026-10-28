@@ -42,3 +42,13 @@ tasks:
     desc: Report current Go coverage; threshold enforcement follows in the quality slice.
     cmds:
       - go test -cover {{.CLI_ARGS}} ./...
+
+  check:architecture:
+    desc: Check core boundaries against fixtures and the real Go dependency graph.
+    cmds:
+      - go test -count=1 ./internal/quality -run TestArchitecture
+
+  check:source:
+    desc: Check Go source physical line, file, and function limits.
+    cmds:
+      - go test -count=1 ./internal/quality -run TestRepositorySourceLimits
