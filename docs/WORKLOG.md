@@ -465,3 +465,20 @@ Ordinary/integration default-all lint, physical source and core architecture che
 
 **Gate:** P03.01a complete; SQL mapping and real Ory configuration remain pending. No sessions,
 login, credential import or protected-load result is claimed.
+
+## 2026-10-28 — Strict UUID boundary values
+
+**What:** Added comparable binary UUID values with canonical text parsing/formatting and copied
+byte conversion. RFC variant, versions 1–8 and nil rejection are enforced; CMS v7 is distinguishable
+from external Ory identity UUIDs. No vendor/database/transport dependency enters core.
+
+**Why:** The CMS uses application-generated v7 IDs, while Ory owns its identity identifiers and
+currently returns v4. Conflating the two would either reject valid sessions or weaken CMS ID rules.
+RFC 9562 defines layout/version semantics; PostgreSQL 18 uuid_extract_version returns NULL for
+unsupported variants, so a future SQL version check must reject NULL explicitly.
+
+**Verification:** RED failed with no UUID implementation. GREEN covers mixed hex case, canonical
+layout, extra/missing hyphens, malformed hex, nil, invalid variant/version and copied values.
+Race and 100% statement coverage pass, as do strict ordinary/integration lint/source/architecture.
+
+**Gate:** P03.01b1 complete. SQL mapping, ID generation and session validation remain pending.
