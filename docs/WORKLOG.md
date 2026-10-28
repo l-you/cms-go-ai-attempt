@@ -649,3 +649,29 @@ response uses those required external keys. No internal JSON naming or other lin
 **Verification:** Adapter behavioral tests pass; full lint is deliberately red until this isolated
 record is applied with routine complexity/style corrections in the following implementation slice.
 **Gate:** Documentation-only applicability decision; no public adapter acceptance claimed.
+
+## 2026-10-28 — Bounded public Ory session adapter
+
+**What:** Added a standard-library-only public whoami client in the separate session package.
+It forwards only the supplied cookie or bearer token, follows no redirects, ignores environment
+HTTP proxies, bounds connections to 20 and response headers/body to 64 KiB, and requires a positive
+timeout no greater than five seconds. It validates active/unexpired session, both UUIDs, active
+cms identity and mailbox. Infrastructure errors redact all provider bodies/URLs and retain only
+context cancellation classification. Idle sockets close explicitly. Applied Q-004 only to the
+external response DTO file. No private Admin client/import is present in this package.
+
+**Why:** Keep credential verification small, fail closed and independently replaceable without
+passing vendor payloads into application/core. Each call contacts Ory; no cross-request auth cache
+or revocation delay is introduced. Cookie name follows the pinned default provider configuration.
+
+**Verification:** Initial RED failed because the adapter package had no implementation. Controlled
+real HTTP tests cover credential forwarding, invalid origins, 401/403/outage, redirect destination
+count zero, malformed/trailing/oversized/truncated responses, malformed identity facts and actual
+handler cancellation. Five race runs pass; coverage 95.9%. Real native Ory issued-token verification,
+invalid token and revocation pass, including three complete provider suite runs. Foundation, build,
+strict lint/source/architecture and sqlc/gqlgen/Atlas drift pass. A fresh-context independent review
+found no concrete defects; its cancellation-test suggestion was applied with handler-entry/end
+channels, avoiding timing-based ordering. No fixture substitutes for native acceptance.
+
+**Gate:** P03.02b2 public client complete. Real SQL mapping, actual signed-cookie/browser flow,
+protected GraphQL/runtime wiring and resource probe remain pending.

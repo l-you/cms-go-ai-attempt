@@ -60,3 +60,23 @@ operation cancellation; no real I/O result is inferred from them. Alias permissi
 public-only reads cause zero authentication calls, canceled cache hits deny and separate scopes
 perform fresh verification. No linter or any-type exception was added. See Go's
 [context lifetime guidance](https://go.dev/blog/context-and-structs).
+
+## Public Ory HTTP boundary
+
+internal/adapters/ory/session owns only the public origin and GET /sessions/whoami. Configure a
+positive timeout of at most five seconds. Plain HTTP is for the intended private service network;
+HTTPS uses Go certificate verification. Origins reject credentials, query/fragment and path prefixes.
+No proxy environment or redirect is used. Connections are capped at 20; headers and decompressed
+body at 64 KiB. Call CloseIdleConnections during shutdown. Never log credentials or provider bodies.
+
+Only ory_kratos_session or the explicitly selected bearer token is sent. The name follows the
+[pinned provider default](https://github.com/ory/kratos/blob/v26.2.0/driver/config/config.go);
+custom provider cookie naming is unsupported and must change both sides together. Validity follows
+the pinned [session model](https://github.com/ory/kratos/blob/v26.2.0/session/session.go): active,
+future expiry and active identity, plus CMS schema/UUID/mailbox validation. 401/403 deny; other
+failures report redacted authentication-unavailable. No cross-request cache is used.
+
+Actual native-token verification/revocation and adversarial real HTTP transport tests pass. The
+cookie forwarding test checks transport bytes only; actual signed-cookie/browser acceptance and
+protected API resource acceptance remain pending. Private Admin adapters must live in a separate
+package and must never become API dependencies.
