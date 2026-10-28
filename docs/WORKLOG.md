@@ -63,3 +63,22 @@ behavior with current Ory credential-import documentation; completed a cross-doc
 review. The rebuilt project environment and databases are verified separately above.
 
 **Gate:** Included in the unapproved specification draft; no plan or application code created.
+
+## 2026-10-28 — Accepted specifications and implementation plan
+
+**What:** Recorded owner approval of specification baseline `d22b1fe`, accepted the constraint
+contract, added seven architecture decisions and a full 15-phase implementation plan, and moved
+the status to the planning gate.
+
+**Why:** The owner confirmed the specification after its summary and approved continuation. The
+plan makes risky memory/auth assumptions testable early and preserves complete feature/migration/
+production scope while defining small task breakdown as the next gate.
+
+**Verification:** Reviewed the current clean Git state, legacy pin, accepted specifications,
+constraints, and matching running cms-go Dev Container. A read-only Node check inside that
+container passed relative-link and 120-column checks for 14 documents and range coverage for all
+12 requirement groups. `git diff --check` passed. These are documentation checks; no new application
+runtime or implementation is claimed.
+
+**Gate:** Specifications accepted. Plan awaits owner review. Atomic tasks and application code
+are not created at this gate. Commits are authorized locally; push/deployment remains separate.

@@ -1,6 +1,10 @@
 # CMS rewrite specifications
 
-Status: **draft for owner approval**
+Status: **accepted by the owner on 2026-10-28**
+
+Approval covers the specification baseline in commit `d22b1fe`. The owner replied "так" after
+the specification summary and confirmed continuation with "ьак". Implementation planning is now
+authorized. This approval does not authorize production deployment or container lifecycle actions.
 
 These documents define the required behavior and boundaries of the RevoTale CMS rewrite.
 They are implementation-neutral where possible and become the source of truth after approval.
@@ -74,7 +78,7 @@ authorization, import, deployment, backup, restore, and one production cutover.
 - The production API process must stay at or below 16 MiB peak RSS under the defined smoke load.
 - The only CI system is Woodpecker.
 
-## Proposed compatibility changes requiring approval
+## Accepted compatibility changes
 
 These differ deliberately from legacy implementation details while preserving product behavior:
 
@@ -88,5 +92,6 @@ These differ deliberately from legacy implementation details while preserving pr
 
 ## Approval gate
 
-No implementation plan, task list, schema migration, or application code may be created until
-the owner approves these specifications. Requested changes return the workflow to this stage.
+The specification gate is complete. The implementation plan must be reviewed before atomic task
+breakdown and implementation. Material changes to these accepted contracts require a recorded
+owner decision and an ADR that explains what changed and why.

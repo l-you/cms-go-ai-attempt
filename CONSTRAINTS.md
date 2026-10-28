@@ -1,6 +1,6 @@
 # Constraints
 
-Status: **draft with the specifications**
+Status: **accepted with the specifications on 2026-10-28**
 
 Read this file before writing code. Do not weaken it to make a change pass. A changed constraint
 requires an isolated owner-approved change with measurements or concrete diagnostics.
@@ -113,7 +113,7 @@ not silently converted into a pass/fail number before the benchmark exists.
 
 ## Current enforcement status
 
-The repository is at the specification gate and has no application scaffold. Commands named above
+The repository is at the planning gate and has no application scaffold. Commands named above
 are contracts to implement in the foundation slice before production code begins. Today only the
 Dev Container JSON/Compose syntax and tool/database availability are executable. Do not describe
 the full constraint set as enforced until every named command exists and passes.

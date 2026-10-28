@@ -4,18 +4,19 @@ Last updated: 2026-10-28
 
 ## Current gate
 
-Stage 2: specifications.
+Stage 3: implementation plan.
 
 - Capability map: approved.
-- Specifications: drafted, not yet approved.
-- Implementation plan: forbidden until specification approval.
+- Specifications and constraints: approved on 2026-10-28; baseline `d22b1fe`.
+- ADRs: accepted records of the approved architecture, not evidence of implementation.
+- Implementation plan: drafted for owner review in `docs/plans/implementation.md`.
+- Atomic task breakdown: follows plan approval; not created yet.
 - Application code/schema: not started.
 
 ## Working tree
 
 - `.devcontainer/` bootstrap is committed and runtime-verified.
-- `docs/specs/`, `CONSTRAINTS.md`, `docs/STATUS.md`, and workflow documentation are tracked as an
-  explicitly unapproved documentation gate.
+- Specifications, constraints, decisions, plan, status, and worklog preserve the current gate.
 - `cms/` remains pinned and unmodified.
 
 ## Verified environment
@@ -29,7 +30,11 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Obtain explicit owner approval for the draft specifications.
-2. If approved, mark them accepted, create ADRs, then start the implementation plan gate.
+1. Obtain owner approval for `docs/plans/implementation.md`.
+2. Create atomic tasks with acceptance criteria, dependencies, file scope, and verification.
+3. Obtain task-gate approval, then implement the first foundation task using TDD.
 
-Do not create implementation tasks or application code before step 1 is explicitly approved.
+Approval evidence: after the specification summary, the owner replied "так" and confirmed
+continuation with "ьак". No implementation or production cutover approval is inferred from this.
+
+Do not create implementation tasks or application code before the corresponding gate opens.
