@@ -33,8 +33,8 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Execute P02.01: strict, redacted API configuration with failing/passing tests.
-2. Add the first Atlas/sqlc/PostgreSQL read and gqlgen resource probe.
+1. Execute P02.02: first Atlas migration and sqlc read against real PostgreSQL.
+2. Wire the validated configuration into the gqlgen API resource probe.
 3. Continue the task ledger with actual per-task and phase evidence.
 
 Woodpecker configuration is locally validated; a remote run and merge protection are unverified.

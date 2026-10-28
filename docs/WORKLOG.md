@@ -204,3 +204,22 @@ no push or lifecycle operation was performed.
 
 **Gate:** P01 complete locally; P02.01 is next. Coverage thresholds, security scans, product
 integration, codegen, browser and full RSS acceptance remain pending, not silently passing.
+
+## 2026-10-28 — Strict API configuration
+
+**What:** Added typed deployment modes, explicit owned environment keys, bounded pool/GraphQL
+settings, exact origins, redacted database secrets and bounded rooted mounted-file reading.
+Documented the exact configuration surface. Corrected nested Task argument routing so focused
+Go flags do not leak into Vitest.
+
+**Why:** Invalid production configuration must fail before starting listeners. Unknown settings,
+ambiguous secret sources and unsafe origins cannot silently become defaults. Pool and request
+ceilings limit accidental unbounded work without weakening the approved production defaults.
+
+**Verification:** RED failed before implementation; GREEN covers required/unknown/duplicate keys,
+URL/origin safety, every numeric boundary, duration bounds, modes and secret diagnostics. Strict
+default-all lint, source-size checks and race/coverage were run. No linter exclusion was added.
+The first focused command exposed inherited Task CLI arguments; explicit empty child args fixed
+the error and the same focused command then ran both intended suites successfully.
+
+**Gate:** P02.01 complete. Server composition, real database/gqlgen transport and RSS remain P02.

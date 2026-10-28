@@ -20,6 +20,8 @@ tasks:
       - task: go:version
       - go test -count=1 {{.CLI_ARGS}} ./...
       - task: test:admin
+        vars:
+          CLI_ARGS: ''
 
   test:race:
     desc: Run Go tests with the race detector.
