@@ -409,3 +409,18 @@ JSON tags follow the strict linter; no exception was added. Only owned child pro
 
 **Gate:** P02.06a complete. Kernel parser, workload invariants and the complete-duration gate remain
 pending; no additional resource acceptance is claimed here.
+
+## 2026-10-28 — Strict load measurement primitives
+
+**What:** Added strict Linux RSS/peak parsing, non-mutating nearest-rank latency summaries and
+read-only probe response invariants for health and the complete seeded locale selection.
+
+**Why:** Missing counters, malformed units, overflow, duplicate locales, GraphQL errors and incorrect
+responses must fail the resource gate rather than yield an apparently small memory result.
+
+**Verification:** RED failed because the load package had no implementation. Unit/race tests pass
+with 100% statement coverage, including reader failure, duplicate/missing/overflow counters and
+corrupted response data. Ordinary/integration default-all lint and physical source limits pass.
+
+**Gate:** P02.06b complete locally. No load-duration, throughput or peak acceptance is claimed;
+owned-process execution and report generation remain P02.06c.
