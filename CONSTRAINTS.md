@@ -163,15 +163,19 @@ Q-003: Go `any`, exclusively the ignored second argument of the gqlgen recovery 
 
 Q-004: golangci tagliatelle, only the current pinned Ory wire DTOs in
 internal/adapters/ory/session_fixture_integration_test.go and
-internal/adapters/ory/session_protocol_integration_test.go.
+internal/adapters/ory/session_protocol_integration_test.go and production wire-only
+internal/adapters/ory/session/response.go.
 
 - Evidence: native v26.2.0 requires schema_id, session_token and expires_at. Default camel-case
   diagnostics demand different keys, which break the verified external protocol. Hand-authored
   internal/application/GraphQL JSON remains camel-case; only this external DTO boundary is scoped.
-- Scope: exact two fixture paths and tagliatelle only. New provider DTO paths require their own
+- Scope: exact two fixture paths plus the production response DTO file and tagliatelle only. New provider DTO paths require their own
   demonstrated diagnostic and isolated scope update; no global exclusion or inline suppression.
 - Authority: owner's default-all policy allows demonstrably harmful applicability changes, with
   written reasons; autonomous implementation/task gates are approved. No floor is relaxed.
+- Production evidence: default-all lint reports expires_at -> expiresAt and schema_id -> schemaId
+  in session/response.go. Actual native whoami requires the existing snake-case fields. This scope
+  permits only the external response DTO; request handling and internal types stay strict.
 - Owner: project maintainer. Expiry: 2026-11-27.
 
 Q-005: golangci gosec G117, only Password/password JSON serialization in

@@ -640,3 +640,12 @@ false success. No external credentials or production data were used.
 
 **Gate:** P03.02b1 native protocol proof complete; public HTTP adapter, CMS mapping integration,
 cookie/browser flows and protected-resource acceptance remain pending.
+
+## 2026-10-28 — Production Ory response DTO applicability
+
+**What:** Extended Q-004 only to internal/adapters/ory/session/response.go.
+**Why:** Default-all lint concretely rejects expires_at/schema_id, but the actual pinned whoami
+response uses those required external keys. No internal JSON naming or other lint rule changes.
+**Verification:** Adapter behavioral tests pass; full lint is deliberately red until this isolated
+record is applied with routine complexity/style corrections in the following implementation slice.
+**Gate:** Documentation-only applicability decision; no public adapter acceptance claimed.
