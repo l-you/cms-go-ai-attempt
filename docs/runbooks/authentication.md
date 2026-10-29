@@ -108,3 +108,7 @@ The [pinned browser flow handler](https://github.com/ory/kratos/blob/v26.2.0/sel
 requires browser CSRF; native API flows cannot replace this admin login protocol. This fixture
 manually sends cookies over loopback HTTP and does not prove real browser cookie enforcement,
 public HTTPS routing, proxy-origin policy or rendered admin behavior. Those checks remain required.
+
+The actual bounded /auth gateway now passes native browser login/CSRF, signed-cookie session and
+logout/cookie-deletion checks, plus settings/recovery/verification flow retrieval. See the gateway
+runbook. API runtime/GraphQL mounting and SMTP/code/password/real-browser acceptance remain pending.

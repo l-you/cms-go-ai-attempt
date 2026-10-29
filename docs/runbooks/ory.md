@@ -84,3 +84,8 @@ Actual browser-flow CSRF and signed-cookie verification now pass: missing CSRF c
 403, correct login issues secure HTTP-only Lax cookies, tampering and revocation deny. Flow CSRF
 and cookie values are absent from captured logs. This is loopback HTTP protocol evidence; actual
 browser enforcement, HTTPS proxy and admin UI acceptance remain pending.
+
+Actual native browser login/CSRF and nonce logout now run through the bounded CMS gateway,
+including actual cookie deletion, session invalidation and required public flow reads. Joint
+provider/PostgreSQL race suites pass five times; full foundation/drift pass with zero owned
+fixture catalog residue. SMTP/code submission, browser UI and protected runtime remain pending.

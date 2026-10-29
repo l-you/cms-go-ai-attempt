@@ -840,3 +840,30 @@ camel-case keys, which would break the actual browser logout protocol.
 pass. Strict integration lint concretely reports these two casing diagnostics; applying the
 recorded scope and ordinary client-cookie metadata corrections follows separately.
 **Gate:** Isolated documentation-only applicability decision; full native gateway acceptance pending.
+
+## 2026-10-29 — Real Ory browser protocol behind the gateway
+
+**What:** Added real pinned Ory behind the actual bounded gateway. Browser CSRF login issues a
+signed cookie; whoami works, private revocation denies and browser logout consumes the actual
+nonce, deletes the actual cookie and invalidates the session. Settings/recovery/verification
+initialization plus flow retrieval, cms schema and public error retrieval work. Invalid cookies,
+foreign Origin with a signed cookie, oversized submissions, Admin paths/extra schema methods
+and native flow-init excess are rejected. Existing complete-log privacy assertions remain on.
+
+**Why:** Generic adversarial HTTP servers cannot prove compatibility with the actual provider.
+The initial logout test failed on an absent helper; actual logout URL/nonce parsing now verifies
+the canonical public boundary without printing secret-bearing URLs. Shared client-cookie
+metadata matches the native issuer. Applied only the recorded Q-004 typed-wire fixture scope.
+
+**Verification:** Joint actual Ory/PostgreSQL suites pass five race repetitions (8.568s / 4.067s).
+Full implemented foundation, default-all ordinary/integration lint, source/import checks, build
+and sqlc/gqlgen/Atlas drift pass. Post-run CMS-user/owned-role/owned-database counts are all zero.
+Native malformed method/schema tests keep real signed cookies away from upstream unexpected
+routes; session IDs/tokens, email/password and logout nonce stay out of captured provider logs.
+Native excessive init returns 429 after ten accepted browser flows. No provider mock, production
+access, container lifecycle or API production mount was used.
+
+**Gate:** P03.02c4 native gateway protocol acceptance complete locally. P03.02d protected
+GraphQL/runtime mounting is next, including raw-path guarding before ServeMux and shared
+session-lookup quotas. SMTP code delivery/recovery/password submission, real browser UI and
+protected/final resource acceptance remain required in their provisioning/admin/operations gates.

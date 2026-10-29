@@ -6,7 +6,7 @@ Why: Ory public routes include private redirects and methods the CMS does not ex
 ## Current acceptance
 
 Exact route policy and real HTTP transport tests pass. The gateway is not wired into the API yet.
-Per-IP abuse buckets pass locally; native Ory behind-gateway acceptance remains P03.02c4. Real browser,
+Per-IP abuse buckets and actual native Ory browser protocol behind the gateway pass locally. Real browser,
 protected GraphQL and resource acceptance remain separate.
 
 NewHandler receives only a validated upstream public-service origin, canonical browser origin and
@@ -78,3 +78,19 @@ slow-upload tests exposed and verify this behavior. Read/write deadlines remain 
 Five combined gateway race runs pass with 93.5% coverage, plus strict lint/source/import checks.
 Protected GraphQL must separately apply the session-lookup quota before its private provider
 call when wired; current gateway-only verification does not establish aggregate API abuse policy.
+
+## Native provider compatibility
+
+The real pinned Ory process now runs behind this actual gateway in integration tests. Its
+browser CSRF/password flow, signed session cookie, private revocation and browser nonce logout
+work. Logout deletes the actual cookie and old credentials subsequently fail. Typed logout
+URL/nonce parsing verifies the configured public boundary and never follows a provider URL
+directly. Settings/recovery/verification browser initialization and flow reads, /schemas/cms and
+public errors pass. Bad signed cookies, foreign Origin, oversized bodies, private/extra method
+paths and excess flow creation fail as expected. Native logs omit generated credential/email/
+session/logout values in the exercised scenarios.
+
+Joint actual Ory/PostgreSQL suites pass five race repetitions; full foundation, codegen drift,
+strict lint/source/import and build checks pass. No fixture mapping, role or database remains.
+This verifies gateway HTTP protocol compatibility. SMTP delivery/code/password recovery, real
+browser enforcement/UI, API runtime mounting and protected/final memory acceptance remain separate.

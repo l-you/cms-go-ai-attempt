@@ -25,6 +25,8 @@ const fixtureLoginTimeout = 5 * time.Second
 
 const fixturePasswordMethod = "password"
 
+const fixtureSessionCookieName = "ory_kratos_session"
+
 type fixtureAccount struct {
 	id       string
 	email    string
@@ -311,7 +313,7 @@ func (fixture *oryFixture) loginBrowser(t *testing.T, account fixtureAccount) fi
 	require.NoError(t, err)
 
 	for _, cookie := range response.cookies {
-		if cookie.Name == "ory_kratos_session" {
+		if cookie.Name == fixtureSessionCookieName {
 			assert.True(t, cookie.Secure)
 			assert.True(t, cookie.HttpOnly)
 			assert.Equal(t, http.SameSiteLaxMode, cookie.SameSite)
