@@ -766,3 +766,14 @@ cycles were completed; corrections are recorded rather than treated as gateway i
 
 **Gate:** P03.02c1 complete for policy only. P03.02c2-c4 forwarding/admission/native gateway proof
 and protected GraphQL/runtime/resource acceptance remain pending. No production surface changed.
+
+## 2026-10-29 — Gateway query taint applicability
+
+**What:** Recorded Q-006 only for G704 at the private auth gateway exchange call site.
+**Why:** Untrusted query bytes are request data, while transport scheme/authority are immutable
+validated configuration. The taint diagnostic does not distinguish those URL fields. Requests
+use exact allowlisted paths, pinned public Host, no environment proxy and no redirects.
+**Verification:** Actual HTTP forged-host/header and independent private-canary tests pass over
+three race repetitions; query data never changes the network destination. Concrete default-all
+lint remains red on this diagnostic until the narrow recorded rule is applied.
+**Gate:** Isolated documentation-only quality decision; gateway forwarding acceptance is pending.

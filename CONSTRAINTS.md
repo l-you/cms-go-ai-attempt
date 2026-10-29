@@ -193,3 +193,21 @@ internal/adapters/ory/session_fixture_integration_test.go.
   This does not permit logging secrets, importing production credentials or sending to arbitrary
   external endpoints; those existing floor/access boundaries stay mandatory.
 - Owner: project maintainer. Expiry: 2026-11-27.
+
+Q-006: golangci gosec G704, only the public auth gateway HTTP exchange in
+internal/transport/authproxy/exchange.go.
+
+- Evidence: G704 reports SSRF at client.Do(upstream) because the request includes external query
+  data. The URL authority/scheme come exclusively from the validated private configuration; a
+  copied URL receives only an exact allowlisted path and query. External Host/forwarded headers
+  cannot change that authority; outbound Host is the canonical public host. No redirect, HTTP/2
+  retry or environment proxy is enabled. The request constructor/exchange remain private.
+- Scope: exact file and diagnostic G704: SSRF via taint analysis. No other gosec check or HTTP
+  call site is excluded. The configured upstream must never be derived from request data.
+- Verification: real HTTP tests pin request authority/Host and use a second private canary server;
+  URL-shaped query data reaches only the configured provider and the canary count stays zero.
+  Private/foreign/dot redirects fail before cookies/body fragments are returned. Three race
+  repetitions pass; full lint remains red until this isolated applicability decision is applied.
+- Authority: owner harmful-applicability policy and autonomous implementation approval. This
+  corrects a field-insensitive taint false positive; it does not allow arbitrary network targets.
+- Owner: project maintainer. Expiry: 2026-11-28.
