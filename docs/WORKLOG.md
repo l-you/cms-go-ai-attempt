@@ -898,3 +898,30 @@ acceptance claim. Legacy pin remains unchanged.
 
 **Gate:** P03.02d1 verified locally. Proceed to d2 schema, credential/deadline binding and shared
 session quota; actual protected API/native-provider and resource acceptance remain pending.
+
+## 2026-10-29 — Request authentication admission boundary
+
+**What:** Added strict single cookie/bearer parsing, actual-peer/trusted-correlation input and a
+reusable request scope. Gateway exposes its existing session-read bucket to protected entrypoints.
+Application AuthScope now accepts a narrow Authenticator port; the transport decorates actual Auth
+with admission. Public and unknown capabilities never spend quota; concurrent private checks
+share application authentication and admission, while each capability remains rechecked.
+
+**Why:** GraphQL needs a separately testable credential/quota boundary without provider or role
+policy in resolvers. Independent review found admission originally preceded unknown-capability
+validation. A RED regression observed quota consumption and ErrSessionQuota replacing ErrForbidden.
+Moving admission inside the existing application-controlled authentication cache fixes ordering
+and removes the duplicate transport once/canonical-context callback. Second review found no
+remaining issue. The unsupported literal nil-context test was replaced with a zero-configured
+scope and valid context, retaining the fail-closed assertion without suppressing SA1012.
+
+**Verification:** Five repeated race runs pass: application 95.8%, request authentication 98.5%,
+gateway 93.2% statement coverage. Parser rejects duplicates, broken/quoted cookies, mixed forms,
+empty/extra-space/wrong-scheme headers. Twenty concurrent checks make one auth/store/quota call.
+Unknown capabilities with available or denied quota make none; actual HTTP gateway shares the
+same depleted bucket and performs no upstream call. Synctest verifies only internal deadline
+scheduling; socket/correlation extraction rejects forwarded authority. Strict targeted lint and
+source/import checks, full implemented foundation and sqlc/gqlgen/Atlas drift pass.
+
+**Gate:** P03.02d2a transport prerequisite; GraphQL schema/deadline binding, actual API/native
+service and protected resource acceptance remain pending. No new constraint exception.

@@ -8,6 +8,11 @@ import (
 
 const maximumAuditRequestIDBytes = 64
 
+// Authenticator resolves a CMS principal; AuthScope owns when and how often it is invoked.
+type Authenticator interface {
+	Authenticate(ctx context.Context, credential Credential) (Principal, error)
+}
+
 type authenticationCallback func(ctx context.Context) (Principal, error)
 
 type authorizationCallback func(ctx context.Context, capability identity.Capability) (Principal, error)
@@ -18,7 +23,7 @@ type AuthScope struct {
 }
 
 // NewAuthScope captures the operation context only after its execution deadline is established.
-func NewAuthScope(operation context.Context, service *Auth, credential Credential, audit AuditContext) (
+func NewAuthScope(operation context.Context, service Authenticator, credential Credential, audit AuditContext) (
 	*AuthScope, error,
 ) {
 	if operation == nil || service == nil || audit.RequestID == "" || len(audit.RequestID) > maximumAuditRequestIDBytes {

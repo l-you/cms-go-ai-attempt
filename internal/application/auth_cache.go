@@ -14,7 +14,7 @@ type authenticationCache struct {
 }
 
 func newOperationAuthentication(
-	operation context.Context, service *Auth, credential Credential,
+	operation context.Context, service Authenticator, credential Credential,
 ) authenticationCallback {
 	var cache authenticationCache
 
@@ -58,7 +58,7 @@ func authenticationCancellation(caller, operation context.Context) error {
 	return nil
 }
 
-func (cache *authenticationCache) run(ctx context.Context, service *Auth, credential Credential) {
+func (cache *authenticationCache) run(ctx context.Context, service Authenticator, credential Credential) {
 	defer close(cache.done)
 	defer cache.recoverWorker()
 

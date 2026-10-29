@@ -37,7 +37,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. P03.02d1 application current-principal capability is verified; execute d2 protected GraphQL binding.
+1. P03.02d1/d2a application principal and shared request quota are verified; execute d2b GraphQL binding.
 2. Verify actual API role/disablement and cancellation before proceeding to provisioning/jobs.
 3. Complete provisioning/import and repeat the protected resource gate; retain the final P14 mix.
 

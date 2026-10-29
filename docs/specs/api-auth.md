@@ -260,3 +260,8 @@ exists before scope creation. UUID uses the existing pinned gqlgen builtin bindi
 introducing a handwritten any-based scalar callback. Public-only handler test construction may
 leave auth unconfigured; private access then fails unavailable. Runtime composition configures
 auth and its session quota together and never starts a protected success path without them.
+
+The application AuthScope validates capabilities before invoking its narrow Authenticator port.
+Request quota decorates Authenticator rather than Require, so public or unknown capabilities
+never spend a session token. Existing application authentication coalescing also coalesces quota;
+the transport introduces neither a second cache nor a second role/capability matrix.
