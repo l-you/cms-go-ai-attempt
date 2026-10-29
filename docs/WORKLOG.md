@@ -803,3 +803,29 @@ confirms Q-006 does not suppress another HTTP call. No new explicit any or inlin
 
 **Gate:** P03.02c2 transport complete locally. Per-IP buckets, native provider gateway proof,
 protected runtime/GraphQL and memory/browser acceptance remain pending. No production exposure.
+
+## 2026-10-29 — Bounded peer quotas and prompt slow-upload rejection
+
+**What:** Added mutex-protected integer token buckets for all seven gateway route classes,
+canonical actual-peer IP keys, a hard 256-peer map cap and two-minute lazy idle expiry. New keys
+fail closed at saturation; live budgets are never evicted/reset. Admission and quota checks both
+precede body reads. Unknown/malformed peer state denies; XFF is not trusted. Rejected body-bearing
+HTTP/1 requests close the connection, preserving prompt 429 without implicit body draining.
+
+**Why:** Login/recovery abuse must not share normal session/read budgets or create an unbounded
+attacker-key cache. Expiry must follow full refill. The initial actual-HTTP quota test returned
+200 instead of 429; raw TCP then exposed Go HTTP/1 draining a slow body before writing 429. Both
+fixed-length and chunked RED cases timed out before the explicit connection-close correction.
+Refill counts are dimensionless integers; bounded arithmetic needs no narrowing exemption.
+
+**Verification:** Five gateway race repetitions pass (4.131s), 93.5% statement coverage; default-all
+ordinary/integration lint and source/import checks pass. Tests verify every exact budget and
+refill boundary, full refill before expiry, backward-time safety, independent classes/peers,
+100 concurrent consumers, saturation without resetting an existing depleted login quota, mapped
+IPv4 normalization, real forged-XFF rejection, and prompt fixed/chunked slow-body 429. Pure
+internal quota time advances do not substitute for real HTTP/raw TCP checks. Independent review
+found no quota/cap/reset/race defect; its unknown-length body case was added. No new exception.
+
+**Gate:** P03.02c3 gateway abuse controls complete locally. Native Ory behind-gateway acceptance
+is next. Protected GraphQL must apply the session-lookup quota when wired; job/query budgets
+remain with their later entrypoints. Browser and final resource acceptance are still pending.

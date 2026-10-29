@@ -6,7 +6,7 @@ Why: Ory public routes include private redirects and methods the CMS does not ex
 ## Current acceptance
 
 Exact route policy and real HTTP transport tests pass. The gateway is not wired into the API yet.
-Per-IP abuse buckets and native Ory behind-gateway acceptance remain P03.02c3/c4. Real browser,
+Per-IP abuse buckets pass locally; native Ory behind-gateway acceptance remains P03.02c4. Real browser,
 protected GraphQL and resource acceptance remain separate.
 
 NewHandler receives only a validated upstream public-service origin, canonical browser origin and
@@ -58,3 +58,23 @@ task validate:foundation, task generate:check, strict ordinary/integration lint 
 checks pass. Q-006 applies only to one fixed-origin exchange source line; a restored temporary
 negative probe proves another request-controlled HTTP call in that same file remains rejected.
 These adversarial transport fixtures do not substitute for the required native Ory gateway tests.
+
+## Bounded process-local peer quotas
+
+The gateway uses only parsed RemoteAddr, canonicalizes mapped IPv4 and strips zones. Forged XFF
+does not select a key. Seven independent integer token buckets follow the specification defaults.
+At most 256 peer records exist. Two-minute idle expiry is lazy and longer than every full refill;
+new keys at saturation receive 429, with no live eviction/reset. Backward timestamps cannot
+replenish or move the last-seen clock backwards. Production callers supply time.Now, never
+request data. State is process-local; behind ingress all users deliberately share its peer IP
+until an explicit trusted-proxy contract exists. Retry-After is a minimum retry hint, not a quota
+availability guarantee. The session/read budget allows 200 requests/s with burst 20; this is not
+a substitute for the protected/final resource probe.
+
+Rejected requests with known or unknown body length set Connection: close before headers. Go
+HTTP/1 otherwise drains unread body before sending a response; real fixed-length and chunked
+slow-upload tests exposed and verify this behavior. Read/write deadlines remain active.
+
+Five combined gateway race runs pass with 93.5% coverage, plus strict lint/source/import checks.
+Protected GraphQL must separately apply the session-lookup quota before its private provider
+call when wired; current gateway-only verification does not establish aggregate API abuse policy.

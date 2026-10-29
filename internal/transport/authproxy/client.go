@@ -30,6 +30,7 @@ type Options struct {
 
 // Handler owns the bounded public gateway and never receives an Admin origin.
 type Handler struct {
+	limiter   *RateLimiter
 	upstream  *url.URL
 	public    *url.URL
 	client    *http.Client
@@ -64,6 +65,7 @@ func NewHandler(options Options) (*Handler, error) {
 	client.CheckRedirect = func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse }
 
 	return &Handler{
+		limiter:  NewRateLimiter(),
 		upstream: upstream, public: public, client: &client, transport: transport,
 		timeout: options.Timeout, cookies: [3]string{
 			"ory_kratos_session", "ory_kratos_continuity", "csrf_token_" + hex.EncodeToString(digest[:]),

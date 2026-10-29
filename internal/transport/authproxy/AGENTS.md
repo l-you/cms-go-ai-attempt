@@ -15,3 +15,8 @@
 - Admin UI must independently validate JSON action/redirect/logout URLs before navigation/submission.
 - Tests need actual HTTP deadline/cancellation/admission evidence and native Ory protocol integration.
 - Do not claim native/browser/runtime/resource acceptance from the transport-only test suite.
+
+- Peer quotas use only RemoteAddr; no live eviction/reset at capacity. Idle expiry follows full refill.
+- Supply trusted monotonic time only; never accept quota timestamps or peer keys from request fields.
+- Reject body-bearing requests with Connection: close so Go does not drain slow input before 429.
+- Protected GraphQL session lookup needs its quota before private provider I/O when composed.

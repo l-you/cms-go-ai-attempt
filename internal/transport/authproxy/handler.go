@@ -24,7 +24,7 @@ func (gateway *Handler) serve(writer http.ResponseWriter, request *http.Request)
 		return
 	}
 
-	status := gateway.requestPolicy(request)
+	class, status := gateway.requestPolicy(request)
 	if status != 0 {
 		rejectGateway(writer, request, status)
 
@@ -36,6 +36,13 @@ func (gateway *Handler) serve(writer http.ResponseWriter, request *http.Request)
 		defer func() { <-gateway.admission }()
 	default:
 		rejectGateway(writer, request, http.StatusTooManyRequests)
+
+		return
+	}
+
+	status = gateway.ratePolicy(request, class)
+	if status != 0 {
+		rejectGateway(writer, request, status)
 
 		return
 	}
@@ -53,17 +60,17 @@ func (gateway *Handler) serve(writer http.ResponseWriter, request *http.Request)
 	writeGatewayReply(writer, reply)
 }
 
-func (gateway *Handler) requestPolicy(request *http.Request) int {
-	_, allowed := Classify(request.Method, request.URL.Path)
+func (gateway *Handler) requestPolicy(request *http.Request) (RouteClass, int) {
+	class, allowed := Classify(request.Method, request.URL.Path)
 	if !allowed || request.URL.RawPath != "" || request.URL.IsAbs() {
-		return http.StatusNotFound
+		return 0, http.StatusNotFound
 	}
 
 	if !gateway.validOrigin(request) {
-		return http.StatusForbidden
+		return 0, http.StatusForbidden
 	}
 
-	return 0
+	return class, 0
 }
 
 func setGatewayDeadlines(writer http.ResponseWriter, deadline time.Time) bool {
@@ -89,7 +96,16 @@ func (gateway *Handler) validOrigin(request *http.Request) bool {
 }
 
 func rejectGateway(writer http.ResponseWriter, request *http.Request, status int) {
+	if request.ContentLength != 0 || len(request.TransferEncoding) > 0 {
+		writer.Header().Set("Connection", "close")
+	}
+
 	writer.Header().Set("Content-Type", "application/json")
+
+	if status == http.StatusTooManyRequests {
+		writer.Header().Set("Retry-After", "1")
+	}
+
 	writer.WriteHeader(status)
 
 	payload := struct {
