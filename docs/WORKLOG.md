@@ -829,3 +829,14 @@ found no quota/cap/reset/race defect; its unknown-length body case was added. No
 **Gate:** P03.02c3 gateway abuse controls complete locally. Native Ory behind-gateway acceptance
 is next. Protected GraphQL must apply the session-lookup quota when wired; job/query budgets
 remain with their later entrypoints. Browser and final resource acceptance are still pending.
+
+## 2026-10-29 — Native browser logout wire applicability
+
+**What:** Extended Q-004 only to gateway_fixture_integration_test.go for its typed external logout
+URL/nonce response. No other rule or path is added.
+**Why:** The pinned provider issues logout_url and logout_token; default-all tagliatelle demands
+camel-case keys, which would break the actual browser logout protocol.
+**Verification:** Native login/session/revocation and browser logout behind the actual gateway
+pass. Strict integration lint concretely reports these two casing diagnostics; applying the
+recorded scope and ordinary client-cookie metadata corrections follows separately.
+**Gate:** Isolated documentation-only applicability decision; full native gateway acceptance pending.
