@@ -41,6 +41,7 @@ type Limits struct {
 
 // Config is parsed once and passed explicitly to composition roots.
 type Config struct {
+	Authentication     Authentication
 	Environment        Environment
 	ListenAddress      string
 	DatabaseURL        Secret
@@ -106,8 +107,14 @@ func assemble(values map[string]string, mode Environment) (Config, error) {
 		return Config{}, err
 	}
 
+	authentication, err := parseAuthentication(values, mode, origins)
+	if err != nil {
+		return Config{}, err
+	}
+
 	return Config{
-		Environment: mode, ListenAddress: values["CMS_LISTEN"], DatabaseURL: database,
+		Authentication: authentication,
+		Environment:    mode, ListenAddress: values["CMS_LISTEN"], DatabaseURL: database,
 		AllowedOrigins: origins, PoolMaxConnections: pool, Limits: limits,
 	}, nil
 }

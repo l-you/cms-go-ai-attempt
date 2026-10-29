@@ -58,6 +58,7 @@ func testOptions(t *testing.T) graphql.Options {
 	configuration, err := config.Load([]string{
 		"CMS_ENV=test", "CMS_LISTEN=:8080", "CMS_DATABASE_URL=postgres://postgres/cms",
 		"CMS_ALLOWED_ORIGINS=http://localhost:8080",
+		"CMS_PUBLIC_ORIGIN=http://localhost:8080", "CMS_ORY_PUBLIC_ORIGIN=http://127.0.0.1:4433",
 	})
 	require.NoError(t, err)
 

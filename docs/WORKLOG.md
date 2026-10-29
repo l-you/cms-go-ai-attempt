@@ -956,3 +956,24 @@ Builtin scalar contract: https://github.com/99designs/gqlgen/blob/v0.17.97/docs/
 **Gate:** P03.02d2 verified locally. Actual API auth/gateway mounting, strict origins/raw-path
 routing and protected API/native-service/resource acceptance remain d3/d4 and P03.06. No native
 protected-endpoint, real-browser or final-product acceptance is claimed from these unit fixtures.
+
+## 2026-10-29 — Strict authentication runtime configuration
+
+**What:** Added required typed public-browser and Ory-public origins, default two-second/max-five
+timeout and matching owned process/load environments. Browser origin must match AllowedOrigins,
+use production HTTPS or explicit local-only HTTP, and remain canonical. No Admin key exists.
+
+**Why:** Fixed provider/browser destinations and CSRF cookie namespace must not depend on client
+headers or silently normalized strings. Independent review found Go DNS fallback accepted 127.1,
+octal/whole-number/hex hosts that browsers rewrite as IPv4. Matching-allowlist RED tests reproduced
+every case; the parser now rejects WHATWG numeric endings after canonical IP handling. Mapped
+IPv6 origins are explicitly unsupported, avoiding a second browser/Go spelling mismatch.
+
+**Verification:** Config race x5 passes at 100% statement coverage; default-all normal/integration
+lint, source/import checks, full implemented foundation and sqlc/gqlgen/Atlas drift pass. Existing
+load/GraphQL fixtures use explicit origins, not special test-mode defaults. Actual PostgreSQL/API
+process suites pass three race repetitions (2.368s). WHATWG host semantics were checked against the primary standard
+and container Node URL behavior; no new runtime dependency or constraint exception.
+
+**Gate:** P03.02d3a parser prerequisite. Actual protected runtime/client ownership/raw routing
+remain d3b; actual native protected endpoint and memory/resource acceptance remain d4/P03.06.

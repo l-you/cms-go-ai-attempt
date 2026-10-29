@@ -147,6 +147,8 @@ func configEnvironment() []string {
 		"CMS_LISTEN=:8080",
 		"CMS_DATABASE_URL=postgres://user:secret@db.test/cms",
 		"CMS_ALLOWED_ORIGINS=https://cms.example.test",
+		"CMS_PUBLIC_ORIGIN=https://cms.example.test",
+		"CMS_ORY_PUBLIC_ORIGIN=http://ory:4433",
 	}
 }
 

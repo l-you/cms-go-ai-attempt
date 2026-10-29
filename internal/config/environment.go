@@ -9,6 +9,11 @@ import (
 	"strings"
 )
 
+const (
+	schemeHTTP  = "http"
+	schemeHTTPS = "https"
+)
+
 func parseEnvironment(environment []string) (map[string]string, error) {
 	values := make(map[string]string)
 
@@ -40,7 +45,7 @@ func knownKey(key string) bool {
 		return true
 	case "CMS_GRAPHQL_ROOT_FIELDS", "CMS_GRAPHQL_COMPLEXITY", "CMS_GRAPHQL_VARIABLE_DEPTH":
 		return true
-	case "CMS_READ_TIMEOUT", "CMS_WRITE_TIMEOUT":
+	case "CMS_READ_TIMEOUT", "CMS_WRITE_TIMEOUT", "CMS_PUBLIC_ORIGIN", "CMS_ORY_PUBLIC_ORIGIN", "CMS_ORY_TIMEOUT":
 		return true
 	default:
 		return false
@@ -122,7 +127,7 @@ func validOrigin(value *url.URL, text string, mode Environment) bool {
 		return false
 	}
 
-	if value.Scheme != "https" && (mode == Production || value.Scheme != "http") {
+	if value.Scheme != schemeHTTPS && (mode == Production || value.Scheme != schemeHTTP) {
 		return false
 	}
 

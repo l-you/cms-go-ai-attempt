@@ -55,5 +55,6 @@ func ProbeEnvironment(inherited []string, databaseURL, address string) []string 
 	}
 
 	return append(values, "CMS_ENV=production", "CMS_LISTEN="+address, "CMS_DATABASE_URL="+databaseURL,
-		"CMS_ALLOWED_ORIGINS=https://cms.example.test")
+		"CMS_ALLOWED_ORIGINS=https://cms.example.test",
+		"CMS_PUBLIC_ORIGIN=https://cms.example.test", "CMS_ORY_PUBLIC_ORIGIN=http://127.0.0.1:1")
 }

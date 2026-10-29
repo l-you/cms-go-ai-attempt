@@ -1,7 +1,7 @@
 # API configuration
 
-The parser is implemented; the API composition root is the next P02 slice. These settings do not
-start a server yet. Configuration is read once from an explicit process environment snapshot.
+The API reads configuration once from an explicit process environment snapshot. The current
+public process is runnable; protected auth/gateway mounting is tracked separately in P03.02d3.
 Unknown `CMS_` keys and duplicate owned keys fail closed. Unrelated OS/tool variables are ignored.
 There is no implicit environment mode, `.env` loader or migration-on-start behavior.
 
@@ -12,6 +12,9 @@ There is no implicit environment mode, `.env` loader or migration-on-start behav
 | `CMS_DATABASE_URL` | direct or file | PostgreSQL URL with host and database; no fragment |
 | `CMS_DATABASE_URL_FILE` | direct or file | mounted secret, at most 4096 bytes |
 | `CMS_ALLOWED_ORIGINS` | required | comma-separated exact origins; HTTPS in production |
+| `CMS_PUBLIC_ORIGIN` | required | canonical browser origin; exact allowed-origin member |
+| `CMS_ORY_PUBLIC_ORIGIN` | required | canonical Ory public service origin on the private network |
+| `CMS_ORY_TIMEOUT` | `2s` | positive Go duration, at most `5s` |
 | `CMS_DB_MAX_CONNS` | 4 | 1–20; fixed small pool for memory feasibility |
 | `CMS_GRAPHQL_BODY_BYTES` | 262144 | 1–1048576 |
 | `CMS_GRAPHQL_DEPTH` | 12 | 1–32 |
@@ -39,3 +42,28 @@ logs, screenshots or reports.
 
 What: explicit validated composition-root settings and bounded secret-file loading.
 Why: fail startup on typos/unsafe origins while keeping credentials out of error reporting.
+
+## Authentication origins
+
+Public origin is the browser-visible scheme/host/optional nondefault port and must match the Ory
+public base URL before its /auth/ suffix. Production requires HTTPS; development/test HTTP is
+limited to localhost and literal loopback. Both origins reject path/slash, credentials, query,
+fragment, wildcard, uppercase/trailing-dot DNS names, zones, empty/default/zero/out-of-range or
+zero-padded ports. DNS names use lowercase ASCII labels; IPs use canonical unmapped IPv4/IPv6.
+Mapped IPv6 origins are unsupported because browser and Go spellings differ; socket-peer mapping
+remains supported by quotas. DNS hosts ending in decimal/hex numbers are rejected rather than
+being interpreted as browser shorthand IPv4. This parser performs no DNS/network operation.
+
+ORY_PUBLIC identifies the provider's public API surface, not an internet-exposed address. Use
+for example http://ory:4433 behind the CMS gateway. Never use port 4434/Admin. There is no API
+Admin-origin key; unknown CMS_ORY_ADMIN_* keys fail closed. Ory private administration belongs
+only to the later worker composition. Browser and upstream origins cannot be identical.
+
+Owned public/process/load fixtures explicitly use https://cms.example.test and an unreachable
+loopback provider. This preserves public-only readiness checks without mocking provider health.
+When running the process, supply both required origin keys; no hidden test-mode defaults exist.
+
+Host parsing reference: https://url.spec.whatwg.org/#ends-in-a-number-checker
+
+What: explicit typed auth origins and bounded timeout, plus matching owned process environments.
+Why: prevent browser origin rewriting, accidental Admin wiring and unbounded provider waits.

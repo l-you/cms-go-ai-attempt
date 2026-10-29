@@ -37,7 +37,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. P03.02d1/d2 GraphQL principal, deadline binding and shared quota are verified; execute d3 runtime mounting.
+1. P03.02d1/d2/d3a principal, shared quota and strict auth config are verified; execute d3b runtime mounting.
 2. Verify actual API role/disablement and cancellation before proceeding to provisioning/jobs.
 3. Complete provisioning/import and repeat the protected resource gate; retain the final P14 mix.
 

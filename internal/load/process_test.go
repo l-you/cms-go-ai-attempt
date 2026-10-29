@@ -40,5 +40,6 @@ func TestProbeEnvironment(t *testing.T) {
 	result := load.ProbeEnvironment([]string{"PATH=/bin", "CMS_ENV=test", "CMS_DATABASE_URL=stale"},
 		"private-fixture", "127.0.0.1:12345")
 	assert.Equal(t, []string{"PATH=/bin", "CMS_ENV=production", "CMS_LISTEN=127.0.0.1:12345",
-		"CMS_DATABASE_URL=private-fixture", "CMS_ALLOWED_ORIGINS=https://cms.example.test"}, result)
+		"CMS_DATABASE_URL=private-fixture", "CMS_ALLOWED_ORIGINS=https://cms.example.test",
+		"CMS_PUBLIC_ORIGIN=https://cms.example.test", "CMS_ORY_PUBLIC_ORIGIN=http://127.0.0.1:1"}, result)
 }

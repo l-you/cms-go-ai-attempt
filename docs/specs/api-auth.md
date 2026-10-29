@@ -271,3 +271,9 @@ invoking Authenticator, so absent/ambiguous inputs spend no session-lookup quota
 failures use AUTH_UNAVAILABLE, lookup rejection uses RATE_LIMITED, and canonical deadline/cancel
 codes take precedence over those classifications. Nullable viewer absence is successful data;
 an error-bearing null viewer must not trigger the admin logout path.
+
+Runtime requires CMS_PUBLIC_ORIGIN and CMS_ORY_PUBLIC_ORIGIN explicitly in every mode. The first
+is a canonical browser-visible allowed-origin member; the second is the provider public service
+address, normally private-network HTTP. CMS_ORY_TIMEOUT defaults to two seconds and cannot
+exceed five. Unknown Admin-origin keys are rejected. Exact supported host/port forms are listed
+in the configuration runbook; parsing performs no provider health request.
