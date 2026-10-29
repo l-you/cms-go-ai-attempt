@@ -4,7 +4,7 @@ Last updated: 2026-10-29
 
 ## Current gate
 
-Stage 5: implementation, P01 foundation and P02 resource feasibility verified locally; starting P03 identity.
+Stage 5: implementation, P01 foundation and P02 resource feasibility verified locally; P03 identity/session and gateway work in progress.
 
 - Capability map: approved.
 - Specifications and constraints: approved on 2026-10-28; baseline `d22b1fe`.
@@ -17,7 +17,7 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Schema: Atlas locale and strict CMS user mapping migrations/readers pass against real PostgreSQL.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: read-only locale/health process passes startup/query/refusal/SIGTERM and full-duration load.
-- Identity: core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions and actual CMS authority pass; proxy/runtime pending.
+- Identity: core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions, actual CMS authority and gateway transport pass; rate/native-gateway/runtime pending.
 - Admin/content/worker/importer: not started; full product acceptance remains pending.
 
 ## Working tree
@@ -37,7 +37,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. Execute P03.02c: explicit public /auth allowlist; deny Admin/identity redirects before proxying.
+1. Execute P03.02c3/c4: bounded per-IP abuse buckets and actual Ory behind the verified gateway.
 2. Execute P03.02d: protected GraphQL/runtime wiring with actual role/disablement checks.
 3. Complete provisioning/import and repeat the protected resource gate; retain the final P14 mix.
 

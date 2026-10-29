@@ -202,7 +202,8 @@ internal/transport/authproxy/exchange.go.
   copied URL receives only an exact allowlisted path and query. External Host/forwarded headers
   cannot change that authority; outbound Host is the canonical public host. No redirect, HTTP/2
   retry or environment proxy is enabled. The request constructor/exchange remain private.
-- Scope: exact file and diagnostic G704: SSRF via taint analysis. No other gosec check or HTTP
+- Scope: exact file, G704 diagnostic and source line response, err := gateway.client.Do(upstream).
+  No other gosec check or HTTP
   call site is excluded. The configured upstream must never be derived from request data.
 - Verification: real HTTP tests pin request authority/Host and use a second private canary server;
   URL-shaped query data reaches only the configured provider and the canary count stays zero.

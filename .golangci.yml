@@ -84,6 +84,12 @@ linters:
         linters:
           - gosec
 
+      - path: '^internal/transport/authproxy/exchange\.go$'
+        text: '^G704: SSRF via taint analysis$'
+        source: '^\s*response, err := gateway\.client\.Do\(upstream\)$'
+        linters:
+          - gosec
+
 formatters:
   enable:
     - gofmt

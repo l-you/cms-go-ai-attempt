@@ -222,7 +222,7 @@ read/write deadlines as well as context cancellation; context alone does not sto
 read. No wait queue, proxy environment or retry is allowed. Stateful flow-init/logout GETs require
 HTTP/1 with keepalive disabled so automatic reused-connection retries cannot duplicate effects.
 Read the full bounded upstream response before forwarding headers; partial/oversized failures
-return a redacted gateway error without cookies or body fragments. This is planned until verified.
+return a redacted gateway error without cookies or body fragments. The transport bounds are verified locally; per-IP/native/runtime acceptance remains separately pending.
 
 POST requires the canonical configured Origin; any supplied Origin must match exactly. Originless
 email callback GETs remain supported under Ory code/CSRF controls. Drop client forwarded headers

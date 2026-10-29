@@ -777,3 +777,29 @@ use exact allowlisted paths, pinned public Host, no environment proxy and no red
 three race repetitions; query data never changes the network destination. Concrete default-all
 lint remains red on this diagnostic until the narrow recorded rule is applied.
 **Gate:** Isolated documentation-only quality decision; gateway forwarding acceptance is pending.
+
+## 2026-10-29 — Bounded browser gateway HTTP transport
+
+**What:** Added fixed-origin forwarding, exact cookie/bearer controls, atomic bounded response
+validation, canonical origin/Host/redirect rules and twenty-request admission. Actual read/write
+deadlines cover rejections and body I/O; context bounds upstream work. HTTP/1 with keepalive off
+prevents automatic replay of effectful GETs. Applied Q-006 only to its exact exchange source line.
+Added nested gateway recovery rules and a runbook; no runtime API mount yet.
+
+**Why:** Connection caps alone do not bound queued body buffers. Context alone cannot interrupt
+blocked incoming reads. Provider redirects, cookies and partial bodies must be validated before
+any client-visible response. Raw paths must be guarded before ServeMux canonicalization at runtime.
+
+**Verification:** Initial RED failed on absent constructor/options. Real HTTP/raw TCP tests pass
+five race repetitions (4.086s), with 92.1% gateway coverage. Tests prove provider cancellation on
+disconnect/body deadline, incoming body deadline, request-21 rejection and recovery, stateful GET
+no replay, oversized headers, public 400/401/403/410/422 preservation and truncated response
+cookie/Location atomicity. Negative cases use otherwise-valid payloads/cookies so independent
+failures cannot mask missing validation. Secure cookie/deletion comparisons use canonical cookie
+semantics rather than attribute order. Full foundation, codegen/Atlas drift, default-all ordinary/
+integration lint and source/import checks pass. Independent review found no implementation defect;
+its missing transport acceptance cases were added. A restored same-file negative taint probe
+confirms Q-006 does not suppress another HTTP call. No new explicit any or inline suppression.
+
+**Gate:** P03.02c2 transport complete locally. Per-IP buckets, native provider gateway proof,
+protected runtime/GraphQL and memory/browser acceptance remain pending. No production exposure.
