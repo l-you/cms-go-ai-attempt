@@ -13,12 +13,15 @@ import (
 
 	"github.com/RevoTale/cms-go/internal/application"
 	"github.com/RevoTale/cms-go/internal/config"
+	"github.com/RevoTale/cms-go/internal/transport/authentication"
 	"github.com/RevoTale/cms-go/internal/transport/graphql/generated"
 	"github.com/RevoTale/cms-go/internal/transport/requestmeta"
 )
 
 // Options contains explicit composition-root budgets and diagnostic policy.
 type Options struct {
+	Auth          *application.Auth
+	SessionBudget authentication.SessionBudget
 	Limits        config.Limits
 	Introspection bool
 	Logger        *slog.Logger
@@ -36,7 +39,8 @@ func (optionsError) Error() string { return "invalid GraphQL handler configurati
 
 // NewHandler composes bounded POST transport without enabling multipart, GET or batching.
 func NewHandler(locales *application.Locales, options Options) (*Handler, error) {
-	if locales == nil || options.Logger == nil || !validLimits(options.Limits) {
+	if locales == nil || options.Logger == nil || !validLimits(options.Limits) ||
+		(options.Auth == nil) != (options.SessionBudget == nil) {
 		return nil, optionsError{}
 	}
 
@@ -51,7 +55,7 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 	server.SetErrorPresenter(presentError(options.Logger))
 	server.SetRecoverFunc(recoverError)
 	server.Use(&selectionBudgetExtension{limits: options.Limits, schema: nil})
-	server.AroundOperations(operationDeadline(options.Limits))
+	server.AroundOperations(operationDeadline(options))
 
 	if options.Introspection {
 		server.Use(extension.Introspection{})
@@ -63,6 +67,7 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 // ServeHTTP validates bounded input, assigns an untrusted-input-independent request ID and executes.
 func (handler *Handler) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
 	request = requestmeta.Begin(writer, request)
+	writer.Header().Set("Cache-Control", "no-store")
 
 	if request.Method != http.MethodPost {
 		writer.Header().Set("Allow", http.MethodPost)
@@ -96,7 +101,7 @@ func (handler *Handler) ServeHTTP(writer http.ResponseWriter, request *http.Requ
 	}
 
 	request.Body = io.NopCloser(bytes.NewReader(body))
-	handler.server.ServeHTTP(writer, request)
+	handler.server.ServeHTTP(writer, captureAuthentication(request))
 }
 
 func validLimits(limits config.Limits) bool {

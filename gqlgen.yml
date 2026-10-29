@@ -10,3 +10,7 @@ model:
 omit_root_models: true
 omit_slice_element_pointers: true
 skip_mod_tidy: true
+models:
+  UUID:
+    model:
+      - github.com/99designs/gqlgen/graphql.UUID

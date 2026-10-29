@@ -21,6 +21,10 @@ func newOperationAuthentication(
 	cache.done = make(chan struct{})
 
 	return func(ctx context.Context) (Principal, error) {
+		if !credential.Valid() {
+			return Principal{}, ErrUnauthenticated
+		}
+
 		cache.once.Do(func() { go cache.run(operation, service, credential) })
 
 		select {

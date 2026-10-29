@@ -15,6 +15,19 @@ type LocaleDefinition {
   isDefault: Boolean!
 }
 
+scalar UUID
+
+enum UserRole {
+ OWNER
+ EDITOR
+}
+
+type Viewer {
+ id: UUID!
+ role: UserRole!
+}
+
 type Query {
+ viewer: Viewer
   publicLocales: [LocaleDefinition!]!
 }

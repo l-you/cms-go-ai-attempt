@@ -7,12 +7,19 @@ import (
 	"fmt"
 	"io"
 	"strconv"
+
+	"github.com/google/uuid"
 )
 
 type LocaleDefinition struct {
 	Code        Locale `json:"code"`
 	DisplayName string `json:"displayName"`
 	IsDefault   bool   `json:"isDefault"`
+}
+
+type Viewer struct {
+	ID   uuid.UUID `json:"id"`
+	Role UserRole  `json:"role"`
 }
 
 type Locale string
@@ -77,6 +84,61 @@ func (e *Locale) UnmarshalJSON(b []byte) error {
 }
 
 func (e Locale) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type UserRole string
+
+const (
+	UserRoleOwner  UserRole = "OWNER"
+	UserRoleEditor UserRole = "EDITOR"
+)
+
+var AllUserRole = []UserRole{
+	UserRoleOwner,
+	UserRoleEditor,
+}
+
+func (e UserRole) IsValid() bool {
+	switch e {
+	case UserRoleOwner, UserRoleEditor:
+		return true
+	}
+	return false
+}
+
+func (e UserRole) String() string {
+	return string(e)
+}
+
+func (e *UserRole) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = UserRole(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid UserRole", str)
+	}
+	return nil
+}
+
+func (e UserRole) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *UserRole) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e UserRole) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

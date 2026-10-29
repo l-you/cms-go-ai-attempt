@@ -925,3 +925,34 @@ source/import checks, full implemented foundation and sqlc/gqlgen/Atlas drift pa
 
 **Gate:** P03.02d2a transport prerequisite; GraphQL schema/deadline binding, actual API/native
 service and protected resource acceptance remain pending. No new constraint exception.
+
+## 2026-10-29 — Nullable GraphQL current principal
+
+**What:** Added viewer with builtin UUID and closed OWNER/EDITOR role, paired auth/quota options,
+request input binding and application scope creation after the operation deadline. Resolver only
+calls CurrentViewer and maps data; no policy or provider access. Partial public data survives
+private failure, GraphQL responses are no-store, and auth/quota errors remain redacted. UUID
+promotes existing google/uuid v1.6.0 to direct dependency without version changes or handwritten
+any/scalar callbacks. Existing public-only process composition explicitly remains unconfigured
+until d3; a private query fails AUTH_UNAVAILABLE rather than succeeding.
+
+**Why:** Static admin needs a small local-principal contract, separate from provider traits and
+outage behavior. Fresh review exposed anonymous requests spending quota before Auth rejected
+missing credentials. The denied-budget/ambiguous-input RED case returned RATE_LIMITED. Application
+authentication now short-circuits invalid credentials before invoking its port; cancellation and
+capability validation retain precedence. Second review found no remaining issue. Error classifiers
+were split to retain strict complexity; no lint/constraint applicability changed.
+
+**Verification:** Five GraphQL race runs pass, 85.5% handwritten package statement coverage;
+application 95.8% and auth transport 98.5%. Tests cover both local roles, UUID, coalesced aliases,
+single cookie/bearer, missing/ambiguous/unmapped/inactive/revoked states, no auth for public/skipped
+fields, zero lookup quota for absent credentials, outage/quota partial public data, paired/missing
+composition, and pre-auth body/depth/alias/root/complexity budgets. Synctest covers internal fake
+lookup cancellation only. Full implemented foundation, normal/integration strict lint, build,
+module tidy and sqlc/gqlgen/Atlas drift pass. Real Ory/PostgreSQL suites pass three race repetitions
+(5.878s / 3.664s; public verifier 1.120s); owned CMS-user/role/database counts return to zero.
+Builtin scalar contract: https://github.com/99designs/gqlgen/blob/v0.17.97/docs/content/reference/scalars.md
+
+**Gate:** P03.02d2 verified locally. Actual API auth/gateway mounting, strict origins/raw-path
+routing and protected API/native-service/resource acceptance remain d3/d4 and P03.06. No native
+protected-endpoint, real-browser or final-product acceptance is claimed from these unit fixtures.

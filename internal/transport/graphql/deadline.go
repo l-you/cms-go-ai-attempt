@@ -5,20 +5,20 @@ import (
 
 	gql "github.com/99designs/gqlgen/graphql"
 	"github.com/vektah/gqlparser/v2/ast"
-
-	"github.com/RevoTale/cms-go/internal/config"
 )
 
-func operationDeadline(limits config.Limits) gql.OperationMiddleware {
+func operationDeadline(options Options) gql.OperationMiddleware {
 	return func(ctx context.Context, next gql.OperationHandler) gql.ResponseHandler {
-		deadline := limits.ReadTimeout
+		deadline := options.Limits.ReadTimeout
 		if gql.GetOperationContext(ctx).Operation.Operation == ast.Mutation {
-			deadline = limits.WriteTimeout
+			deadline = options.Limits.WriteTimeout
 		}
 
 		return func(context.Context) *gql.Response {
 			bounded, cancel := context.WithTimeout(ctx, deadline)
 			defer cancel()
+
+			bounded = bindOperationAuthentication(bounded, options)
 
 			return next(bounded)(bounded)
 		}

@@ -265,3 +265,9 @@ The application AuthScope validates capabilities before invoking its narrow Auth
 Request quota decorates Authenticator rather than Require, so public or unknown capabilities
 never spend a session token. Existing application authentication coalescing also coalesces quota;
 the transport introduces neither a second cache nor a second role/capability matrix.
+
+Unconstructed credentials return ordinary anonymous state inside the application scope before
+invoking Authenticator, so absent/ambiguous inputs spend no session-lookup quota. Infrastructure
+failures use AUTH_UNAVAILABLE, lookup rejection uses RATE_LIMITED, and canonical deadline/cancel
+codes take precedence over those classifications. Nullable viewer absence is successful data;
+an error-bearing null viewer must not trigger the admin logout path.

@@ -40,12 +40,9 @@ func presentError(logger *slog.Logger) gql.ErrorPresenterFunc {
 }
 
 func safeErrorCode(err error) string {
-	if errors.Is(err, context.DeadlineExceeded) {
-		return "REQUEST_TIMEOUT"
-	}
-
-	if errors.Is(err, context.Canceled) {
-		return "REQUEST_CANCELED"
+	operationCode := operationErrorCode(err)
+	if operationCode != "" {
+		return operationCode
 	}
 
 	graphError, ok := errors.AsType[*gqlerror.Error](err)

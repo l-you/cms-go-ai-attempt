@@ -81,6 +81,7 @@ func composeServer(
 	)
 
 	endpoint, err := graphql.NewHandler(locales, graphql.Options{
+		Auth: nil, SessionBudget: nil,
 		Limits: configuration.Limits, Introspection: configuration.Environment != config.Production, Logger: logger,
 	})
 	if err != nil {
