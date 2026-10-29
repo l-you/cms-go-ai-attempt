@@ -17,6 +17,7 @@ const (
 	ManageUsers       Capability = 10
 	ManageSystem      Capability = 11
 	RunMigration      Capability = 12
+	ReadSelf          Capability = 13
 )
 
 // Public permits only published delivery without constructing an authenticated principal.
@@ -32,7 +33,7 @@ func (role Role) Allows(capability Capability) bool {
 
 	switch capability {
 	case ReadPublished, ReadDrafts, EditContent, ManageMedia, ManageContentJobs, RetrySafeJobs,
-		RebuildSearch, ReadRecords:
+		RebuildSearch, ReadRecords, ReadSelf:
 		return true
 	case ResolveUnknown, ManageUsers, ManageSystem, RunMigration:
 		return role == Owner

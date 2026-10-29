@@ -14,6 +14,7 @@ func TestRoleStableStorageValues(t *testing.T) {
 
 	assert.EqualValues(t, 1, identity.Owner)
 	assert.EqualValues(t, 2, identity.Editor)
+	assert.EqualValues(t, 13, identity.ReadSelf)
 
 	for _, value := range []int16{1, 2} {
 		role, err := identity.ParseRole(value)
@@ -48,6 +49,7 @@ func TestCapabilitiesMatrix(t *testing.T) {
 		{capability: identity.ManageUsers, editor: false, public: false},
 		{capability: identity.ManageSystem, editor: false, public: false},
 		{capability: identity.RunMigration, editor: false, public: false},
+		{capability: identity.ReadSelf, editor: true, public: false},
 	}
 	for _, item := range cases {
 		assert.True(t, identity.Owner.Allows(item.capability))
@@ -57,7 +59,7 @@ func TestCapabilitiesMatrix(t *testing.T) {
 		assert.False(t, identity.Role(32767).Allows(item.capability))
 	}
 
-	for _, capability := range []identity.Capability{0, 13, 255} {
+	for _, capability := range []identity.Capability{0, 14, 255} {
 		assert.False(t, identity.Owner.Allows(capability))
 		assert.False(t, identity.Editor.Allows(capability))
 		assert.False(t, capability.Public())

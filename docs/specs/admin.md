@@ -72,8 +72,10 @@ and public flow errors have dedicated static routes. Validate every provider ui.
 and redirect URL against the canonical same-origin /auth or /admin boundary before submitting
 credentials or navigating; provider JSON is untrusted data, not authority.
 
-Application startup queries a lightweight authenticated principal operation. A `401` clears
-server-state caches and starts a fresh login flow. It never stores session tokens in localStorage.
+Application startup queries the nullable viewer principal operation. A successful null viewer, an
+UNAUTHENTICATED result or HTTP 401 clears server-state caches and starts a fresh login flow.
+Provider/storage unavailability remains visible and does not masquerade as logout. It never stores
+session tokens in localStorage.
 
 ## Post list and editor
 

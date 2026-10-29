@@ -244,3 +244,19 @@ until an explicit trusted-proxy policy is designed. Do not silently trust client
 Gateway admission/rate rejection is 429; invalid origin is 403; oversized body is 413; malformed
 request is 400; upstream/redirect/protocol failure is a redacted 502. Provider public 4xx flow JSON
 remains visible for the static UI. Responses are no-store and nosniff; payloads/headers are not logs.
+
+## Current principal query
+
+viewer is nullable and exposes only the CMS-owned UUID and closed OWNER/EDITOR role. It accepts
+no identity selector. Anonymous, revoked, unmapped or locally inactive sessions yield null. A
+provider/storage outage or cancellation remains a safe error rather than anonymous success.
+Mixed public/current-principal reads retain public data. Authorization belongs to the application
+use case through an explicit request-scoped authorization port; resolvers only map the result.
+ReadSelf uses capability 13 for both known roles, is never public and leaves prior IDs unchanged.
+
+The request transport applies shared session-lookup quota lazily once before private auth work,
+then delegates every capability check to the application scope. The canonical operation deadline
+exists before scope creation. UUID uses the existing pinned gqlgen builtin binding rather than
+introducing a handwritten any-based scalar callback. Public-only handler test construction may
+leave auth unconfigured; private access then fails unavailable. Runtime composition configures
+auth and its session quota together and never starts a protected success path without them.

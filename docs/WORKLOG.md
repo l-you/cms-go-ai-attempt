@@ -867,3 +867,34 @@ access, container lifecycle or API production mount was used.
 GraphQL/runtime mounting is next, including raw-path guarding before ServeMux and shared
 session-lookup quotas. SMTP code delivery/recovery/password submission, real browser UI and
 protected/final resource acceptance remain required in their provisioning/admin/operations gates.
+
+## 2026-10-29 — Protected viewer execution breakdown
+
+**What:** Split approved P03.02d into application, GraphQL binding, runtime composition and real
+service acceptance slices. Recorded nullable viewer UUID/role behavior and ReadSelf capability
+13; prior capability IDs/role grants remain unchanged.
+**Why:** Keep policy in application use cases and bind shared quota/canonical deadlines at the
+transport boundary. Ordinary anonymous state is data; infrastructure failure must stay visible.
+Builtin UUID binding reuses the already pinned dependency without another any callback.
+**Verification:** Plan/spec clarification only; application/schema/runtime acceptance is pending.
+**Gate:** Existing approved implementation/task gate; proceed to TDD without a new approval stop.
+
+## 2026-10-29 — Application current-principal boundary
+
+**What:** Added ReadSelf capability 13 for both known roles and a request-scoped Authorization
+port. CurrentViewer returns the authenticated CMS principal with an explicit presence flag;
+ordinary anonymous/revoked/unmapped/inactive state is absent data. Provider/storage/cancellation
+errors remain distinguishable. Existing IDs and all previous grants stay unchanged.
+
+**Why:** Keep identity/role authority and private-access policy in application code. The explicit
+presence result follows the existing user-reader convention and separates valid absence from
+failure without relaxing nil-result lint. Nullable GraphQL remains the planned transport mapping.
+
+**Verification:** New tests initially failed on missing CurrentViewer/ReadSelf. Repeated role/
+viewer/auth race tests pass; missing credentials perform zero session/store calls and repeated
+viewer calls share request authentication. Full implemented foundation, strict default-all lint,
+source/import checks, build and sqlc/gqlgen/Atlas drift pass. No new exception or external-service
+acceptance claim. Legacy pin remains unchanged.
+
+**Gate:** P03.02d1 verified locally. Proceed to d2 schema, credential/deadline binding and shared
+session quota; actual protected API/native-provider and resource acceptance remain pending.
