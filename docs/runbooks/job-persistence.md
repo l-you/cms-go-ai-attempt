@@ -318,3 +318,8 @@ committed-renewal, concurrent/duplicate/invalid/stale-owner, no-shortening, mark
 reclaim exclusion and job-lock expiry regressions stay active. Fresh review found no issue.
 Bounded lease runner, provider-specific error/retry policy, polling, worker private-role grants,
 dispatched-expiry quarantine and actual process restart remain pending.
+
+
+Claimed-job lease supervision and its dedicated protocol-canceling worker pool are documented in
+[worker execution](worker-execution.md). Native SQL/Ory component evidence does not establish
+polling, provider error/retry policy or actual worker process restart.

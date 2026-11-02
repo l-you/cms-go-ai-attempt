@@ -1570,3 +1570,45 @@ and actual SQL ownership/cancellation acceptance; provider-specific classificati
 polling remain separate work. Actual worker process/kill/restart/private grants, complete P03,
 admin/content/media/search/AI/import and final mixed RAM acceptance remain pending. No Docker
 lifecycle, production access/deploy or push.
+
+## 2026-11-02 — Bounded claimed-job lease supervision and worker SQL cancellation
+
+**What:** Added application JobExecutor/LeaseRunner, initial exact renewal, derived one-third
+heartbeat schedule/call bound, immutable executor claim, renewed-fact validation, exclusive Run,
+independent expiry watchdog and cancellation/join with redacted cause-preserving results. Only a
+verified durable nil executor result wins a concurrent stop. Added separate OpenWorker pool:
+2..20 chosen connections, no URL-inflated minimum/idle floor, 3s connect, 32-entry caches, UTC,
+cms-worker service name, 5s SQL statement bound and immediate protocol CancelRequest with 1s
+network fallback. Existing API pool and Atlas005 schema are unchanged.
+
+**Why:** Storage fences alone do not maintain ownership during actual I/O or stop a local child.
+Missing-runner RED preceded implementation. Race detector caught a captured mutable lease;
+executor now receives a copy. Native default pgx cancellation returned before PgSleep stopped;
+the worker-specific pool now verifies actual cancellation. Synctest RED exposed expiry delayed
+by heartbeat cleanup; an independent watchdog cancels execution during that cleanup. Review
+found a select branch dropping stop causes; shared result handling fixes it. Deterministic
+pre-canceled RED reproduced cause loss, alongside concurrent stop tests. Final bounded review
+found no remaining actionable issue; cross-model skipped in autonomous execution.
+
+**Verification:** Internal scheduling race x20 passes1.067s without network/process I/O. Native
+SQL execution finishes beyond its original grant, cannot be reclaimed while maintained, and
+cancellation stops observed PgSleep without fabricated terminal success. Native Ory runs through
+a delayed forwarding proxy and performs real create/mapping/job success after its original
+grant. Live pool tests enforce URL override bounds, server timeout/name/timezone and invalid
+capacity refusal. Focused native race x5 passes14.270s PostgreSQL /15.593s Ory. Strict owning lint,
+task validate:foundation and task generate:check pass with no new exception.
+
+The first combined package-parallel full checkpoint failed before job operations on the shared
+fixture advisory-lock queue (PostgreSQL74.433s; Ory39.054s passed). No timeout or assertion was
+relaxed. Woodpecker already sequences these suites. Matching that resource dependency with
+go test -p=1 -tags=integration -race -count=5 passes: PostgreSQL58.226s / Ory24.755s /
+private HTTP3.084s / session1.093s. Inner twenty-connection contention remains unchanged.
+Shared-database suite order is now documented explicitly.
+
+**Gate:** P03.03c3b2c claimed supervision and worker pool verified locally. Next typed provider
+failure evidence, stable-command reconciliation, durable bounded retry/terminal policy, polling,
+expired-dispatch quarantine, private worker-role/process composition and actual kill/restart.
+Complete P03/full CMS/import/mixed RAM acceptance remain pending. Worker protocol-cancel proof
+does not establish equivalent long-SQL behavior for the API pool; carry that proof and resource
+measurement into P03.06. Historic API RAM reports remain subset evidence. No Docker lifecycle,
+production access/deploy or push.
