@@ -71,7 +71,7 @@ transitions alone cannot authorize this edge. Queued retry cancellation preserve
 An exhausted undispatched fifth claim closes as FAILED/LEASE_EXPIRED without a sixth claim.
 Unknown terminal effects never enter this path. Typed identity eligibility, fenced scheduling
 and supervised native success/rejection/retry/uncertainty composition are verified locally.
-Expired-marker quarantine is verified separately; polling and private worker process remain pending.
+Expired-marker quarantine and bounded identity polling are verified; private worker role/process remain pending.
 
 ### Identity outcome policy implementation
 

@@ -1874,3 +1874,57 @@ process wiring and actual kill/restart/shutdown. Deactivation reconciliation, ow
 invitation/password import, admin/content/media/search/AI/import and full mixed RAM acceptance
 remain pending; P03.06 API long-SQL/resource remains explicit. Legacy stays pinned. No Docker
 lifecycle, production access/deploy or push.
+
+
+## 2026-11-02 — P03.03c3b2d2b5 bounded identity polling
+
+**What:** Added IdentityPoller, explicit bounded options, JobClaimRunner and mandatory local
+JobPollFailureReporter with closed numeric phases. The loop alternates provision9/deactivate10,
+quarantines one expired marked head before each claim, then waits for one supervised claim to
+join. Idle/error delays are cancellable; failures rotate kind after backoff and never directly
+rerun the same lease. Each storage call and claim has an independent deadline. Run is exclusive
+and restartable after join. Constructor starts no goroutines and has no implicit defaults.
+
+**Why:** Durable accepted commands require a bounded scheduler that composes the proven claim/
+lease/outcome/retry/quarantine primitives fairly. A creation backlog must not starve disablement,
+and storage/provider errors must remain visible without busy-spinning or inventing completion.
+Runner nil retains its durable CLAIM-settlement meaning; it never asserts provider success.
+Private executable configuration, least-privilege role and real process recovery remain separate.
+
+**TDD/internal concurrency:** Missing types/methods RED preceded implementation. Synctest proves
+rotation, idle/error deadlines, per-storage/claim bounds, parent stop/cleanup join, malformed
+claim refusal and exclusive Run/restart. Race detection exposed unsynchronized fixture reads;
+synchronized copied snapshots and atomic cleanup flags fix observation without reducing runtime
+concurrency or assertions. Application race coverage is95.9% of current statements. A disposable
+compile overlay shortening40ms error wait to10ms idle wait causes4 runs instead of1
+(RED0.004s); overlay removed in finally and repository source unchanged.
+
+**Actual I/O:** Real PostgreSQL/Ory/two-connection supervision proves queued command arrival after
+a real empty claim returns, durable429/Retry-After2 then one accepted Create, lost accepted/
+lookup replies quarantined after actual expiry without replay, and real serial first-provision/
+deactivation/second-provision attempt times. A real table lock produces storage timeout,
+a local failure report, stopped idle backend while the lock remains and successful work after
+backoff/unlock. Its first observer was inside the lock transaction and saw cached statistics;
+an independent connection preserves the idle-before-unlock assertion and passes3.237s.
+No provider success objects or SQL completion are mocked.
+
+The idle-arrival proof was tightened from pg_stat_activity text/state (which might only observe
+statement preparation) to a non-substituting decorator signaling only after actual JobClaimer
+returns nil error/no work. It delegates every real lease/result unchanged. Final focused native
+polling race passes6.313s; this is actual I/O, separate from synctest scheduling.
+
+**Review/checkpoint:** Fresh read-only adversarial static/unit review found no defect, including
+the tightened observation helper. The review's independent native attempt was safely rejected
+for absent explicit local database URL; this session supplies the actual native I/O evidence.
+Cross-model skipped in autonomous execution. Full task validate:foundation and task generate:check
+pass; exact PostgreSQL CI race passes19.066s and full task test:integration:ory -- -race -timeout=2m
+passes26.087s. Foundation passes again after the evidence-only tightening; all changed polling
+cases pass6.313s. Default-all lint/source-size/architecture/race and codegen remain strict.
+No dependency, migration, generated artifact, schema version, public API wiring or quality
+threshold changed. Synthetic cleanup is checked after all suites.
+
+**Gate:** Bounded in-process identity polling verified locally. Next b6a least-privilege worker
+role, then private executable/config/reporting, actual kill/restart/shutdown and worker resource
+report. Deactivation reconciliation, owner/bootstrap/invitation/password import, admin/content/
+media/search/AI/import and full mixed RAM acceptance remain pending; P03.06 API long-SQL/resource
+remains explicit. Legacy stays pinned. No Docker lifecycle, production access/deploy or push.

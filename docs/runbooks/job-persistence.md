@@ -29,7 +29,8 @@ NULL is reserved by the application contract for explicit system/bootstrap opera
 
 Active QUEUED/RUNNING jobs have unique (kind, semantic key). Command identity, payload, creator
 and creation time are immutable; terminal job records cannot be edited. Current lease shape is
-bounded by 60 seconds after updated_at. This is a storage bound, not an implemented worker loop.
+bounded by 60 seconds after updated_at. Bounded identity polling is verified in the worker runbook;
+the executable private worker process remains a separate gate.
 
 The generated current_attempt points to an actual row by deferred FK. A second composite FK
 binds its lease owner. Every claim token is unique across all attempts; a process ID is insufficient.
@@ -404,7 +405,8 @@ the claim, immediate Claim is absent, and actual DB due time permits attempt2/ne
 request forwards to actual Ory, creates one identity and atomically maps/succeeds in CMS. Both
 retained attempts and exact2s provider minimum remain observable. Supervised outcome policy is
 verified separately in the worker runbook; expired-marker quarantine is verified below.
-Polling/private process remain pending; this explicit component composition alone does not establish them.
+Bounded identity polling is verified in the worker runbook; the private process remains pending.
+This explicit primitive composition alone does not establish process recovery.
 
 Run go test -race ./internal/application -run TestIdentityRetry and sequential native
 go test -p=1 -tags=integration -race ./internal/adapters/postgres/... ./internal/adapters/ory/...

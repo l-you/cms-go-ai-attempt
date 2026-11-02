@@ -101,7 +101,7 @@ Native Ory acceptance proves429 admission without a provider creation, no early 
 actual creation after a2s provider minimum with a fresh owner. See
 [job persistence](job-persistence.md#typed-eligibility-and-fenced-scheduler) for exact fences and
 negative controls. This component test explicitly invokes the gate/scheduler. The supervised
-outcome wrapper below composes those ports inside LeaseRunner; polling remains pending. Policy distinguishes
+outcome wrapper composes those ports inside LeaseRunner; the bounded poller is verified below. Policy distinguishes
 verified completion, permanent rejection, eligible no-effect retry, uncertain current dispatch,
 lost ownership and caller cancellation without treating a queued claim settlement as provider
 success.
@@ -142,7 +142,7 @@ Without draining, net/http cannot observe the peer disconnect while the handler 
 capture confirmed that local fixture shutdown hang. No timeout/assertion was weakened to hide it.
 Run go test -race ./internal/application -run TestIdentityOutcome, then real native
 go test -tags=integration -race ./internal/adapters/ory -run TestIdentityOutcome with the explicit
-local CMS_TEST_DATABASE_URL. Quarantine is verified below; polling/private process remain next gates.
+local CMS_TEST_DATABASE_URL. Quarantine and identity polling are verified below; private process remains pending.
 
 Native Ory Taskfile and Woodpecker commands use -parallel=2 to book shared fixtures. An
 unbounded case schedule exhausted the5s advisory acquisition before tested operations; all
@@ -159,6 +159,51 @@ and stale retained attempts cannot be overwritten. See the
 [job persistence runbook](job-persistence.md#expired-marked-attempt-quarantine) for actual DB
 locks/time/cancellation and accepted-native-effect proof.
 
-This primitive is not yet a poll loop or process recovery. Next bounded identity polling must
-alternate kinds9/10, reconcile expiry before claims, wait on idle/error, and never rerun the same
-claim after executor error. Private role/process wiring and actual kill/restart remain pending.
+The bounded identity poller below composes this primitive before claims. Private role/process
+wiring and actual kill/restart remain pending; storage recovery alone is not process recovery.
+
+
+## Bounded identity polling
+
+What: IdentityPoller alternates provision9/deactivate10, quarantines at most one expired marked
+head, then claims and supervises one job of that kind. Why: accepted queued commands must
+advance without losing lease/failure semantics or starving deactivation behind a creation backlog.
+A verified claim settlement can continue immediately; idle waits and failure backoff are
+cancellable. Every error rotates to the other kind after backoff, never rerunning the same lease.
+A claim absence may include exhausted undispatched settlement; one idle interval is still safe.
+
+Use one exclusive idle connection for claim/quarantine/executor and a separate heartbeat
+connection. Run rejects overlapping use, joins each supervised claim and all cancellation before
+return, and may restart only after that join. The parent may be a long-running cancellation
+context; independent child deadlines bound each storage call and claim.
+
+| Constructor option | Whole-millisecond bound |
+| --- | --- |
+| Grant |3..60000ms, compatible with lease supervision |
+| IdleWait |1ms..1min |
+| ErrorWait |1ms..1min, at least IdleWait |
+| StorageTimeout |1ms..5s per reconciliation/claim call |
+| ClaimTimeout |1ms..2min per supervised claim |
+
+There are no hidden constructor defaults. Private process configuration/defaults are a separate
+next task. JobPollFailureReporter is mandatory and must record locally without blocking or
+network/DB I/O. It receives closed numeric phases1 quarantine/2 claim/3 execution and a redacted
+cause wrapper; logging must never unwrap private provider or database details. Expected parent
+cancellation is not an operational failure report. Reports do not mean a provider effect succeeded.
+
+Synctest proves kind rotation, idle/error timing, storage and claim deadlines, parent cancellation/
+cleanup join, malformed-claim rejection and exclusive Run/restart. It substitutes no real I/O.
+A disposable compile overlay replacing error wait with idle wait produces4 runs where only1 is
+allowed (RED0.004s); source remains unchanged after removing the overlay.
+
+Native acceptance uses actual PostgreSQL/Ory/two-connection supervision: command insertion after
+an observed real empty-claim return; durable429/Retry-After2 then one accepted Create; accepted
+reply-loss expiry quarantine without replay; first provision, deactivation, second provision in
+real serial attempt-time order; table-lock SQL timeout, stopped backend while lock remains,
+reported failure/backoff and later successful command. SQL state is read from an independent
+observer: statistics inside the lock-holding transaction are cached and cannot prove cancellation.
+
+Run application race tests matching TestIdentityPoller and task test:integration:ory -- -race
+-run TestIdentityPoller. Native test stop defers cancel/join before fixture or pool cleanup.
+This is an in-process composition; least-privilege role, executable process lifecycle, actual
+kill/restart and a separate worker resource report remain pending.
