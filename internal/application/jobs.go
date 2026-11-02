@@ -44,3 +44,9 @@ type JobFailureWriter interface {
 type JobUnverifiedFailureWriter interface {
 	FailUnverified(ctx context.Context, lease jobs.Lease) (bool, error)
 }
+
+// JobRetryScheduler commits a no-effect retry plan without retaining a running lease.
+// Callers must first prove retry eligibility; false or error never authorizes another dispatch.
+type JobRetryScheduler interface {
+	ScheduleRetry(ctx context.Context, lease jobs.Lease, plan jobs.RetryPlan) (bool, error)
+}

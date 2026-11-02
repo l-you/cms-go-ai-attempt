@@ -1729,3 +1729,46 @@ scheduler fences, outcome executor, polling/quarantine, private worker role/proc
 kill/restart remain pending. Owner/bootstrap/invitation/password import, admin/content/media/
 search/AI/import and final mixed RAM acceptance remain pending. API long-SQL/resource work
 continues under P03.06. No Docker lifecycle, production access/deploy or push.
+
+
+## 2026-11-02 — P03.03c3b2d2b2 typed retry eligibility and fenced adapter
+
+**What:** Added PlanIdentityRetry, JobRetryScheduler and an authored sqlc ScheduleJobRetry query.
+The application gate accepts only validated identity-kind leases and explicit valid retryable
+no-effect evidence, preserving core budget/horizon errors. The adapter validates matching plan
+ordinal and uses the existing idle-connection/current job/head/time fence before committed queue
+release. Real native Ory composition covers admission429, durable2s delay, fresh attempt and one
+actual creation/mapping. No migration, PUBLIC privilege or API/private-provider wiring changed.
+
+**Why:** Retry delay data alone cannot authorize an external replay; provider evidence and fresh
+database ownership belong to different boundaries. Invalid hints, permanent rejections and
+uncertainty must fail closed, and a renewed current lease must not be rejected using its old
+snapshot expiry. Explicit primitive composition precedes unattended outcome/polling policy.
+Application missing-symbol and storage missing-method RED were observed before implementation.
+
+**Verification:** App race94.4% current statement coverage; actual SQL covers independently
+visible queue/minimum/dispatch, exact/stale/reclaimed ownership,20 contenders, both locks across
+expiry, committed renewal, invalid/mismatched plans, caller transaction and actual cancellation.
+Native forwarding refuses the first POST before Ory, direct native lookup proves absence,
+immediate claim is denied, actual DB due time enables a new owner, and one forwarded POST creates
+the real identity. Persisted attempt1 is failed/class4 with exact2s minimum; attempt2 and job
+succeed with CMS mapping. No canned provider object or automatic HTTP replay is used.
+
+Local DB-only pre-lock-clock negative control makes both lock-expiry tests wrongly accept stale
+owners (RED1.070s). Original function restored in finally from unchanged committed006; correct
+fence suite passes2.885s. Focused current component checkpoint passes4.246s PostgreSQL /3.423s
+native Ory. Strict lint zero findings; fresh read-only adversarial review found no actionable
+boundary defect. Cross-model skipped in autonomous execution.
+
+task validate:foundation and task generate:check pass. Full sequential native integration race
+passes17.743s PostgreSQL /7.948s Ory /1.421s private HTTP /1.023s session. Source size/lint/race/
+codegen constraints and applied migration sources remain unchanged. Native fixture cleanup
+is checked after the suite.
+
+**Gate:** Typed retry eligibility/fenced adapter/native composition verified locally. Next b3
+composes complete durable outcomes around supervised identity execution; queued retry settlement
+must never be presented as provider success. Polling/expired-marker quarantine/private role/
+worker process/actual kill-restart remain pending, as do owner/bootstrap/invitation/password
+import and P04+ admin/content/media/search/AI/import. P03.06 API long-SQL/resource and final P14
+mixed RAM acceptance remain separate. Legacy gitlink stays pinned; no Docker lifecycle,
+production access/deploy or push.

@@ -65,8 +65,9 @@ attempt is FAILED/RETRYABLE_NO_EFFECT4 with immutable retry timestamp/delay/mini
 job releases its lease into QUEUED. A due claim appends a fresh owner/attempt; generic state
 transitions alone cannot authorize this edge. Queued retry cancellation preserves its failed head.
 An exhausted undispatched fifth claim closes as FAILED/LEASE_EXPIRED without a sixth claim.
-Unknown terminal effects never enter this path. Storage/core verification is recorded separately
-from the pending application eligibility gate and native provider composition.
+Unknown terminal effects never enter this path. Typed identity eligibility, fenced scheduling
+and native rate-limit-to-due-creation composition are verified locally; complete outcome policy,
+polling and private worker process remain pending.
 
 ## Worker concurrency
 

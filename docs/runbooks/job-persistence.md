@@ -359,8 +359,9 @@ See [ADR-0009](../adr/0009-retained-attempt-retry.md) for five-claim/1-2-4-8s/24
 The private reschedule_owned_job function locks exact active job then open head, checks DB time
 after both locks, and atomically writes class4 plus coupled retry metadata and queued next_run_at.
 PUBLIC has no execute grant; restricted API-role tests verify actual permission denial. This
-storage primitive cannot itself prove provider no-effect evidence. The typed application gate
-and sqlc adapter are the next task; never invoke it from a generic timeout outcome.
+storage primitive cannot itself prove provider no-effect evidence. PlanIdentityRetry and the
+sqlc JobRetryScheduler enforce typed eligibility/plan shape and current storage ownership
+respectively; never invoke scheduling from a generic timeout outcome.
 
 Raw SQL cannot shorten backoff, move queued next_run_at away from retained retry_at or claim
 before actual DB due time even by forging a future grant. Closed history remains immutable.
@@ -376,3 +377,34 @@ queued cancellation, exhausted expired claims, forged short backoff/future claim
 failure requeue denial. Temporarily removing only exact backoff equality makes the raw attempt4
 short-delay test fail because SQL wrongly succeeds (0.121s); original CHECK is restored and the
 suite passes. Applied migration files are unchanged by the negative control.
+
+
+## Typed eligibility and fenced scheduler
+
+What: application.PlanIdentityRetry accepts only a validated identity-kind lease and valid
+IdentityRetryable evidence with RetryAllowed=true. It preserves distinct budget/horizon errors.
+Why: an ordinary rejection, invalid retry hint or uncertainty must not silently become replay.
+Local expiry is not proof of current expiry after renewal; storage rechecks the current head.
+
+JobRetryScheduler.ScheduleRetry requires a valid plan for the lease ordinal, an exclusively owned
+idle connection and the private Atlas006 function through authored sqlc SQL. True returns only
+after committed retained history and queued timing. A plan is copied scheduling data, never a
+substitute for provider eligibility. False/error grants no new dispatch permission.
+
+Real PostgreSQL covers independently observed committed queue/minimum/dispatch, invalid or
+mismatched plan, exact/stale/reclaimed owners,20-connection contention, both locks across
+expiry, concurrent committed renewal, caller transaction refusal and cancellation while blocked.
+Temporarily using statement_timestamp instead of the post-lock clock wrongly accepts expired
+owners through both locks (RED1.070s); original function restored from immutable006 and the
+correct fence suite passes2.885s. No applied migration source or grant changes.
+
+Native Ory test refuses the first POST at an owned forwarding admission boundary with429 and
+Retry-After2 before calling Ory; direct actual Ory lookup confirms no identity. Scheduling releases
+the claim, immediate Claim is absent, and actual DB due time permits attempt2/new owner. That
+request forwards to actual Ory, creates one identity and atomically maps/succeeds in CMS. Both
+retained attempts and exact2s provider minimum remain observable. Full outcome executor/polling/
+private worker process is the next gate, not established by this explicit component composition.
+
+Run go test -race ./internal/application -run TestIdentityRetry and sequential native
+go test -p=1 -tags=integration -race ./internal/adapters/postgres/... ./internal/adapters/ory/...
+-run 'Test(JobRetry|IdentityRetry)' with CMS_TEST_DATABASE_URL set to the owned local database.

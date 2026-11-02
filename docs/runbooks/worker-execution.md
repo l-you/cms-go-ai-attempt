@@ -70,10 +70,10 @@ go doc -src github.com/jackc/pgx/v5/pgconn.CancelRequestContextWatcherHandler.Ha
 
 ## Remaining boundary
 
-This component does not poll jobs, persist failure classifications, schedule retries, quarantine
-expired dispatched work or compose a private worker process/role. Provider-specific evidence and
-bounded retry policy, actual process kill/restart/shutdown and full product/resource acceptance
-remain pending. No production action is authorized by this runbook.
+LeaseRunner itself does not poll jobs, persist failure classifications, schedule retries,
+quarantine expired dispatched work or compose a private worker process/role. Typed provider
+evidence and durable retry primitives are verified separately below; full outcome policy, actual
+process kill/restart/shutdown and full product/resource acceptance remain pending. No production action is authorized by this runbook.
 
 ## Positive provision reconciliation
 
@@ -89,3 +89,17 @@ Dropping the subsequent positive lookup reply too leaves no mapping; explicit Fa
 records unknown with the marker retained. Direct native Admin lookup confirms the provider
 identity actually exists. Neither terminal outcome can be automatically claimed again.
 This is same-claim read-only reconciliation, not expired-dispatch replay or a worker poll loop.
+
+
+## Retry component composition
+
+PlanIdentityRetry is the typed no-effect eligibility gate; JobRetryScheduler durably releases
+the current claim into QUEUED with a retained failed head. No worker sleeps through backoff.
+Native Ory acceptance proves429 admission without a provider creation, no early claim and one
+actual creation after a2s provider minimum with a fresh owner. See
+[job persistence](job-persistence.md#typed-eligibility-and-fenced-scheduler) for exact fences and
+negative controls. This composition explicitly invokes the gate/scheduler; it is not yet an
+outcome wrapper inside LeaseRunner or an unattended poll loop. Next policy must distinguish
+verified completion, permanent rejection, eligible no-effect retry, uncertain current dispatch,
+lost ownership and caller cancellation without treating a queued claim settlement as provider
+success.
