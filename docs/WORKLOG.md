@@ -2018,3 +2018,61 @@ typed local reporting and signal/join composition; then actual kill/restart/shut
 acceptance. Owner/bootstrap/invitation/password import, deactivation reconciliation, admin/content/
 media/search/AI/import, P03.06 long-SQL/resource and final mixed16MiB acceptance remain pending.
 Legacy stays pinned. No production access/provisioning/deploy, Docker lifecycle or push.
+
+
+## 2026-11-03 — P03.03c3b2d2b6b2 private identity executable
+
+**What:** Added cmd/cms-worker and scoped worker composition instructions. Explicit private config
+opens a two-connection worker pool and checks schema/effective authority on both acquired idle
+connections under the shared startup deadline. Only then compose private Ory directory, typed
+executor/outcome policy, lease supervision and fair polling. SIGTERM/interrupt cancels the parent;
+the coordinator joins polling/claim work before connection/pool/provider cleanup. No public
+listener, startup grants, migrations or provider/API coupling were introduced.
+
+Added fixed atomic telemetry for six identity kind/phase combinations. ReportFailure ignores
+private causes and performs no I/O, blocking lock or per-event allocation. The coordinator emits
+numeric aggregates once per second and on join. Process output remains ordinary synchronous
+stderr with an operator-drained sink; the polling reporter itself never waits for that sink.
+Connection acquisition errors redact diagnostics while preserving wrapped classification.
+
+**Why:** The verified in-process identity pipeline needs an executable private lifecycle before
+actual process crash/restart acceptance. Keep domain decisions in existing application/core ports.
+Bounded aggregate observations reveal persistent polling failures without retaining emails,
+payloads, provider bodies or arbitrary error strings. Task and Woodpecker native suites build the
+production-linked worker explicitly before execution. No new container/service/image is needed.
+
+**TDD/runtime:** Undefined JobFailures and absent actual worker binary fail first. Counter tests
+prove redaction, empty second flush, unsupported classifications and2000 concurrent increments.
+The production worker performs actual native provision and deactivate under the restricted SQL
+role. Owner/API/malformed DB/origin refuse with nonzero exit and no ready event; owner refusal
+also proves zero provider requests. Normal SIGTERM exits0 and PostgreSQL observes zero remaining
+role connections. Active blocked Create SIGTERM exits0, retains the running marked attempt with
+no invented terminal result, and real Ory lookup proves no identity was created.
+
+Compile-overlay negative control replaces only private authority checks with generic schema
+readiness in the temporary binary. Owner refusal fails as intended (RED5.032s); original source
+is untouched, correct production worker is rebuilt in finally, overlay deleted and focused actual
+process race passes1.639s including deactivation. This proves the process test detects missing
+authority wiring rather than accepting startup shape alone. Owned fixture cleanup remains exact.
+
+**Review/sources:** Fresh read-only adversarial review finds no material defect, including active
+signal ownership and reporter lifetime. Cross-model skipped: autonomous execution; no external
+CLI invoked. Installed Go1.27.3 docs for signal.NotifyContext and atomic.Uint64.Swap confirm
+signal-context cancellation/unregistration and atomic counter reset. No new dependency or
+quality suppression/exception was required; remaining strict lint findings were fixed in code.
+
+**Checkpoint:** Final task validate:foundation and task generate:check pass, including strict
+default-all lint, source sizes, architecture/public-API adapter graph, TS/Biome, unit/race and
+build. Full actual PostgreSQL race passes19.127s and native Ory race passes27.237s; final added
+deactivation scenario passes in focused process1.639s and final foundation is rerun.
+Telemetry package statement coverage is reported56.2%: new reporter paths are exercised; the
+older CaptureMemory routine remains outside these unit tests. This is not a claim of completed
+repository-wide coverage or final product acceptance. Automated coverage gates remain tracked
+by CONSTRAINTS.md; actual process tests execute a separate compiled binary.
+Woodpecker configuration parses locally; no remote CI result is inferred.
+
+**Gate:** Private identity executable, startup refusal and idle/active-I/O SIGTERM verified locally.
+Next c3c actual SIGKILL/restart before/after dispatch and separate worker resource report. Owner/
+bootstrap/invitation/password import, deactivation reconciliation, P03.06 API long-SQL/resource,
+admin/content/media/search/AI/import and complete mixed16MiB API acceptance remain pending.
+No schema/grant change, Docker lifecycle, production access/deploy, push or legacy modification.

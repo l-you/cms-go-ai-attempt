@@ -214,3 +214,41 @@ All native polling fixtures now use a fresh restricted worker login and the exac
 [column/function grants](worker-database-role.md), including actual positive/rejected operations.
 Role provisioning stays outside startup. Private executable/startup validation and actual
 process kill/restart remain pending.
+
+
+## Private identity process
+
+What: cmd/cms-worker composes the existing typed executor, outcome policy, lease runner and fair
+poller. Why: the private runtime must own authority checks, cancellation and resources separately
+from public HTTP/API delivery. No public listener or Ory Admin route is created.
+
+Build with task build:worker inside the already-running cms-go Dev Container. Configure only the
+[private worker keys](worker-database-role.md#private-configuration-contract), then run bin/cms-worker.
+Do not reuse the API or migration environment. No role provisioning, migration or Docker startup
+happens here. Production role/secret/network provisioning remains a separately authorized step.
+
+Startup uses one shared configured deadline to open the two-connection pool, acquire both idle
+connections and verify schema/effective authority on both. Only afterward is the private provider
+client composed and polling started. worker.ready records the required schema version. Every
+claim remains committed before provider work; separate heartbeat ownership and storage fences
+are unchanged. The only implemented worker kinds are provision9/deactivate10, one active claim.
+
+SIGTERM/interrupt cancels the parent context. The poller joins the supervised claim/provider/
+heartbeat work before Run returns; acquired connections are released and the pool/provider
+resources closed during return. worker.stopped is a joined-poller lifecycle observation;
+actual process exit proves deferred resource closure. Cancellation of a dispatched effect never
+fabricates failure/success: the marked running attempt remains for durable expiry reconciliation.
+
+Failure reporting records only six fixed atomic counters (kind9/10, phase1/2/3). It never stores
+or unwraps private error values, blocks the poller on a logger, or allocates per failure.
+The process coordinator flushes numeric worker.poll_failures counts once per second and once
+after poller join. Each flush swaps counters atomically; concurrent new failures remain for the
+next interval. No per-job identifier, payload, email, provider body or arbitrary error text is
+logged. Stderr is ordinary synchronous process output; operators must keep their log sink draining.
+
+Task test:integration:ory builds the current worker binary before native tests, matching the
+explicit Woodpecker build step. Tests start only owned native processes/temporary SQL fixtures.
+Actual restricted provisioning, owner/API/malformed-config refusal and normal/active-I/O SIGTERM
+are exercised. Active cancellation retains marked ownership without a terminal result; the
+blocked Create never reaches Ory. Actual SIGKILL/restart recovery and a separate worker resource
+report remain next under c3c; the complete CMS and final API16MiB acceptance are not inferred.

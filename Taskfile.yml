@@ -111,6 +111,7 @@ tasks:
       CMS_TEST_DATABASE_URL: '{{.DATABASE_URL}}'
     cmds:
       - task: ory:check
+      - task: build:worker
       - go test -parallel=2 -tags=integration -count=1 {{.CLI_ARGS}} ./internal/adapters/ory
 
   ci:check:
@@ -209,6 +210,14 @@ tasks:
     desc: Compile current Go packages; this is not the production CMS release build.
     cmds:
       - go build ./...
+
+  build:worker:
+    desc: Build the private identity worker; full job kinds and process resource acceptance are pending.
+    env:
+      CGO_ENABLED: '0'
+    cmds:
+      - task: go:version
+      - go build -trimpath -ldflags='-s -w' -o bin/cms-worker ./cmd/cms-worker
 
   build:api:
     desc: Build the current read-only API probe with production linking flags; admin is pending.
