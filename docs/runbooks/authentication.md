@@ -126,7 +126,7 @@ The restricted fixture role reads only locales, CMS mappings and Atlas revision 
 Admin adapter or private provider origin enters the public API. Five full integration race runs
 pass. This is an in-process real server/I/O acceptance test, not a separate process memory result.
 Signed-cookie API, measured alias coalescing and selected pre-auth budgets are also verified below.
-Actual disconnect/deadline and saturated shared quota remain d4 follow-up; protected VmHWM remains P03.06.
+Actual disconnect/deadline are verified below; saturated shared quota remains d4 follow-up; protected VmHWM remains P03.06.
 
 ## Counted native lookup boundaries
 
@@ -137,3 +137,16 @@ make zero forwarder requests; a following valid request succeeds through the sam
 measures provider calls directly and retains real provider verification, without a stub session.
 The skipped-field/budget tests do not prove all budgets, SQL query counts or saturated quotas.
 Cookie sending is manual loopback HTTP; real browser HTTPS/Secure/CSRF enforcement remains P04.
+
+## Actual cancellation evidence
+
+The production API is tested through real client HTTP, native Ory and PostgreSQL. A bounded
+forwarder waits after actual whoami response headers; client disconnect and operation deadline
+close its outbound request context. A separate test holds an intentional test-only mapping-table
+lock; restricted pg_stat_activity observes the API query waiting, then disappearing while the
+lock remains held. Production code does not open a transaction across provider I/O.
+
+Disconnect observation is 1s, separated from provider 5s and operation 10s deadlines. The deadline
+scenario uses operation 1s and requires REQUEST_TIMEOUT. A temporary negative control detaching
+the HTTP cancellation context fails both disconnect assertions, then restores production code.
+Real time and I/O are used throughout; no synctest or fake successful session substitutes.

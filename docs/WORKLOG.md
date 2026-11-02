@@ -1045,3 +1045,27 @@ issue. Cross-model skipped in autonomous context. Post-run owned user/role/datab
 
 **Gate:** P03.02d4b verified locally. d4c actual cancellation and saturated shared quota, d4d
 preliminary protected process memory, provisioning/import and P03.06/P14 remain pending.
+
+## 2026-11-02 — Actual protected HTTP and SQL cancellation
+
+**What:** Added actual API/provider and API/SQL disconnect/deadline tests. Provider responses
+pause only after real native Ory whoami headers. SQL tests deliberately lock cms_users and use
+an independent restricted pg_stat_activity reader to observe the blocked API lookup and its
+release before rolling back the test lock. API fixture accepts explicit test-owned timeout settings.
+
+**Why:** Unit contexts and successful session fixtures do not prove cancellation reaches actual
+sockets or PostgreSQL. Review identified a false-positive disconnect test: its 1s operation
+deadline could satisfy a 5s cancellation assertion. Disconnect cases now require cancellation
+within 1s against independent provider 5s/operation 10s deadlines; operation-deadline cases retain 1s
+and require REQUEST_TIMEOUT. A temporary negative control removes parent HTTP cancellation and
+fails both disconnect assertions. Production source is restored and drift checked.
+
+**Verification:** Five targeted cancellation race runs pass (10.884s). Full implemented foundation,
+ordinary/tagged strict lint, source/type/import checks, unit/race, build and generated drift pass.
+Joint PostgreSQL/Ory integration race x5 passes: 5.281s/17.255s; public verifier 1.191s. Fresh second
+review found no remaining actionable timing issue. Cross-model skipped in autonomous context;
+no external CLI or quality exception added. Owned user/role/database cleanup counts are 0/0/0.
+
+**Gate:** P03.02d4c1 cancellation verified locally. d4c2 runtime shared-quota saturation and d4d
+preliminary protected process memory remain next, without replacing P03.06/P14 resource gates.
+Provisioning/import, admin/content/workers and full product acceptance remain pending.

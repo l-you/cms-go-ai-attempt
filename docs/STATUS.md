@@ -17,7 +17,7 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Schema: Atlas locale and strict CMS user mapping migrations/readers pass against real PostgreSQL.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: read-only locale/health process passes startup/query/refusal/SIGTERM and full-duration load.
-- Identity: core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions, actual CMS authority and gateway transport/peer quotas/native protocol pass; public runtime mount verified; successful native protected endpoint acceptance pending.
+- Identity: core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions, actual CMS authority and gateway transport/peer quotas/native protocol pass; public runtime mount verified; native protected mapping and actual cancellation verified; runtime quota saturation/resource acceptance pending.
 - Admin/content/worker/importer: not started; full product acceptance remains pending.
 
 ## Working tree
@@ -38,7 +38,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 ## Next action
 
 1. P03.02d1/d2/d3a principal, shared quota and strict auth config are verified; d3b runtime mounting is verified; execute d4 real protected endpoint acceptance.
-2. Native-token and signed-cookie API mapping/coalescing/pre-auth budgets (d4a/b) are verified; execute d4c actual cancellation/shared-quota acceptance, then d4d preliminary protected memory.
+2. Native-token and signed-cookie API mapping/coalescing/pre-auth budgets (d4a/b) are verified; d4c1 actual provider/SQL cancellation is verified; execute d4c2 runtime shared-quota exhaustion and d4d preliminary protected memory.
 3. Complete provisioning/import and repeat the protected resource gate; retain the final P14 mix.
 
 Woodpecker configuration is locally validated; a remote run and merge protection are unverified.

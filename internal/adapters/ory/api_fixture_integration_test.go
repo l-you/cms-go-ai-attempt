@@ -25,7 +25,7 @@ func (fixture *oryFixture) startAPI(t *testing.T) (string, *fixtureLogs) {
 	return fixture.startAPIWithOrigin(t, fixture.publicURL)
 }
 
-func (fixture *oryFixture) startAPIWithOrigin(t *testing.T, origin string) (string, *fixtureLogs) {
+func (fixture *oryFixture) startAPIWithOrigin(t *testing.T, origin string, settings ...string) (string, *fixtureLogs) {
 	t.Helper()
 
 	var listen net.ListenConfig
@@ -37,11 +37,12 @@ func (fixture *oryFixture) startAPIWithOrigin(t *testing.T, origin string) (stri
 	t.Cleanup(release)
 
 	address := reservation.Addr().String()
-	configuration, err := config.Load([]string{
+	environment := []string{
 		"CMS_ENV=production", "CMS_LISTEN=" + address, "CMS_DATABASE_URL=" + fixture.database.apiURL,
 		"CMS_ALLOWED_ORIGINS=https://cms.example.test", "CMS_PUBLIC_ORIGIN=https://cms.example.test",
 		"CMS_ORY_PUBLIC_ORIGIN=" + origin,
-	})
+	}
+	configuration, err := config.Load(append(environment, settings...))
 	require.NoError(t, err)
 
 	ctx, cancel := context.WithCancel(context.WithoutCancel(t.Context()))
