@@ -1251,3 +1251,28 @@ the prior protected read resource report does not establish final CMS memory acc
 
 **Gate:** P03.03b2b verified locally. Next: b2c owner/attempt/expiry fences for heartbeat and
 completion after actual row locking, then worker lifecycle. Full P03 and rewrite remain pending.
+
+
+## 2026-11-02 — Fenced job heartbeat
+
+**What:** Added JobHeartbeater and the sqlc-backed JobLeaseManager heartbeat. A materialized
+locked job feeds the DB-clock instant, which gates renewal on fresh exact kind/owner/attempt.
+Both job and current attempt receive the same committed expiry. Renewal never shortens expiry
+or replaces ownership; a shorter request preserves the existing grant/expiry snapshot.
+
+**Why:** Beginning a request while a lease is fresh does not grant authority after waiting for
+a database lock. The copied lease is a fencing token, not current ownership proof. A missing
+adapter RED preceded implementation. The actual lock-wait test fails under a temporary pre-lock
+statement_timestamp negative control, demonstrating it detects late renewal. Production SQL and
+generated output were restored before full verification. Official PostgreSQL WITH/READ COMMITTED
+semantics are linked in the runbook; no schema migration or quality exception was needed.
+
+**Verification:** Exact token, committed rows, 60s grant, no shortening, stale/reclaimed expiry,
+caller transaction, invalid input, cancellation and blocked-across-expiry tests pass. Strict
+foundation (including lint/type/source/import/unit/race/build), sqlc/gqlgen/Atlas drift and joint
+real PostgreSQL/Ory integration race x5 pass (20.851s / 20.820s; verifier 1.187s). Fresh review found
+no actionable defect; cross-model skipped in autonomous execution. Source formatting diagnostics
+were fixed without suppressions or gate changes. No container lifecycle, production access or push.
+
+**Gate:** P03.03b2c1 heartbeat verified locally. P03.03b2c2 successful completion and worker lifecycle
+remain next; this is storage evidence, not completed external effects or full CMS acceptance.

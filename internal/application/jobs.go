@@ -10,3 +10,8 @@ import (
 type JobClaimer interface {
 	Claim(ctx context.Context, kind jobs.Kind, duration jobs.LeaseDuration) (jobs.Lease, bool, error)
 }
+
+// JobHeartbeater renews only ownership that is current and unexpired after locking its job.
+type JobHeartbeater interface {
+	Heartbeat(ctx context.Context, lease jobs.Lease, duration jobs.LeaseDuration) (jobs.Lease, bool, error)
+}

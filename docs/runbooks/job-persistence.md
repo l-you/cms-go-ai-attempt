@@ -55,7 +55,7 @@ Tests cover typed payload insertion, deduplication, immutable commands, NULL lea
 replaced active attempts, closed attempt mutation, direct deletion and aggregate cascade.
 
 P03.03b1 is schema evidence. P03.03b2a/b add queued claim and expired-undispatched reclaim below.
-Heartbeat, completion fences and worker execution remain pending. Never infer valid ownership
+Heartbeat is verified below; completion fences and worker execution remain pending. Never infer valid ownership
 from state alone.
 
 
@@ -97,3 +97,23 @@ post-dispatch exclusion, twenty-connection contention and an independently commi
 while reclaim is actually waiting on a PostgreSQL lock are covered. Five repetitions and the
 joint native regression checkpoint pass. This storage change does not add a dispatched-expiry
 sweeper, heartbeat/completion fences or a worker loop.
+
+
+## Fenced heartbeat
+
+The JobHeartbeater port renews an exact job/kind/owner/attempt through JobLeaseManager and its
+exclusively owned idle connection. HeartbeatJob materializes a locked RUNNING row before reading
+clock_timestamp(). An already expired owner receives no lease, even if the call started earlier.
+The statement commits matching job/attempt expiry before return. Owner and attempt number stay
+stable. Requested grants are whole milliseconds through 60 seconds; a shorter request keeps the
+existing expiry and grant timestamp, preserving a valid copied Lease snapshot.
+
+Run task test:integration -- -race -run TestJobHeartbeat. Real fixtures cover committed matching
+rows, no shortening, stale/reclaimed owner, exact IDs/kind/ordinal, invalid input, caller transaction
+denial, cancellation and actual lock waiting across expiry. Replacing the checked clock with
+statement_timestamp() makes the latter test fail; the production query was restored and regenerated.
+Materialized dependencies and RETURNING pass changed values between modifying CTEs, rather than
+assuming textual execution order; see [PostgreSQL WITH](https://www.postgresql.org/docs/18/queries-with.html)
+and [READ COMMITTED locking](https://www.postgresql.org/docs/18/transaction-iso.html).
+
+Completion, dispatch, worker execution/restart and provider effects remain separate pending gates.
