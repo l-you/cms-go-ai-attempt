@@ -54,6 +54,29 @@ Run `task migration:replay`, `task generate:check`, and
 Tests cover typed payload insertion, deduplication, immutable commands, NULL lease rejection,
 replaced active attempts, closed attempt mutation, direct deletion and aggregate cascade.
 
-P03.03b1 is schema evidence only. No queue/claim/heartbeat/completion application port or worker is
-implemented by this slice. P03.03b2 must test actual SKIP LOCKED claim races, per-claim ownership,
-reclaim and late completion blocked past expiry. Never infer valid ownership from job state alone.
+P03.03b1 is schema evidence. P03.03b2a now adds queued claim below. Reclaim, heartbeat,
+completion fences and worker execution remain pending. Never infer valid ownership from state alone.
+
+
+## Atomic queued claim
+
+The application JobClaimer port returns copied validated Lease facts and an explicit presence flag.
+The current adapter requires an exclusively owned idle pgx connection (direct or acquired from a
+pool); the caller owns acquisition/release. An existing caller transaction is rejected, so the
+single SQL statement and deferred constraints commit before ownership returns.
+
+ClaimQueuedJob selects one eligible requested-kind row ordered by priority, next_run_at and ID
+with FOR UPDATE SKIP LOCKED. A materialized clock instant depends on that locked candidate.
+Job lease fields and the new retained attempt use the same grant/expiry values. Duration inputs
+are whole milliseconds in 1..60000; the core lease checks UUIDv7 job/owner, positive attempt and
+the bounded grant. It remains a fencing snapshot; dispatch/completion must recheck the database.
+
+Real tests use 20 independent DB connections contending for one committed job: one winner and one
+attempt. A different connection sees its committed record after return. A held row is skipped
+while its lock remains; removing SKIP LOCKED would block until the test context expires. Tests
+also cover priority, distinct owners across jobs, scheduled/kind exclusion, cancellation and invalid
+arguments. Run task test:integration -- -race -run TestJobClaim.
+
+The first real max-duration test caught separate clock reads producing a fractional-millisecond
+grant; the one-instant query fixes that mismatch. This does not establish expired-lease reclaim,
+heartbeat, completion, external effects or worker process restart acceptance.

@@ -24,6 +24,12 @@ attempt number, and commit before doing work. Heartbeats extend leases with comp
 and owner. Completion also uses compare-and-set so an expired worker cannot overwrite a reclaimed
 job.
 
+A claim must finish its storage commit before the worker receives ownership. The current atomic
+statement adapter uses an exclusively owned idle connection and rejects caller transactions.
+Grant/expiry share one database clock instant after candidate locking. Current lease durations
+are whole milliseconds in 1..60000. A returned snapshot never replaces fresh owner/attempt/expiry
+checks at dispatch or result application. See the job persistence runbook for verified scope.
+
 ## Retry classification
 
 - Validation, authorization, moderation, unsupported input, and ordinary provider `4xx` are

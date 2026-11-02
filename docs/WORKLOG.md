@@ -1201,3 +1201,28 @@ skipped under autonomous execution.
 **Gate:** P03.03b1 schema verified locally. Claim/heartbeat/completion queries, actual row-lock/
 expiry races and worker lifecycle remain P03.03b2/c. No durable-worker execution or full phase/
 product completion is claimed; decision/spec/runbook/task records preserve this exact boundary.
+
+## 2026-11-02 — Atomic queued job claim
+
+**What:** Added bounded lease duration/snapshot values, application JobClaimer port and generated
+sqlc queued claim. One locked candidate, one grant instant and one atomic job+attempt statement
+provide committed ownership through an exclusively owned idle connection. Caller transactions
+are rejected. The adapter maps only validated core UUID/kind/ordinal/time values with safe errors.
+
+**Why:** A worker cannot begin effects while its claim is still uncommitted. Initial core/port
+RED failed before implementation; the first real max-duration claim then exposed independent
+clock reads producing a fractional-ms lease. Capturing one instant after candidate locking keeps
+grant/expiry coherent and within the strict storage bound. Acquisition/release stay caller-owned;
+no external call or multi-operation transaction orchestration is added to the adapter.
+
+**Verification:** 20 real connections yield one winner/one retained attempt; another connection
+observes commit. Actual row lock skipping, priority, unique owners, kind/schedule filters,
+cancellation/invalid arguments and caller-transaction refusal pass. Full implemented foundation,
+normal/resource-tagged strict lint, type/source/import/unit/race/build and codegen/Atlas drift
+pass. Joint real PG/Ory race x5 passes 11.789s/22.053s; verifier 1.211s. Core jobs remain 100% covered.
+Fresh review found no actionable queued-claim issue. Cross-model skipped in autonomous context;
+no new quality exception, Docker lifecycle or push.
+
+**Gate:** P03.03b2a queued-claim subset verified. Expired reclaim, heartbeat/completion after row
+locking, stale owners and worker/runtime effects remain b2b/b2c/c. Typed persistence and a queued
+claim do not establish the full durable worker or complete CMS.

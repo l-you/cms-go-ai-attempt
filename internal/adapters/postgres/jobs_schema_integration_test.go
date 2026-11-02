@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/RevoTale/cms-go/internal/adapters/postgres/sqlgen"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -81,7 +81,7 @@ func TestJobSchemaSemanticDedupAndImmutablePayload(t *testing.T) {
 	})
 }
 
-func insertIdentityJob(t *testing.T, transaction pgx.Tx) string {
+func insertIdentityJob(t *testing.T, transaction sqlgen.DBTX) string {
 	t.Helper()
 
 	email := strings.ToLower(rand.Text()) + "@example.test"
