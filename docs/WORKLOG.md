@@ -1001,3 +1001,26 @@ ee21e311dc38e5353cfb5ca1218b4613484cb687 unchanged.
 **Gate:** P03.02d3/d3b verified locally. Next d4 must prove successful real Ory/PostgreSQL/API
 protected reads, fresh roles/disablement, budgets and cancellation, then protected memory probe.
 No protected native success, browser UI, provisioning/import or full-product completion is claimed.
+
+## 2026-11-02 — Actual protected API identity mapping
+
+**What:** Added an owned real HTTP api.Run fixture connected to native Ory and a restricted
+PostgreSQL reader. Both GraphQL viewer aliases return the CMS UUID/role. The fixture checks
+anonymous/unmapped absence, EDITOR to OWNER freshness despite changed email, immediate local
+disablement/re-enable and separate provider revocation, plus complete redacted API/provider logs.
+
+**Why:** Application/provider tests alone cannot prove the runtime GraphQL path honors current
+local authority. The initial actual-server RED failed readiness because the restricted fixture
+role lacked Atlas metadata access. Added only schema usage and revision SELECT grants, retaining
+provider database/Admin isolation. No production authorization or constraint change was needed.
+
+**Verification:** Full implemented foundation and generation drift pass. After final review fixes,
+tagged strict lint and physical source checks pass; joint PostgreSQL/Ory race x5 passes (5.184s /
+10.930s; public verifier 1.252s). Fresh review found three actionable test-fixture defects:
+reservation release on config failure, cleanup headroom over the server shutdown deadline and
+log capture completeness/individual secret checks. All were fixed; second review found none.
+Cross-model skipped in autonomous context. No external CLI, container lifecycle or push.
+
+**Gate:** P03.02d4a locally verified. d4 still requires signed-cookie API, measured alias/quota/
+budget and cancellation evidence, plus preliminary protected resource measurement. Provisioning,
+credential import and full protected/final mixed resource gates remain pending.

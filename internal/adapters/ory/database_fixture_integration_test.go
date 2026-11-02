@@ -118,7 +118,14 @@ func grantFixtureReadAccess(t *testing.T, admin *pgx.Conn, role string) {
 	unlock := fixtureCatalogLock(t.Context(), t, admin)
 	defer unlock()
 
-	_, err := admin.Exec(t.Context(), "GRANT USAGE ON SCHEMA public TO "+pgx.Identifier{role}.Sanitize())
+	_, err := admin.Exec(t.Context(), "GRANT USAGE ON SCHEMA atlas_schema_revisions TO "+
+		pgx.Identifier{role}.Sanitize())
+	require.NoError(t, err)
+	_, err = admin.Exec(t.Context(), "GRANT SELECT ON atlas_schema_revisions.atlas_schema_revisions TO "+
+		pgx.Identifier{role}.Sanitize())
+	require.NoError(t, err)
+
+	_, err = admin.Exec(t.Context(), "GRANT USAGE ON SCHEMA public TO "+pgx.Identifier{role}.Sanitize())
 	require.NoError(t, err)
 	_, err = admin.Exec(t.Context(), "GRANT SELECT ON public.locales, public.cms_users TO "+
 		pgx.Identifier{role}.Sanitize())

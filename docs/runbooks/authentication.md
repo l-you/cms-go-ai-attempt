@@ -4,8 +4,9 @@ What: separate session verification, local identity mapping and authorization; c
 authentication within one bounded GraphQL operation. Why: preserve immediate per-request local
 disablement, prevent alias-driven provider fan-out and keep public reads independent of Ory.
 
-The application credential/authentication/scope slice is unit/race verified. Real session adapter,
-proxy and protected endpoints remain pending; this document is not their acceptance evidence.
+Application scopes, public session adapter, gateway and native-token protected API mapping are
+verified locally. Browser UI, remaining protected budgets/cancellation and memory acceptance
+remain separate; this document is not full authentication/product acceptance evidence.
 The approved permission matrix remains in api-auth.md and the identity core.
 
 Credentials are opaque bounded cookie/bearer values. Formatting never exposes them. Ambiguous,
@@ -88,7 +89,7 @@ public verifier/application service. Missing mapping denies. Committed role chan
 on the next authentication; changing local email does not transfer or remove UUID authority.
 Local active=false denies even while the provider accepts the session. Provider identity
 deactivation through private JSON Patch and actual expiry in the owned Ory database also deny.
-These are real service/SQL checks; protected GraphQL request acceptance remains pending.
+These are real service/SQL checks; the API acceptance below additionally exercises GraphQL.
 
 Only synthetic local fixture mappings are committed temporarily for cross-connection visibility.
 Cleanup registers before INSERT, deletes only the owned external UUID through a fresh connection,
@@ -111,4 +112,18 @@ public HTTPS routing, proxy-origin policy or rendered admin behavior. Those chec
 
 The actual bounded /auth gateway now passes native browser login/CSRF, signed-cookie session and
 logout/cookie-deletion checks, plus settings/recovery/verification flow retrieval. See the gateway
-runbook. API runtime/GraphQL mounting and SMTP/code/password/real-browser acceptance remain pending.
+runbook. API runtime/GraphQL mounting is verified. SMTP/code/password/real-browser acceptance remains pending.
+
+## Native protected API mapping evidence
+
+The actual api.Run composition listens on owned loopback HTTP with the real native provider and
+a restricted PostgreSQL role. Both viewer aliases return the local UUID and EDITOR, then OWNER
+after a committed role/email update. Missing mapping, local disablement and provider revocation
+return null without errors. Re-enabling the local user restores the still-valid session before
+provider revocation, distinguishing the two authorities. API/provider logs exclude runtime secrets.
+
+The restricted fixture role reads only locales, CMS mappings and Atlas revision metadata. No
+Admin adapter or private provider origin enters the public API. Five full integration race runs
+pass. This is an in-process real server/I/O acceptance test, not a separate process memory result.
+Signed-cookie API, measured alias coalescing, pre-auth budgets and real disconnect/deadline
+acceptance remain d4 follow-up; protected VmHWM remains P03.06.
