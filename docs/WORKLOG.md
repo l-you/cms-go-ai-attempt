@@ -1353,3 +1353,32 @@ No assertion/timeout/gate relaxation, production code change, new exception or D
 
 **Gate:** Independent test-fixture correction committed separately from pending P03.03c2 typed
 identity inputs. Current full replacement/worker acceptance remains pending; no push performed.
+
+
+## 2026-11-02 — Typed immutable identity worker inputs
+
+**What:** Added copied closed provision/deactivate core command variants, application IdentityJobReader
+and sqlc scalar projections from the existing strict identity payloads. Provision uses UUID/Email/
+numeric Role; deactivate accepts external UUIDv4 as well as other valid RFC UUIDs. Exact running
+claim mapping gates reads, and the adapter rejects invalid stored input. No raw JSON/provider DTO
+or credential crosses the application port.
+
+**Why:** Worker handlers need typed immutable commands before any private network effect. Reading
+input is deliberately separate from dispatch authorization: expired unreclaimed input remains
+readable, while the fresh storage fence denies its dispatch. Missing core/reader RED preceded
+implementation. Review then found extracted provision input could disclose traits despite wrapper
+redaction; its real formatting RED reproduced that issue. Both value forms now redact diagnostics.
+Pinned legacy Users/index.ts and its Git history were inspected read-only; Ory command IDs implement
+the accepted replacement contract rather than assumed Payload queue behavior.
+
+**Verification:** Core jobs remain 100% covered. Five typed-read race repetitions pass (1.384s).
+Actual provision/deactivate data, Ory-shaped UUIDv4, copy semantics, invalid/zero variants, exact/
+stale ownership, unsupported kinds, invalid stored mailbox, caller transaction/cancellation and
+expired-read/no-dispatch composition pass. Full strict foundation, unit/race/build, source/type/
+import/lint, sqlc/gqlgen/Atlas drift and joint native integration race x5 pass (31.791s PG /
+26.335s Ory; verifier 1.119s) after separate cancellation-fixture correction. Redaction fix review
+found no new issue. Cross-model skipped in autonomous execution. No migration or quality exception.
+
+**Gate:** P03.03c2 typed identity inputs verified locally. Actual worker/private provider handlers,
+crash/restart, provisioning/reconciliation and full P03/replacement acceptance remain pending.
+No Docker lifecycle, production access or push. Prior RAM reports remain subset evidence only.

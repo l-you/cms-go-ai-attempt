@@ -233,7 +233,9 @@ new revision does not silently republish unless a new publication intent exists.
 
 `PROVISION_IDENTITY` and `DEACTIVATE_IDENTITY` run only in a worker that can reach the private Ory
 Admin endpoint. Payloads contain stable IDs and normalized traits, never plaintext passwords. Ory
-recovery/invitation flows establish credentials. Provider responses are redacted, and retries
+recovery/invitation flows establish credentials. Worker input ports use a closed copied typed
+provision/deactivate command, never raw JSON. Immutable input reads do not grant dispatch authority;
+the after-lock owner/attempt/expiry fence remains mandatory. Provider responses are redacted, and retries
 resolve the stable external command ID before creating anything.
 
 Local user disablement is synchronous and authoritative for CMS access. Ory deactivation is a

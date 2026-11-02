@@ -27,3 +27,9 @@ type JobCompleter interface {
 type JobDispatcher interface {
 	MarkDispatched(ctx context.Context, lease jobs.Lease) (bool, error)
 }
+
+// IdentityJobReader loads immutable typed input for the matching running claim.
+// A successful read never grants authority to dispatch or complete an effect.
+type IdentityJobReader interface {
+	ReadIdentity(ctx context.Context, lease jobs.Lease) (jobs.IdentityCommand, bool, error)
+}

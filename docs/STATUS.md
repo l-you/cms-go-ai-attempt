@@ -12,7 +12,7 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - ADRs: accepted records of the approved architecture, not evidence of implementation.
 - Implementation plan: approved by the explicit autonomous implementation request on 2026-10-28.
 - Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
-- Application code: Unicode post kind, strict API configuration and persisted locale registry.
+- Application code: Unicode post kind, strict API configuration, persisted locale registry and copied typed identity job inputs.
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
 - Schema: Atlas locale and strict CMS mapping plus typed identity jobs/attempt schemas pass against real PostgreSQL; queued/reclaim, heartbeat and successful-completion fences are verified; dispatch marking is verified; worker execution remains pending.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
@@ -37,7 +37,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. P03.02d protected runtime and d4 current-subset resource evidence are verified locally; P03.03a numeric job values/lifecycle is verified; P03.03b1 strict identity job/attempt schema is verified; b2a atomic queued claim and b2b expired-undispatched reclaim are verified; b2c after-lock heartbeat/successful completion is verified; P03.03c1 after-lock dispatch marking is verified; execute c2 typed identity inputs and c3 actual worker lifecycle.
+1. P03.02d protected runtime and d4 current-subset resource evidence are verified locally; P03.03a numeric job values/lifecycle is verified; P03.03b1 strict identity job/attempt schema is verified; b2a atomic queued claim and b2b expired-undispatched reclaim are verified; b2c after-lock heartbeat/successful completion is verified; P03.03c1 after-lock dispatch marking is verified; c2 typed identity inputs are verified; execute c3 actual worker lifecycle and native identity handlers.
 2. Add private provisioning/disablement and legacy password import/login/rehash; repeat the P03.06 resource gate.
 3. Keep admin/content/media/search/AI/import and the final P14 mixed acceptance requirements intact.
 

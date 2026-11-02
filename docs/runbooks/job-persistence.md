@@ -159,5 +159,29 @@ contention, independent-observer marker visibility, exact tokens, expiry/reclaim
 caller transaction/cancellation and lock waits. The wrong pre-lock clock negative control fails.
 Common fixture bodies now serve named dispatch and completion tests without dropping assertions.
 
-Typed command loading, provider calls, dispatched-expiry reconciliation and worker crash/restart
-remain pending. Never interpret a marker alone as successful or safely repeatable work.
+Typed command loading is verified below. Provider calls, dispatched-expiry reconciliation and
+worker crash/restart remain pending. Never interpret a marker alone as successful or safely
+repeatable work.
+
+
+## Typed identity input reads
+
+IdentityJobReader.ReadIdentity returns a closed copied IdentityCommand. Provision exposes a
+validated command UUID, normalized Email and numeric Role; deactivate exposes a validated external
+UUID, including Ory UUIDv4. Wrong variant access returns no value. SQLC projects the exact scalar
+fields from strict persisted JSON, and the adapter validates before crossing into application/core.
+No raw JSON, credentials or provider DTO reaches the worker port. Both command and extracted
+provision input redact ordinary/Go-syntax diagnostic formatting.
+
+The query requires matching RUNNING job/kind/owner/attempt. Input is immutable, so reading it
+does not lock or prove current expiry. Expired but unreclaimed input can still be read; the fresh
+dispatch fence must independently deny an expired owner. Reclaim replaces the owner, making old
+claim reads absent. Completion similarly removes the running mapping. No read authorizes I/O.
+
+Run go test -race -cover ./internal/core/jobs and
+task test:integration -- -race -run TestIdentityJob. Real fixtures cover both variants, exact
+claims, stale replacement, unsupported kinds, cancellation/transaction guards and invalid stored
+mailbox refusal without a dispatch marker. The strict core mailbox parser can reject input that
+passes the database's coarser mailbox shape check; no invalid value crosses this boundary.
+
+Worker/provider execution and complete provisioning acceptance remain pending.
