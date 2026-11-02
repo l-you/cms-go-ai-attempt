@@ -1382,3 +1382,19 @@ found no new issue. Cross-model skipped in autonomous execution. No migration or
 **Gate:** P03.03c2 typed identity inputs verified locally. Actual worker/private provider handlers,
 crash/restart, provisioning/reconciliation and full P03/replacement acceptance remain pending.
 No Docker lifecycle, production access or push. Prior RAM reports remain subset evidence only.
+
+## 2026-11-02 — Preserve pinned private Ory wire names
+
+**What:** Recorded Q-007 for tagliatelle exclusively in the new private Admin wire DTO file.
+No lint configuration or production implementation is committed in this documentation gate.
+
+**Why:** Actual default-all diagnostics request schemaId/externalId, but the pinned native
+provider and official identity API use schema_id/external_id. Native create/resolve/conflict/
+deactivate tests pass with these exact external names. CMS/application fields remain strict
+camel-case where applicable; no credential/role trait is introduced. This is an applicability
+decision under the owner's accepted harmful-linter policy, not a broader quality relaxation.
+
+**Verification:** Native tests pass 1.874s. Four exact wire-name diagnostics establish the
+narrow need. Remaining complexity/format/wrapping diagnostics stay red until corrected; no
+full checkpoint or worker completion is claimed. Configuration scope is applied and verified
+in the following implementation slice. No Docker lifecycle, production access or push.

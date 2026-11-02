@@ -215,3 +215,18 @@ internal/transport/authproxy/exchange.go.
 - Authority: owner harmful-applicability policy and autonomous implementation approval. This
   corrects a field-insensitive taint false positive; it does not allow arbitrary network targets.
 - Owner: project maintainer. Expiry: 2026-11-28.
+
+Q-007: golangci tagliatelle, only the pinned Ory Admin wire DTOs in
+internal/adapters/ory/admin/wire.go.
+
+- Evidence: default-all lint reports schema_id -> schemaId and external_id -> externalId on
+  both the create request and identity reply. Native pinned v26.2.0 create/external lookup
+  passes with the documented snake-case keys; changing them changes the provider protocol.
+- Scope: exact wire.go path and tagliatelle only. No application/GraphQL fields are exempt.
+  The DTO accepts no credentials or roles. Private Admin remains absent from API dependencies.
+- Authority: owner's strict default-all policy permits demonstrably harmful applicability
+  changes with written reasons; autonomous implementation/task gates are approved.
+- Owner: project maintainer. Expiry: 2026-12-02.
+
+This isolated documentation decision authorizes only those external wire names. Other current
+lint findings must be fixed without exceptions; private worker/provisioning acceptance stays pending.
