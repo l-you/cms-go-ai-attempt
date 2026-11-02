@@ -5,6 +5,7 @@ package postgres_test
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 
@@ -77,4 +78,22 @@ func TestJobHeartbeatWaitingAcrossExpiryCannotRenew(t *testing.T) {
 	case <-ctx.Done():
 		t.Fatal("heartbeat did not finish after lock released")
 	}
+}
+
+func TestJobHeartbeatAttemptWaitAcrossExpiryCannotRenew(t *testing.T) {
+	t.Parallel()
+
+	duration, err := jobs.NewLeaseDuration(30 * time.Second)
+	require.NoError(t, err)
+
+	checkJobAttemptFenceExpiryWait(t, func(manager *postgres.JobLeaseManager) jobFenceOperation {
+		return func(ctx context.Context, lease jobs.Lease) (bool, error) {
+			_, found, heartbeatErr := manager.Heartbeat(ctx, lease, duration)
+			if heartbeatErr != nil {
+				return false, fmt.Errorf("heartbeat fixture: %w", heartbeatErr)
+			}
+
+			return found, nil
+		}
+	})
 }

@@ -32,7 +32,9 @@ checks at dispatch or result application. Expired undispatched attempts close as
 LEASE_EXPIRED before a fresh owner/attempt is atomically committed. Reclaim rechecks the dispatch
 marker when updating the old attempt; a concurrent committed marker prevents replacement.
 Dispatched attempts are excluded from automatic reclaim. Runtime writers lock the job before its
-attempt to preserve one lock order. See the job persistence runbook for verified scope.
+attempt to preserve one lock order. Dispatch, heartbeat and terminal completion capture the
+authorizing clock only after both locks, so an attempt-lock wait cannot extend stale authority.
+See the job persistence runbook for verified scope.
 
 Active-owner terminal failures use numeric KNOWN_FAILURE2 -> FAILED or UNCERTAIN_EFFECT3 ->
 OUTCOME_UNKNOWN. The latter requires persisted dispatch evidence. Both require a fresh exact

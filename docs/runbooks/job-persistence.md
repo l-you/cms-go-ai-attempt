@@ -104,7 +104,7 @@ sweeper, heartbeat/completion fences or a worker loop.
 ## Fenced heartbeat
 
 The JobHeartbeater port renews an exact job/kind/owner/attempt through JobLeaseManager and its
-exclusively owned idle connection. HeartbeatJob materializes a locked RUNNING row before reading
+exclusively owned idle connection. HeartbeatJob materializes the locked RUNNING job, then its exact open head attempt before reading
 clock_timestamp(). An already expired owner receives no lease, even if the call started earlier.
 The statement commits matching job/attempt expiry before return. Owner and attempt number stay
 stable. Requested grants are whole milliseconds through 60 seconds; a shorter request keeps the
@@ -145,7 +145,8 @@ workflows remain pending.
 ## Fenced dispatch permission
 
 JobDispatcher.MarkDispatched uses the same idle-connection and exact lease validation as success.
-It locks the current RUNNING job before reading DB time and marks its exact open attempt only
+It locks the current RUNNING job, then its exact open undispatched head before reading DB time;
+it marks that attempt only
 if dispatch is still absent and the locked job lease is fresh. True returns after marker commit,
 once per attempt; false/error forbids an external call. An expired marked attempt is excluded
 from automatic claim/replay. This is durable permission, not proof the provider received a call.
@@ -302,3 +303,18 @@ rather than textual CTE order, convey authority; see
 Run task test:integration -- -race -run 'TestJob(Failure|Completion)' plus native Ory
 TestJobFailureFunctionIsNotPublic, task migration:replay and task generate:check.
 This is terminal storage acceptance, not complete worker/retry/restart acceptance.
+
+
+## Second-lock expiry for dispatch and heartbeat
+
+What: MarkJobDispatched and HeartbeatJob now depend on locked job -> locked exact open head ->
+clock. Why: their actual second UPDATE could otherwise wait across expiry after authority was
+checked. New native attempt-lock tests reproduced both stale grants (joint RED1.032s). The
+corrected queries reject them; dispatch/heartbeat native race x5 passes (16.206s). No applied
+migration changed: this is query/codegen behavior with the existing005 schema.
+
+Both queries use locked job expiry, without a stale attempt-expiry predicate. Existing actual
+committed-renewal, concurrent/duplicate/invalid/stale-owner, no-shortening, marker retention,
+reclaim exclusion and job-lock expiry regressions stay active. Fresh review found no issue.
+Bounded lease runner, provider-specific error/retry policy, polling, worker private-role grants,
+dispatched-expiry quarantine and actual process restart remain pending.

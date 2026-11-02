@@ -7,8 +7,14 @@ WITH locked AS MATERIALIZED (
         AND job.attempt_count = sqlc.arg(attempt_number)::integer
         AND sqlc.arg(lease_milliseconds)::integer BETWEEN 1 AND 60000
     FOR UPDATE OF job
+), attempt_locked AS MATERIALIZED (
+    SELECT attempt.job_id
+    FROM public.job_attempts AS attempt JOIN locked
+        ON attempt.job_id = locked.id AND attempt.attempt_number = locked.attempt_count
+    WHERE attempt.lease_owner = locked.lease_owner AND attempt.outcome IS NULL
+    FOR UPDATE OF attempt
 ), instant AS MATERIALIZED (
-    SELECT clock_timestamp() AS checked_at FROM locked
+    SELECT clock_timestamp() AS checked_at FROM attempt_locked
 ), renewed AS (
     UPDATE public.jobs AS job
     SET updated_at = CASE

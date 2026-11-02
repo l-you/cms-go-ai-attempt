@@ -15,3 +15,11 @@ func TestJobDispatchWaitingAcrossExpiryCannotDispatch(t *testing.T) {
 		return manager.MarkDispatched
 	})
 }
+
+func TestJobDispatchAttemptWaitAcrossExpiryCannotDispatch(t *testing.T) {
+	t.Parallel()
+
+	checkJobAttemptFenceExpiryWait(t, func(manager *postgres.JobLeaseManager) jobFenceOperation {
+		return manager.MarkDispatched
+	})
+}

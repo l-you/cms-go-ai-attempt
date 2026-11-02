@@ -19,8 +19,15 @@ WITH locked AS MATERIALIZED (
         AND job.job_state = 2 AND job.lease_owner = $3::uuid
         AND job.attempt_count = $4::integer
     FOR UPDATE OF job
+), attempt_locked AS MATERIALIZED (
+    SELECT attempt.job_id
+    FROM public.job_attempts AS attempt JOIN locked
+        ON attempt.job_id = locked.id AND attempt.attempt_number = locked.attempt_count
+    WHERE attempt.lease_owner = locked.lease_owner AND attempt.outcome IS NULL
+        AND attempt.dispatched_at IS NULL
+    FOR UPDATE OF attempt
 ), instant AS MATERIALIZED (
-    SELECT clock_timestamp() AS checked_at FROM locked
+    SELECT clock_timestamp() AS checked_at FROM attempt_locked
 ), marked AS (
     UPDATE public.job_attempts AS attempt
     SET dispatched_at = instant.checked_at

@@ -1543,3 +1543,30 @@ actual process/kill/restart remain pending. Before runner composition, extend th
 expiry regression to heartbeat/dispatch too; their existing queries still sample time before
 attempt update. Complete P03/full CMS/full mixed RAM acceptance remains pending. No Docker
 lifecycle, production access/deploy or push.
+
+## 2026-11-02 — Dispatch and heartbeat after both lease locks
+
+**What:** MarkJobDispatched and HeartbeatJob now materialize the exact locked job and its exact
+open head attempt before reading clock_timestamp. Dispatch additionally requires no existing
+marker. Regenerated sqlc output retains the locked job expiry as authority, without an older
+attempt-expiry predicate. No migration or new grant is required.
+
+**Why:** The active-failure/success audit identified the same possible second-lock wait in these
+operations. New actual PostgreSQL attempt-lock tests reproduced both stale authorization and
+late lease extension (joint RED1.032s). Query dependency order now rejects authority lost while
+waiting on either lock. No expiry threshold or existing no-shortening/replay requirement changed.
+
+**Verification:** Corrected dispatch/heartbeat native integration race x5 passes16.206s, including
+existing committed-renewal, duplicate/concurrent/exact/expired/reclaimed ownership, job wait,
+marker retention, no shortening and no dispatched reclaim. New actual attempt-lock regressions
+are green. Fresh query review found no actionable defect; cross-model skipped in autonomous
+execution. Full task validate:foundation and task generate:check pass. Final joint native
+integration race x5: PostgreSQL63.410s / Ory31.939s / private HTTP3.080s / session1.145s.
+No lint/constraint exception was added and applied Atlas005 migration source is unchanged.
+
+**Gate:** P03.03c3b2b storage fence audit verified locally. Next c3b2c bounded claimed-job lease
+runner with independent heartbeat/executor storage connections, deterministic scheduling tests
+and actual SQL ownership/cancellation acceptance; provider-specific classification/retry and
+polling remain separate work. Actual worker process/kill/restart/private grants, complete P03,
+admin/content/media/search/AI/import and final mixed RAM acceptance remain pending. No Docker
+lifecycle, production access/deploy or push.
