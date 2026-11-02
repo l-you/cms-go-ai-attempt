@@ -5,6 +5,7 @@ package ory_test
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"io"
 	"os"
 	"path/filepath"
@@ -18,7 +19,7 @@ import (
 
 const fixtureExecutableMode = 0o700
 
-func prepareFixtureFiles(t *testing.T, repository, directory string) {
+func prepareFixtureFiles(t *testing.T, repository, directory, additionalSchema string) {
 	t.Helper()
 
 	source, err := os.OpenRoot(repository)
@@ -35,8 +36,25 @@ func prepareFixtureFiles(t *testing.T, repository, directory string) {
 	require.NoError(t, err)
 
 	schemaURL := "file://" + filepath.Join(repository, "deploy/ory/identity.schema.json")
+
 	configuration = []byte(strings.ReplaceAll(string(configuration),
 		"file:///etc/cms/ory/identity.schema.json", schemaURL))
+
+	if additionalSchema != "" {
+		entry := struct {
+			ID  string `json:"id"`
+			URL string `json:"url"`
+		}{ID: additionalSchema, URL: schemaURL}
+		encoded, encodeErr := json.Marshal(entry)
+		require.NoError(t, encodeErr)
+
+		marker := "\"schemas\": ["
+		require.Equal(t, 1, strings.Count(string(configuration), marker))
+		configuration = []byte(strings.Replace(string(configuration), marker,
+			marker+string(encoded)+",", 1))
+		require.True(t, json.Valid(configuration))
+	}
+
 	require.NoError(t, destination.WriteFile("kratos.json", configuration, fixturePermissions))
 }
 

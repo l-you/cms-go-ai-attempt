@@ -183,6 +183,13 @@ mapping and Ory state to succeed before an authenticated session is accepted.
 Migration may import verified credentials through the Ory Admin API. Runtime GraphQL never
 accepts or returns password hashes.
 
+The pinned private directory uses external_id uniqueness and verified external lookup for stable
+command IDs. It sends email-only traits, never roles/credentials. Deactivation verifies target
+schema/state before PATCH. Pinned Ory excludes JSON Patch test, so this is not a schema CAS:
+only CMS worker/importer own Admin access in the dedicated CMS namespace and never change mapped
+identity schemas concurrently. The provider limitation and native regression are documented in
+the Ory runbook.
+
 ## Security requirements
 
 - CSRF protection follows Ory browser-flow requirements and same-site cookie rules.

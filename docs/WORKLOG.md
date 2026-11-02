@@ -1398,3 +1398,36 @@ decision under the owner's accepted harmful-linter policy, not a broader quality
 narrow need. Remaining complexity/format/wrapping diagnostics stay red until corrected; no
 full checkpoint or worker completion is claimed. Configuration scope is applied and verified
 in the following implementation slice. No Docker lifecycle, production access or push.
+
+
+## 2026-11-02 — Native private Ory identity directory
+
+**What:** Added the private application IdentityDirectory port, worker/importer-only bounded
+HTTP adapter and safe error classification. Native create/resolve/conflict uses canonical stable
+external IDs and email-only traits. Deactivation verifies exact target/schema/state before PATCH.
+No CMS role, credential or Admin origin enters public API wiring. Added native fixture support
+for a second schema without changing production Ory configuration.
+
+**Why:** Worker execution needs actual provider effects before composition can count as complete.
+Missing-adapter RED preceded implementation. Review found wrong-schema identity could be changed
+before response validation; native RED reproduced active becoming inactive. JSON Patch test then
+failed even for CMS: pinned oryx/jsonx/patch.go allows only add/remove/replace. Supported GET
+preflight fixes the observed wrong-schema case, under dedicated immutable-schema Admin ownership;
+it does not protect against concurrent privileged schema changes. Review accepted that documented
+boundary and requested one shared deadline. A real two-exchange RED exceeded it; GET/PATCH now
+share the timeout. No unsupported atomicity or complete provisioning is claimed.
+
+**Verification:** Native stable create/find, one identity after duplicate409, actual session
+invalidation and foreign-schema preservation pass. Actual HTTP tests cover exact credential-free
+wire input, strict identity facts, malformed/trailing/large bodies, large headers, redirect canary,
+connection loss with no retry, busy admission and body cancellation. Three HTTP race runs pass at
+92.5% statement coverage. Q007 was documented separately; configuration permits only the two
+required wire names, and a live wrong_key probe fails before source is restored. Full strict
+foundation/unit/race/build, source/type/import gates, sqlc/gqlgen/Atlas drift and joint native
+integration race x5 pass (32.395s PG / 28.403s Ory; HTTP adapter 3.046s / session verifier 1.192s).
+Jobs/attempts/users are 0/0/0; legacy pin unchanged. Cross-model skipped in autonomous execution.
+
+**Gate:** P03.04a provider primitive verified locally. Next c3a atomic result/mapping application,
+c3b worker execution and c3c actual process/restart acceptance. Owner mutation/bootstrap,
+invitation/recovery, credential import, full P03 and complete CMS remain pending. No Docker
+lifecycle, production access or push. Earlier RAM reports remain subset evidence only.

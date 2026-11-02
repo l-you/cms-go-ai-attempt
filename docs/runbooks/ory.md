@@ -44,7 +44,8 @@ The fixture disables redirects and checks the exact destination. This is verifie
 The CMS /auth proxy must explicitly allow only required public self-service/session/schema routes,
 deny both Admin and legacy identity paths before forwarding, and never follow provider redirects
 to Admin. Raw Ory public listeners are not an Internet-facing gateway. The proxy and protected
-request client remain P03.02; this fixture does not prove their behavior before they exist.
+request client have separate acceptance evidence in the auth gateway/authentication runbooks;
+provider configuration alone never proves those composed runtime boundaries.
 
 ## Actual verification
 
@@ -55,7 +56,8 @@ roles/databases. Woodpecker configuration lints and contains the real provider c
 execution is unverified because no push was authorized.
 
 No container/image was started or rebuilt. Ory resource sizing, credentials import/rehash,
-real browser enforcement, proxy/runtime integration, SMTP delivery and the protected API memory probe remain pending.
+real browser UI enforcement, SMTP delivery and final mixed API memory acceptance remain pending.
+The protected-read subset has a separate [measured report](../reports/p03-protected-resource.md).
 The upstream fixture binary uses Go 1.26.0; production vulnerability/image acceptance is pending.
 
 ## Native session protocol proof
@@ -71,8 +73,9 @@ of correct/rejected passwords, email, session ID and token. This is scenario evi
 claim about every possible upstream error path. Five race-enabled suite runs and strict lint pass.
 
 Concurrent fixture ACL changes use advisory lock (763002, 2); only shared GRANT and role cleanup
-are serialized. Provider startup and session tests remain parallel. Both fixture files alone
-allow external snake-case DTO keys; only the Password/password G117 fixture diagnostic is scoped.
+are serialized. Provider startup and session tests remain parallel. External wire DTO applicability
+scopes are recorded in CONSTRAINTS.md (Q004/Q007); only the Password/password G117 fixture
+diagnostic is scoped.
 Other JSON keys and other paths remain checked, as verified with restored negative probes.
 
 The real mapping/state checkpoint passes joint Ory/PostgreSQL race suites ten times, then three
@@ -88,4 +91,44 @@ browser enforcement, HTTPS proxy and admin UI acceptance remain pending.
 Actual native browser login/CSRF and nonce logout now run through the bounded CMS gateway,
 including actual cookie deletion, session invalidation and required public flow reads. Joint
 provider/PostgreSQL race suites pass five times; full foundation/drift pass with zero owned
-fixture catalog residue. SMTP/code submission, browser UI and protected runtime remain pending.
+fixture catalog residue. SMTP/code submission and browser UI remain pending. Protected runtime has separate native
+acceptance and the current-subset resource report above.
+
+
+## Private identity directory
+
+What: application IdentityDirectory with the worker/importer-only admin adapter.
+Why: verify stable provider identity effects without introducing Admin dependencies or role
+authority into the public API. The actual API dependency test still excludes this package.
+
+Create sends cms schema, active state, canonical external command UUID and email traits only.
+It accepts no password, credentials, CMS role or metadata. Native external-ID lookup and
+uniqueness return the same identity or a safe 409 conflict. Lookup verifies schema, active state,
+exact external command and expected email before returning a core UUID. This is provider
+evidence, not completed CMS mapping, invitation or provisioning.
+
+Deactivate first GETs the exact target, checks cms schema/known state and returns true if already
+inactive; otherwise it PATCHes state and verifies the resulting exact identity. A native
+second-schema fixture reproduces the old mutate-before-rejection defect and proves it is fixed.
+
+The pinned provider does NOT support JSON Patch test operations: see its
+[operation allowlist](https://github.com/ory/kratos/blob/v26.2.0/oryx/jsonx/patch.go) and
+[identity handler](https://github.com/ory/kratos/blob/v26.2.0/identity/handler.go).
+Thus preflight plus PATCH is not a schema CAS. Deployment owns a dedicated CMS Ory database/schema;
+worker/importer never change schemas, and concurrent privileged out-of-band schema changes are
+unsupported. Restrict Admin access accordingly. No atomic protection against such changes is claimed.
+
+One directory admits one exchange, rejects saturation without queuing, uses HTTP/1 with keepalive
+disabled, no environment proxy, redirects or automatic retries. Headers/body are each capped at
+64 KiB. Timeout is positive and at most 5s; GET+PATCH share one operation deadline. Caller cancel
+closes a stalled actual response. Errors expose stable classification and preserve cancellation;
+provider bodies/identity traits are never diagnostic output.
+
+Verification: go test -race -cover ./internal/adapters/ory/admin; native
+task test:integration:ory -- -race -run TestIdentityDirectory. Real native create/find/duplicate,
+session invalidation and foreign-schema preservation complement HTTP protocol/adverse tests.
+API import exclusion, 92.5% HTTP adapter coverage and full foundation/drift/native x5 checkpoint pass.
+Q007 permits only schema_id/external_id wire names; a different live snake-case tag still fails.
+
+Application dispatch/fencing, transactionally applied CMS mapping, actual worker/crash restart,
+first owner, API owner mutations and recovery/invitation remain pending.

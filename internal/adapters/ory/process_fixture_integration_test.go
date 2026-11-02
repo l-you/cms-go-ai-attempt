@@ -38,10 +38,16 @@ type oryFixture struct {
 func startOryFixture(t *testing.T) *oryFixture {
 	t.Helper()
 
+	return startOryFixtureWithSchema(t, "")
+}
+
+func startOryFixtureWithSchema(t *testing.T, additionalSchema string) *oryFixture {
+	t.Helper()
+
 	root, err := filepath.Abs("../../..")
 	require.NoError(t, err)
 	directory := t.TempDir()
-	prepareFixtureFiles(t, root, directory)
+	prepareFixtureFiles(t, root, directory, additionalSchema)
 
 	database := createFixtureDatabase(t)
 
