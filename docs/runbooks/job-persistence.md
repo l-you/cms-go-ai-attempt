@@ -402,8 +402,9 @@ Native Ory test refuses the first POST at an owned forwarding admission boundary
 Retry-After2 before calling Ory; direct actual Ory lookup confirms no identity. Scheduling releases
 the claim, immediate Claim is absent, and actual DB due time permits attempt2/new owner. That
 request forwards to actual Ory, creates one identity and atomically maps/succeeds in CMS. Both
-retained attempts and exact2s provider minimum remain observable. Full outcome executor/polling/
-private worker process is the next gate, not established by this explicit component composition.
+retained attempts and exact2s provider minimum remain observable. Supervised outcome policy is
+verified separately in the worker runbook. Expired-marker quarantine/polling/private process
+remain pending; this explicit component composition alone does not establish them.
 
 Run go test -race ./internal/application -run TestIdentityRetry and sequential native
 go test -p=1 -tags=integration -race ./internal/adapters/postgres/... ./internal/adapters/ory/...

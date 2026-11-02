@@ -22,7 +22,9 @@ execution and join the executor before returning. Ports must honor cancellation,
 bounded I/O cleanup; the runner does not abandon an uncooperative port. Keep worker/DB clocks
 synchronized for the local watchdog; database fences remain authoritative.
 
-JobExecutor returns nil only for verified durable completion. That result can win a concurrent
+JobExecutor returns nil only for verified durable claim settlement: terminal success/failure/
+unknown or retained queued retry. It never implies an external effect succeeded. That result
+can win a concurrent
 heartbeat refusal or cancellation; arbitrary work returning nil violates the port contract.
 Nonnil results retain stop causes on every select branch, including custom parent cancellation.
 Diagnostics expose only a stable error; errors.Is preserves the underlying classification.
@@ -57,7 +59,7 @@ no instantaneous global shutdown guarantee is inferred from a disconnected clien
   service name and timezone. Fixture ownership and private worker-role provisioning are separate.
 
 Shared-database native package suites run sequentially, matching Woodpecker steps. For a combined
-command use go test -p=1 -tags=integration -race; this preserves contention within each test.
+command use go test -p=1 -parallel=2 -tags=integration -race; this preserves contention within each test.
 Package-parallel acquisition exhausted the shared fixture-lock budget before job operations;
 no operation timeout or assertion was changed.
 
@@ -72,8 +74,8 @@ go doc -src github.com/jackc/pgx/v5/pgconn.CancelRequestContextWatcherHandler.Ha
 
 LeaseRunner itself does not poll jobs, persist failure classifications, schedule retries,
 quarantine expired dispatched work or compose a private worker process/role. Typed provider
-evidence and durable retry primitives are verified separately below; full outcome policy, actual
-process kill/restart/shutdown and full product/resource acceptance remain pending. No production action is authorized by this runbook.
+evidence and durable outcome policy are verified separately below; expired-marker quarantine,
+actual process kill/restart/shutdown and full product/resource acceptance remain pending. No production action is authorized by this runbook.
 
 ## Positive provision reconciliation
 
@@ -98,8 +100,50 @@ the current claim into QUEUED with a retained failed head. No worker sleeps thro
 Native Ory acceptance proves429 admission without a provider creation, no early claim and one
 actual creation after a2s provider minimum with a fresh owner. See
 [job persistence](job-persistence.md#typed-eligibility-and-fenced-scheduler) for exact fences and
-negative controls. This composition explicitly invokes the gate/scheduler; it is not yet an
-outcome wrapper inside LeaseRunner or an unattended poll loop. Next policy must distinguish
+negative controls. This component test explicitly invokes the gate/scheduler. The supervised
+outcome wrapper below composes those ports inside LeaseRunner; polling remains pending. Policy distinguishes
 verified completion, permanent rejection, eligible no-effect retry, uncertain current dispatch,
 lost ownership and caller cancellation without treating a queued claim settlement as provider
 success.
+
+
+## Supervised identity outcome policy
+
+What: IdentityOutcomeExecutor wraps IdentityExecutor with explicit durable claim settlement.
+Why: one owned claim needs one committed outcome before supervision/polling can advance safely.
+Terminal failure/unknown and queued retry are claim settlements; nil never means an errored
+provider call succeeded. Actual job state remains authoritative to consumers.
+
+| Result evidence | Durable action |
+| --- | --- |
+| Verified inner completion | Preserve its committed result |
+| Explicit provider rejection, absent target or rejected CMS mapping | Fail/KnownFailure |
+| Valid retryable no-effect response with eligible bounded plan | ScheduleRetry |
+| No-effect response with exhausted budget, invalid hint or unsupported horizon | Fail/KnownFailure; no shortened retry |
+| Uncertain/unclassified or multiple-operation causes | FailUnverified from current locked dispatch |
+| Parent canceled or explicit ownership loss | Return redacted error; no new settlement write |
+| Storage false/error | Return ownership loss/error; never fabricate settlement |
+
+Decisive response evidence is sealed to IdentityFailureError through a package-private method
+and independently validated. A public Evidence method on an unrelated error grants no authority.
+Traverse outer evidence first, preserving value/pointer order. Unary errors.Join(nil,cause)
+wrapping is transparent; multiple operation causes cannot select a later lookup429 as proof
+an earlier Create had no effect. All arbitrary diagnostics stay redacted with causes retained.
+
+Native acceptance uses the actual two-connection worker pool and LeaseRunner: delayed successful
+creation beyond original900ms lease,400 admission without a provider identity,429 durable2s wait
+followed by one real Create under a fresh owner, and accepted-create/lookup reply loss settled
+unknown with a real identity but no CMS mapping. Cancellation after actual POST admission joins
+I/O and leaves the marked attempt unresolved for expiry quarantine; it cannot settle success or
+automatically reclaim. No HTTP provider success response is mocked.
+
+The cancellation fixture drains its owned request body before waiting for request cancellation.
+Without draining, net/http cannot observe the peer disconnect while the handler waits; stack
+capture confirmed that local fixture shutdown hang. No timeout/assertion was weakened to hide it.
+Run go test -race ./internal/application -run TestIdentityOutcome, then real native
+go test -tags=integration -race ./internal/adapters/ory -run TestIdentityOutcome with the explicit
+local CMS_TEST_DATABASE_URL. Polling/quarantine/private process remain distinct next gates.
+
+Native Ory Taskfile and Woodpecker commands use -parallel=2 to book shared fixtures. An
+unbounded case schedule exhausted the5s advisory acquisition before tested operations; all
+operation bounds and internal20-connection contention assertions stay unchanged.

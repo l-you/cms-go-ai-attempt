@@ -17,7 +17,8 @@ var (
 	ErrJobRunUnavailable = errors.New("job execution unavailable")
 )
 
-// JobExecutor returns nil only after a verified durable result; it must honor cancellation.
+// JobExecutor returns nil only after verified durable claim settlement; it must honor cancellation.
+// Settlement may be terminal success/failure/unknown or a retained queued retry, never an invented effect.
 type JobExecutor interface {
 	Execute(ctx context.Context, lease jobs.Lease) error
 }
@@ -187,7 +188,7 @@ func joinLeaseExecution(cancel context.CancelFunc, completed <-chan error, reaso
 
 func leaseExecutionResult(result, reason error) error {
 	if result == nil {
-		// A verified durable completion may win a concurrent heartbeat refusal or cancellation.
+		// A verified durable claim settlement may win concurrent heartbeat refusal or cancellation.
 		return nil
 	}
 

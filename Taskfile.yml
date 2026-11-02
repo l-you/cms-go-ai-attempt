@@ -111,7 +111,7 @@ tasks:
       CMS_TEST_DATABASE_URL: '{{.DATABASE_URL}}'
     cmds:
       - task: ory:check
-      - go test -tags=integration -count=1 {{.CLI_ARGS}} ./internal/adapters/ory
+      - go test -parallel=2 -tags=integration -count=1 {{.CLI_ARGS}} ./internal/adapters/ory
 
   ci:check:
     desc: Validate Woodpecker configuration locally without executing containers.

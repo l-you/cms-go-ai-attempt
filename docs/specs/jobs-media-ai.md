@@ -66,8 +66,21 @@ job releases its lease into QUEUED. A due claim appends a fresh owner/attempt; g
 transitions alone cannot authorize this edge. Queued retry cancellation preserves its failed head.
 An exhausted undispatched fifth claim closes as FAILED/LEASE_EXPIRED without a sixth claim.
 Unknown terminal effects never enter this path. Typed identity eligibility, fenced scheduling
-and native rate-limit-to-due-creation composition are verified locally; complete outcome policy,
-polling and private worker process remain pending.
+and supervised native success/rejection/retry/uncertainty composition are verified locally.
+Expired-marker quarantine, polling and private worker process remain pending.
+
+### Identity outcome policy implementation
+
+IdentityOutcomeExecutor settles each supervised identity claim using the verified result,
+known rejection, eligible no-effect retry or current-dispatch unverified-failure fence. Unsupported
+retry hints/horizons and exhausted budgets retain known no-effect failure; they never shorten a
+delay or repeat a request. Parent cancellation/explicit ownership loss forbids a new settlement
+call. Storage false/error never becomes nil. Nil confirms durable claim settlement, including
+QUEUED retry or terminal failure/unknown, and does not assert provider success.
+
+Only sealed validated response evidence is decisive. Outermost value/pointer evidence precedes
+nested causes; unary joins are transparent, but multi-operation errors cannot turn a later lookup
+rate limit into proof an earlier Create did not occur. See the worker runbook for native evidence.
 
 ## Worker concurrency
 

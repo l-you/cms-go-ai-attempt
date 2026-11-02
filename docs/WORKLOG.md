@@ -1772,3 +1772,61 @@ worker process/actual kill-restart remain pending, as do owner/bootstrap/invitat
 import and P04+ admin/content/media/search/AI/import. P03.06 API long-SQL/resource and final P14
 mixed RAM acceptance remain separate. Legacy gitlink stays pinned; no Docker lifecycle,
 production access/deploy or push.
+
+
+## 2026-11-02 — P03.03c3b2d2b3 supervised durable identity outcomes
+
+**What:** Added IdentityOutcomeExecutor around one claimed IdentityExecutor. Verified inner
+completion is preserved; explicit rejection/absent target/rejected mapping settles KnownFailure;
+eligible no-effect evidence schedules retained retry; exhausted budget/invalid hint/unsupported
+horizon settles known no-effect failure without shortened delay. Uncertain/unclassified or
+multi-operation causes use the current locked dispatch settlement. Canceled parent/explicit lost
+ownership performs no new settlement. Storage false/error stays an error. JobExecutor nil now
+explicitly means verified durable CLAIM settlement, including queued retry or terminal failure/
+unknown; it never asserts an errored provider effect succeeded.
+
+**Why:** Polling cannot advance safely until the claim has one persisted result. Provider response
+facts, current lease authority and actual dispatch history must remain distinct. Outermost
+value/pointer response facts win; unary joins are transparent; multiple operation failures cannot
+select a later lookup429 as proof a preceding Create had no effect. Decisive evidence uses a
+sealed application method and independent validity check, not a public structural Evidence API.
+
+**TDD/review:** Missing implementation RED preceded code. Actual native tests exposed incorrectly
+rejecting unary joins (Ory uses errors.Join(nil,cause)); fixed without changing assertions.
+Fresh review found value-first search overriding outer pointer uncertainty/rejection (RED0.004s)
+and a foreign public carrier granting retry/known failure (RED0.006s). Single ordered sealed
+carrier traversal fixes both; final third-cycle review found no substantive issue. Cross-model
+skipped in autonomous execution. Application race coverage is95.2% of current statements.
+
+**Native evidence:** Actual two-connection worker pool + LeaseRunner proves delayed success past
+original900ms grant,400 refusal with no provider identity,429 durable2s wait then a fresh owner/
+one real Create, accepted-create/lookup reply loss becoming unknown with a real provider identity
+and no CMS mapping, and cancellation after actual POST admission leaving a marked unresolved
+attempt with no invented settlement/reclaim. Provider success objects are real native Ory data.
+
+The cancellation fixture initially waited for Request.Context without draining its POST body.
+Actual stack showed the handler blocked there; shutdown stalled and blocked other fixture locks.
+Exact owned test process743768 was terminated with SIGQUIT (509.416s failed run). Its native
+children had already stopped under their own bounds. Recovered the exact synthetic job and five
+owned databases/ten roles; no production/user CMS data. Draining the owned request body restores
+disconnect observation and clean shutdown (isolated native pass1.489s).
+
+The first full native regression then exhausted existing5s shared-fixture acquisition before
+operations (SessionLocalMapping and API cancellation fixtures). Taskfile/Woodpecker now cap native
+test-case scheduling at2, using standard -parallel=2; combined native packages remain -p=1.
+This books shared test resources and preserves every operation timeout/assertion and internal
+20-connection contention case. It does not change product concurrency or the API workload.
+Three failed-acquisition fixture databases/six roles were recovered by exact generated names.
+
+**Verification:** task validate:foundation and task generate:check pass with zero lint issues,
+race/source-size/architecture checks and unchanged codegen/migration sources. Full PostgreSQL
+integration race passes17.323s. Corrected exact task test:integration:ory -- -race -timeout=2m
+passes20.482s; native binary digest/version and task ci:check pass. Private HTTP/session race
+regressions pass1.433s/1.036s. Final synthetic data/role/database cleanup is checked separately.
+No suppressions, quality thresholds or schema migration sources changed.
+
+**Gate:** Supervised identity outcome component verified locally. Next b4: expired marked-attempt
+quarantine without replay, then bounded polling/private role/process and actual kill/restart.
+Deactivation reconciliation, owner/bootstrap/invitation/password import, P04+ admin/content/media/
+search/AI/import and final full RAM acceptance remain pending. P03.06 API long-SQL/resource remains
+a separate carry-forward. Legacy gitlink stays pinned; no Docker lifecycle, push or production.

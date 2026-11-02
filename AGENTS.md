@@ -88,6 +88,9 @@ changes, production access/deploy/write enablement, and Docker lifecycle retain 
 - Use Taskfile commands once they exist. Until then, report unavailable checks precisely.
 - Generated files are regenerated and drift-checked, never manually edited.
 - Use TDD for behavior changes and real PostgreSQL/S3/Ory integration evidence at boundaries.
+- Use `task test:integration:ory` for native Ory acceptance: its two-case scheduling cap matches
+  Woodpecker and bounds shared-fixture acquisition. Combined native packages use `-p=1 -parallel=2`.
+  Operation timeouts and internal 20-connection contention remain unchanged.
 
 ## Documentation and Git
 

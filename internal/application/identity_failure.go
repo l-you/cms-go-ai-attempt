@@ -72,3 +72,8 @@ func (failure IdentityFailureError) Unwrap() error { return failure.cause }
 func (failure IdentityFailureError) Evidence() (IdentityFailureEvidence, bool) {
 	return failure.evidence, failure.evidence.Valid()
 }
+
+// identityFailureEvidence seals decisive response authority to this application error type.
+func (failure IdentityFailureError) identityFailureEvidence() (IdentityFailureEvidence, bool) {
+	return failure.Evidence()
+}

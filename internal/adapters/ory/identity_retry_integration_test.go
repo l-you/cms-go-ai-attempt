@@ -80,6 +80,12 @@ func TestIdentityRetryWaitsDurablyThenCreatesOneNativeIdentity(t *testing.T) {
 func nativeRateLimitedOrigin(t *testing.T, origin string) (string, *nativeRetryCalls) {
 	t.Helper()
 
+	return nativeAdmissionOrigin(t, origin, http.StatusTooManyRequests)
+}
+
+func nativeAdmissionOrigin(t *testing.T, origin string, refusal int) (string, *nativeRetryCalls) {
+	t.Helper()
+
 	target, err := url.Parse(origin)
 	require.NoError(t, err)
 
@@ -99,7 +105,7 @@ func nativeRateLimitedOrigin(t *testing.T, origin string) (string, *nativeRetryC
 		if request.Method == http.MethodPost {
 			if calls.attempts.Add(1) == 1 {
 				writer.Header().Set("Retry-After", "2")
-				writer.WriteHeader(http.StatusTooManyRequests)
+				writer.WriteHeader(refusal)
 
 				return
 			}
