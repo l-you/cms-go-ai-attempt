@@ -258,6 +258,14 @@ remain uncertain even when a 4xx header was received. These facts do not replace
 fences, stable-command reconciliation or durable retry limits. Provider bodies/headers are never
 application job payloads or diagnostic output.
 
+
+An uncertain provision Create may perform one positive read-only stable-command lookup within
+the still-active caller context. Verified positive facts may complete the same claim; a negative
+or unavailable lookup never authorizes a second Create or disproves a possibly completed effect.
+Generic unverified failure settlement reads the exact locked current dispatch marker before
+selecting known failure versus unknown. This per-attempt evidence does not prove a provider
+identity never existed; verified outcomes retain their own fenced result path.
+
 ## Cancellation
 
 Cancellation is cooperative. A queued job cancels immediately. A running job may cancel before

@@ -1652,3 +1652,41 @@ expired marked-attempt quarantine, private worker role/process and actual kill/r
 P03, owner/bootstrap/invitation/password import, admin/content/media/search/AI/import and full mixed
 RAM acceptance remain pending. API long-SQL cancellation and resource carry-forward stays P03.06.
 No Docker lifecycle, production access/deploy or push.
+
+## 2026-11-02 — Current-marker settlement and positive Create reconciliation
+
+**What:** Added JobUnverifiedFailureWriter and sqlc SettleUnverifiedJob. It locks exact active
+job/head, then invokes the existing private fail_owned_job fence with KnownFailure before a
+marker or UncertainEffect after one. Inner DB time remains fresh after both locks; matching
+terminal head/job commit atomically. Added one read-only stable-command resolution after
+uncertain provision Create or conflict while caller context remains active. Positive verified
+facts may apply; absence/error retains original uncertainty and cannot authorize another Create.
+
+**Why:** Neither a client error nor a negative lookup proves no external effect. An old attempt
+snapshot can also miss a marker committed while waiting on the job. The missing-method/storage
+RED and positive-reconciliation behavior RED preceded implementation. Removing attempt locking
+makes the actual marker-wait test persist FAILED/class2 instead of UNKNOWN/class3 (RED0.056s);
+authored query and sqlc are restored in finally. No new migration or PUBLIC grant was needed.
+
+**Verification:** Actual SQL covers both dispatch states, separately observed matching result/
+class/finish/lease clear, duplicate, exact/expired/reclaimed owners, twenty-connection contention,
+both locks across expiry, committed renewal, transaction refusal and cancellation. Marker
+committed during a real job wait is observed after attempt locking. Native Ory forwarding tests
+drop the actual accepted Create reply: one positive lookup produces mapping/success with one
+POST; losing its reply too produces no mapping and explicit unknown settlement. Direct native
+Admin lookup proves the identity actually exists; neither terminal result is automatically
+claimed again. Unit policy proves ordinary rejection/rate-limit does not trigger resolution and
+absent lookup preserves uncertainty. No provider request replay was introduced.
+
+Fresh adversarial review found no actionable issue; cross-model skipped in autonomous execution.
+Focused native race x5: PostgreSQL10.639s / Ory3.262s. Full task validate:foundation and
+task generate:check pass. Final sequential integration race x5: PostgreSQL67.727s / Ory24.158s /
+private HTTP3.068s / session1.083s. Applied Atlas005 source and strict quality constraints are
+unchanged. The private current-marker primitive does not replace positive result/rejection proof.
+
+**Gate:** P03.03c3b2d2a storage/reconciliation component verified locally. Next durable bounded
+retry/backoff and complete identity outcome composition, then polling/expired-marker quarantine,
+private worker role/process and actual kill/restart. Deactivation reconciliation, owner/bootstrap/
+invitation/password import, admin/content/media/search/AI/import and final mixed RAM acceptance
+remain pending. API long-SQL/resource carry-forward remains P03.06. No Docker lifecycle,
+production access/deploy or push.

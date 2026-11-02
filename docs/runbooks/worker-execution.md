@@ -74,3 +74,18 @@ This component does not poll jobs, persist failure classifications, schedule ret
 expired dispatched work or compose a private worker process/role. Provider-specific evidence and
 bounded retry policy, actual process kill/restart/shutdown and full product/resource acceptance
 remain pending. No production action is authorized by this runbook.
+
+## Positive provision reconciliation
+
+IdentityExecutor may perform one read-only stable-command lookup after an uncertain Create
+or a uniqueness conflict while its caller context remains active. Only verified command/email/
+schema/state/identity facts can proceed to atomic ApplyProvision. Missing/error lookup retains
+the original uncertainty and cannot authorize another Create. Rejection and rate-limit evidence
+do not trigger this extra lookup; the existing conflict path remains explicit.
+
+Real native Ory tests forward the actual create then drop its accepted reply before the client
+can read it. Positive lookup produces one mapping and retained success with exactly one POST.
+Dropping the subsequent positive lookup reply too leaves no mapping; explicit FailUnverified
+records unknown with the marker retained. Direct native Admin lookup confirms the provider
+identity actually exists. Neither terminal outcome can be automatically claimed again.
+This is same-claim read-only reconciliation, not expired-dispatch replay or a worker poll loop.

@@ -323,3 +323,28 @@ dispatched-expiry quarantine and actual process restart remain pending.
 Claimed-job lease supervision and its dedicated protocol-canceling worker pool are documented in
 [worker execution](worker-execution.md). Native SQL/Ory component evidence does not establish
 polling, provider error/retry policy or actual worker process restart.
+
+## Unverified effect settlement
+
+What: JobUnverifiedFailureWriter.FailUnverified derives the terminal failure from the exact
+current retained attempt. Why: a client error cannot establish whether a dispatch marker
+committed, and reading its old snapshot can incorrectly claim no effect.
+
+SettleUnverifiedJob locks the matching RUNNING job then its exact open head, retaining the
+current dispatched_at value. It calls the existing private fail_owned_job fence: no marker
+means FAILED/KnownFailure for this attempt; a marker means OUTCOME_UNKNOWN/UncertainEffect.
+The inner function captures fresh DB time after both locks, atomically closes job/head and
+clears the lease. False is ownership loss, never permission to choose a different outcome.
+A copied expired initial snapshot can still refer to a renewed current owner; DB state decides.
+
+This does not prove a provider identity never existed. It records whether this attempt could
+have performed an authorized external mutation. Existing positive result/rejection evidence
+must use its corresponding success/known-failure path instead of being discarded here.
+No new migration or PUBLIC grant is added; the Atlas005 private function is reused.
+
+Actual PostgreSQL covers both marker states, matching committed head/finish/class, duplicate,
+exact/expired/reclaimed ownership, twenty-connection contention, both lock waits across expiry,
+committed renewal, invalid/caller-transaction/canceled inputs and actual SQL cancellation.
+A marker committed while settlement waits on the job must yield unknown. Removing the attempt
+row lock makes its older statement snapshot yield FAILED/class2 instead of UNKNOWN/class3;
+the real regression fails (0.056s), then authored SQL and sqlc are restored in finally.

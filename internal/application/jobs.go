@@ -38,3 +38,9 @@ type IdentityJobReader interface {
 type JobFailureWriter interface {
 	Fail(ctx context.Context, lease jobs.Lease, class jobs.FailureClass) (bool, error)
 }
+
+// JobUnverifiedFailureWriter settles unknown results using actual current dispatch evidence.
+// No marker means no authorized external effect; a marker requires an unknown terminal outcome.
+type JobUnverifiedFailureWriter interface {
+	FailUnverified(ctx context.Context, lease jobs.Lease) (bool, error)
+}

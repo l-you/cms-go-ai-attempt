@@ -122,25 +122,45 @@ func (executor *IdentityExecutor) create(
 	}
 
 	remoteID, err := executor.options.Directory.Create(ctx, input.CommandID, input.Email)
-	if !errors.Is(err, ErrIdentityCommandConflict) {
-		if err != nil {
-			return identifier.ID{}, identityExecutionFailure(err)
-		}
-
+	if err == nil {
 		return remoteID, nil
 	}
 
-	// Uniqueness alone is not proof: resolve and verify this command before local application.
+	if !canResolveIdentityCreate(ctx, err) {
+		return identifier.ID{}, identityExecutionFailure(err)
+	}
+
+	// Resolve only positive proof. Missing lookup never authorizes another Create.
 	resolved, found, lookupErr := executor.options.Directory.Find(ctx, input.CommandID, input.Email)
 	if lookupErr != nil {
-		return identifier.ID{}, identityExecutionFailure(lookupErr)
+		return identifier.ID{}, identityExecutionFailure(errors.Join(err, lookupErr))
 	}
 
 	if !found {
-		return identifier.ID{}, ErrIdentityCommandConflict
+		return identifier.ID{}, identityExecutionFailure(err)
 	}
 
 	return resolved, nil
+}
+
+func canResolveIdentityCreate(ctx context.Context, cause error) bool {
+	if ctx.Err() != nil {
+		return false
+	}
+
+	if errors.Is(cause, ErrIdentityCommandConflict) {
+		return true
+	}
+
+	var failure IdentityFailureError
+
+	if !errors.As(cause, &failure) {
+		return true
+	}
+
+	evidence, valid := failure.Evidence()
+
+	return !valid || evidence.Kind == IdentityUncertain
 }
 
 func (executor *IdentityExecutor) deactivate(

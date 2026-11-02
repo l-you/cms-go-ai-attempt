@@ -145,3 +145,65 @@ func TestIdentityExecutorRejectsMissingConfigurationAndInvalidLease(t *testing.T
 	require.Error(t, absent.Execute(t.Context(), fixture.lease))
 	assert.Zero(t, fixture.reads)
 }
+
+func TestIdentityExecutorReconcilesUncertainCreateWithoutRepeatingIt(t *testing.T) {
+	t.Parallel()
+
+	fixture := newExecutorFixture(t)
+	failure, err := application.NewIdentityFailureError(application.IdentityFailureEvidence{
+		Kind: application.IdentityUncertain, RetryAfter: 0, RetryAllowed: false,
+	}, errPrivateExecutorFixture)
+	require.NoError(t, err)
+
+	fixture.createErr = failure
+	fixture.findResults = []bool{false, true}
+	require.NoError(t, fixture.executor(t).Execute(t.Context(), fixture.lease))
+	assert.Equal(t, 1, fixture.creates)
+	assert.Equal(t, 2, fixture.finds)
+	assert.Equal(t, 1, fixture.applications)
+}
+
+func TestIdentityExecutorDoesNotResolveRejectedOrRateLimitedCreate(t *testing.T) {
+	t.Parallel()
+
+	for _, kind := range []application.IdentityFailureKind{
+		application.IdentityRejected, application.IdentityRetryable,
+	} {
+		fixture := newExecutorFixture(t)
+		failure, err := application.NewIdentityFailureError(application.IdentityFailureEvidence{
+			Kind: kind, RetryAfter: 0, RetryAllowed: kind == application.IdentityRetryable,
+		}, errPrivateExecutorFixture)
+		require.NoError(t, err)
+
+		fixture.createErr = failure
+		fixture.findResults = []bool{false, true}
+		require.ErrorIs(t, fixture.executor(t).Execute(t.Context(), fixture.lease), errPrivateExecutorFixture)
+		assert.Equal(t, 1, fixture.finds)
+		assert.Equal(t, 1, fixture.creates)
+		assert.Zero(t, fixture.applications)
+	}
+}
+
+func TestIdentityExecutorAbsentLookupDoesNotDisproveUncertainCreate(t *testing.T) {
+	t.Parallel()
+
+	fixture := newExecutorFixture(t)
+	failure, err := application.NewIdentityFailureError(application.IdentityFailureEvidence{
+		Kind: application.IdentityUncertain, RetryAfter: 0, RetryAllowed: false,
+	}, errPrivateExecutorFixture)
+	require.NoError(t, err)
+
+	fixture.createErr = failure
+	err = fixture.executor(t).Execute(t.Context(), fixture.lease)
+	require.ErrorIs(t, err, errPrivateExecutorFixture)
+
+	var original application.IdentityFailureError
+
+	require.ErrorAs(t, err, &original)
+	evidence, valid := original.Evidence()
+	require.True(t, valid)
+	assert.Equal(t, application.IdentityUncertain, evidence.Kind)
+	assert.Equal(t, 2, fixture.finds)
+	assert.Equal(t, 1, fixture.creates)
+	assert.Zero(t, fixture.applications)
+}
