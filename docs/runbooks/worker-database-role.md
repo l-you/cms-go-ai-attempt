@@ -61,5 +61,58 @@ column capability but still fails23514 under immutable-history triggers. Actual 
 connection is denied42501; role flags and memberships are checked separately.
 
 Run task test:integration:ory -- -race -run 'TestIdentityWorkerRole|TestIdentityPoller'.
-Production application, startup role validation, private executable/config/reporting, actual
-kill/restart/shutdown and a worker resource report remain separate next gates.
+Startup role validation is verified locally below. Production application, private executable/
+reporting, actual kill/restart/shutdown and a worker resource report remain separate next gates.
+
+
+## Read-only startup validation
+
+What: IdentityWorkerReadiness first verifies exact schema006 and complete error-free Atlas history,
+then checks authenticated/effective login identity, role attributes/memberships/ownership and
+effective service column/function capabilities. Why: accidentally supplying owner/API credentials,
+extra direct grants or indirect elevated functions must refuse work before claiming or contacting Ory.
+No role creation, grants, migrations or repair occur at startup.
+
+The session must match its pg_stat_activity backend user, not merely current_user/session_user:
+owner credentials switched with SET ROLE or SET SESSION AUTHORIZATION still refuse. Queries
+qualify catalog objects/functions. Required column grants must match exactly, without grant options;
+persistent schema/object ownership or creation and executable user SECURITY DEFINER routines refuse.
+See PostgreSQL18 [session information](https://www.postgresql.org/docs/18/functions-info.html) and
+[backend activity](https://www.postgresql.org/docs/18/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW).
+This validates current service capabilities; normal catalog access and database CONNECT/TEMP/PUBLIC
+defaults remain deployment-owned. Later grants/schema changes require revalidation/restart and review.
+
+Native startup tests prove restricted-role success and owner/API/identity-switch refusal, extra
+payload/email/grant-option access refusal, missing mapping/function grants, owned schema refusal
+and executable definer refusal. Polling fixtures run this guard before any claim/provider work.
+
+## Private configuration contract
+
+LoadWorker accepts only the worker CMS keys below plus CMS_ENV. API and worker key sets are
+disjoint. DATABASE_URL and CMS_DATABASE_URL never supply a worker fallback. Database credentials
+must be an explicit PostgreSQL URI with a username, either CMS_WORKER_DATABASE_URL or
+CMS_WORKER_DATABASE_URL_FILE; presence of both keys is rejected even when one is empty.
+The bounded secret-file reader is reused; errors never print file paths or secret values.
+
+URI query keys are limited to sslmode, sslrootcert, sslcert, sslkey and sslpassword, once each;
+runtime option/role injection through URI parameters is rejected. Pool-owned settings remain
+enforced by OpenWorker. Configuration/Secret value formatting is redacted.
+
+CMS_WORKER_ORY_ADMIN_ORIGIN is required and canonical HTTP/HTTPS without credentials, path,
+query or fragment. Private HTTP permits service-network Ory; actual network isolation is enforced
+by deployment, not inferred from a hostname. API composition still has no Admin dependency.
+
+| Duration key | Default | Maximum |
+| --- | --- | --- |
+| CMS_WORKER_LEASE | 3s | 60s |
+| CMS_WORKER_IDLE_WAIT | 250ms | 60s |
+| CMS_WORKER_ERROR_WAIT | 1s | 60s |
+| CMS_WORKER_STORAGE_TIMEOUT | 3s | 5s |
+| CMS_WORKER_CLAIM_TIMEOUT | 30s | 2min |
+| CMS_WORKER_ORY_TIMEOUT | 2s | 5s |
+| CMS_WORKER_STARTUP_TIMEOUT | 5s | 5s |
+
+Durations are positive whole milliseconds; lease minimum3ms supports bounded thirds for heartbeat.
+Error wait must be at least idle wait. These are configuration bounds, not a successful-completion
+guarantee: storage/provider work may be canceled and durable dispatch evidence remains authoritative.
+The executable will apply this contract in b6b2; this slice does not claim a runnable worker process.

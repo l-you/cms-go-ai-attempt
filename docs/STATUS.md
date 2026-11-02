@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-11-02
+Last updated: 2026-11-03
 
 ## Current gate
 
@@ -15,7 +15,7 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Application code: Unicode post kind, strict API configuration, persisted locale registry and copied typed identity job inputs.
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
 - Schema: Atlas006 locale/CMS mappings and strict identity jobs/attempts pass real PostgreSQL. Claim/reclaim, lease/dispatch/result fences, retry and quarantine are verified; see [job persistence](runbooks/job-persistence.md).
-- Identity worker: native Ory/SQL outcomes and bounded fair polling are verified. Restricted-role native workflows are verified; private process and actual kill/restart remain pending. See [worker execution](runbooks/worker-execution.md) and [worker role](runbooks/worker-database-role.md).
+- Identity worker: native Ory/SQL outcomes and bounded fair polling are verified. Restricted-role native workflows, explicit private configuration and read-only startup authority checks are verified; private process and actual kill/restart remain pending. See [worker execution](runbooks/worker-execution.md) and [worker role](runbooks/worker-database-role.md).
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: public/protected API process passes startup/query/refusal/SIGTERM and full-duration current-subset load.
 - Identity: native private directory create/find/deactivate and typed provider failure evidence are verified; core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions, actual CMS authority and gateway transport/peer quotas/native protocol pass; public runtime mount verified; native protected mapping and actual cancellation verified; runtime shared-quota exhaustion verified; current protected-subset process/resource acceptance verified; full mix remains pending.
@@ -38,7 +38,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. P03.03c3b2d2b6a private worker object grants and restricted-role workflows are verified locally. Next b6b: explicit private executable/config/reporting with startup role checks; then actual kill/restart acceptance.
+1. P03.03c3b2d2b6a private worker object grants and restricted-role workflows are verified locally. b6b1 private configuration/startup role checks are verified. Next b6b2: private executable, typed reporting and signal/join composition; then actual kill/restart acceptance.
 2. Complete c3c actual kill/restart/shutdown acceptance and the worker resource report after executable wiring.
 3. Add owner provisioning/disablement, bootstrap/invitation and legacy password import/login/rehash; verify P03.06 API long-SQL cancellation and resource gate.
 4. Keep admin/content/media/search/AI/import and final P14 mixed acceptance requirements intact. Historical component evidence remains in tasks/worklog.

@@ -1979,3 +1979,42 @@ actual kill/restart/shutdown plus worker resource report. Owner/bootstrap/invita
 import, deactivation reconciliation, admin/content/media/search/AI/import and full mixed RAM
 acceptance remain pending; API long-SQL/resource remains P03.06. Legacy stays pinned. No Docker
 lifecycle, production access/provisioning/deploy or push.
+
+
+## 2026-11-03 — P03.03c3b2d2b6b1 private configuration and startup authority
+
+**What:** Added LoadWorker with a disjoint strict CMS key set, explicit private URI/file credentials,
+canonical private Ory origin and bounded whole-millisecond lease/wait/operation durations.
+Extracted the existing env parser with an explicit allowed-key predicate; API keys stay unchanged.
+Added sqlc-authored read-only schema006/effective capability validation and made native polling
+fixtures pass it before any claim/provider work. Configuration/secret/provider diagnostics stay
+redacted; no fallback to API/migrator variables, role creation, migration or grant repair.
+
+**Why:** A private executable must refuse accidental administrative/API credentials and capability
+drift before effects. Required columns/functions and no grant options match the existing invoker
+trust model. Backend authenticated identity is checked in addition to effective/session identity:
+actual SET ROLE/SESSION AUTHORIZATION regressions failed before that guard (RED0.120s).
+Queries qualify catalog references; ordinary catalog and database CONNECT/TEMP policy are outside
+this service capability check. Time defaults/bounds and sources are documented in the role runbook.
+The owner's narrow ignored panic-argument approval is already recorded as Q-003; no expansion.
+
+**TDD/review:** Config malformed/private key/source/duration/redaction tests pass with100% statement
+coverage under race. Actual restricted-role success, owner/API/identity-switch refusal, extra
+payload/email/grant-option access, missing mapping/function grants and owned schema refusal pass.
+Independent adversarial review found executable SECURITY DEFINER authority bypass; real newly
+owned fixture reproduces readiness returning nil (RED0.054s). Added rejection for executable
+definer user routines; regression/startup suite passes1.317s. Fresh re-review finds no further
+material violation. Cross-model skipped: autonomous context; no external CLI invoked.
+Concurrent GRANT initially failed PostgreSQL catalog tuple update; existing catalog advisory lock
+now serializes that fixture mutation. Assertions/operation timeouts are unchanged.
+
+**Checkpoint:** task validate:foundation, task generate:check and task build:api pass.
+Full actual PostgreSQL integration race passes19.358s; native Ory Task race passes25.792s.
+No applied migration, private grant artifact, dependency, public GraphQL/API wiring or quality
+threshold changed. Generated SQL is regenerated, never edited. Fixture residue checked separately.
+
+**Gate:** Private config/read-only startup checks verified locally. Next b6b2 actual executable,
+typed local reporting and signal/join composition; then actual kill/restart/shutdown/resource
+acceptance. Owner/bootstrap/invitation/password import, deactivation reconciliation, admin/content/
+media/search/AI/import, P03.06 long-SQL/resource and final mixed16MiB acceptance remain pending.
+Legacy stays pinned. No production access/provisioning/deploy, Docker lifecycle or push.

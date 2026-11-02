@@ -50,8 +50,8 @@ func TestConfigFailsClosed(t *testing.T) {
 		key  string
 		text string
 	}{
-		{name: "missing environment", key: "CMS_ENV", text: ""},
-		{name: "unknown environment", key: "CMS_ENV", text: "prod"},
+		{name: "missing environment", key: configEnvironmentKey, text: ""},
+		{name: "unknown environment", key: configEnvironmentKey, text: "prod"},
 		{name: "missing address", key: listenKey, text: ""},
 		{name: "unknown address", key: listenKey, text: "localhost:8080"},
 		{name: "zero port", key: listenKey, text: ":0"},
@@ -93,7 +93,7 @@ func TestConfigFailsClosed(t *testing.T) {
 func TestConfigOverridesAndDevelopment(t *testing.T) {
 	t.Parallel()
 
-	environment := withConfig("CMS_ENV", "development")
+	environment := withConfig(configEnvironmentKey, "development")
 	environment = append(environment, "CMS_GRAPHQL_BODY_BYTES=1024", "CMS_GRAPHQL_DEPTH=8")
 	environment = append(environment, "CMS_GRAPHQL_ALIASES=3", "CMS_GRAPHQL_ROOT_FIELDS=4")
 	environment = append(environment, "CMS_GRAPHQL_COMPLEXITY=100", "CMS_GRAPHQL_VARIABLE_DEPTH=5")

@@ -59,6 +59,8 @@ func nativePollerWithBackoff(t *testing.T, origin string, backoff time.Duration)
 	require.NoError(t, err)
 	t.Cleanup(heartbeat.Release)
 
+	require.NoError(t, postgres.NewIdentityWorkerReadiness(worker.Conn()).Ready(t.Context()))
+
 	manager := postgres.NewJobLeaseManager(worker.Conn())
 	executor, err := application.NewIdentityOutcomeExecutor(application.IdentityOutcomeExecutorOptions{
 		Executor: identityExecutor(t, worker.Conn(), origin), Failures: manager, Unverified: manager, Retries: manager,

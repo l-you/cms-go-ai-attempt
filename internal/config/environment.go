@@ -15,6 +15,10 @@ const (
 )
 
 func parseEnvironment(environment []string) (map[string]string, error) {
+	return parseKnownEnvironment(environment, knownKey)
+}
+
+func parseKnownEnvironment(environment []string, known func(string) bool) (map[string]string, error) {
 	values := make(map[string]string)
 
 	for _, entry := range environment {
@@ -23,7 +27,7 @@ func parseEnvironment(environment []string) (map[string]string, error) {
 			continue
 		}
 
-		if !found || !knownKey(key) {
+		if !found || !known(key) {
 			return nil, fieldError("unknown CMS key")
 		}
 
