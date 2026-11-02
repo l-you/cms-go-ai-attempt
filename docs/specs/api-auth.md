@@ -173,7 +173,10 @@ role split protects identity and operational control without silently reducing e
 Public registration is disabled. An owner mutation writes a durable `PROVISION_IDENTITY` job and
 returns without calling Ory. The API binary does not include the Ory Admin adapter. A worker on the
 private service network creates the Ory identity using a stable external command ID, then creates
-the CMS mapping transactionally. Retries first resolve that external ID, so they cannot create a
+the CMS mapping transactionally with job/attempt success. Result storage compares the immutable
+command UUID/email/role and a fresh current lease; it never overwrites a colliding mapping or
+re-enables a disabled user. Potential mapping/attempt lock waits precede the final DB clock and
+expired tentative inserts roll back. Retries first resolve that external ID, so they cannot create a
 second identity. A partial outcome remains visible and repairable; it is never reported as success.
 
 Disabling a CMS user takes effect locally in the owner mutation and fails closed immediately. A

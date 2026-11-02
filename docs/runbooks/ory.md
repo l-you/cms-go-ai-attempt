@@ -130,5 +130,6 @@ session invalidation and foreign-schema preservation complement HTTP protocol/ad
 API import exclusion, 92.5% HTTP adapter coverage and full foundation/drift/native x5 checkpoint pass.
 Q007 permits only schema_id/external_id wire names; a different live snake-case tag still fails.
 
-Application dispatch/fencing, transactionally applied CMS mapping, actual worker/crash restart,
-first owner, API owner mutations and recovery/invitation remain pending.
+Application storage dispatch/fencing and atomic CMS mapping/success now have separate verified
+PostgreSQL evidence in the job-persistence runbook. Actual worker/provider/result composition,
+crash restart, first owner, API owner mutations and recovery/invitation remain pending.

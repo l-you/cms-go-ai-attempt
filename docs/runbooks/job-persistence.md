@@ -7,7 +7,7 @@ Schema semantics: [data model](../specs/data-model.md).
 
 ## Current boundary
 
-Required Atlas revision: 20261102000300. Apply with `task migration:apply` only to the configured
+Required Atlas revision: 20261102000400. Apply with `task migration:apply` only to the configured
 local development database, then rebuild the API with `task build:api`. Production migration is
 a separate authorized release step. API startup never migrates.
 
@@ -185,3 +185,41 @@ mailbox refusal without a dispatch marker. The strict core mailbox parser can re
 passes the database's coarser mailbox shape check; no invalid value crosses this boundary.
 
 Worker/provider execution and complete provisioning acceptance remain pending.
+
+
+## Atomic provision-result application
+
+IdentityResultWriter.ApplyProvision accepts a copied lease, expected immutable command UUID/
+email/numeric role, and an already verified external identity UUID. Caller/provider evidence is
+application-owned; storage never performs network calls. The adapter requires an exclusively
+owned idle connection, rejecting caller transactions so successful return follows commit.
+
+Atlas 20261102000400 adds SECURITY INVOKER apply_provision_identity_result with a fixed pg_catalog search
+path. It locks the exact current kind9 claim and compares expected command facts. A tentative
+UUIDv7 CMS mapping uses INSERT ON CONFLICT DO NOTHING; it never updates existing role, email or
+active state. The current open attempt is locked next. After both potential unique/attempt lock
+waits, actual clock_timestamp must still precede lease expiry. Only then are job and retained
+head completed with one finish instant.
+
+Every ownership loss after insertion raises the function-reserved CM001 inside a local
+exception block. Catching it rolls back tentative writes before returning lease loss. A normal
+RETURN there would retain an inserted mapping; the actual negative control demonstrates this.
+See [PostgreSQL exception rollback](https://www.postgresql.org/docs/18/plpgsql-control-structures.html#PLPGSQL-ERROR-TRAPPING).
+SQL outcomes are closed smallint values: 1 lease lost, 2 applied, 3 existing mapping collision.
+The adapter rejects unknown outcomes and returns a safe conflict without overwriting authority.
+Role is approved immutable command data; this primitive never infers bootstrap authority.
+
+PUBLIC EXECUTE is revoked. A real restricted API fixture role has no function privilege and
+receives42501 on an actual call. Private worker-role grants remain part of worker composition;
+API configuration must never gain this capability. Applied migration source/checksums stay
+immutable. The controlled faulty function was restored in the local database from that source.
+
+Run task migration:replay, task generate:check and
+task test:integration -- -race -run TestIdentityJobApply. Tests observe committed mapping and
+retained success from a second connection; twenty connections produce one applied mapping.
+Exact lease/command, invalid/pre-canceled/caller-transaction, email/identity collision, and actual
+job/unique/attempt waits across expiry are covered. Controlled missing rollback leaks one row
+and fails; restored implementation passes. Local jobs/attempts/users return to 0/0/0.
+
+Actual worker/provider/result composition, error reconciliation, owner/bootstrap mutations and
+crash/restart remain pending. This storage proof does not establish complete provisioning.

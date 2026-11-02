@@ -1431,3 +1431,35 @@ Jobs/attempts/users are 0/0/0; legacy pin unchanged. Cross-model skipped in auto
 c3b worker execution and c3c actual process/restart acceptance. Owner mutation/bootstrap,
 invitation/recovery, credential import, full P03 and complete CMS remain pending. No Docker
 lifecycle, production access or push. Earlier RAM reports remain subset evidence only.
+
+
+## 2026-11-02 — Atomic fenced identity mapping and retained job success
+
+**What:** Added application IdentityResultWriter and sqlc-backed storage under forward Atlas migration 20261102000400.
+Exact current kind9/owner/attempt and expected immutable command facts bind the result. New CMS
+UUIDv7 mapping and job/head success commit together. INSERT ON CONFLICT never overwrites existing
+role or active state. PUBLIC EXECUTE is revoked; actual API-role invocation denies 42501. API
+readiness requires 20261102000400 and the production API binary was rebuilt.
+
+**Why:** Successful provider creation cannot justify a partial local mapping or a stale worker
+writing authority. Unique insert or attempt locking can wait beyond lease expiry after a valid
+initial job lock. The function captures time after these waits and raises function-reserved
+CM001 to roll back tentative writes in a local exception block. Missing-method RED preceded
+implementation. A controlled normal RETURN instead leaked one mapping; the real zero-row
+assertion caught it. Original function/ACL restored from immutable migration; no applied source
+was edited. Provider validation stays outside this storage command and no network occurs in it.
+
+**Verification:** Actual separate-observer commit, duplicate apply, twenty-connection result race,
+exact lease/command, invalid/pre-canceled/caller transaction, existing email/identity with OWNER and
+inactive-state preservation, and job/unique/attempt waits across expiry pass. Negative rollback
+control fails with one mapping versus zero (0.513s), then source-backed restore succeeds. Atlas
+apply/replay has no diagnostics; strict foundation/unit/race/build, codegen/Atlas drift, rebuilt
+API and joint native integration race x5 pass (40.332s PG / 27.233s Ory; HTTP adapter 3.092s /
+session verifier 1.132s). API function privilege denial is checked independently and by execution.
+Jobs/attempts/users are 0/0/0 and legacy pin is unchanged. Fresh design/code review found no defect;
+cross-model skipped in autonomous execution. No new quality exception.
+
+**Gate:** P03.03c3a atomic provision-result storage verified locally. c3b actual application worker
+and c3c process/kill/restart remain next, followed by owner/bootstrap/API and invitation/credential
+acceptance. Complete P03, full mixed RAM and full CMS remain pending. No Docker lifecycle,
+production access or push.
