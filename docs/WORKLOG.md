@@ -1328,3 +1328,28 @@ Atlas drift and joint real native integration race x5 pass (31.641s PG / 27.779s
 **Gate:** P03.03c1 dispatch storage fence verified locally. Typed identity inputs, actual worker/
 provider execution, dispatched-expiry reconciliation and crash/restart remain c2/c3/P03.04/P09.
 Full CMS and final mixed-memory acceptance remain pending. No Docker lifecycle or push.
+
+
+## 2026-11-02 — Observe actual SQL cancellation before releasing fixture locks
+
+**What:** Strengthened TestPublicLocalesGraphQLCancellation with an independent autocommit
+pg_stat_activity observer. It requires the owned backend's actual active lock wait before client
+cancel and its disappearance before rolling back the fixture table lock. Existing exact client/
+driver context.Canceled assertions and five-second deadline remain unchanged.
+
+**Why:** The joint checkpoint observed the existing raw tracer assertion receive a write i/o
+timeout instead of context.Canceled. Pinned pgx v5.11.0 conn.go calls TraceQueryStart before I/O;
+the old test canceled on that signal, so it did not establish actual blocked SQL arrival. Thirty
+isolated old race runs did not reproduce the timing-dependent failure. The new barrier tests the
+intended blocked-query path directly. Autocommit polling avoids statistics snapshot reuse in
+the held transaction; see https://www.postgresql.org/docs/18/monitoring-stats.html.
+
+**Verification:** Thirty restored-source race repetitions pass (1.940s). A temporary tracer
+context.WithoutCancel negative control fails exactly at blocked-query cancellation release
+(5.021s), then source is restored. Full strict foundation/build, generation/Atlas drift and
+joint native integration race x5 pass on the current worktree (31.791s PG / 26.335s Ory;
+verifier 1.119s). Review corrected the observer to autocommit and found no remaining issue.
+No assertion/timeout/gate relaxation, production code change, new exception or Docker lifecycle.
+
+**Gate:** Independent test-fixture correction committed separately from pending P03.03c2 typed
+identity inputs. Current full replacement/worker acceptance remains pending; no push performed.

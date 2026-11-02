@@ -25,8 +25,10 @@ func TestPublicLocalesGraphQLCancellation(t *testing.T) {
 	_, err := transaction.Exec(t.Context(), "LOCK TABLE locales IN ACCESS EXCLUSIVE MODE")
 	require.NoError(t, err)
 
+	observer := localeConnection(t)
 	trace := cancellationTrace{started: make(chan struct{}), finished: make(chan error, 1)}
-	service := application.NewLocales(postgres.NewLocaleReader(localeConnection(t, trace)))
+	connection := localeConnection(t, trace)
+	service := application.NewLocales(postgres.NewLocaleReader(connection))
 	server := httptest.NewServer(localeGraphQLHandler(t, service))
 	closeCancellationServer(t, server, transaction)
 
@@ -52,6 +54,19 @@ func TestPublicLocalesGraphQLCancellation(t *testing.T) {
 		t.Fatal("GraphQL did not reach the real SQL query")
 	}
 
+	// TraceQueryStart precedes pgx I/O; observe an actual backend lock before cancellation.
+	waiting := func() bool {
+		var blocked bool
+
+		queryErr := observer.QueryRow(bounded,
+			"SELECT EXISTS (SELECT 1 FROM pg_stat_activity WHERE pid::bigint = $1 "+
+				"AND state = 'active' AND wait_event_type = 'Lock')", int64(connection.PgConn().PID())).Scan(&blocked)
+		require.NoError(t, queryErr)
+
+		return blocked
+	}
+	require.Eventually(t, waiting, time.Second, 5*time.Millisecond,
+		"PostgreSQL must be waiting on the held table lock before cancellation")
 	cancel()
 	require.ErrorIs(t, <-completed, context.Canceled)
 
@@ -61,6 +76,9 @@ func TestPublicLocalesGraphQLCancellation(t *testing.T) {
 	case <-bounded.Done():
 		t.Fatal("client cancellation did not release the blocked PostgreSQL query")
 	}
+
+	require.Eventually(t, func() bool { return !waiting() }, time.Second, 5*time.Millisecond,
+		"cancellation must release the backend wait before the fixture rolls back its lock")
 }
 
 type cancellationTrace struct {
