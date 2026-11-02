@@ -74,7 +74,7 @@ go doc -src github.com/jackc/pgx/v5/pgconn.CancelRequestContextWatcherHandler.Ha
 
 LeaseRunner itself does not poll jobs, persist failure classifications, schedule retries,
 quarantine expired dispatched work or compose a private worker process/role. Typed provider
-evidence and durable outcome policy are verified separately below; expired-marker quarantine,
+evidence, durable outcome policy and expired-marker quarantine are verified separately below;
 actual process kill/restart/shutdown and full product/resource acceptance remain pending. No production action is authorized by this runbook.
 
 ## Positive provision reconciliation
@@ -142,8 +142,23 @@ Without draining, net/http cannot observe the peer disconnect while the handler 
 capture confirmed that local fixture shutdown hang. No timeout/assertion was weakened to hide it.
 Run go test -race ./internal/application -run TestIdentityOutcome, then real native
 go test -tags=integration -race ./internal/adapters/ory -run TestIdentityOutcome with the explicit
-local CMS_TEST_DATABASE_URL. Polling/quarantine/private process remain distinct next gates.
+local CMS_TEST_DATABASE_URL. Quarantine is verified below; polling/private process remain next gates.
 
 Native Ory Taskfile and Woodpecker commands use -parallel=2 to book shared fixtures. An
 unbounded case schedule exhausted the5s advisory acquisition before tested operations; all
 operation bounds and internal20-connection contention assertions stay unchanged.
+
+
+## Expired marked work
+
+JobExpiryReconciler.QuarantineExpired provides bounded one-row storage reconciliation for a
+worker that stopped after dispatch permission. It atomically records unknown/lease-expired
+without creating a replacement claim or invoking a provider. The supervised cancellation test's
+unresolved marked state can therefore be recovered safely once expiry is real. Fresh renewal
+and stale retained attempts cannot be overwritten. See the
+[job persistence runbook](job-persistence.md#expired-marked-attempt-quarantine) for actual DB
+locks/time/cancellation and accepted-native-effect proof.
+
+This primitive is not yet a poll loop or process recovery. Next bounded identity polling must
+alternate kinds9/10, reconcile expiry before claims, wait on idle/error, and never rerun the same
+claim after executor error. Private role/process wiring and actual kill/restart remain pending.

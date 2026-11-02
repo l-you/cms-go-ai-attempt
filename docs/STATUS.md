@@ -14,7 +14,7 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
 - Application code: Unicode post kind, strict API configuration, persisted locale registry and copied typed identity job inputs.
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
-- Schema: Atlas locale and strict CMS mapping plus typed identity jobs/attempt schemas pass against real PostgreSQL; queued/reclaim, heartbeat and successful-completion fences are verified; dispatch marking and atomic provision mapping/success are verified at Atlas 20261102000600; active known/uncertain failure completion and second-lock success/heartbeat/dispatch fences are verified; claimed identity execution, bounded supervision, current-marker failure settlement and positive Create reconciliation are verified locally; retained retry schema/backoff/claim budget are verified; typed retry eligibility, fenced scheduler, supervised durable outcome policy and native composition are verified; expired-marker quarantine and polling/process remain pending.
+- Schema: Atlas locale and strict CMS mapping plus typed identity jobs/attempt schemas pass against real PostgreSQL; queued/reclaim, heartbeat and successful-completion fences are verified; dispatch marking and atomic provision mapping/success are verified at Atlas 20261102000600; active known/uncertain failure completion and second-lock success/heartbeat/dispatch fences are verified; claimed identity execution, bounded supervision, current-marker failure settlement and positive Create reconciliation are verified locally; retained retry schema/backoff/claim budget are verified; typed retry eligibility, fenced scheduler, supervised durable outcome policy and native composition are verified; expired-marker quarantine is verified; polling/private worker process remain pending.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: public/protected API process passes startup/query/refusal/SIGTERM and full-duration current-subset load.
 - Identity: native private directory create/find/deactivate and typed provider failure evidence are verified; core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions, actual CMS authority and gateway transport/peer quotas/native protocol pass; public runtime mount verified; native protected mapping and actual cancellation verified; runtime shared-quota exhaustion verified; current protected-subset process/resource acceptance verified; full mix remains pending.
@@ -37,8 +37,8 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. P03.03c3b2d2b3 supervised identity outcome policy is verified. Next b4: quarantine expired marked attempts without replay, then polling/private worker role/process and actual kill/restart acceptance.
-2. Complete worker polling, expired-dispatch quarantine, private-role/process wiring and c3c actual kill/restart/shutdown acceptance.
+1. P03.03c3b2d2b4 expired-marker quarantine is verified without replay. Next b5: bounded fair identity polling with cancellation and storage-error backoff, then private worker role/process and actual kill/restart acceptance.
+2. Complete private worker role/process wiring and c3c actual kill/restart/shutdown acceptance after bounded polling.
 3. Add owner provisioning/disablement, bootstrap/invitation and legacy password import/login/rehash; verify P03.06 API long-SQL cancellation and resource gate.
 4. Keep admin/content/media/search/AI/import and final P14 mixed acceptance requirements intact. Historical component evidence remains in tasks/worklog.
 

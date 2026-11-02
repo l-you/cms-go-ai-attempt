@@ -32,7 +32,11 @@ are whole milliseconds in 1..60000. A returned snapshot never replaces fresh own
 checks at dispatch or result application. Expired undispatched attempts close as FAILED with
 LEASE_EXPIRED before a fresh owner/attempt is atomically committed. Reclaim rechecks the dispatch
 marker when updating the old attempt; a concurrent committed marker prevents replacement.
-Dispatched attempts are excluded from automatic reclaim. Runtime writers lock the job before its
+Expired dispatched attempts are excluded from automatic reclaim. QuarantineExpired locks one
+requested-kind expired marked job, then its exact open head, then checks DB time. It atomically
+closes job/head as OUTCOME_UNKNOWN/LEASE_EXPIRED with matching finish time and no new attempt.
+A fresh renewal, unmarked attempt or terminal job is untouched; unknown never becomes claimable.
+Runtime writers lock the job before its
 attempt to preserve one lock order. Dispatch, heartbeat and terminal completion capture the
 authorizing clock only after both locks, so an attempt-lock wait cannot extend stale authority.
 See the job persistence runbook for verified scope.
@@ -67,7 +71,7 @@ transitions alone cannot authorize this edge. Queued retry cancellation preserve
 An exhausted undispatched fifth claim closes as FAILED/LEASE_EXPIRED without a sixth claim.
 Unknown terminal effects never enter this path. Typed identity eligibility, fenced scheduling
 and supervised native success/rejection/retry/uncertainty composition are verified locally.
-Expired-marker quarantine, polling and private worker process remain pending.
+Expired-marker quarantine is verified separately; polling and private worker process remain pending.
 
 ### Identity outcome policy implementation
 

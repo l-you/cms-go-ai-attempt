@@ -50,3 +50,9 @@ type JobUnverifiedFailureWriter interface {
 type JobRetryScheduler interface {
 	ScheduleRetry(ctx context.Context, lease jobs.Lease, plan jobs.RetryPlan) (bool, error)
 }
+
+// JobExpiryReconciler closes one expired dispatched claim without retrying its uncertain effect.
+// True means a matching job/head unknown result has committed; false grants no new authority.
+type JobExpiryReconciler interface {
+	QuarantineExpired(ctx context.Context, kind jobs.Kind) (bool, error)
+}

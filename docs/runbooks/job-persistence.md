@@ -317,7 +317,7 @@ Both queries use locked job expiry, without a stale attempt-expiry predicate. Ex
 committed-renewal, concurrent/duplicate/invalid/stale-owner, no-shortening, marker retention,
 reclaim exclusion and job-lock expiry regressions stay active. Fresh review found no issue.
 Bounded lease runner, provider-specific error/retry policy, polling, worker private-role grants,
-dispatched-expiry quarantine and actual process restart remain pending.
+dispatched-expiry quarantine is verified below; actual process restart remains pending.
 
 
 Claimed-job lease supervision and its dedicated protocol-canceling worker pool are documented in
@@ -403,9 +403,39 @@ Retry-After2 before calling Ory; direct actual Ory lookup confirms no identity. 
 the claim, immediate Claim is absent, and actual DB due time permits attempt2/new owner. That
 request forwards to actual Ory, creates one identity and atomically maps/succeeds in CMS. Both
 retained attempts and exact2s provider minimum remain observable. Supervised outcome policy is
-verified separately in the worker runbook. Expired-marker quarantine/polling/private process
-remain pending; this explicit component composition alone does not establish them.
+verified separately in the worker runbook; expired-marker quarantine is verified below.
+Polling/private process remain pending; this explicit component composition alone does not establish them.
 
 Run go test -race ./internal/application -run TestIdentityRetry and sequential native
 go test -p=1 -tags=integration -race ./internal/adapters/postgres/... ./internal/adapters/ory/...
 -run 'Test(JobRetry|IdentityRetry)' with CMS_TEST_DATABASE_URL set to the owned local database.
+
+
+## Expired marked-attempt quarantine
+
+What: JobExpiryReconciler.QuarantineExpired closes at most one requested-kind expired RUNNING
+job and its current marked/open head as OUTCOME_UNKNOWN6/LEASE_EXPIRED1. Why: a process can
+disappear after permission to dispatch; expiry cannot prove the provider did not accept the call.
+No new lease, attempt or provider call is issued. Atlas006 already supports this strict result;
+no migration or new SQL function/privilege is required.
+
+The sqlc query selects earliest expiry/ID with FOR UPDATE SKIP LOCKED on the job, then locks
+the exact current owner/ordinal marked head. Only then it captures the authorizing database
+clock and rechecks expiry. One finish instant is committed on both records, clearing only the
+job's active lease and retaining attempt_count, history and dispatch. It requires an exclusively
+owned idle connection; false means no quarantine completed, never replay permission.
+
+Fresh renewals, queued/terminal jobs, expired unmarked attempts and other requested kinds are
+excluded. Concurrent held job locks are skipped; committed renewal remains authoritative.
+Actual20-connection contention has one winner. Head-lock waiting uses a finish-time lower bound
+captured before release; substituting statement_timestamp incorrectly timestamps before locking
+(RED0.151s). Authored SQL restored in finally and sqlc regenerated; correct suite passes2.636s.
+Cancellation must release actual blocked SQL before the held head is released.
+
+Native Ory acceptance forwards one real Create then drops its accepted reply and lookup reply.
+Direct provider lookup proves the identity exists while CMS mapping is absent. After actual
+lease expiry, quarantine persists matching unknown head/job and subsequent claim is absent.
+The actual restricted API role receives SQL42501 trying this operation. This is component
+recovery evidence; actual process kill/restart and unattended polling remain separate gates.
+Run PostgreSQL/native Ory integration tests matching TestJobQuarantine with race detection;
+shared native fixtures use -p=1 -parallel=2. Applied migrations remain unchanged.

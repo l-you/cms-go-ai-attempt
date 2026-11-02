@@ -1830,3 +1830,47 @@ quarantine without replay, then bounded polling/private role/process and actual 
 Deactivation reconciliation, owner/bootstrap/invitation/password import, P04+ admin/content/media/
 search/AI/import and final full RAM acceptance remain pending. P03.06 API long-SQL/resource remains
 a separate carry-forward. Legacy gitlink stays pinned; no Docker lifecycle, push or production.
+
+
+## 2026-11-02 — P03.03c3b2d2b4 expired marked-attempt quarantine
+
+**What:** Added JobExpiryReconciler, sqlc QuarantineExpiredJob and JobLeaseManager.QuarantineExpired.
+One requested-kind expired RUNNING job with its exact open marked head is locked job-first/
+head-second; authorizing DB time follows both locks. Matching job/head UNKNOWN6/LEASE_EXPIRED1
+finish atomically, clearing job lease while retaining count/history/dispatch. No new attempt,
+provider call, migration, SQL function or privilege grant. Adapter requires a valid kind and
+exclusively owned idle connection and returns true only after storage commit.
+
+**Why:** A stopped worker's dispatch permission cannot prove the provider did not accept an
+effect. Expiry must quarantine uncertainty instead of creating duplicate effects. Fresh renewal,
+unmarked/fresh/queued/terminal work and other kinds cannot be settled through this path.
+
+**TDD/verification:** Missing-method RED preceded implementation. Real PostgreSQL proves
+independently observed committed matching result/time/class, unchanged count/current owner in
+history, no requeue/reclaim or stale completion,20-way single winner, retained earlier reclaimed
+attempt, fresh/unmarked/other-kind exclusion, held-job SKIP LOCKED and committed renewal.
+Actual head-lock waiting uses a database finish-time lower bound before release; pre-lock
+statement_timestamp fails that assertion (RED0.151s). Authored SQL restored in finally and sqlc
+regenerated, with no manual generated edits. Correct focused suite passes2.636s. Cancellation
+stops the actual blocked backend before its head lock is released, leaving no partial outcome.
+
+Actual native Ory test forwards one Create, loses both accepted and positive lookup replies,
+then direct provider lookup proves the identity exists while CMS mapping is absent. Actual
+expiry quarantine persists unknown and cannot claim/replay it. Actual restricted API role
+receives SQL42501, including with an empty candidate set. Focused native race passes2.729s
+PostgreSQL /2.377s Ory. Fresh read-only adversarial review found no issue; cross-model skipped
+in autonomous execution. This is component recovery evidence, not process-kill acceptance.
+
+Full task validate:foundation and task generate:check pass. Exact PostgreSQL CI race command
+passes20.681s without changing scheduling or timeouts. Exact task test:integration:ory -- -race
+-timeout=2m passes24.835s with the already committed two-case fixture scheduling cap. Native
+binary digest/version checks pass; all default-all lint, source sizes, architecture and codegen
+remain strict. No applied migration or quality-constraint changes. Final synthetic cleanup
+is checked after the suite.
+
+**Gate:** Expired marked-attempt quarantine verified locally. Next b5: fair bounded identity
+polling, cancellable idle/error waits and no same-claim executor retry, then private worker role/
+process wiring and actual kill/restart/shutdown. Deactivation reconciliation, owner/bootstrap/
+invitation/password import, admin/content/media/search/AI/import and full mixed RAM acceptance
+remain pending; P03.06 API long-SQL/resource remains explicit. Legacy stays pinned. No Docker
+lifecycle, production access/deploy or push.
