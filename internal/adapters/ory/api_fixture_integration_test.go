@@ -38,7 +38,7 @@ func (fixture *oryFixture) startAPIWithOrigin(t *testing.T, origin string, setti
 
 	address := reservation.Addr().String()
 	environment := []string{
-		"CMS_ENV=production", "CMS_LISTEN=" + address, "CMS_DATABASE_URL=" + fixture.database.apiURL,
+		fixtureProductionEnvironment, "CMS_LISTEN=" + address, "CMS_DATABASE_URL=" + fixture.database.apiURL,
 		"CMS_ALLOWED_ORIGINS=https://cms.example.test", "CMS_PUBLIC_ORIGIN=https://cms.example.test",
 		"CMS_ORY_PUBLIC_ORIGIN=" + origin,
 	}

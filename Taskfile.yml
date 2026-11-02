@@ -44,6 +44,18 @@ tasks:
       - task: ory:check
       - go test -tags=integration,resource -count=1 -timeout=4m -run '^TestAPIProtectedResourceProbe$' ./internal/adapters/ory
 
+  test:load:worker:
+    desc: Measure native identity worker separately with actual production-default configuration.
+    preconditions:
+      - sh: test "$(go env GOOS)" = linux
+        msg: Worker VmHWM requires Linux process counters in the existing Dev Container.
+    env:
+      CMS_TEST_DATABASE_URL: '{{.DATABASE_URL}}'
+    cmds:
+      - task: ory:check
+      - task: build:worker
+      - go test -tags=integration,resource -count=1 -timeout=3m -run '^TestIdentityWorkerResourceProbe$' ./internal/adapters/ory
+
   atlas:install:
     desc: Download the pinned Community CLI inside the current workspace, never a container.
     status:

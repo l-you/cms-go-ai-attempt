@@ -75,7 +75,7 @@ go doc -src github.com/jackc/pgx/v5/pgconn.CancelRequestContextWatcherHandler.Ha
 LeaseRunner itself does not poll jobs, persist failure classifications, schedule retries,
 quarantine expired dispatched work or compose a private worker process/role. Typed provider
 evidence, durable outcome policy and expired-marker quarantine are verified separately below;
-actual process kill/restart/shutdown and full product/resource acceptance remain pending. No production action is authorized by this runbook.
+actual process kill/restart/shutdown and identity resources are verified below; full product acceptance remains pending. No production action is authorized by this runbook.
 
 ## Positive provision reconciliation
 
@@ -160,7 +160,7 @@ and stale retained attempts cannot be overwritten. See the
 locks/time/cancellation and accepted-native-effect proof.
 
 The bounded identity poller below composes this primitive before claims. Private role/process
-wiring and actual kill/restart remain pending; storage recovery alone is not process recovery.
+wiring and actual kill/restart are now verified below; storage recovery alone is not process recovery.
 
 
 ## Bounded identity polling
@@ -206,14 +206,14 @@ observer: statistics inside the lock-holding transaction are cached and cannot p
 Run application race tests matching TestIdentityPoller and task test:integration:ory -- -race
 -run TestIdentityPoller. Native test stop defers cancel/join before fixture or pool cleanup.
 This is an in-process composition; least-privilege role, executable process lifecycle, actual
-kill/restart and a separate worker resource report remain pending.
+kill/restart and a separate identity worker resource report are verified below.
 
 ## Restricted database principal
 
 All native polling fixtures now use a fresh restricted worker login and the exact reviewed
 [column/function grants](worker-database-role.md), including actual positive/rejected operations.
 Role provisioning stays outside startup. Private executable/startup validation and actual
-process kill/restart remain pending.
+process kill/restart are verified below.
 
 
 ## Private identity process
@@ -250,8 +250,8 @@ Task test:integration:ory builds the current worker binary before native tests, 
 explicit Woodpecker build step. Tests start only owned native processes/temporary SQL fixtures.
 Actual restricted provisioning, owner/API/malformed-config refusal and normal/active-I/O SIGTERM
 are exercised. Active cancellation retains marked ownership without a terminal result; the
-blocked Create never reaches Ory. Actual SIGKILL/restart recovery is verified below; a separate worker resource
-report remains next under c3c2; the complete CMS and final API16MiB acceptance are not inferred.
+blocked Create never reaches Ory. Actual SIGKILL/restart recovery is verified below; a separate identity worker resource
+report is measured under c3c2; the complete CMS and final API16MiB acceptance are not inferred.
 
 
 ## Actual process crash/restart evidence
@@ -277,4 +277,19 @@ follow lease expiry. The old lease remains unable to renew, dispatch or complete
 Both restarted processes stop cleanly by SIGTERM. The tests use a configured900ms lease to bound
 elapsed time, not a fake clock or manually shortened database expiry. Other production defaults
 are unchanged. Run task test:integration:ory -- -race -run '^TestIdentityWorkerCrash'.
-The worker resource report and final complete CMS/API16MiB gate are still separate requirements.
+The [identity worker resource report](../reports/p03-worker-resource.md) is measured separately;
+the final complete CMS/API16MiB gate remains unverified.
+
+
+## Private memory observation
+
+SIGUSR1 on cms-worker requests worker.memory with aggregate Go counters only. A one-slot signal
+channel coalesces bursts; shutdown unregisters, cancels and joins the observer. It starts before
+runtime readiness and introduces no HTTP endpoint. Normal private process tests verify real
+runtime counters plus the owned PID's Linux VmHWM/RSS and hold the shared job fixture lock.
+
+Run task test:load:worker separately from API load. The resource-tagged test uses unchanged
+worker defaults and actual SQL/Ory jobs, without runtime tuning or forced GC. The
+[report and raw observations](../reports/p03-worker-resource.md) cover60 identity jobs and include
+binary SHA, counts, elapsed time, five memory samples and limitations. Sampled heap/goroutines
+are not continuous peaks. Worker future kinds and the complete API mix need their own evidence.

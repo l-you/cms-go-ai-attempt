@@ -61,7 +61,8 @@ column capability but still fails23514 under immutable-history triggers. Actual 
 connection is denied42501; role flags and memberships are checked separately.
 
 Run task test:integration:ory -- -race -run 'TestIdentityWorkerRole|TestIdentityPoller'.
-Startup role validation is verified locally below. Production application and a worker resource report remain separate next gates.
+Startup role validation is verified locally below. Production application remains separately authorized; the identity worker resource report is
+[measured locally](../reports/p03-worker-resource.md).
 The private executable/reporting, SIGTERM and actual kill/restart are verified in the
 [worker execution runbook](worker-execution.md#private-identity-process).
 
@@ -117,4 +118,4 @@ Durations are positive whole milliseconds; lease minimum3ms supports bounded thi
 Error wait must be at least idle wait. These are configuration bounds, not a successful-completion
 guarantee: storage/provider work may be canceled and durable dispatch evidence remains authoritative.
 The private executable applies this contract before work; see the worker execution runbook for
-actual process evidence and the remaining crash/resource gate.
+actual process evidence and the separate identity resource report.

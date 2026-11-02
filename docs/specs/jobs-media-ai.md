@@ -73,7 +73,7 @@ Unknown terminal effects never enter this path. Typed identity eligibility, fenc
 and supervised native success/rejection/retry/uncertainty composition are verified locally.
 Expired-marker quarantine, bounded identity polling, restricted worker role and read-only startup
 validation, private identity executable/SIGTERM and actual kill/restart are verified.
-Separate worker resource acceptance remains pending; see the
+Identity-worker resources are measured separately; future worker kinds remain unmeasured; see the
 [worker role/configuration contract](../runbooks/worker-database-role.md).
 
 ### Identity outcome policy implementation

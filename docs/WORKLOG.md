@@ -2126,3 +2126,55 @@ progress: c3c2 separate worker VmHWM/heap/goroutine report is next. P03.06 long-
 deactivation reconciliation/bootstrap/invitation/password import, admin/content/media/search/
 AI/import and complete mixed16MiB API acceptance remain pending. Legacy stays pinned; no Docker
 lifecycle, production access/deploy or push. This is crash evidence, not full CMS completion.
+
+
+## 2026-11-03 — P03.03c3c2 separate identity worker resources
+
+**What:** Added private SIGUSR1 worker.memory observations using the existing aggregate runtime
+snapshot. The bounded signal observer starts before readiness; shutdown unregisters/cancels/joins.
+Added actual owned-PID Linux memory sampling, an explicit production-default process env factory,
+resource-tagged60-job workload, Task reproduction and checked-in raw/narrative resource reports.
+No HTTP profiling endpoint, runtime tuning or forced GC was added; API process code is untouched.
+
+**Why:** The private worker needs separate measured resource evidence after real crash acceptance.
+Provider/PostgreSQL/test-driver memory must not be attributed to its PID or hidden in API totals.
+Twenty provision/deactivate/known-failure rounds prove actual mappings, independent Ory inactive
+state and absent-target404, and matching SQL known job/head failure2 before counting outcomes.
+Kernel VmHWM retains intervening peaks; five Go heap/goroutine samples are point observations.
+
+**TDD/review:** Without a registered signal observer, actual memory acceptance fails (RED5.083s).
+After implementation it passes1.088s. Resource Task initially fails YAML parse before execution;
+exact insertion is repaired with literal callback replacement, preserving previous tasks.
+Fresh review finds no material observer/measurement defect and suggests independently reading
+Ory inactive state; added that verification plus exact known-failure persistence/absence checks.
+Final read-only re-review finds no material gap. Cross-model skipped: autonomous execution.
+
+Full suite initially exposes isolation failure: the new signal-only test starts a real polling
+worker without the existing shared data fixture lock, allowing it to consume another case's job.
+SQL recovery wait fails rather than reaching expected success. Corrected the new test to own the
+same Ory/data-lock boundary as every other working process case; no timeout/assertion changed.
+The actual interfering pair passes race x3 in7.687s; final complete native race passes30.356s.
+Final foundation/codegen also pass. This addresses a genuine fixture defect, not a weakened gate.
+
+**Measured result:** Final resource Task passes26.595s. Workload elapsed26.001s;20 provision,
+20 deactivate,20 known failure; no unexpected polling error events. Owned worker baseline RSS/
+VmHWM11395072 bytes; final16453632 bytes (15.69140625MiB). Final heap1579472/in-use2924544 bytes,
+six baseline/final sampled goroutines, one GC/256001ns total pause. Default GOMAXPROCS15/GOGC100;
+memory limit unset. SHA256 and all five samples are preserved in p03-worker-resource.json.
+An earlier probe observed16297984 bytes; the kept final report includes stronger independent
+provider checks and exact known-failure assertions. No repository RAM limit was changed.
+
+**Checkpoint:** task test:load:worker, final task validate:foundation, task generate:check and
+full native Ory race pass. Default-all lint includes integration/resource sources and all source
+size/architecture/TS/unit/race/build gates remain strict. PostgreSQL schema/queries/grants and
+public API graph are unchanged; native resource/regression suites exercise actual SQL/role state.
+No manual generated-code edit, new dependency, quality exception or image/container operation.
+Owned records/database/role residue is checked separately after all native processes stop.
+
+**Gate:** c3c identity-process crash/shutdown and separate identity resource report verified locally.
+This is neither long-run leak proof nor media/AI/social worker acceptance; future kinds extend
+their own measurements. Full API16MiB complete workload remains mandatory. Next P03.04 approved
+owner provisioning/immediate local disablement and durable private follow-up, retaining bootstrap/
+invitation/deactivation reconciliation; then password migration proof and P03.06 API resource/
+long-SQL gate. All admin/content/media/search/AI/import/final delivery requirements remain active.
+Legacy stays pinned; no production access/provisioning/deploy, Docker lifecycle or push.

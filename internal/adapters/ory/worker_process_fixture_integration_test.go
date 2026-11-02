@@ -14,6 +14,8 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+const fixtureProductionEnvironment = "CMS_ENV=production"
+
 type nativeWorkerProcess struct {
 	command   *exec.Cmd
 	logs      fixtureLogs
@@ -24,6 +26,20 @@ type nativeWorkerProcess struct {
 func startWorkerProcess(t *testing.T, address, origin string, settings ...string) *nativeWorkerProcess {
 	t.Helper()
 
+	environment := make([]string, 0, 5+len(settings))
+	environment = append(environment,
+		fixtureProductionEnvironment, "CMS_WORKER_DATABASE_URL="+address,
+		"CMS_WORKER_ORY_ADMIN_ORIGIN="+origin, "CMS_WORKER_IDLE_WAIT=20ms", "CMS_WORKER_ERROR_WAIT=40ms",
+	)
+
+	environment = append(environment, settings...)
+
+	return startWorkerProcessEnvironment(t, environment)
+}
+
+func startWorkerProcessEnvironment(t *testing.T, environment []string) *nativeWorkerProcess {
+	t.Helper()
+
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(t.Context()), fixtureProcessDeadline)
 	t.Cleanup(cancel)
 
@@ -32,12 +48,7 @@ func startWorkerProcess(t *testing.T, address, origin string, settings ...string
 	process.command = exec.CommandContext(ctx, "../../../bin/cms-worker")
 	process.done = make(chan struct{})
 
-	process.command.Env = []string{
-		"CMS_ENV=production", "CMS_WORKER_DATABASE_URL=" + address,
-		"CMS_WORKER_ORY_ADMIN_ORIGIN=" + origin, "CMS_WORKER_IDLE_WAIT=20ms", "CMS_WORKER_ERROR_WAIT=40ms",
-	}
-
-	process.command.Env = append(process.command.Env, settings...)
+	process.command.Env = environment
 
 	if password, present := os.LookupEnv("PGPASSWORD"); present {
 		process.command.Env = append(process.command.Env, "PGPASSWORD="+password)
