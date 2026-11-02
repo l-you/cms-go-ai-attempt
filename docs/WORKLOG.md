@@ -1147,3 +1147,26 @@ skipped in autonomous context; no Docker lifecycle, push or new quality exceptio
 small; keep P03.06 after provisioning/import and full P14 workload mandatory. Next P03.03 durable
 job primitives, then private provisioning and legacy password proof. Admin/content/media/search/
 AI/import and full-product acceptance are still pending.
+
+## 2026-11-02 — Durable job core values and lifecycle
+
+**What:** Added dependency-free smallint Kind 1–11 and State 1–6 with strict parsing, terminal
+classification and current-attempt dispatch-sensitive transitions. Zero/unknown/terminal states
+cannot start a new lifecycle. Running work can cancel only before dispatch; an unknown external
+outcome requires dispatch and never automatically re-enters the queue. Lease ownership remains
+a separate fresh transactional requirement, rather than an inference from the state enum.
+
+**Why:** Storage and worker behavior need one explicit approved numeric contract before queries
+and effects are wired. Legacy cms commit 18913aa9e4e3896b601bbd287f23933fdebbae80 deliberately adds
+per-document translation serialization to avoid races. Preserve that semantic protection under
+the approved job/lease architecture; copying legacy retries=1 would violate paid dispatch policy.
+
+**Verification:** Missing-package RED precedes implementation. Five core job race runs pass with
+100% statement coverage. Complete state/dispatch matrix and signed smallint invalid boundaries
+pass; default-all exhaustive switches, core import/source limits, full implemented foundation,
+unit/race/build and sqlc/gqlgen/Atlas drift pass. No new dependency or quality exception. SQL,
+provider and RSS tests were not used to claim persistence for these isolated core values.
+
+**Gate:** P03.03a domain primitive verified locally. P03.03b real typed payload/schema, semantic
+deduplication, persisted attempts and lease claim/heartbeat/completion races remain next; worker
+lifecycle and full P03.03 acceptance remain pending. The CMS replacement goal remains unchanged.

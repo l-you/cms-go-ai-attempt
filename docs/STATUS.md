@@ -37,7 +37,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. P03.02d protected runtime and d4 current-subset resource evidence are verified locally; execute P03.03 durable job primitives.
+1. P03.02d protected runtime and d4 current-subset resource evidence are verified locally; P03.03a numeric job values/lifecycle is verified; execute P03.03b persisted typed queue/attempts and real claim races.
 2. Add private provisioning/disablement and legacy password import/login/rehash; repeat the P03.06 resource gate.
 3. Keep admin/content/media/search/AI/import and the final P14 mixed acceptance requirements intact.
 
