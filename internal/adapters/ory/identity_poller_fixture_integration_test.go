@@ -6,7 +6,6 @@ import (
 	"context"
 	"crypto/rand"
 	"fmt"
-	"os"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -50,7 +49,7 @@ func nativePoller(t *testing.T, origin string) *nativePollFixture {
 func nativePollerWithBackoff(t *testing.T, origin string, backoff time.Duration) *nativePollFixture {
 	t.Helper()
 
-	pool, err := postgres.OpenWorker(t.Context(), os.Getenv("CMS_TEST_DATABASE_URL"), 2)
+	pool, err := postgres.OpenWorker(t.Context(), privateWorkerFixtureURL(t), 2)
 	require.NoError(t, err)
 	t.Cleanup(pool.Close)
 	worker, err := pool.Acquire(t.Context())

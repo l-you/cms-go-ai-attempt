@@ -207,3 +207,10 @@ Run application race tests matching TestIdentityPoller and task test:integration
 -run TestIdentityPoller. Native test stop defers cancel/join before fixture or pool cleanup.
 This is an in-process composition; least-privilege role, executable process lifecycle, actual
 kill/restart and a separate worker resource report remain pending.
+
+## Restricted database principal
+
+All native polling fixtures now use a fresh restricted worker login and the exact reviewed
+[column/function grants](worker-database-role.md), including actual positive/rejected operations.
+Role provisioning stays outside startup. Private executable/startup validation and actual
+process kill/restart remain pending.

@@ -1928,3 +1928,54 @@ role, then private executable/config/reporting, actual kill/restart/shutdown and
 report. Deactivation reconciliation, owner/bootstrap/invitation/password import, admin/content/
 media/search/AI/import and full mixed RAM acceptance remain pending; P03.06 API long-SQL/resource
 remains explicit. Legacy stays pinned. No Docker lifecycle, production access/deploy or push.
+
+
+## 2026-11-02 — P03.03c3b2d2b6a private worker object grants
+
+**What:** Added reviewed db/roles/identity-worker.sql and scoped instructions/operator runbook.
+A fresh non-administrative login receives explicit job/attempt column DML, new-mapping INSERT
+plus SELECT(id), four Atlas readiness columns and execution of the three exact private invoker
+functions. No PUBLIC/default/schema-wide object grants, ownership changes or grant options.
+Every native polling fixture now authenticates as its actual ephemeral restricted worker role.
+
+**Why:** Private runtime work must not need the schema/migrator principal. Preserve existing
+SECURITY INVOKER semantics: the worker is trusted to validate commands/provider proof and insert
+new CMS mappings; required table-column authority remains explicit. Existing user changes,
+envelope insertion/deletion, command mutation and unrelated PII/data reads remain unavailable.
+The additive template targets a fresh dedicated role; credentials, database CONNECT policy and
+production application are separate operator steps, never startup actions.
+
+**Sources/trust:** Checked PostgreSQL18 INSERT/GRANT documentation for column privileges and
+RETURNING SELECT requirements (linked in runbook). Reviewed operator identifier input, private
+worker/API/credential-database separation and immutable-data abuse cases using the security
+skill/checklist. Templates use quoted psql identifier substitution; owned local fixtures replace
+only that identifier with pgx.Identifier.Sanitize under a rollback-safe grant transaction.
+Passwords are generated in memory by existing owned role fixtures and never logged or committed.
+
+**TDD/security evidence:** Initial actual worker without grants cannot claim (RED0.487s).
+Correct grants prove native schema readiness, claim/read/heartbeat/dispatch/mapping; all polling
+arrival/retry/quarantine/fairness/SQL recovery cases now use this role. Dedicated known and
+uncertain native failures exercise the exact private failure function. Closed-attempt mutation
+still fails23514 even though outcome UPDATE is an allowed capability. Nineteen actual probes
+require42501 for unrelated DML/PII/catalog/persistent DDL/role elevation and owner assumption.
+Role flags and no memberships are verified; actual Ory credential-database connection is denied.
+
+WHERE false probes safely avoid row writes while testing real ACL planning. Temporarily adding
+UPDATE(payload) only for newly owned fixture roles makes the immutable-command denial fail
+with no error (RED0.050s). Exact template restored in finally; fixture grants/roles are removed.
+Correct focused restricted-role/polling suite passes7.417s. Fresh read-only adversarial review
+found no actionable gap within the fresh-role/invoker trust contract; cross-model skipped in
+autonomous execution. No elevated or production role was changed.
+
+**Checkpoint:** task validate:foundation and task generate:check pass. Full PostgreSQL CI race
+passes19.471s; full native Ory Task passes27.526s with actual restricted polling. Native binary
+digest/version, default-all lint, source sizes/architecture/race and generated drift pass.
+No schema migration/source function, public API wiring, dependency or quality threshold changed.
+Final synthetic records/databases/roles are checked separately.
+
+**Gate:** Fresh-role grant definition and real least-required workflow/denial acceptance verified
+locally. Next b6b1 private configuration/startup role validation, then executable/reporting and
+actual kill/restart/shutdown plus worker resource report. Owner/bootstrap/invitation/password
+import, deactivation reconciliation, admin/content/media/search/AI/import and full mixed RAM
+acceptance remain pending; API long-SQL/resource remains P03.06. Legacy stays pinned. No Docker
+lifecycle, production access/provisioning/deploy or push.
