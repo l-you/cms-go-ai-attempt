@@ -125,5 +125,15 @@ provider revocation, distinguishing the two authorities. API/provider logs exclu
 The restricted fixture role reads only locales, CMS mappings and Atlas revision metadata. No
 Admin adapter or private provider origin enters the public API. Five full integration race runs
 pass. This is an in-process real server/I/O acceptance test, not a separate process memory result.
-Signed-cookie API, measured alias coalescing, pre-auth budgets and real disconnect/deadline
-acceptance remain d4 follow-up; protected VmHWM remains P03.06.
+Signed-cookie API, measured alias coalescing and selected pre-auth budgets are also verified below.
+Actual disconnect/deadline and saturated shared quota remain d4 follow-up; protected VmHWM remains P03.06.
+
+## Counted native lookup boundaries
+
+A fixture-owned HTTP forwarder relays to actual native Ory with its own bounded transport. Two
+viewer aliases using the real signed browser cookie make exactly one whoami request. Tampered
+and revoked cookies return null. Skipping viewer, exceeding 20 aliases and a body over 256 KiB
+make zero forwarder requests; a following valid request succeeds through the same hop. This
+measures provider calls directly and retains real provider verification, without a stub session.
+The skipped-field/budget tests do not prove all budgets, SQL query counts or saturated quotas.
+Cookie sending is manual loopback HTTP; real browser HTTPS/Secure/CSRF enforcement remains P04.

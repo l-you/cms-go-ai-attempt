@@ -22,6 +22,12 @@ import (
 func (fixture *oryFixture) startAPI(t *testing.T) (string, *fixtureLogs) {
 	t.Helper()
 
+	return fixture.startAPIWithOrigin(t, fixture.publicURL)
+}
+
+func (fixture *oryFixture) startAPIWithOrigin(t *testing.T, origin string) (string, *fixtureLogs) {
+	t.Helper()
+
 	var listen net.ListenConfig
 
 	reservation, err := listen.Listen(t.Context(), "tcp", "127.0.0.1:0")
@@ -34,7 +40,7 @@ func (fixture *oryFixture) startAPI(t *testing.T) (string, *fixtureLogs) {
 	configuration, err := config.Load([]string{
 		"CMS_ENV=production", "CMS_LISTEN=" + address, "CMS_DATABASE_URL=" + fixture.database.apiURL,
 		"CMS_ALLOWED_ORIGINS=https://cms.example.test", "CMS_PUBLIC_ORIGIN=https://cms.example.test",
-		"CMS_ORY_PUBLIC_ORIGIN=" + fixture.publicURL,
+		"CMS_ORY_PUBLIC_ORIGIN=" + origin,
 	})
 	require.NoError(t, err)
 
@@ -62,14 +68,23 @@ func (fixture *oryFixture) startAPI(t *testing.T) (string, *fixtureLogs) {
 	return "http://" + address, logs
 }
 
-func apiViewerReply(t *testing.T, endpoint, token string) fixtureReply {
+func apiViewerReply(t *testing.T, endpoint, token string, cookies ...*http.Cookie) fixtureReply {
+	t.Helper()
+
+	reply := apiGraphQLReply(t, endpoint, token,
+		`{"query":"{viewer{id role} again:viewer{id role}}"}`, cookies...)
+	require.Equal(t, http.StatusOK, reply.status)
+
+	return reply
+}
+
+func apiGraphQLReply(t *testing.T, endpoint, token, body string, cookies ...*http.Cookie) fixtureReply {
 	t.Helper()
 
 	ctx, cancel := context.WithTimeout(t.Context(), fixtureHTTPTimeout)
 	defer cancel()
 
-	request, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint+"/graphql",
-		strings.NewReader(`{"query":"{viewer{id role} again:viewer{id role}}"}`))
+	request, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint+"/graphql", strings.NewReader(body))
 	require.NoError(t, err)
 
 	request.Header.Set("Content-Type", "application/json")
@@ -78,9 +93,12 @@ func apiViewerReply(t *testing.T, endpoint, token string) fixtureReply {
 		request.Header.Set("Authorization", "Bearer "+token)
 	}
 
+	for _, cookie := range cookies {
+		request.AddCookie(cookie)
+	}
+
 	reply, err := sendFixtureRequest(request)
 	require.NoError(t, err)
-	require.Equal(t, http.StatusOK, reply.status)
 
 	return reply
 }

@@ -38,7 +38,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 ## Next action
 
 1. P03.02d1/d2/d3a principal, shared quota and strict auth config are verified; d3b runtime mounting is verified; execute d4 real protected endpoint acceptance.
-2. Actual native-token API role/disablement/revocation (d4a) is verified; finish signed-cookie, budget/coalescing and cancellation acceptance.
+2. Native-token and signed-cookie API mapping/coalescing/pre-auth budgets (d4a/b) are verified; execute d4c actual cancellation/shared-quota acceptance, then d4d preliminary protected memory.
 3. Complete provisioning/import and repeat the protected resource gate; retain the final P14 mix.
 
 Woodpecker configuration is locally validated; a remote run and merge protection are unverified.

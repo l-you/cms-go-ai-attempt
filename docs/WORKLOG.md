@@ -1024,3 +1024,24 @@ Cross-model skipped in autonomous context. No external CLI, container lifecycle 
 **Gate:** P03.02d4a locally verified. d4 still requires signed-cookie API, measured alias/quota/
 budget and cancellation evidence, plus preliminary protected resource measurement. Provisioning,
 credential import and full protected/final mixed resource gates remain pending.
+
+## 2026-11-02 — Counted native API lookup boundaries
+
+**What:** Extended the owned API fixture to accept an explicit provider fixture origin and send
+actual signed cookies. Added a counting forwarder to native Ory, with owned bounded transport and
+cleanup. Two viewer aliases make one whoami; changed/revoked cookies deny. Skipped private
+selection, 21 aliases and over-256-KiB body make zero upstream requests; the same hop then
+successfully forwards a valid native lookup.
+
+**Why:** A fake authentication counter cannot establish the combined HTTP/API/native behavior.
+The forwarder only observes and forwards; native Ory still validates every accepted credential.
+This establishes selected pre-auth rejection/coalescing without changing production policy,
+limits, framework code or quality exceptions. It is not browser cookie-enforcement evidence.
+
+**Verification:** Full implemented foundation (strict normal/tagged lint, Go/TS source/type,
+unit/race and build), generation drift and joint native integration race x5 pass: PostgreSQL
+3.924s, Ory 11.206s, public verifier 1.172s. Adversarial scoped fixture review found no actionable
+issue. Cross-model skipped in autonomous context. Post-run owned user/role/database counts are 0/0/0; legacy gitlink unchanged.
+
+**Gate:** P03.02d4b verified locally. d4c actual cancellation and saturated shared quota, d4d
+preliminary protected process memory, provisioning/import and P03.06/P14 remain pending.
