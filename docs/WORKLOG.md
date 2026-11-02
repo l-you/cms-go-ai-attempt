@@ -1276,3 +1276,29 @@ were fixed without suppressions or gate changes. No container lifecycle, product
 
 **Gate:** P03.03b2c1 heartbeat verified locally. P03.03b2c2 successful completion and worker lifecycle
 remain next; this is storage evidence, not completed external effects or full CMS acceptance.
+
+
+## 2026-11-02 — Fenced successful job completion
+
+**What:** Added the application JobCompleter storage port and sqlc CompleteJob through the
+existing exclusively owned idle JobLeaseManager connection. Exact RUNNING kind/owner/attempt
+locks precede a DB-clock expiry check. Job and retained head atomically become SUCCEEDED with one
+finish instant; current lease fields clear and dispatch history remains intact.
+
+**Why:** A returning worker must not overwrite a replacement owner or finish from an expired
+claim, including a request that waited across expiry. Missing-method RED preceded implementation.
+The application remains responsible for validating actual effect/result evidence. This primitive
+records storage success; it is not a provider success stub or worker acceptance.
+
+**Verification:** Twenty independent completion connections yield one true; duplicates and
+terminal heartbeat deny. Separate-observer commit, matching retained outcome/time, dispatch
+retention, expired/reclaimed/wrong tokens, invalid input, caller transaction and cancellation
+pass. Actual lock-wait expiry rejects correctly; temporary statement_timestamp negative control
+fails that assertion, then production SQL is restored/regenerated. Full strict foundation,
+unit/race/build, source/type/import/lint, sqlc/gqlgen/Atlas drift and joint real native integration
+race x5 pass (24.877s PG / 24.550s Ory; verifier 1.189s). Fresh review found no actionable issue;
+cross-model skipped in autonomous execution. No new migration/exception, Docker lifecycle or push.
+
+**Gate:** P03.03b identity storage claim/reclaim/heartbeat/success fences verified locally.
+P03.03c worker lifecycle, dispatch/reconciliation and P03.04 private identity effects remain next.
+Full P03, final mixed RAM acceptance and CMS replacement remain pending.

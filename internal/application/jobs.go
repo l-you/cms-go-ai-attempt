@@ -15,3 +15,9 @@ type JobClaimer interface {
 type JobHeartbeater interface {
 	Heartbeat(ctx context.Context, lease jobs.Lease, duration jobs.LeaseDuration) (jobs.Lease, bool, error)
 }
+
+// JobCompleter commits storage success only for a current unexpired owner.
+// The application must validate the actual effect/result before requesting completion.
+type JobCompleter interface {
+	Succeed(ctx context.Context, lease jobs.Lease) (bool, error)
+}

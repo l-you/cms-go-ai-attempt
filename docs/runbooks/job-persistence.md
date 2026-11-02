@@ -55,7 +55,7 @@ Tests cover typed payload insertion, deduplication, immutable commands, NULL lea
 replaced active attempts, closed attempt mutation, direct deletion and aggregate cascade.
 
 P03.03b1 is schema evidence. P03.03b2a/b add queued claim and expired-undispatched reclaim below.
-Heartbeat is verified below; completion fences and worker execution remain pending. Never infer valid ownership
+Heartbeat and successful completion are verified below; worker execution remains pending. Never infer valid ownership
 from state alone.
 
 
@@ -116,4 +116,24 @@ Materialized dependencies and RETURNING pass changed values between modifying CT
 assuming textual execution order; see [PostgreSQL WITH](https://www.postgresql.org/docs/18/queries-with.html)
 and [READ COMMITTED locking](https://www.postgresql.org/docs/18/transaction-iso.html).
 
-Completion, dispatch, worker execution/restart and provider effects remain separate pending gates.
+Successful completion is verified below. Dispatch, worker execution/restart and provider effects
+remain separate pending gates.
+
+
+## Fenced successful completion
+
+JobCompleter.Succeed is a storage primitive. The application must validate actual effect/result
+evidence before requesting it. CompleteJob locks the exact RUNNING job/kind/owner/attempt, then
+captures clock_timestamp and rejects expired ownership. It atomically sets job and retained
+attempt to SUCCEEDED with one finish instant and clears the job lease. Existing dispatch facts
+remain immutable. The idle-connection requirement keeps caller transactions from returning an
+uncommitted success. A copied old snapshot cannot complete a reclaimed job.
+
+Run task test:integration -- -race -run TestJobCompletion. Tests use twenty independent connections
+and observe exactly one successful result; retries return false. A separate connection sees the
+committed matching job/attempt, and terminal heartbeat is denied. Expired/wrong/reclaimed tokens,
+actual lock waiting across expiry, invalid configuration, caller transactions and cancellation
+are covered. The pre-lock statement_timestamp negative control fails the expiry test.
+
+This does not prove that any provider effect occurred. Dispatch marking, expired dispatched
+reconciliation, actual worker lifecycle/crash restart and private identity workflows remain pending.
