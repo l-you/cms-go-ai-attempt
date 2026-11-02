@@ -2178,3 +2178,47 @@ owner provisioning/immediate local disablement and durable private follow-up, re
 invitation/deactivation reconciliation; then password migration proof and P03.06 API resource/
 long-SQL gate. All admin/content/media/search/AI/import/final delivery requirements remain active.
 Legacy stays pinned; no production access/provisioning/deploy, Docker lifecycle or push.
+
+
+## 2026-11-03 — P03.04a1 canonical provision command body
+
+**What:** Added identity.ProvisionRequest with supported nonzero client UUID, existing canonical
+email normalization and closed role validation. Versioned SHA256 fingerprints cover normalized
+mailbox/role, not the separate scoped command key. Zero values cannot fingerprint and both
+normal/Go-syntax formatting redact the command body. Added atomic P03.04a/b/c/d execution tasks
+and clarified actor/operation/client-key versus globally unique accepted provider job identity.
+
+**Why:** Same normalized request must compare identically, while changed email/role conflicts.
+Accepted specification keys idempotency by actor+operation+UUID, so directly reusing a client UUID
+as a global Ory external ID would alias requests by different owners. Planned acceptance uses
+the persisted globally unique job UUID as stable provider command identity, retaining retries.
+No worker input or result fence changes are needed. Request normalization alone does not
+implement command authorization, SQL persistence or GraphQL mutation.
+
+**Sources/decisions:** Re-read accepted api-auth, data-model idempotency/audit and ADR-0003.
+Read pinned legacy src/payload/collections/Users/index.ts and its Git history: authenticated users
+hold old collection CRUD; a283fda only changes cookie-origin fallback, not that ACL. Owner-only
+identity management comes from approved ADR/specs, not a guessed legacy role system.
+Missing last-active-owner safety policy is asked through the owner question; no answer is inferred.
+Independent provision work proceeds; dependent disable/role-change behavior remains unimplemented.
+
+**TDD:** Missing NewProvisionRequest/value type first fails compilation. Node crypto independently
+computes the fixed framing digest; Go tests prove exact vector, normalization equivalence,
+role/mailbox distinction, scoped-key independence, invalid UUID/mailbox/roles, zero fingerprint
+refusal and redaction. Identity core race statement coverage100%; strict lint initially reports
+signed-role-to-byte overflow, corrected with explicit local closed-range guard rather than
+suppression. No quality bar or existing test was weakened.
+
+**Review/checkpoint:** Fresh read-only adversarial review finds no actionable defect in the
+request/frame or documented identity boundary. Cross-model skipped: autonomous execution;
+no external CLI invoked. task validate:foundation and task generate:check pass, including full
+unit/race, actual core/API dependency graph, source sizes, default-all lint, TS/Biome and builds.
+No schema/adapter/transport/runtime/dependency changes; existing provider/SQL native evidence is
+not misrepresented as validation of the still-unimplemented acceptance transaction.
+
+**Gate:** Canonical request component verified; P03.04a remains in progress. Next a2 application
+authorization plus transaction-local fresh OWNER policy, then b actual atomic idempotency/job/
+audit storage and c protected GraphQL/native workflow. Preserve last-owner question, immediate
+disablement/reconciliation, bootstrap/invitation, password proof, API resources and every later
+admin/content/media/search/AI/import/full-mix requirement. Legacy stays pinned; no Docker
+lifecycle, production access/deploy or push.

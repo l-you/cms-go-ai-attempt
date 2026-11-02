@@ -287,3 +287,24 @@ is a canonical browser-visible allowed-origin member; the second is the provider
 address, normally private-network HTTP. CMS_ORY_TIMEOUT defaults to two seconds and cannot
 exceed five. Unknown Admin-origin keys are rejected. Exact supported host/port forms are listed
 in the configuration runbook; parsing performs no provider health request.
+
+
+### Provision acceptance identity and request comparison
+
+What: compare versioned normalized provision bodies (canonical mailbox plus closed CMS role)
+under the accepted actor/operation/client-command idempotency key. Why: case/outer whitespace
+variants are the same request; a changed mailbox/role must conflict rather than reuse old results.
+The SHA256 domain frame is cms.identity.provision/v1 plus zero separator, one validated role byte,
+then canonical mailbox bytes. It is a comparison fingerprint, not secret encryption or a log value.
+
+Client command UUIDs are scoped, not globally unique across actors/operations. The accepted job's
+persisted globally unique UUID supplies the worker's stable external provision command ID; retries
+retain it. This avoids aliasing identities when different owners reuse a client UUID. The public
+command key and private provider identity are separate ownership concerns. Private worker input
+validation/result fences remain unchanged.
+
+Application authorization runs before storage/network effects. Durable acceptance must re-read/
+lock the actor inside its local transaction and enforce active OWNER authority there as well;
+a request-scoped principal snapshot cannot authorize writes after a concurrent local revocation.
+Idempotency/job/audit writes commit together. Actual persistence and mutation wiring remain
+P03.04b/c; the canonical request value alone is not an implemented provisioning command.
