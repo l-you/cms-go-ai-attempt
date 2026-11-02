@@ -1463,3 +1463,44 @@ cross-model skipped in autonomous execution. No new quality exception.
 and c3c process/kill/restart remain next, followed by owner/bootstrap/API and invitation/credential
 acceptance. Complete P03, full mixed RAM and full CMS remain pending. No Docker lifecycle,
 production access or push.
+
+## 2026-11-02 — Claimed identity execution with native effect/result acceptance
+
+**What:** Added application IdentityExecutor for already committed typed provision/deactivate
+claims. Provision performs verified stable lookup, fresh dispatch before creation, explicit
+conflict verification and atomic fenced CMS mapping/success. Deactivation dispatches before
+native provider change and completes only after verified inactive state. Missing targets remain
+explicit errors. Arbitrary port diagnostics are redacted while errors.Is preserves causes.
+Caller owns bounded context, exclusive idle storage ports and lease maintenance; no worker loop
+or goroutine is started. Five handwritten source/test files keep the slice reviewable.
+
+**Why:** Storage and provider primitives alone cannot establish correct composed effects. A lookup
+error must never become creation, lost dispatch cannot authorize I/O, and provider success plus
+canceled SQL must not create a duplicate on reconciliation. Initial missing-executor compilation
+RED preceded implementation. Native cleanup originally deleted the same mapping twice; the
+deactivation fixture now leaves mapping ownership to its existing helper.
+
+**Verification:** Real PostgreSQL plus pinned native Ory prove create/mapping+retained success,
+existing-command completion without new dispatch, session invalidation preserving local inactive
+authority, actual expired-lease no-create/no-marker, and cancellation after provider creation.
+Cancellation observes its exact backend blocked on result SQL, then observes the wait disappear
+before releasing the lock; mapping rolls back and the same still-valid claim resolves the original
+Ory identity through a new connection and commits. This is not expired-claim or process recovery.
+A deliberate dispatch-guard bypass creates an identity and fails the actual expiry no-identity
+assertion (0.622s); source is restored in finally and the real guard passes (1.594s). Typed unit
+fixtures complement native I/O for read/lookup/dispatch/conflict/provider/result/ownership errors,
+redaction, pre-cancellation and invalid configuration/lease. Fresh adversarial review found no
+actionable defect; cross-model skipped in autonomous execution.
+
+Final task validate:foundation and task generate:check pass after consolidation, including
+default-all lint, source/type/import gates, unit/race, builds and SQL/GraphQL/Atlas drift. Joint
+native integration race x5 passes: PostgreSQL43.554s / Ory31.968s / private HTTP3.048s /
+session1.147s. All five native executor scenarios also passed focused x5 (6.090s) before
+consolidation. No quality exception was added. Q-003 already records the owner's exact ignored
+gqlgen panic-argument exception; its scope is unchanged.
+
+**Gate:** P03.03c3b1 claimed executor verified locally. P03.03c3b2 bounded lease maintenance and
+durable permanent/ambiguous outcome policy, full scheduling, c3c actual kill/restart and private
+worker-role composition remain next. Owner mutations/bootstrap, invitation/password import,
+admin/content/media/search/AI/import and full mixed RAM acceptance remain pending. Historic RAM
+reports remain subset evidence. No Docker lifecycle, production access, push or deployment.

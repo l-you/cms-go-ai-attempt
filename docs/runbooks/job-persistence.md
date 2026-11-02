@@ -223,3 +223,36 @@ and fails; restored implementation passes. Local jobs/attempts/users return to 0
 
 Actual worker/provider/result composition, error reconciliation, owner/bootstrap mutations and
 crash/restart remain pending. This storage proof does not establish complete provisioning.
+
+
+## Claimed identity executor
+
+What: application IdentityExecutor executes one already committed typed kind9/10 claim.
+Why: compose verified provider effects with fresh storage fences without moving Admin access into
+the API or claiming a durable worker before its lifecycle exists. The caller supplies exclusively
+owned idle storage ports, a bounded context and lease maintenance. This component starts no loop,
+timer or goroutine; do not wire concurrent pgx use through that single connection.
+
+Provision first resolves stable command UUID plus expected email. Lookup errors never trigger
+creation. Absence requires successful fresh MarkDispatched before Create. A create conflict
+requires one verified lookup; uniqueness by itself cannot authorize mapping. Verified results use
+atomic ApplyProvision. A known existing identity needs no new external mutation/dispatch.
+
+Deactivate requires fresh dispatch before provider I/O, then Succeed only after the target is
+verified inactive. Missing target is an explicit error; no success is invented. This executor
+never changes local roles/active state. Ordinary failures expose stable redacted errors while
+retaining errors.Is classification. Lost ownership never authorizes a further effect/completion.
+
+Native integration tests exercise create/mapping, existing command, real session invalidation,
+actual expired dispatch refusal, and SQL cancellation after provider creation. The cancellation
+fixture observes its exact backend blocked on mapping SQL, cancels it, and observes the wait end
+before releasing the table lock. A new connection reuses the still-unexpired same claim and
+resolves the existing Ory identity, then commits mapping/success. This is same-lease recovery,
+not process restart, expired marked-attempt recovery, or a new attempt.
+
+Run task test:integration:ory -- -race -run TestIdentityExecution. Typed application policy
+fixtures cover lookup/dispatch/conflict/ownership/error refusal alongside native I/O. Bypassing
+the dispatch refusal deliberately creates a native identity and fails the expiry regression;
+the production guard is restored before verification. Polling, heartbeat composition, permanent/
+ambiguous error transitions and actual kill/restart remain required c3b2/c3c work. Do not launch
+this component as an unattended worker or automatically replay a dispatched expired attempt.

@@ -131,5 +131,7 @@ API import exclusion, 92.5% HTTP adapter coverage and full foundation/drift/nati
 Q007 permits only schema_id/external_id wire names; a different live snake-case tag still fails.
 
 Application storage dispatch/fencing and atomic CMS mapping/success now have separate verified
-PostgreSQL evidence in the job-persistence runbook. Actual worker/provider/result composition,
-crash restart, first owner, API owner mutations and recovery/invitation remain pending.
+PostgreSQL evidence in the job-persistence runbook. Claimed executor/provider/result composition now has native verification in that runbook,
+including same-unexpired-lease reconciliation after canceled SQL and actual session deactivation.
+Full worker scheduling/heartbeat/error policy, crash restart, first owner, API owner mutations
+and recovery/invitation remain pending.
