@@ -2076,3 +2076,53 @@ Next c3c actual SIGKILL/restart before/after dispatch and separate worker resour
 bootstrap/invitation/password import, deactivation reconciliation, P03.06 API long-SQL/resource,
 admin/content/media/search/AI/import and complete mixed16MiB API acceptance remain pending.
 No schema/grant change, Docker lifecycle, production access/deploy, push or legacy modification.
+
+
+## 2026-11-03 — P03.03c3c1 actual worker SIGKILL/restart
+
+**What:** Added real crash-boundary proxy and native production-worker restart tests. The fixture
+accepts explicit duration settings; tests use900ms lease and actual database expiry. Unix process
+Kill is followed by Wait completion and an asserted SIGKILL wait status, never a canceled function
+as a substitute. Both restarted workers also complete ordinary SIGTERM cleanup.
+
+**Why:** Durable identity behavior must survive losing the entire worker after committed claim
+and before/after provider dispatch. Before dispatch a blocked initial lookup leaves an unmarked
+attempt; after actual accepted Create a withheld201 response leaves persisted dispatch ambiguity.
+Fresh processes must reclaim the former while quarantining the latter without replay or mapping.
+
+**Runtime proof:** Unmarked expired attempt1 closes FAILED/LEASE_EXPIRED with no dispatch and
+exact close/new-start time; new attempt2 owner differs. A second lookup gate keeps that reclaimed
+attempt active while prior lease heartbeat/dispatch/success probes refuse and current ownership/
+open head remain fresh before/after. Release performs one native Create, one CMS mapping and
+verified success. After accepted Create SIGKILL, independent Ory lookup proves the effect exists;
+restart commits OUTCOME_UNKNOWN/LEASE_EXPIRED on the same attempt with matching job/head time,
+no second Create/claim and no invented CMS mapping. Stored history is retained, not overwritten.
+
+**TDD/review:** Missing fixture helpers fail compilation first. Actual native crash suite initially
+passes4.030s. Fresh adversarial review finds terminal-only stale probes insufficient: terminal
+state could mask a broken ownership fence. Classified actionable, added active second-claim gate
+and bracketing SQL assertions; correct race suite passes3.591s. Re-review finds no remaining
+material issue. Cross-model skipped: autonomous execution; no external CLI invoked.
+Installed Go1.27.3 Process.Kill documentation confirms Kill alone does not wait; tests explicitly
+reap and inspect the Unix signal result.
+
+Compile-overlay negative control disables only the quarantine adapter in a temporary binary.
+Actual after-Create restart then fails to reach unknown (RED5.48s), proving the test requires real
+recovery. Correct binary is restored in finally, overlay removed, repository production source
+unchanged. Expected fatal test cancellation also closed its fixture admin connection and exposed
+secondary cleanup failures; exact remaining owned Ory fixture database/two roles were inspected
+and dropped explicitly. Correct positive suites clean normally; final residue is checked below.
+No timeout/assertion was weakened and no shared/production role or data was touched.
+
+**Checkpoint:** Final task validate:foundation and task generate:check pass. Full actual native
+Ory race suite passes30.286s including new crashes. PostgreSQL production queries/schema are
+unchanged; earlier full PostgreSQL19.127s evidence remains applicable, with fresh real SQL fences/
+history exercised by crash tests. Default-all lint, source sizes, architecture, unit/race, TS and
+generation gates stay intact. No migration, grant, dependency, runtime policy or quality exception
+changed. Native worker binary was rebuilt from correct source before final verification.
+
+**Gate:** Actual pre/post-dispatch SIGKILL/restart and shutdown verified locally. c3c remains in
+progress: c3c2 separate worker VmHWM/heap/goroutine report is next. P03.06 long-SQL/resource,
+deactivation reconciliation/bootstrap/invitation/password import, admin/content/media/search/
+AI/import and complete mixed16MiB API acceptance remain pending. Legacy stays pinned; no Docker
+lifecycle, production access/deploy or push. This is crash evidence, not full CMS completion.

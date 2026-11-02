@@ -21,7 +21,7 @@ type nativeWorkerProcess struct {
 	waitError error
 }
 
-func startWorkerProcess(t *testing.T, address, origin string) *nativeWorkerProcess {
+func startWorkerProcess(t *testing.T, address, origin string, settings ...string) *nativeWorkerProcess {
 	t.Helper()
 
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(t.Context()), fixtureProcessDeadline)
@@ -36,6 +36,8 @@ func startWorkerProcess(t *testing.T, address, origin string) *nativeWorkerProce
 		"CMS_ENV=production", "CMS_WORKER_DATABASE_URL=" + address,
 		"CMS_WORKER_ORY_ADMIN_ORIGIN=" + origin, "CMS_WORKER_IDLE_WAIT=20ms", "CMS_WORKER_ERROR_WAIT=40ms",
 	}
+
+	process.command.Env = append(process.command.Env, settings...)
 
 	if password, present := os.LookupEnv("PGPASSWORD"); present {
 		process.command.Env = append(process.command.Env, "PGPASSWORD="+password)

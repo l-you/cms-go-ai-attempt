@@ -72,8 +72,8 @@ An exhausted undispatched fifth claim closes as FAILED/LEASE_EXPIRED without a s
 Unknown terminal effects never enter this path. Typed identity eligibility, fenced scheduling
 and supervised native success/rejection/retry/uncertainty composition are verified locally.
 Expired-marker quarantine, bounded identity polling, restricted worker role and read-only startup
-validation and the private identity executable/SIGTERM are verified. Actual kill/restart and
-worker resource acceptance remain pending; see the
+validation, private identity executable/SIGTERM and actual kill/restart are verified.
+Separate worker resource acceptance remains pending; see the
 [worker role/configuration contract](../runbooks/worker-database-role.md).
 
 ### Identity outcome policy implementation

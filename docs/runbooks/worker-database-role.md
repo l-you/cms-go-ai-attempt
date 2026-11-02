@@ -61,8 +61,8 @@ column capability but still fails23514 under immutable-history triggers. Actual 
 connection is denied42501; role flags and memberships are checked separately.
 
 Run task test:integration:ory -- -race -run 'TestIdentityWorkerRole|TestIdentityPoller'.
-Startup role validation is verified locally below. Production application, actual kill/restart and a worker resource report remain separate next
-gates. The private executable/reporting and SIGTERM lifecycle are verified in the
+Startup role validation is verified locally below. Production application and a worker resource report remain separate next gates.
+The private executable/reporting, SIGTERM and actual kill/restart are verified in the
 [worker execution runbook](worker-execution.md#private-identity-process).
 
 

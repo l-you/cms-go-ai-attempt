@@ -250,5 +250,31 @@ Task test:integration:ory builds the current worker binary before native tests, 
 explicit Woodpecker build step. Tests start only owned native processes/temporary SQL fixtures.
 Actual restricted provisioning, owner/API/malformed-config refusal and normal/active-I/O SIGTERM
 are exercised. Active cancellation retains marked ownership without a terminal result; the
-blocked Create never reaches Ory. Actual SIGKILL/restart recovery and a separate worker resource
-report remain next under c3c; the complete CMS and final API16MiB acceptance are not inferred.
+blocked Create never reaches Ory. Actual SIGKILL/restart recovery is verified below; a separate worker resource
+report remains next under c3c2; the complete CMS and final API16MiB acceptance are not inferred.
+
+
+## Actual process crash/restart evidence
+
+What: native acceptance kills/reaps the production-linked worker at real HTTP boundaries and
+restarts a fresh process with the same restricted role/database. Why: adapter failures, canceled
+goroutines or injected exceptions cannot prove durable behavior across process loss.
+
+Before dispatch, a proxy holds the first actual stable-command GET. The committed attempt is
+running but unmarked; SIGKILL is verified from the reaped Unix wait status. A restarted worker
+waits for actual database lease expiry, closes attempt1 FAILED/LEASE_EXPIRED and claims attempt2.
+The proxy holds the new GET while tests verify fresh new ownership and reject the prior lease's
+heartbeat, dispatch and success writes. The active second owner/head remains intact before and
+after these probes. Releasing the proxy produces one real Ory Create/mapping/success; immutable
+history has different owners, exact close/new-start time, and no dispatch on the expired head.
+
+After dispatch, the proxy forwards the actual Create to native Ory, receives201 and withholds
+the response until client disconnect. Tests SIGKILL/reap the worker and independently find the
+accepted identity. Restart quarantines expired marked attempt1 OUTCOME_UNKNOWN/LEASE_EXPIRED
+without another claim, another Create or invented CMS mapping. Job/head finish times agree and
+follow lease expiry. The old lease remains unable to renew, dispatch or complete.
+
+Both restarted processes stop cleanly by SIGTERM. The tests use a configured900ms lease to bound
+elapsed time, not a fake clock or manually shortened database expiry. Other production defaults
+are unchanged. Run task test:integration:ory -- -race -run '^TestIdentityWorkerCrash'.
+The worker resource report and final complete CMS/API16MiB gate are still separate requirements.
