@@ -21,3 +21,9 @@ type JobHeartbeater interface {
 type JobCompleter interface {
 	Succeed(ctx context.Context, lease jobs.Lease) (bool, error)
 }
+
+// JobDispatcher commits the dispatch marker before the application may begin an external effect.
+// False means permission was not granted; never perform the effect after false or an error.
+type JobDispatcher interface {
+	MarkDispatched(ctx context.Context, lease jobs.Lease) (bool, error)
+}

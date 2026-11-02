@@ -1302,3 +1302,29 @@ cross-model skipped in autonomous execution. No new migration/exception, Docker 
 **Gate:** P03.03b identity storage claim/reclaim/heartbeat/success fences verified locally.
 P03.03c worker lifecycle, dispatch/reconciliation and P03.04 private identity effects remain next.
 Full P03, final mixed RAM acceptance and CMS replacement remain pending.
+
+
+## 2026-11-02 — Commit dispatch permission before external work
+
+**What:** Added JobDispatcher and sqlc MarkJobDispatched under exact kind/owner/attempt and an
+after-job-lock DB clock. One marker commits before true returns; false/error forbids an effect.
+Shared lease parameter validation and real completion/dispatch fixture bodies replace duplication
+reported by default-all lint. Every named test and its assertions remain active.
+
+**Why:** A worker cannot perform external work before durable dispatch permission. Review found
+a subtle incorrect extra attempt-expiry predicate: after waiting for a concurrent heartbeat,
+the locked job is renewed but the attempt scan can still see its expired statement snapshot.
+A real held HeartbeatJob transaction reproduced the false denial. The locked job expiry, bound
+to the attempt by deferred constraints, now owns the check. Review of that fix found no new issue.
+
+**Verification:** Missing-method RED and renewed-heartbeat snapshot RED preceded their fixes.
+Twenty independent connections grant exactly one marker; another sees it committed. Marked
+expired work is not reclaimed. Exact token/expiry/reclaim, caller transaction/cancellation and
+lock-across-expiry checks pass. Temporary statement_timestamp control fails the denial assertion,
+then source/generated output are restored. Full strict foundation/unit/race/build, generation/
+Atlas drift and joint real native integration race x5 pass (31.641s PG / 27.779s Ory; verifier
+1.193s). No new migration or quality exception. Cross-model skipped in autonomous execution.
+
+**Gate:** P03.03c1 dispatch storage fence verified locally. Typed identity inputs, actual worker/
+provider execution, dispatched-expiry reconciliation and crash/restart remain c2/c3/P03.04/P09.
+Full CMS and final mixed-memory acceptance remain pending. No Docker lifecycle or push.

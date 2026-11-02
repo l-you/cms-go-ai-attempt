@@ -116,8 +116,8 @@ Materialized dependencies and RETURNING pass changed values between modifying CT
 assuming textual execution order; see [PostgreSQL WITH](https://www.postgresql.org/docs/18/queries-with.html)
 and [READ COMMITTED locking](https://www.postgresql.org/docs/18/transaction-iso.html).
 
-Successful completion is verified below. Dispatch, worker execution/restart and provider effects
-remain separate pending gates.
+Successful completion and dispatch permission are verified below. Worker execution/restart and
+provider effects remain separate pending gates.
 
 
 ## Fenced successful completion
@@ -135,5 +135,29 @@ committed matching job/attempt, and terminal heartbeat is denied. Expired/wrong/
 actual lock waiting across expiry, invalid configuration, caller transactions and cancellation
 are covered. The pre-lock statement_timestamp negative control fails the expiry test.
 
-This does not prove that any provider effect occurred. Dispatch marking, expired dispatched
-reconciliation, actual worker lifecycle/crash restart and private identity workflows remain pending.
+This does not prove that any provider effect occurred. Dispatch permission is verified below;
+expired dispatched reconciliation, actual worker lifecycle/crash restart and private identity
+workflows remain pending.
+
+
+## Fenced dispatch permission
+
+JobDispatcher.MarkDispatched uses the same idle-connection and exact lease validation as success.
+It locks the current RUNNING job before reading DB time and marks its exact open attempt only
+if dispatch is still absent and the locked job lease is fresh. True returns after marker commit,
+once per attempt; false/error forbids an external call. An expired marked attempt is excluded
+from automatic claim/replay. This is durable permission, not proof the provider received a call.
+
+The locked job expiry is authoritative. An additional expiry predicate on the attempt's older
+statement snapshot incorrectly rejected a dispatch waiting across the previous expiry while
+heartbeat renewed the job. Review found the race; an actual uncommitted HeartbeatJob/lock-wait
+regression reproduced it, then passed after removal. Deferred schema invariants bind the current
+attempt expiry to the job. See [READ COMMITTED locking](https://www.postgresql.org/docs/18/transaction-iso.html).
+
+Run task test:integration -- -race -run TestJobDispatch. Tests preserve actual twenty-connection
+contention, independent-observer marker visibility, exact tokens, expiry/reclaim, no marked replay,
+caller transaction/cancellation and lock waits. The wrong pre-lock clock negative control fails.
+Common fixture bodies now serve named dispatch and completion tests without dropping assertions.
+
+Typed command loading, provider calls, dispatched-expiry reconciliation and worker crash/restart
+remain pending. Never interpret a marker alone as successful or safely repeatable work.

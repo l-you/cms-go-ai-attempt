@@ -3,8 +3,6 @@
 package postgres_test
 
 import (
-	"context"
-	"sync"
 	"testing"
 	"time"
 
@@ -58,110 +56,25 @@ func TestJobCompletionCommitsOnceWithRetainedAttempt(t *testing.T) {
 func TestJobCompletionRejectsExpiredAndReclaimedOwner(t *testing.T) {
 	t.Parallel()
 
-	connection, _ := committedIdentityJob(t)
-	short, err := jobs.NewLeaseDuration(30 * time.Millisecond)
-	require.NoError(t, err)
-
-	claimer := postgres.NewJobClaimer(connection)
-	first, found, err := claimer.Claim(t.Context(), jobs.ProvisionIdentity, short)
-	require.NoError(t, err)
-	require.True(t, found)
-	waitJobLeaseExpiry(t, connection, first)
-
-	manager := postgres.NewJobLeaseManager(connection)
-	completed, err := manager.Succeed(t.Context(), first)
-	require.NoError(t, err)
-	assert.False(t, completed)
-
-	duration, err := jobs.NewLeaseDuration(30 * time.Second)
-	require.NoError(t, err)
-	second, found, err := claimer.Claim(t.Context(), jobs.ProvisionIdentity, duration)
-	require.NoError(t, err)
-	require.True(t, found)
-	completed, err = manager.Succeed(t.Context(), first)
-	require.NoError(t, err)
-	assert.False(t, completed)
-	completed, err = manager.Succeed(t.Context(), second)
-	require.NoError(t, err)
-	assert.True(t, completed)
+	checkJobFenceExpired(t, func(manager *postgres.JobLeaseManager) jobFenceOperation {
+		return manager.Succeed
+	})
 }
 
 func TestJobCompletionConcurrentCallsSucceedOnce(t *testing.T) {
 	t.Parallel()
 
-	connection, _ := committedIdentityJob(t)
-	duration, err := jobs.NewLeaseDuration(30 * time.Second)
-	require.NoError(t, err)
-	lease, found, err := postgres.NewJobClaimer(connection).Claim(t.Context(), jobs.ProvisionIdentity, duration)
-	require.NoError(t, err)
-	require.True(t, found)
-
-	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
-	defer cancel()
-
-	results := make(chan jobCompletionResult, 20)
-	start := make(chan struct{})
-
-	var workers sync.WaitGroup
-
-	for range cap(results) {
-		manager := postgres.NewJobLeaseManager(localeConnection(t))
-
-		workers.Go(func() {
-			<-start
-
-			succeeded, completionErr := manager.Succeed(ctx, lease)
-			results <- jobCompletionResult{succeeded: succeeded, err: completionErr}
-		})
-	}
-
-	close(start)
-	workers.Wait()
-	close(results)
-
-	successes := 0
-
-	for result := range results {
-		require.NoError(t, result.err)
-
-		if result.succeeded {
-			successes++
-		}
-	}
-
-	assert.Equal(t, 1, successes)
+	checkJobFenceContention(t, func(manager *postgres.JobLeaseManager) jobFenceOperation {
+		return manager.Succeed
+	})
 }
 
 func TestJobCompletionRequiresExactFencingFacts(t *testing.T) {
 	t.Parallel()
 
-	connection, _ := committedIdentityJob(t)
-	duration, err := jobs.NewLeaseDuration(30 * time.Second)
-	require.NoError(t, err)
-	lease, found, err := postgres.NewJobClaimer(connection).Claim(t.Context(), jobs.ProvisionIdentity, duration)
-	require.NoError(t, err)
-	require.True(t, found)
-
-	manager := postgres.NewJobLeaseManager(connection)
-
-	for _, alter := range []func(*jobs.LeaseSnapshot){
-		func(value *jobs.LeaseSnapshot) { value.OwnerID = value.JobID },
-		func(value *jobs.LeaseSnapshot) { value.JobID = value.OwnerID },
-		func(value *jobs.LeaseSnapshot) { value.Attempt++ },
-		func(value *jobs.LeaseSnapshot) { value.Kind = jobs.DeactivateIdentity },
-	} {
-		snapshot := lease.Snapshot()
-		alter(&snapshot)
-		other, createErr := jobs.NewLease(snapshot)
-		require.NoError(t, createErr)
-		completed, completionErr := manager.Succeed(t.Context(), other)
-		require.NoError(t, completionErr)
-		assert.False(t, completed)
-	}
-
-	completed, err := manager.Succeed(t.Context(), lease)
-	require.NoError(t, err)
-	assert.True(t, completed)
+	checkJobFenceTokens(t, func(manager *postgres.JobLeaseManager) jobFenceOperation {
+		return manager.Succeed
+	})
 }
 
 func TestJobCompletionRetainsRecordedDispatch(t *testing.T) {
