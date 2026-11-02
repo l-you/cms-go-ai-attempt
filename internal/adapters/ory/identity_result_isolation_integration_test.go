@@ -14,6 +14,26 @@ import (
 func TestIdentityJobApplyFunctionIsNotPublic(t *testing.T) {
 	t.Parallel()
 
+	assertAPIJobFunctionDenied(t,
+		"public.apply_provision_identity_result(uuid,uuid,integer,uuid,text,smallint,uuid)",
+		`SELECT public.apply_provision_identity_result(
+  '017f22e2-79b0-7cc3-98c4-dc0c0c07398f', '017f22e2-79b0-7cc3-98c4-dc0c0c073980', 1,
+  '017f22e2-79b0-7cc3-98c4-dc0c0c073981', 'editor@example.test', 2::smallint,
+  '880052ae-d32c-4b56-b82d-0dc711080910')`)
+}
+
+func TestJobFailureFunctionIsNotPublic(t *testing.T) {
+	t.Parallel()
+
+	assertAPIJobFunctionDenied(t, "public.fail_owned_job(uuid,uuid,smallint,integer,smallint)",
+		`SELECT public.fail_owned_job(
+  '017f22e2-79b0-7cc3-98c4-dc0c0c07398f', '017f22e2-79b0-7cc3-98c4-dc0c0c073980',
+  9::smallint, 1, 2::smallint)`)
+}
+
+func assertAPIJobFunctionDenied(t *testing.T, signature, statement string) {
+	t.Helper()
+
 	database := createFixtureDatabase(t)
 	connection, err := pgx.Connect(t.Context(), database.apiURL)
 	require.NoError(t, err)
@@ -24,8 +44,6 @@ func TestIdentityJobApplyFunctionIsNotPublic(t *testing.T) {
 		assert.NoError(t, connection.Close(ctx))
 	})
 
-	const signature = "public.apply_provision_identity_result(uuid,uuid,integer,uuid,text,smallint,uuid)"
-
 	var permitted bool
 
 	err = connection.QueryRow(t.Context(), "SELECT has_function_privilege(current_user, $1, 'EXECUTE')",
@@ -33,10 +51,7 @@ func TestIdentityJobApplyFunctionIsNotPublic(t *testing.T) {
 	require.NoError(t, err)
 	assert.False(t, permitted)
 
-	_, err = connection.Exec(t.Context(), `SELECT public.apply_provision_identity_result(
-  '017f22e2-79b0-7cc3-98c4-dc0c0c07398f', '017f22e2-79b0-7cc3-98c4-dc0c0c073980', 1,
-  '017f22e2-79b0-7cc3-98c4-dc0c0c073981', 'editor@example.test', 2::smallint,
-  '880052ae-d32c-4b56-b82d-0dc711080910')`)
+	_, err = connection.Exec(t.Context(), statement)
 	require.Error(t, err)
 
 	var denied *pgconn.PgError

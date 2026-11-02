@@ -1504,3 +1504,42 @@ durable permanent/ambiguous outcome policy, full scheduling, c3c actual kill/res
 worker-role composition remain next. Owner mutations/bootstrap, invitation/password import,
 admin/content/media/search/AI/import and full mixed RAM acceptance remain pending. Historic RAM
 reports remain subset evidence. No Docker lifecycle, production access, push or deployment.
+
+## 2026-11-02 — Active-owner durable failure and late-success fence
+
+**What:** Added strict numeric KnownFailure2 -> FAILED and UncertainEffect3 -> OUTCOME_UNKNOWN,
+application JobFailureWriter and sqlc-backed Fail. Forward Atlas20261102000500 constrains exact
+job/head state/class/time/dispatch pairs and adds private fail_owned_job. It locks exact job then
+head, checks actual time after both waits and atomically closes both with one finish instant.
+PUBLIC execution is revoked; existing API role has no privilege and actual call denies42501.
+LeaseExpired1 remains expiry-only. API schema readiness is005 and bin/cms-api was rebuilt.
+
+**Why:** A durable worker must record known rejection and uncertain external effects without
+inventing success or replay. Core missing-class/method RED preceded implementation. Only the
+caller can classify actual provider evidence; this storage primitive does not guess. Native
+attempt-lock testing also exposed existing Succeed using time captured before that second wait
+(RED0.530s). Its CTE now locks the exact head before clock capture. This is a required fence fix,
+not a weakened expiry rule. A committed heartbeat remains authoritative despite older statement
+snapshots; no predicate compares stale attempt expiry.
+
+**Verification:** Core jobs100% coverage and race pass. Actual PostgreSQL verifies committed
+matching terminal records, pre/post-dispatch known failure, dispatched unknown, no unknown without
+dispatch, twenty-connection single completion, exact/expired/reclaimed ownership, job and attempt
+waits across expiry, actual SQL cancellation observed before blocker release, committed renewal,
+caller-transaction refusal, malformed/null class/state/dispatch/time checks and immutable unknown
+quarantine without automatic claim. A DB-only early-clock negative control fails the actual
+attempt-lock regression (0.537s); original function restored from immutable migration in finally.
+Success/dispatch/failure all have actual committed-renewal proof. Fresh failure-function and
+success-query reviews found no actionable defects; cross-model skipped in autonomous execution.
+
+task migration:apply/replay, task build:api, task validate:foundation and task generate:check pass.
+Final joint native integration race x5 passes: PostgreSQL57.994s / Ory31.322s / private HTTP3.089s /
+session1.147s. Existing applied migrations are unchanged; no lint/constraint exception was added.
+Specification and persistence runbook record the numeric registry and exact boundary.
+
+**Gate:** P03.03c3b2a terminal storage verified locally. Provider-specific classification/retry
+backoff, bounded lease runner, polling, dispatched-expiry reconciliation, worker-role grants and
+actual process/kill/restart remain pending. Before runner composition, extend the second-lock
+expiry regression to heartbeat/dispatch too; their existing queries still sample time before
+attempt update. Complete P03/full CMS/full mixed RAM acceptance remains pending. No Docker
+lifecycle, production access/deploy or push.

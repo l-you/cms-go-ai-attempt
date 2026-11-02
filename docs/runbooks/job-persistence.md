@@ -7,7 +7,7 @@ Schema semantics: [data model](../specs/data-model.md).
 
 ## Current boundary
 
-Required Atlas revision: 20261102000400. Apply with `task migration:apply` only to the configured
+Required Atlas revision: 20261102000500. Apply with `task migration:apply` only to the configured
 local development database, then rebuild the API with `task build:api`. Production migration is
 a separate authorized release step. API startup never migrates.
 
@@ -35,7 +35,9 @@ The generated current_attempt points to an actual row by deferred FK. A second c
 binds its lease owner. Every claim token is unique across all attempts; a process ID is insufficient.
 Deferred consistency checks require complete numbered history, one matching active head and
 closed non-head attempts. Outcome values are NULL while active or terminal job states 3/4/5/6.
-The first numeric failure class is 1 LEASE_EXPIRED; new causes require a migration and domain type.
+Failure classes are1 LEASE_EXPIRED,2 KNOWN_FAILURE and3 UNCERTAIN_EFFECT. The active failure
+completion section below defines their strict state/dispatch/time pairs. New causes require a
+migration and domain type.
 
 Closed attempts are immutable. Direct attempt deletion while its job exists is rejected.
 Deleting the whole job deliberately cascades its aggregate, including attempts; this is an
@@ -123,7 +125,7 @@ provider effects remain separate pending gates.
 ## Fenced successful completion
 
 JobCompleter.Succeed is a storage primitive. The application must validate actual effect/result
-evidence before requesting it. CompleteJob locks the exact RUNNING job/kind/owner/attempt, then
+evidence before requesting it. CompleteJob locks the exact RUNNING job/kind/owner/attempt, then its open head attempt, then
 captures clock_timestamp and rejects expired ownership. It atomically sets job and retained
 attempt to SUCCEEDED with one finish instant and clears the job lease. Existing dispatch facts
 remain immutable. The idle-connection requirement keeps caller transactions from returning an
@@ -256,3 +258,47 @@ the dispatch refusal deliberately creates a native identity and fails the expiry
 the production guard is restored before verification. Polling, heartbeat composition, permanent/
 ambiguous error transitions and actual kill/restart remain required c3b2/c3c work. Do not launch
 this component as an unattended worker or automatically replay a dispatched expired attempt.
+
+## Active-owner failure completion
+
+What: JobFailureWriter.Fail persists an evidence-classified failure through fail_owned_job under
+Atlas 20261102000500. Why: a durable worker needs distinct known failure and uncertain external
+outcome without inventing success, logging provider diagnostics or enabling automatic replay.
+
+| Class | Job/attempt outcome | Required timing and dispatch |
+| --- | --- | --- |
+| 1 LEASE_EXPIRED | FAILED before dispatch, OUTCOME_UNKNOWN after dispatch | expiry-only reconciliation; not accepted by Fail |
+| 2 KNOWN_FAILURE | FAILED | current unexpired lease; no completed effect or verified result rejected |
+| 3 UNCERTAIN_EFFECT | OUTCOME_UNKNOWN | current unexpired lease and persisted dispatch marker |
+
+Classes are strict numeric core values plus PostgreSQL state/class/dispatch/time checks.
+Fail accepts only 2/3. It locks the exact active job, then the exact open head attempt, reads
+clock_timestamp after both waits and refuses ownership at or after expiry. Job/head terminal
+state, class and finish instant commit together; the lease is cleared and marker/history stay
+immutable. False is not success. Caller-owned idle connections reject enclosing transactions.
+
+The primitive does not infer remote outcomes from arbitrary errors. Provider status/effect
+classification, retry limits/backoff, lease maintenance and process composition are pending.
+Never choose KNOWN_FAILURE for an unverified possibly completed effect. OutcomeUnknown is
+terminal and cannot be automatically claimed, converted to failed or replayed.
+
+Real tests observe matching committed records from another connection, three valid known/unknown
+dispatch combinations, twenty-connection single completion, exact/expired/reclaimed owners,
+job and attempt lock waits, actual SQL cancellation before releasing the blocker and unchanged
+ownership afterward, committed heartbeat renewal, strict malformed/null/time/state/class
+rejection and immutable unknown quarantine. The restricted API role has no EXECUTE privilege
+and actual invocation denies42501. PUBLIC execution is revoked; worker grants remain pending.
+
+A DB-only early-clock negative control made the real attempt-lock expiry regression return true
+and fail (0.537s). The original function was restored from immutable migration source in finally.
+Successful completion had the same exposed gap: its real attempt-lock RED failed (0.530s).
+CompleteJob now depends on locked job -> locked attempt -> actual clock before updating. It
+intentionally uses the locked job expiry without comparing an older attempt expiry snapshot.
+Actual committed-renewal tests cover success, failure and dispatch. Dependencies and RETURNING,
+rather than textual CTE order, convey authority; see
+[PostgreSQL WITH](https://www.postgresql.org/docs/18/queries-with.html) and
+[READ COMMITTED locking](https://www.postgresql.org/docs/18/transaction-iso.html).
+
+Run task test:integration -- -race -run 'TestJob(Failure|Completion)' plus native Ory
+TestJobFailureFunctionIsNotPublic, task migration:replay and task generate:check.
+This is terminal storage acceptance, not complete worker/retry/restart acceptance.

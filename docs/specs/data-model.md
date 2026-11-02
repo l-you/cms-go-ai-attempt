@@ -30,7 +30,7 @@ Values are stable once released:
 | `revision_save_kind` | `1 AUTOSAVE`, `2 MANUAL`, `3 RESTORE`, `4 PUBLISH` |
 | `job_state` | `1 QUEUED`, `2 RUNNING`, `3 SUCCEEDED`, `4 FAILED`, `5 CANCELED`, `6 OUTCOME_UNKNOWN` |
 | `job_kind` | numbered list below |
-| `job_error_class` | `1 LEASE_EXPIRED`; future classes require explicit migration |
+| `job_error_class` | `1 LEASE_EXPIRED`, `2 KNOWN_FAILURE`, `3 UNCERTAIN_EFFECT`; future classes require migration |
 | `translation_subject` | `1 POST`, `2 AUTHOR`, `3 TAG`, `4 MEDIA` |
 | `search_subject` | `1 POST`, `2 AUTHOR`, `3 TAG` |
 | `metadata_action` | `1 CREATE`, `2 UPDATE`, `3 RESTORE`, `4 DELETE` |
@@ -304,7 +304,11 @@ closed replaced attempts and matching current outcome/lease metadata. Closed att
 change or be deleted individually while their job exists. Explicit administrative whole-job
 deletion cascades its aggregate; no runtime deletion API is provided. See the
 [job persistence runbook](../runbooks/job-persistence.md) for this boundary and remaining claims.
-The first error class is numeric 1 LEASE_EXPIRED; attempt dispatch determines known/unknown effect.
+Numeric1 LEASE_EXPIRED remains expiry-only. Active-owner completion accepts2 KNOWN_FAILURE
+(FAILED) or3 UNCERTAIN_EFFECT (OUTCOME_UNKNOWN with a dispatch marker). Active failures finish
+strictly before lease expiry; expiry reconciliation finishes at/after it. Job/head class, state
+and finish instant match. Unknown outcomes are terminal; provider classification and retry
+scheduling remain application responsibilities.
 
 `outbox_events` stores local events requiring an external effect. Consumers claim with leases and
 record completion idempotently.

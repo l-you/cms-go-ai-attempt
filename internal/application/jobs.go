@@ -33,3 +33,8 @@ type JobDispatcher interface {
 type IdentityJobReader interface {
 	ReadIdentity(ctx context.Context, lease jobs.Lease) (jobs.IdentityCommand, bool, error)
 }
+
+// JobFailureWriter persists evidence-classified failure; callers must not guess provider outcomes.
+type JobFailureWriter interface {
+	Fail(ctx context.Context, lease jobs.Lease, class jobs.FailureClass) (bool, error)
+}

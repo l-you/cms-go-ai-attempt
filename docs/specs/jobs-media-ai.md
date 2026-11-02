@@ -34,6 +34,12 @@ marker when updating the old attempt; a concurrent committed marker prevents rep
 Dispatched attempts are excluded from automatic reclaim. Runtime writers lock the job before its
 attempt to preserve one lock order. See the job persistence runbook for verified scope.
 
+Active-owner terminal failures use numeric KNOWN_FAILURE2 -> FAILED or UNCERTAIN_EFFECT3 ->
+OUTCOME_UNKNOWN. The latter requires persisted dispatch evidence. Both require a fresh exact
+lease after job and attempt locks, one atomic finish instant and retained immutable history.
+LEASE_EXPIRED1 is reserved for expiry reconciliation. These storage classes do not replace
+provider-specific evidence or the retry classification below.
+
 ## Retry classification
 
 - Validation, authorization, moderation, unsupported input, and ordinary provider `4xx` are

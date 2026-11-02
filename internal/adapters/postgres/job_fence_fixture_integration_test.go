@@ -150,6 +150,16 @@ func checkJobFenceContention(t *testing.T, factory jobFenceFactory) {
 
 func checkJobFenceExpiryWait(t *testing.T, factory jobFenceFactory) {
 	t.Helper()
+	checkJobFenceExpiryLock(t, factory, false)
+}
+
+func checkJobAttemptFenceExpiryWait(t *testing.T, factory jobFenceFactory) {
+	t.Helper()
+	checkJobFenceExpiryLock(t, factory, true)
+}
+
+func checkJobFenceExpiryLock(t *testing.T, factory jobFenceFactory, attempt bool) {
+	t.Helper()
 
 	connection, jobID := committedIdentityJob(t)
 	duration, err := jobs.NewLeaseDuration(500 * time.Millisecond)
@@ -169,7 +179,12 @@ func checkJobFenceExpiryWait(t *testing.T, factory jobFenceFactory) {
 		}
 	})
 
-	_, err = lock.Exec(t.Context(), "SELECT id FROM jobs WHERE id = $1 FOR UPDATE", jobID)
+	query := "SELECT id FROM jobs WHERE id = $1 FOR UPDATE"
+	if attempt {
+		query = "SELECT job_id FROM job_attempts WHERE job_id = $1 FOR UPDATE"
+	}
+
+	_, err = lock.Exec(t.Context(), query, jobID)
 	require.NoError(t, err)
 	worker := localeConnection(t)
 	pid := int64(worker.PgConn().PID())
@@ -205,7 +220,7 @@ func checkJobFenceExpiryWait(t *testing.T, factory jobFenceFactory) {
 	select {
 	case result := <-results:
 		require.NoError(t, result.err)
-		assert.False(t, result.granted, "expiry must be checked after acquiring the job row lock")
+		assert.False(t, result.granted, "expiry must be checked after acquiring the owned row lock")
 	case <-ctx.Done():
 		t.Fatal("operation did not finish after lock released")
 	}
@@ -241,4 +256,65 @@ func checkJobFenceTokens(t *testing.T, factory jobFenceFactory) {
 	completed, err := operation(t.Context(), lease)
 	require.NoError(t, err)
 	assert.True(t, completed)
+}
+
+func checkJobFenceCancellation(t *testing.T, factory jobFenceFactory) {
+	t.Helper()
+
+	connection, jobID := committedIdentityJob(t)
+	duration, err := jobs.NewLeaseDuration(30 * time.Second)
+	require.NoError(t, err)
+	lease, found, err := postgres.NewJobClaimer(connection).Claim(t.Context(), jobs.ProvisionIdentity, duration)
+	require.NoError(t, err)
+	require.True(t, found)
+	blocker, err := localeConnection(t).Begin(t.Context())
+	require.NoError(t, err)
+	cleanupIdentityApplyTransaction(t, blocker)
+	_, err = blocker.Exec(t.Context(), "SELECT id FROM jobs WHERE id = $1 FOR UPDATE", jobID)
+	require.NoError(t, err)
+
+	worker := localeConnection(t)
+	pid := int64(worker.PgConn().PID())
+
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+	defer cancel()
+
+	results := make(chan jobFenceResult, 1)
+
+	go func() {
+		granted, operationErr := factory(postgres.NewJobLeaseManager(worker))(ctx, lease)
+		results <- jobFenceResult{granted: granted, err: operationErr}
+	}()
+
+	require.Eventually(t, func() bool { return jobFenceBackendBlocked(t, connection, pid) },
+		time.Second, 5*time.Millisecond)
+	cancel()
+
+	select {
+	case result := <-results:
+		require.ErrorIs(t, result.err, context.Canceled)
+		assert.False(t, result.granted)
+	case <-time.After(time.Second):
+		t.Fatal("blocked fence did not honor cancellation")
+	}
+
+	require.Eventually(t, func() bool { return !jobFenceBackendBlocked(t, connection, pid) },
+		time.Second, 5*time.Millisecond, "backend remained blocked before lock release")
+	require.NoError(t, blocker.Rollback(t.Context()))
+	granted, err := factory(postgres.NewJobLeaseManager(localeConnection(t)))(t.Context(), lease)
+	require.NoError(t, err)
+	assert.True(t, granted, "canceled SQL must not prematurely finish the durable attempt")
+}
+
+func jobFenceBackendBlocked(t *testing.T, observer *pgx.Conn, pid int64) bool {
+	t.Helper()
+
+	var blocked bool
+
+	err := observer.QueryRow(t.Context(),
+		"SELECT EXISTS (SELECT 1 FROM pg_stat_activity WHERE pid::bigint = $1 "+
+			"AND state = 'active' AND wait_event_type = 'Lock')", pid).Scan(&blocked)
+	require.NoError(t, err)
+
+	return blocked
 }

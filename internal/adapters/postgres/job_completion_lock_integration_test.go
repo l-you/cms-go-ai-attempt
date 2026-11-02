@@ -15,3 +15,19 @@ func TestJobCompletionWaitingAcrossExpiryCannotSucceed(t *testing.T) {
 		return manager.Succeed
 	})
 }
+
+func TestJobCompletionAttemptWaitAcrossExpiryCannotSucceed(t *testing.T) {
+	t.Parallel()
+
+	checkJobAttemptFenceExpiryWait(t, func(manager *postgres.JobLeaseManager) jobFenceOperation {
+		return manager.Succeed
+	})
+}
+
+func TestJobCompletionUsesRenewedLeaseAfterLockWait(t *testing.T) {
+	t.Parallel()
+
+	checkJobFenceRenewal(t, func(manager *postgres.JobLeaseManager) jobFenceOperation {
+		return manager.Succeed
+	})
+}

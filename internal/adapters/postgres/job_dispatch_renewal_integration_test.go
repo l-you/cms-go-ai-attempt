@@ -21,6 +21,14 @@ import (
 func TestJobDispatchUsesRenewedLeaseAfterLockWait(t *testing.T) {
 	t.Parallel()
 
+	checkJobFenceRenewal(t, func(manager *postgres.JobLeaseManager) jobFenceOperation {
+		return manager.MarkDispatched
+	})
+}
+
+func checkJobFenceRenewal(t *testing.T, factory jobFenceFactory) {
+	t.Helper()
+
 	connection, _ := committedIdentityJob(t)
 	short, err := jobs.NewLeaseDuration(500 * time.Millisecond)
 	require.NoError(t, err)
@@ -38,7 +46,7 @@ func TestJobDispatchUsesRenewedLeaseAfterLockWait(t *testing.T) {
 	results := make(chan jobFenceResult, 1)
 
 	go func() {
-		marked, dispatchErr := postgres.NewJobLeaseManager(worker).MarkDispatched(ctx, lease)
+		marked, dispatchErr := factory(postgres.NewJobLeaseManager(worker))(ctx, lease)
 		results <- jobFenceResult{granted: marked, err: dispatchErr}
 	}()
 
@@ -58,7 +66,7 @@ func TestJobDispatchUsesRenewedLeaseAfterLockWait(t *testing.T) {
 		require.NoError(t, result.err)
 		assert.True(t, result.granted, "committed renewal must remain authoritative after job locking")
 	case <-ctx.Done():
-		t.Fatal("dispatch did not finish after renewal committed")
+		t.Fatal("operation did not finish after renewal committed")
 	}
 }
 
