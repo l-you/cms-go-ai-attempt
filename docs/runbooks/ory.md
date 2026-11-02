@@ -135,3 +135,41 @@ PostgreSQL evidence in the job-persistence runbook. Claimed executor/provider/re
 including same-unexpired-lease reconciliation after canceled SQL and actual session deactivation.
 Full worker scheduling/heartbeat/error policy, crash restart, first owner, API owner mutations
 and recovery/invitation remain pending.
+
+## Typed private-provider failure evidence
+
+What: IdentityFailureError carries a copied validated IdentityFailureEvidence with numeric
+`IdentityRejected = 1`, `IdentityRetryable = 2` or `IdentityUncertain = 3`. Why: workers need provider facts
+without parsing arbitrary diagnostics, leaking response bodies or inventing no-effect proof.
+These application evidence kinds are distinct from persisted jobs.FailureClass values.
+
+Only a complete bounded response can establish ordinary 4xx rejection. HTTP 429 is retryable
+evidence; HTTP 409 retains ErrIdentityCommandConflict for existing stable-command resolution.
+GET/PATCH 404 stays explicit absence; POST 404 is rejected. Transport/protocol errors, truncated/
+oversized bodies, unexpected success facts, redirects and 5xx remain uncertain. No provider
+request is retried by this adapter.
+
+Retry-After accepts nonnegative decimal seconds or an HTTP date, following
+[RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3). Missing header permits ordinary
+backoff eligibility with zero minimum delay. Valid future delay is preserved, not clamped down;
+past dates mean zero remaining minimum delay. Duplicate, empty, malformed, overflowing or
+unrepresentable hints yield RetryAllowed=false and no automatic retry eligibility. This flag
+never grants dispatch/retry authority; durable attempt history, budgets and policy remain pending.
+Duration representability is not an approved operational retry lifetime.
+
+Evidence exposes no raw header/body. Error/GoString remain stable; Unwrap preserves explicitly
+requested cause classification. Unknown/zero evidence and contradictory retry facts are invalid.
+Actual HTTP fixtures cover POST/GET/PATCH, body truncation, absence semantics, delta/date hints,
+overflow/duplicates and no implicit retries. The overflow negative control that converts an
+unrepresentable hint into an eligible zero delay fails its real HTTP assertion, then source is
+restored in finally.
+
+Pinned native Ory duplicate 409 yields typed rejection while one identity remains. A miswired
+public endpoint actually returns 307, rather than an assumed 404; its redirect is not followed,
+evidence stays uncertain and the real Admin lookup confirms no identity was created. No
+production classifier was relaxed to satisfy that corrected fixture assumption.
+
+Run go test -race ./internal/application ./internal/adapters/ory/admin and native
+task test:integration:ory -- -race -run TestIdentityDirectory, followed by foundation/drift and
+sequential shared-database native checks. Typed evidence does not yet persist terminal outcomes,
+reconcile uncertain results or implement durable backoff/polling/process restart.

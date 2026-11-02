@@ -55,6 +55,11 @@ func (directory *Directory) exchange(
 		return identityReply{}, 0, unavailable(bounded, bounded.Err())
 	}
 
+	err = responseFailure(bounded, response, method)
+	if err != nil {
+		return identityReply{}, 0, err
+	}
+
 	return reply, response.StatusCode, nil
 }
 

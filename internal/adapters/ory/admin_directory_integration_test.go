@@ -45,6 +45,7 @@ func TestIdentityDirectoryCreatesAndResolvesStableCommand(t *testing.T) {
 	assert.Equal(t, created, resolved)
 	_, err = directory.Create(t.Context(), commandID, email)
 	require.ErrorIs(t, err, application.ErrIdentityCommandConflict)
+	assertNativeIdentityFailure(t, err, application.IdentityRejected)
 	assert.NotContains(t, fmt.Sprintf("%v / %#v", err, err), email.String())
 
 	listed := fixture.response(t, fixture.adminURL+"/admin/identities")

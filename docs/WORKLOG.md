@@ -1612,3 +1612,43 @@ Complete P03/full CMS/import/mixed RAM acceptance remain pending. Worker protoco
 does not establish equivalent long-SQL behavior for the API pool; carry that proof and resource
 measurement into P03.06. Historic API RAM reports remain subset evidence. No Docker lifecycle,
 production access/deploy or push.
+
+## 2026-11-02 — Typed private identity failure evidence
+
+**What:** Added validated copied IdentityFailureEvidence and redacted IdentityFailureError.
+Closed response kinds are rejected1, retryable2 and uncertain3, distinct from persisted job
+error classes. Complete bounded ordinary4xx is rejected;429 carries minimum retry delay and
+eligibility. GET/PATCH404 remains absence; POST404 is rejection. Complete409 retains the existing
+conflict sentinel and stable-command executor behavior. Transport/protocol/partial/oversized
+responses, redirects and5xx remain uncertain. No raw provider body/header enters evidence.
+
+**Why:** Durable outcome policy cannot parse arbitrary error text or infer no effect from a
+broken response. Initial missing-types RED preceded implementation. Retry-After delta/date
+parsing follows RFC9110: absent permits backoff eligibility, valid delay is preserved, past date
+means no remaining minimum. Invalid/duplicate/overflow/unrepresentable hints block automatic
+retry instead of becoming an eligible zero delay. An actual HTTP negative control forcing that
+fallback fails (0.009s), then source is restored in finally. Eligibility never authorizes dispatch
+or substitutes for durable retry history/budgets.
+
+**Verification:** Application constructor/zero/contradictory facts and redaction/cause tests pass.
+Actual HTTP covers POST/GET/PATCH, explicit absence, ordinary/retryable/uncertain responses,
+truncated4xx/429/409 bodies, future/past dates, numeric overflow/duplicates and one exchange per
+call with no SDK retry. Native Ory duplicate409 yields rejected evidence while retaining one
+identity. The miswired-public fixture initially assumed404; actual pinned Ory returns307 with
+an empty body. Fixture now asserts that observed redirect, retains uncertain classification,
+does not follow it, and verifies no identity through real Admin lookup. No production classifier
+was weakened to fit the assumption. Fresh adversarial review found no defect; cross-model
+skipped in autonomous execution.
+
+Focused race x5 passes: application1.043s / private HTTP3.065s; native directory5.137s. Full
+task validate:foundation and task generate:check pass with unchanged constraints. Final sequential
+go test -p=1 -tags=integration -race -count=5 passes PostgreSQL58.060s / Ory24.318s /
+private HTTP3.091s / session1.074s. Applied Atlas005 source and private/public dependency boundary
+remain unchanged. No provider automatic retry was introduced.
+
+**Gate:** P03.03c3b2d1 response evidence verified locally. Next d2 actual durable identity outcome/
+reconciliation and bounded retry policy using fresh lease/dispatch facts, followed by polling,
+expired marked-attempt quarantine, private worker role/process and actual kill/restart. Complete
+P03, owner/bootstrap/invitation/password import, admin/content/media/search/AI/import and full mixed
+RAM acceptance remain pending. API long-SQL cancellation and resource carry-forward stays P03.06.
+No Docker lifecycle, production access/deploy or push.

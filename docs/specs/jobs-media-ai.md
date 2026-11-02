@@ -249,6 +249,15 @@ resolve the stable external command ID before creating anything.
 Local user disablement is synchronous and authoritative for CMS access. Ory deactivation is a
 durable follow-up effect; failure keeps the job visible but cannot re-enable CMS access.
 
+
+Private provider failures expose closed typed response evidence, separate from job error classes:
+rejected (1), retryable (2) and uncertain (3). A complete bounded ordinary 4xx response may establish
+rejection; 429 carries validated Retry-After eligibility/minimum delay. Invalid or unrepresentable
+hints block automatic retry rather than silently shortening that delay. Broken/partial responses
+remain uncertain even when a 4xx header was received. These facts do not replace lease/dispatch
+fences, stable-command reconciliation or durable retry limits. Provider bodies/headers are never
+application job payloads or diagnostic output.
+
 ## Cancellation
 
 Cancellation is cooperative. A queued job cancels immediately. A running job may cancel before

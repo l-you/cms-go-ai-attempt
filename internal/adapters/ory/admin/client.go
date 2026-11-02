@@ -96,6 +96,21 @@ func emptyLocation(address *url.URL) bool {
 func (directory *Directory) CloseIdleConnections() { directory.transport.CloseIdleConnections() }
 
 func unavailable(ctx context.Context, cause error) error {
+	return classifiedUnavailable(ctx, application.IdentityFailureEvidence{
+		Kind: application.IdentityUncertain, RetryAfter: 0, RetryAllowed: false,
+	}, cause)
+}
+
+func classifiedUnavailable(ctx context.Context, evidence application.IdentityFailureEvidence, cause error) error {
+	failure, err := application.NewIdentityFailureError(evidence, cause)
+	if err != nil {
+		return administrationUnavailable(ctx, errors.Join(err, cause))
+	}
+
+	return administrationUnavailable(ctx, failure)
+}
+
+func administrationUnavailable(ctx context.Context, cause error) error {
 	failure := application.IdentityAdministrationUnavailable(errors.Join(ctx.Err(), cause))
 
 	return fmt.Errorf("private Ory identity: %w", failure)

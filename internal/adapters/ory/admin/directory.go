@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/RevoTale/cms-go/internal/application"
 	"github.com/RevoTale/cms-go/internal/core/identifier"
 	"github.com/RevoTale/cms-go/internal/core/identity"
 )
@@ -60,10 +59,6 @@ func (directory *Directory) Create(
 	reply, status, err := directory.exchange(ctx, http.MethodPost, identitiesPath, "application/json", body)
 	if err != nil {
 		return identifier.ID{}, err
-	}
-
-	if status == http.StatusConflict {
-		return identifier.ID{}, application.ErrIdentityCommandConflict
 	}
 
 	if status != http.StatusCreated {
