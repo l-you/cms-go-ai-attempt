@@ -7,7 +7,7 @@ Schema semantics: [data model](../specs/data-model.md).
 
 ## Current boundary
 
-Required Atlas revision: 20261102000500. Apply with `task migration:apply` only to the configured
+Required Atlas revision: 20261102000600. Apply with `task migration:apply` only to the configured
 local development database, then rebuild the API with `task build:api`. Production migration is
 a separate authorized release step. API startup never migrates.
 
@@ -35,7 +35,7 @@ The generated current_attempt points to an actual row by deferred FK. A second c
 binds its lease owner. Every claim token is unique across all attempts; a process ID is insufficient.
 Deferred consistency checks require complete numbered history, one matching active head and
 closed non-head attempts. Outcome values are NULL while active or terminal job states 3/4/5/6.
-Failure classes are1 LEASE_EXPIRED,2 KNOWN_FAILURE and3 UNCERTAIN_EFFECT. The active failure
+Failure classes are1 LEASE_EXPIRED,2 KNOWN_FAILURE,3 UNCERTAIN_EFFECT and4 RETRYABLE_NO_EFFECT. The active failure
 completion section below defines their strict state/dispatch/time pairs. New causes require a
 migration and domain type.
 
@@ -348,3 +348,31 @@ committed renewal, invalid/caller-transaction/canceled inputs and actual SQL can
 A marker committed while settlement waits on the job must yield unknown. Removing the attempt
 row lock makes its older statement snapshot yield FAILED/class2 instead of UNKNOWN/class3;
 the real regression fails (0.056s), then authored SQL and sqlc are restored in finally.
+
+
+## Durable retry schema and bounded claims
+
+What: Atlas006 stores a failed no-effect attempt while its job waits QUEUED without a lease.
+Why: backoff must survive process exit and preserve history rather than sleeping in worker memory.
+See [ADR-0009](../adr/0009-retained-attempt-retry.md) for five-claim/1-2-4-8s/24h policy.
+
+The private reschedule_owned_job function locks exact active job then open head, checks DB time
+after both locks, and atomically writes class4 plus coupled retry metadata and queued next_run_at.
+PUBLIC has no execute grant; restricted API-role tests verify actual permission denial. This
+storage primitive cannot itself prove provider no-effect evidence. The typed application gate
+and sqlc adapter are the next task; never invoke it from a generic timeout outcome.
+
+Raw SQL cannot shorten backoff, move queued next_run_at away from retained retry_at or claim
+before actual DB due time even by forging a future grant. Closed history remains immutable.
+Queued cancellation keeps the failed retry head; it never invents a canceled attempt.
+ClaimReadyJob also bounds expired undispatched reclaim: at attempt5 it settles job/head to
+FAILED/LEASE_EXPIRED and returns no lease. Thus found=false can include exhausted work settlement;
+polling must not assume it means no state changed. Dispatched expiry remains excluded.
+
+Run CMS_TEST_DATABASE_URL="$DATABASE_URL" go test -tags=integration -race -count=1
+./internal/adapters/postgres -run TestJobRetrySchema, plus task migration:replay and generate:check.
+Actual PostgreSQL tests cover due-time release/reclaim, distinct owners, retained dispatch,
+queued cancellation, exhausted expired claims, forged short backoff/future claim and ordinary
+failure requeue denial. Temporarily removing only exact backoff equality makes the raw attempt4
+short-delay test fail because SQL wrongly succeeds (0.121s); original CHECK is restored and the
+suite passes. Applied migration files are unchanged by the negative control.

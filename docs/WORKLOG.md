@@ -1690,3 +1690,42 @@ private worker role/process and actual kill/restart. Deactivation reconciliation
 invitation/password import, admin/content/media/search/AI/import and final mixed RAM acceptance
 remain pending. API long-SQL/resource carry-forward remains P03.06. No Docker lifecycle,
 production access/deploy or push.
+
+
+## 2026-11-02 — P03.03c3b2d2b1 retained retry core/schema
+
+**What:** Added ADR-0009, bounded core RetryPlan and scheduler-only failure class4
+RETRYABLE_NO_EFFECT. Atlas006 adds immutable coupled retry metadata, queued retained-head
+consistency, actual due-time claims, safe queued cancellation and a five-total-claim budget.
+Private reschedule_owned_job locks current job/head before time and atomically closes the failed
+attempt and releases the job into QUEUED. ClaimReadyJob closes exhausted undispatched attempt5
+without creating attempt6. API readiness requires006; restricted API execution is denied.
+
+**Why:** Backoff must survive process exit, preserve previous outcome/dispatch facts and release
+capacity. Generic Running-to-Queued transitions remain denied; a future application eligibility
+gate must prove no effect. Default1/2/4/8s delays never shorten a provider minimum; upward
+millisecond rounding and a24h supported horizon avoid hidden early replay. Unknown stays terminal.
+Queued cancellation preserves actual failed history rather than manufacturing a canceled attempt.
+
+Missing constructor/function RED preceded implementation. Fresh adversarial review identified
+unbounded raw reclaim and raw short-backoff bypasses in the draft; both corrected before apply.
+Revised review found no remaining actionable defect. Cross-model skipped in autonomous execution.
+Applied migrations001..005 remain unchanged;006 was applied only to local development and is
+now immutable. A DB-only negative control temporarily removed exact backoff equality: the real
+attempt4 short-delay test failed because SQL wrongly succeeded (0.121s). Finally restored the
+original CHECK from the unchanged migration. The harness then over-required SQLSTATE text in
+the assertion output; no second mutation was needed. Restored focused suite passes2.347s.
+
+**Verification:** Core race100% coverage; default-all focused/full lint zero findings; actual
+PostgreSQL due/fresh-owner/history/cancel/budget/forged-time/ordinary-failure tests and API-role
+permission denial pass. task validate:foundation, task generate:check and migration:replay pass;
+Atlas006 has no diagnostics,16 schema changes. API rebuilt against006. Sequential native race x5:
+PostgreSQL75.004s /Ory26.366s /private HTTP3.072s /session1.074s. No test thresholds/assertions or
+quality rules were weakened. Legacy gitlink remains ee21e311dc38e5353cfb5ca1218b4613484cb687.
+
+**Gate:** Core/schema component verified locally. Next b2: typed identity no-effect eligibility,
+fenced sqlc scheduler and native Ory429-to-due-creation composition. Full concurrency/expiry
+scheduler fences, outcome executor, polling/quarantine, private worker role/process and real
+kill/restart remain pending. Owner/bootstrap/invitation/password import, admin/content/media/
+search/AI/import and final mixed RAM acceptance remain pending. API long-SQL/resource work
+continues under P03.06. No Docker lifecycle, production access/deploy or push.

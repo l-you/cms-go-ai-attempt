@@ -14,7 +14,7 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
 - Application code: Unicode post kind, strict API configuration, persisted locale registry and copied typed identity job inputs.
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
-- Schema: Atlas locale and strict CMS mapping plus typed identity jobs/attempt schemas pass against real PostgreSQL; queued/reclaim, heartbeat and successful-completion fences are verified; dispatch marking and atomic provision mapping/success are verified at Atlas 20261102000500; active known/uncertain failure completion and second-lock success/heartbeat/dispatch fences are verified; claimed identity execution, bounded supervision, current-marker failure settlement and positive Create reconciliation are verified locally; polling/process remains pending.
+- Schema: Atlas locale and strict CMS mapping plus typed identity jobs/attempt schemas pass against real PostgreSQL; queued/reclaim, heartbeat and successful-completion fences are verified; dispatch marking and atomic provision mapping/success are verified at Atlas 20261102000600; active known/uncertain failure completion and second-lock success/heartbeat/dispatch fences are verified; claimed identity execution, bounded supervision, current-marker failure settlement and positive Create reconciliation are verified locally; retained retry schema/backoff/claim budget are verified; retry application/provider composition and polling/process remain pending.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: public/protected API process passes startup/query/refusal/SIGTERM and full-duration current-subset load.
 - Identity: native private directory create/find/deactivate and typed provider failure evidence are verified; core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions, actual CMS authority and gateway transport/peer quotas/native protocol pass; public runtime mount verified; native protected mapping and actual cancellation verified; runtime shared-quota exhaustion verified; current protected-subset process/resource acceptance verified; full mix remains pending.
@@ -37,7 +37,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. P03.03c3b2d2a current-marker settlement and same-claim positive Create reconciliation are verified. Next d2b: durable bounded retry scheduling/history, then complete identity outcome policy using fresh lease/dispatch facts.
+1. P03.03c3b2d2b1 retained retry core/schema, exact backoff/due checks and five-claim budget are verified. Next b2: typed application no-effect eligibility, fenced sqlc retry adapter and native Ory rate-limit composition; then complete identity outcome policy.
 2. Complete worker polling, expired-dispatch quarantine, private-role/process wiring and c3c actual kill/restart/shutdown acceptance.
 3. Add owner provisioning/disablement, bootstrap/invitation and legacy password import/login/rehash; verify P03.06 API long-SQL cancellation and resource gate.
 4. Keep admin/content/media/search/AI/import and final P14 mixed acceptance requirements intact. Historical component evidence remains in tasks/worklog.

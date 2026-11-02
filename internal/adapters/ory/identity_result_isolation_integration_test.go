@@ -59,3 +59,12 @@ func assertAPIJobFunctionDenied(t *testing.T, signature, statement string) {
 	require.ErrorAs(t, err, &denied)
 	assert.Equal(t, "42501", denied.Code)
 }
+
+func TestJobRetryFunctionIsNotPublic(t *testing.T) {
+	t.Parallel()
+
+	assertAPIJobFunctionDenied(t, "public.reschedule_owned_job(uuid,uuid,smallint,integer,integer,integer)",
+		`SELECT public.reschedule_owned_job(
+  '017f22e2-79b0-7cc3-98c4-dc0c0c07398f', '017f22e2-79b0-7cc3-98c4-dc0c0c073980',
+  9::smallint, 1, 1000, 0)`)
+}

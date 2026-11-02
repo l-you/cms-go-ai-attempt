@@ -24,13 +24,21 @@ WITH candidate AS MATERIALIZED (
         AND attempt.outcome IS NULL AND attempt.dispatched_at IS NULL
         AND attempt.lease_expires_at <= instant.granted_at
     RETURNING attempt.job_id
+), exhausted AS (
+    UPDATE public.jobs AS job
+    SET job_state = 4, error_class = 1, finished_at = instant.granted_at,
+        updated_at = instant.granted_at, lease_owner = NULL, lease_expires_at = NULL
+    FROM candidate CROSS JOIN instant
+    WHERE job.id = candidate.id AND candidate.job_state = 2 AND candidate.attempt_count >= 5
+        AND EXISTS (SELECT 1 FROM closed WHERE closed.job_id = candidate.id)
+    RETURNING job.id
 ), leased AS (
     UPDATE public.jobs AS job
     SET job_state = 2, attempt_count = job.attempt_count + 1,
         lease_owner = uuidv7(), updated_at = instant.granted_at,
         lease_expires_at = instant.granted_at + sqlc.arg(lease_milliseconds)::integer * interval '1 millisecond'
     FROM candidate CROSS JOIN instant
-    WHERE job.id = candidate.id
+    WHERE job.id = candidate.id AND candidate.attempt_count < 5
         AND (candidate.job_state = 1 OR EXISTS (SELECT 1 FROM closed WHERE closed.job_id = candidate.id))
     RETURNING job.id, job.job_kind, job.attempt_count, job.lease_owner, job.updated_at, job.lease_expires_at
 ), recorded AS (

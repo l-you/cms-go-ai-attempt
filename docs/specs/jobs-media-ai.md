@@ -13,6 +13,7 @@ QUEUED -> RUNNING -> SUCCEEDED
                   -> OUTCOME_UNKNOWN
 QUEUED -> CANCELED
 RUNNING -> CANCELED only before external dispatch
+RUNNING -> QUEUED only through the proven no-effect retry gate (ADR-0009)
 ```
 
 `FAILED` means the effect is known not to have completed or the returned result was rejected.
@@ -55,6 +56,17 @@ provider-specific evidence or the retry classification below.
 
 The OpenAI Go SDK is configured with `WithMaxRetries(0)` for paid generation. Application policy,
 not SDK defaults, owns every retry and records every attempt.
+
+Implementation semantics: [ADR-0009](../adr/0009-retained-attempt-retry.md). Five total claims
+include expired undispatched claims. Attempts1..4 use1/2/4/8 second backoff, increased to the
+provider minimum rounded upward to milliseconds. Supported delay is at most24h; larger hints
+are refused, never shortened. Only explicit no-effect evidence can authorize retry. Its closed
+attempt is FAILED/RETRYABLE_NO_EFFECT4 with immutable retry timestamp/delay/minimum, while the
+job releases its lease into QUEUED. A due claim appends a fresh owner/attempt; generic state
+transitions alone cannot authorize this edge. Queued retry cancellation preserves its failed head.
+An exhausted undispatched fifth claim closes as FAILED/LEASE_EXPIRED without a sixth claim.
+Unknown terminal effects never enter this path. Storage/core verification is recorded separately
+from the pending application eligibility gate and native provider composition.
 
 ## Worker concurrency
 

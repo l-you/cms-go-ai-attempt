@@ -30,7 +30,7 @@ Values are stable once released:
 | `revision_save_kind` | `1 AUTOSAVE`, `2 MANUAL`, `3 RESTORE`, `4 PUBLISH` |
 | `job_state` | `1 QUEUED`, `2 RUNNING`, `3 SUCCEEDED`, `4 FAILED`, `5 CANCELED`, `6 OUTCOME_UNKNOWN` |
 | `job_kind` | numbered list below |
-| `job_error_class` | `1 LEASE_EXPIRED`, `2 KNOWN_FAILURE`, `3 UNCERTAIN_EFFECT`; future classes require migration |
+| `job_error_class` | `1 LEASE_EXPIRED`, `2 KNOWN_FAILURE`, `3 UNCERTAIN_EFFECT`, `4 RETRYABLE_NO_EFFECT`; future classes require migration |
 | `translation_subject` | `1 POST`, `2 AUTHOR`, `3 TAG`, `4 MEDIA` |
 | `search_subject` | `1 POST`, `2 AUTHOR`, `3 TAG` |
 | `metadata_action` | `1 CREATE`, `2 UPDATE`, `3 RESTORE`, `4 DELETE` |
@@ -307,8 +307,14 @@ deletion cascades its aggregate; no runtime deletion API is provided. See the
 Numeric1 LEASE_EXPIRED remains expiry-only. Active-owner completion accepts2 KNOWN_FAILURE
 (FAILED) or3 UNCERTAIN_EFFECT (OUTCOME_UNKNOWN with a dispatch marker). Active failures finish
 strictly before lease expiry; expiry reconciliation finishes at/after it. Job/head class, state
-and finish instant match. Unknown outcomes are terminal; provider classification and retry
-scheduling remain application responsibilities.
+and finish instant match for terminal success/failure/unknown. Class4 RETRYABLE_NO_EFFECT closes
+a failed attempt while its job becomes QUEUED with no lease. That retained head stores retry_at,
+retry_delay_ms and retry_minimum_ms: exact delay=max(exponential backoff, rounded-up minimum),
+finite retry_at=finished_at+delay and job.next_run_at=retry_at. Other classes have no retry fields.
+Five total claims maximum; queued jobs may retain0..4 attempts. A due claim increments count,
+checks actual DB time, and appends a fresh owner. Canceling queued retry preserves its failed head;
+active cancellation still requires a canceled undispatched head. Unknown outcomes are terminal;
+provider classification and retry eligibility remain application responsibilities. See ADR-0009.
 
 `outbox_events` stores local events requiring an external effect. Consumers claim with leases and
 record completion idempotently.

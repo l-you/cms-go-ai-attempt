@@ -14,6 +14,7 @@ direction; implementation and runtime verification are tracked separately in
 | [0006](0006-quality-and-resource-gates.md) | Strict quality checks, Woodpecker, measured RSS |
 | [0007](0007-migration-and-cutover.md) | Read-only legacy extraction and one controlled cutover |
 | [0008](0008-metadata-history-and-search-consistency.md) | Typed metadata history and search consistency |
+| [0009](0009-retained-attempt-retry.md) | Retained failed attempts and durable bounded no-effect retry |
 
 Keep the numbering stable. Supersede decisions with a new linked record rather than deleting or
 rewriting the original rationale. New implementation details use the owning specification; add
