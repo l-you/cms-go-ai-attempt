@@ -80,6 +80,8 @@ func TestAPIProcess(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, http.StatusOK, status)
 	assert.Contains(t, body, `"code":"EN_US"`)
+	authToken := assertMountedAPIAuthentication(t, address)
+
 	require.NoError(t, command.Process.Signal(syscall.SIGUSR1))
 
 	select {
@@ -92,6 +94,7 @@ func TestAPIProcess(t *testing.T) {
 	require.NoError(t, command.Wait())
 	assert.NotContains(t, logs.String(), os.Getenv("CMS_TEST_DATABASE_URL"))
 	assert.Contains(t, logs.String(), "api.listening")
+	assert.NotContains(t, logs.String(), authToken)
 	assertMemorySnapshot(t, logs.String())
 }
 
@@ -171,6 +174,10 @@ func apiEnvironment(databaseURL, address string) []string {
 }
 
 func apiRequest(parent context.Context, url, body string) (int, string, error) {
+	return apiCredentialRequest(parent, url, body, "")
+}
+
+func apiCredentialRequest(parent context.Context, url, body, token string) (int, string, error) {
 	const deadline = time.Second
 
 	ctx, cancel := context.WithTimeout(parent, deadline)
@@ -188,7 +195,15 @@ func apiRequest(parent context.Context, url, body string) (int, string, error) {
 
 	request.Header.Set("Content-Type", "application/json")
 
-	response, err := http.DefaultClient.Do(request)
+	if token != "" {
+		request.Header.Set("Authorization", "Bearer "+token)
+	}
+
+	var client http.Client
+
+	client.CheckRedirect = func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse }
+
+	response, err := client.Do(request)
 	if err != nil {
 		return 0, "", fmt.Errorf("perform API request: %w", err)
 	}

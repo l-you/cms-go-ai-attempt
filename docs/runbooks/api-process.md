@@ -1,7 +1,8 @@
 # API process and early resource feasibility
 
-The current command is a read-only P02 probe: GraphQL locales and health. Static administration,
-identity, content and worker features are still pending. It is not a full CMS release.
+The current API mounts public locales/health, nullable CMS viewer and the bounded Ory browser
+gateway. Static administration, identity provisioning/import, content and worker features remain
+pending. Native protected-endpoint/resource acceptance is separate; this is not a full CMS release.
 
 Run `task build:api` inside the existing Dev Container. It builds `bin/cms-api` with Go 1.27.3,
 CGO disabled, trimmed paths and stripped debug/symbol tables. Supply the required `CMS_` settings
@@ -11,7 +12,7 @@ arguments. API startup verifies the expected Atlas revision before binding the l
 HTTP has a 5-second body/header read budget, 30-second idle timeout, configured execution deadline
 plus 5-second write allowance and an 8 KiB configured header budget. SIGTERM/interrupt first marks
 readiness draining, then allows 5 seconds for active requests. A missed shutdown deadline forces
-connection close/cancellation and is returned as an error. Pool cleanup follows HTTP shutdown.
+connection close/cancellation and is returned as an error. Owned Ory-public/gateway transports close after HTTP drain, then pool cleanup follows.
 Live health remains independent of storage; readiness does not contact providers or workers.
 
 The process accepts SIGUSR1 from an authorized local process owner and emits one bounded
@@ -77,3 +78,20 @@ Implementation references: [Linux process status](https://man7.org/linux/man-pag
 [HTTP transport](https://pkg.go.dev/net/http#Transport), [bounded file roots](https://pkg.go.dev/os#Root),
 and [synctest](https://pkg.go.dev/testing/synctest). Virtual time tests only internal cancellation;
 real HTTP, PostgreSQL and process memory run on actual time.
+
+## Protected runtime composition
+
+Startup validates schema and constructs the public session verifier, local user reader and one
+gateway without contacting Ory. GraphQL uses that same gateway SessionRead quota. Anonymous viewer
+does not invoke auth ports; actual provider outage yields AUTH_UNAVAILABLE for private data while
+public selections and PG readiness still work. No Admin origin enters API configuration/wiring.
+
+The exact Router replaces ServeMux. Encoded/alternate/raw/absolute/dot/double-slash paths reject
+rather than being cleaned or redirected; only GraphQL, exact health paths and central allowlisted
+auth method/path pairs dispatch. Body-bearing root rejections close before headers, avoiding Go
+implicit slow-body draining. Existing HTTP header/read/write/deadline budgets remain active.
+
+Actual process tests observe anonymous null, safe private/provider failure, gateway mounting,
+public/ready survival, path denials, private memory snapshots and SIGTERM exit. The binary
+adapter graph is checked against only PostgreSQL/sqlgen and Ory public session packages. This
+does not substitute for real successful native-provider protected API reads or the memory gate.

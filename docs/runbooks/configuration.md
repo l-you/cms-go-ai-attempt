@@ -1,7 +1,8 @@
 # API configuration
 
 The API reads configuration once from an explicit process environment snapshot. The current
-public process is runnable; protected auth/gateway mounting is tracked separately in P03.02d3.
+process mounts the public auth gateway and scoped viewer; full protected native/resource
+acceptance is tracked separately in P03.02d4/P03.06.
 Unknown `CMS_` keys and duplicate owned keys fail closed. Unrelated OS/tool variables are ignored.
 There is no implicit environment mode, `.env` loader or migration-on-start behavior.
 

@@ -977,3 +977,27 @@ and container Node URL behavior; no new runtime dependency or constraint excepti
 
 **Gate:** P03.02d3a parser prerequisite. Actual protected runtime/client ownership/raw routing
 remain d3b; actual native protected endpoint and memory/resource acceptance remain d4/P03.06.
+
+## 2026-11-02 — Public authentication runtime mount
+
+**What:** Mounted the public Ory verifier, CMS user mapping and shared gateway/GraphQL session
+quota in the actual API. Exact raw-path routing replaces ServeMux normalization. Owned clients
+close after HTTP drain and before the pool. Added actual-process outage/public/readiness/path
+checks and an API dependency graph allowlist excluding private adapters.
+
+**Why:** Unit composition does not prove the executable uses authentication or rejects private
+alternate paths. Raw TCP RED also exposed Go's implicit slow-body drain delaying rejected paths;
+body-bearing root rejection now closes the connection before headers. No budget or lint exception
+was relaxed. Prior bounded runtime review found no remaining issue.
+
+**Verification:** Full foundation (strict ordinary/tagged lint, TS checks, unit/race, source/import
+limits, build) and sqlc/gqlgen/Atlas drift pass. PostgreSQL/Ory suites pass five real race runs:
+3.349s and 8.916s, public verifier 1.155s. Router covers declared/chunked slow bodies, raw/encoded/
+absolute/dot/double-slash paths. First integration rerun found the current local database empty;
+destination was guarded to local cms, existing Atlas CE migrations applied, replay passed with
+no diagnostics, then integrations passed. Owned user/role/database counts are 0/0/0; legacy pin
+ee21e311dc38e5353cfb5ca1218b4613484cb687 unchanged.
+
+**Gate:** P03.02d3/d3b verified locally. Next d4 must prove successful real Ory/PostgreSQL/API
+protected reads, fresh roles/disablement, budgets and cancellation, then protected memory probe.
+No protected native success, browser UI, provisioning/import or full-product completion is claimed.

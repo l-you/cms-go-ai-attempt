@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"log/slog"
 	"net"
-	"net/http"
 	"time"
 
 	"github.com/RevoTale/cms-go/internal/adapters/postgres"
@@ -33,7 +32,14 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 
 	locales := application.NewLocales(postgres.NewLocaleReader(pool))
 
-	server, err := composeServer(configuration, locales, readiness, logger)
+	resources, err := composeAuthentication(configuration.Authentication, postgres.NewUserReader(pool))
+	if err != nil {
+		return err
+	}
+
+	defer resources.close()
+
+	server, err := composeServer(configuration, locales, readiness, resources, logger)
 	if err != nil {
 		return err
 	}
@@ -72,7 +78,8 @@ func verifyStartup(ctx context.Context, readiness application.Readiness) error {
 }
 
 func composeServer(
-	configuration config.Config, locales *application.Locales, readiness application.Readiness, logger *slog.Logger,
+	configuration config.Config, locales *application.Locales, readiness application.Readiness,
+	resources *authenticationResources, logger *slog.Logger,
 ) (*transport.Server, error) {
 	const (
 		readinessTimeout = time.Second
@@ -81,7 +88,7 @@ func composeServer(
 	)
 
 	endpoint, err := graphql.NewHandler(locales, graphql.Options{
-		Auth: nil, SessionBudget: nil,
+		Auth: resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
 		Limits: configuration.Limits, Introspection: configuration.Environment != config.Production, Logger: logger,
 	})
 	if err != nil {
@@ -89,9 +96,11 @@ func composeServer(
 	}
 
 	health := transport.NewHealth(readiness, readinessTimeout)
-	router := http.NewServeMux()
-	router.Handle("/graphql", endpoint)
-	router.Handle("/health/", health)
+
+	router, err := transport.NewRouter(endpoint, resources.gateway, health)
+	if err != nil {
+		return nil, fmt.Errorf("compose API router: %w", err)
+	}
 
 	server, err := transport.NewServer(router, health, transport.ServerSettings{
 		ReadTimeout: readTimeout, ShutdownTimeout: shutdownTimeout,

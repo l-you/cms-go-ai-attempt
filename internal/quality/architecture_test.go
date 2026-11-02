@@ -55,3 +55,32 @@ func TestArchitectureActualCoreGraph(t *testing.T) {
 	require.NotEmpty(t, imports, "the core dependency graph must not be empty")
 	assert.Empty(t, quality.ForbiddenCoreImports(imports, map[string]bool{}))
 }
+
+func TestArchitectureActualAPIPublicAdapters(t *testing.T) {
+	t.Parallel()
+
+	command := exec.CommandContext(t.Context(), "go", "list", "-deps", "-f", "{{.ImportPath}}", "./cmd/cms-api")
+	command.Dir = "../.."
+	output, err := command.CombinedOutput()
+	require.NoError(t, err, "%s", output)
+
+	const prefix = "github.com/RevoTale/cms-go/internal/adapters/"
+
+	allowed := map[string]bool{
+		prefix + "postgres":        true,
+		prefix + "postgres/sqlgen": true,
+		prefix + "ory/session":     true,
+	}
+	seen := make(map[string]bool)
+
+	for dependency := range strings.FieldsSeq(string(output)) {
+		if strings.HasPrefix(dependency, prefix) {
+			seen[dependency] = true
+
+			assert.True(t, allowed[dependency], "public API imported an unapproved adapter: %s", dependency)
+		}
+	}
+
+	assert.Contains(t, seen, prefix+"postgres")
+	assert.Contains(t, seen, prefix+"ory/session")
+}

@@ -5,7 +5,8 @@ Why: Ory public routes include private redirects and methods the CMS does not ex
 
 ## Current acceptance
 
-Exact route policy and real HTTP transport tests pass. The gateway is not wired into the API yet.
+Exact route policy and real HTTP transport tests pass. The gateway is mounted in the API with
+the same session lookup bucket used by GraphQL. Native protected API acceptance remains separate.
 Per-IP abuse buckets and actual native Ory browser protocol behind the gateway pass locally. Real browser,
 protected GraphQL and resource acceptance remain separate.
 
