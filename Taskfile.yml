@@ -32,6 +32,18 @@ tasks:
       - task: build:api
       - go run ./cmd/cms-load
 
+  test:load:auth:
+    desc: Measure actual native protected API reads for 10 s warm-up plus 60 s at 100 req/s.
+    preconditions:
+      - sh: test "$(go env GOOS)" = linux
+        msg: The memory gate requires Linux process counters inside the existing Dev Container.
+    env:
+      CMS_TEST_DATABASE_URL: '{{.DATABASE_URL}}'
+    cmds:
+      - task: build:api
+      - task: ory:check
+      - go test -tags=integration,resource -count=1 -timeout=4m -run '^TestAPIProtectedResourceProbe$' ./internal/adapters/ory
+
   atlas:install:
     desc: Download the pinned Community CLI inside the current workspace, never a container.
     status:
@@ -136,7 +148,7 @@ tasks:
       - go tool -modfile=tools/go.mod golangci-lint config verify
       - go tool -modfile=tools/go.mod golangci-lint run ./...
       - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/postgres/...
-      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/ory/...
+      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration,resource ./internal/adapters/ory/...
 
   format:check:
     desc: Check Go formatting without changing files.

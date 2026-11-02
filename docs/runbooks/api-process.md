@@ -2,7 +2,7 @@
 
 The current API mounts public locales/health, nullable CMS viewer and the bounded Ory browser
 gateway. Static administration, identity provisioning/import, content and worker features remain
-pending. Native protected-endpoint/resource acceptance is separate; this is not a full CMS release.
+pending. Native protected endpoint/current-subset resource acceptance is locally verified; this is not a full CMS release.
 
 Run `task build:api` inside the existing Dev Container. It builds `bin/cms-api` with Go 1.27.3,
 CGO disabled, trimmed paths and stripped debug/symbol tables. Supply the required `CMS_` settings
@@ -94,4 +94,12 @@ implicit slow-body draining. Existing HTTP header/read/write/deadline budgets re
 Actual process tests observe anonymous null, safe private/provider failure, gateway mounting,
 public/ready survival, path denials, private memory snapshots and SIGTERM exit. The binary
 adapter graph is checked against only PostgreSQL/sqlgen and Ory public session packages. This
-does not substitute for real successful native-provider protected API reads or the memory gate.
+is complemented by actual successful native-provider protected reads and the separate current-subset resource report; the full CMS gate remains pending.
+
+## Protected process resource probe
+
+Run task test:load:auth for the actual native Ory/restricted PostgreSQL/signed-cookie profile.
+It saves docs/reports/p03-protected-resource.json without overwriting P02. See the accompanying
+Markdown report for fixed mix, exact results and limits. The first current-subset run passes
+at 15.515625 MiB VmHWM, 7000 correct responses and maximum concurrency 20. Remaining headroom is
+496 KiB; remeasure as features enter the process. P03.06/P14 are separate mandatory reruns.

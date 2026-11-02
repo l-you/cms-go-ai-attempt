@@ -1116,3 +1116,34 @@ rate. No production limit, requirement, existing assertion or quality exception 
 
 **Gate:** d4d1 workload contract only. d4d2 actual native provider/API-process memory and separate
 report remain pending; P03.06/P14 and full product acceptance are unchanged.
+
+## 2026-11-02 — Actual protected API-process resource measurement
+
+**What:** Added the local-only ProtectedProbe, bounded/no-redirect caller-client copy and owned
+production child wiring. Shared existing measurement/observation/pacing without changing P02.
+Added resource-tagged native fixture, normal tagged lint and task test:load:auth; a separate
+JSON/Markdown report preserves the actual result and failure-report path. Session values stay
+in the external load client, never report/environment/configuration dumps.
+
+**Why:** The 16 MiB goal needs a real API PID with actual Ory/SQL/private responses, rather than
+unit contexts or public-only HTTP. RED covered missing probe contract and explicit default-port
+mismatch; preflight now matches canonical local runtime origins and validates CMS UUID/role.
+A review found corrupted Taskfile insertion before the first benchmark began. Literal replacement
+repaired it; Task parses and executes the intended native test. No other actionable review issue.
+The test runner has setup/cleanup headroom beyond the fixed 70s workload and owned stage deadlines.
+
+**Verification:** task test:load:auth passes (70.881s). Warm 1000 plus measurement 6000 responses are
+all correct; 1750 are protected viewer reads with exact UUID/EDITOR, maximum in-flight 20. Measured
+rate 99.9925888793 req/s, p95=9.075383 ms, p99=12.944802 ms.
+API VmHWM/RSS 16269312 B = 15.515625 MiB, 496 KiB under the unchanged 16 MiB limit. Actual runtime:
+GOMAXPROCS 1/GOGC 25, no GOMEMLIMIT, 36 goroutines. Owned user/role/database counts return 0/0/0.
+Full foundation, normal/resource-tagged strict lint, source/type/import checks, unit/race/build and
+generation drift pass. Joint PostgreSQL/Ory integration race x5 passes (5.635s/19.965s; public
+verifier 1.144s). Final local-origin/default-port/client/DB guard tests pass strict lint and five
+load race runs 6.032s. No extra memory run was needed for those invalid-input guards. Cross-model
+skipped in autonomous context; no Docker lifecycle, push or new quality exception.
+
+**Gate:** P03.02d/d4 current read-subset runtime/resource verified locally. API feature headroom is
+small; keep P03.06 after provisioning/import and full P14 workload mandatory. Next P03.03 durable
+job primitives, then private provisioning and legacy password proof. Admin/content/media/search/
+AI/import and full-product acceptance are still pending.

@@ -16,8 +16,8 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
 - Schema: Atlas locale and strict CMS user mapping migrations/readers pass against real PostgreSQL.
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
-- Runnable API: read-only locale/health process passes startup/query/refusal/SIGTERM and full-duration load.
-- Identity: core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions, actual CMS authority and gateway transport/peer quotas/native protocol pass; public runtime mount verified; native protected mapping and actual cancellation verified; runtime shared-quota exhaustion verified; protected process/resource acceptance pending.
+- Runnable API: public/protected API process passes startup/query/refusal/SIGTERM and full-duration current-subset load.
+- Identity: core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions, actual CMS authority and gateway transport/peer quotas/native protocol pass; public runtime mount verified; native protected mapping and actual cancellation verified; runtime shared-quota exhaustion verified; current protected-subset process/resource acceptance verified; full mix remains pending.
 - Admin/content/worker/importer: not started; full product acceptance remains pending.
 
 ## Working tree
@@ -37,9 +37,9 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 
 ## Next action
 
-1. P03.02d1/d2/d3a principal, shared quota and strict auth config are verified; d3b runtime mounting is verified; execute d4 real protected endpoint acceptance.
-2. Native-token and signed-cookie API mapping/coalescing/pre-auth budgets (d4a/b) are verified; d4c actual provider/SQL cancellation and runtime shared-quota exhaustion are verified; execute d4d preliminary protected process memory.
-3. Complete provisioning/import and repeat the protected resource gate; retain the final P14 mix.
+1. P03.02d protected runtime and d4 current-subset resource evidence are verified locally; execute P03.03 durable job primitives.
+2. Add private provisioning/disablement and legacy password import/login/rehash; repeat the P03.06 resource gate.
+3. Keep admin/content/media/search/AI/import and the final P14 mixed acceptance requirements intact.
 
 Woodpecker configuration is locally validated; a remote run and merge protection are unverified.
 No images/containers were created or started, and no push was performed.
@@ -47,10 +47,12 @@ P02.02 verifies real SQL constraints, cancellation and generation drift. Atlas C
 locally because the preinstalled standard distribution required Pro for migration lint. The next
 owner-controlled container rebuild will select Community; current work uses verified `bin/` tooling.
 Short standard-runtime probes exceeded 16 MiB. One API scheduler processor + GC 25 produced
-15136/15032/15044 KiB in three five-second paced runs. Complete-duration measurements now pass
-for the current subset: VmHWM 15220736 bytes, no failures across 7000 requests,
+15136/15032/15044 KiB in three five-second paced runs. The historical P02 public-subset complete-duration measurement passed: VmHWM 15220736 bytes, no failures across 7000 requests,
 maximum concurrency 20. Final-mix acceptance remains unverified. See docs/reports/p02-resource.md
 and the API process runbook for every kept/rejected experiment.
+The native protected-subset run now passes at VmHWM 16269312 bytes (15.515625 MiB), zero errors
+over 7000 requests, maximum concurrency 20. Headroom is 496 KiB; final CMS acceptance remains
+unverified. See docs/reports/p03-protected-resource.md and its raw JSON.
 
 Approval evidence: after the specification summary, the owner replied "так" and confirmed
 continuation with "ьак". No implementation or production cutover approval is inferred from this.

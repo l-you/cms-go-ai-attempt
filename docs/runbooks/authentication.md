@@ -168,3 +168,11 @@ owned. Native mapping fixtures acquire the shared advisory lock before unmapped 
 as inserts, preventing deliberate cancellation locks from interfering with unrelated tests.
 
 This acceptance does not measure a separate API process or establish the 16 MiB resource gate.
+
+## Protected process memory evidence
+
+The actual production API child now passes the current protected-subset resource probe through
+real Ory and restricted PostgreSQL. The cookie remains in the caller-owned load transport; each
+viewer response must match the mapped UUID/role. See ../reports/p03-protected-resource.md and
+its raw JSON for 15.515625 MiB peak, 7000 correct responses and the 496 KiB remaining headroom.
+This does not establish provisioning/import, browser UI or full CMS/P14 acceptance.

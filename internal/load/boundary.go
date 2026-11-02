@@ -58,3 +58,14 @@ func ProbeEnvironment(inherited []string, databaseURL, address string) []string 
 		"CMS_ALLOWED_ORIGINS=https://cms.example.test",
 		"CMS_PUBLIC_ORIGIN=https://cms.example.test", "CMS_ORY_PUBLIC_ORIGIN=http://127.0.0.1:1")
 }
+
+func probeEnvironmentWithOrigin(inherited []string, databaseURL, address, origin string) []string {
+	values := ProbeEnvironment(inherited, databaseURL, address)
+	for index, value := range values {
+		if strings.HasPrefix(value, "CMS_ORY_PUBLIC_ORIGIN=") {
+			values[index] = "CMS_ORY_PUBLIC_ORIGIN=" + origin
+		}
+	}
+
+	return values
+}

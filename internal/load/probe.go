@@ -59,23 +59,36 @@ func RunProbe(ctx context.Context, databaseURL string) (Report, error) {
 	return report, errors.Join(runErr, stopErr)
 }
 
+type measurementPlan struct {
+	scope    string
+	client   *http.Client
+	workload func(context.Context, *http.Client, string, int) (Workload, error)
+}
+
 func (api *ownedAPI) measure(ctx context.Context) (Report, error) {
+	var client http.Client
+
+	client.Timeout = requestTimeout
+	defer client.CloseIdleConnections()
+
+	return api.measureWith(ctx, measurementPlan{
+		scope:  "P02 read-only feasibility: 25% live, 25% ready, 50% publicLocales; final CMS mix pending",
+		client: &client, workload: RunWorkload,
+	})
+}
+
+func (api *ownedAPI) measureWith(ctx context.Context, plan measurementPlan) (Report, error) {
 	var report Report
 
 	report = Report{
-		Scope:     "P02 read-only feasibility: 25% live, 25% ready, 50% publicLocales; final CMS mix pending",
+		Scope:     plan.scope,
 		GoVersion: runtime.Version(), Architecture: runtime.GOARCH, StartedUTC: time.Now().UTC(),
 		TargetRate: probeRate, Concurrency: probeConcurrency, PeakLimitBytes: apiPeakLimit,
 		Baseline: report.Baseline, Warm: report.Warm, Final: report.Final,
 		Warmup: report.Warmup, Measurement: report.Measurement, Passed: false,
 	}
 
-	var client http.Client
-
-	client.Timeout = requestTimeout
-	defer client.CloseIdleConnections()
-
-	err := api.ready(ctx, &client)
+	err := api.ready(ctx, plan.client)
 	if err != nil {
 		return report, err
 	}
@@ -85,7 +98,7 @@ func (api *ownedAPI) measure(ctx context.Context) (Report, error) {
 		return report, err
 	}
 
-	report.Warmup, err = RunWorkload(ctx, &client, api.address, warmupSeconds)
+	report.Warmup, err = plan.workload(ctx, plan.client, api.address, warmupSeconds)
 	if err != nil {
 		return report, err
 	}
@@ -95,7 +108,7 @@ func (api *ownedAPI) measure(ctx context.Context) (Report, error) {
 		return report, err
 	}
 
-	report.Measurement, err = RunWorkload(ctx, &client, api.address, measurementSeconds)
+	report.Measurement, err = plan.workload(ctx, plan.client, api.address, measurementSeconds)
 
 	var observationErr error
 
