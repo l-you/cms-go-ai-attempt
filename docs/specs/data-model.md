@@ -30,6 +30,7 @@ Values are stable once released:
 | `revision_save_kind` | `1 AUTOSAVE`, `2 MANUAL`, `3 RESTORE`, `4 PUBLISH` |
 | `job_state` | `1 QUEUED`, `2 RUNNING`, `3 SUCCEEDED`, `4 FAILED`, `5 CANCELED`, `6 OUTCOME_UNKNOWN` |
 | `job_kind` | numbered list below |
+| `job_error_class` | `1 LEASE_EXPIRED`; future classes require explicit migration |
 | `translation_subject` | `1 POST`, `2 AUTHOR`, `3 TAG`, `4 MEDIA` |
 | `search_subject` | `1 POST`, `2 AUTHOR`, `3 TAG` |
 | `metadata_action` | `1 CREATE`, `2 UPDATE`, `3 RESTORE`, `4 DELETE` |
@@ -292,6 +293,18 @@ more than one queued/running job for the same `(kind, semantic_key)`.
 `job_attempts` stores every claim, dispatch marker, provider request ID, start/end timestamps,
 outcome, retry classification, and bounded diagnostics. A dispatched attempt without a recorded
 response becomes `OUTCOME_UNKNOWN` when the lease expires for a paid non-idempotent effect.
+
+Current identity persistence (P03.03b1) accepts kinds 9/10 only, with exact immutable JSON shapes:
+provision has canonical commandId UUID/email and numeric role 1/2; deactivate has canonical
+external identityId UUID. Unknown keys/types and unsupported kinds fail closed. The serialized
+cap is 16 KiB. Semantic keys are canonical email/external UUID, not caller-chosen aliases.
+
+Current attempt/owner FKs and deferred consistency checks require complete retained history,
+closed replaced attempts and matching current outcome/lease metadata. Closed attempts cannot
+change or be deleted individually while their job exists. Explicit administrative whole-job
+deletion cascades its aggregate; no runtime deletion API is provided. See the
+[job persistence runbook](../runbooks/job-persistence.md) for this boundary and remaining claims.
+The first error class is numeric 1 LEASE_EXPIRED; attempt dispatch determines known/unknown effect.
 
 `outbox_events` stores local events requiring an external effect. Consumers claim with leases and
 record completion idempotently.

@@ -1,0 +1,59 @@
+# Identity job persistence
+
+What: strict local PostgreSQL job envelopes and retained attempts.
+Why: accepted work and lease history must survive worker failure without an untyped payload.
+Owning decision: [ADR-0004](../adr/0004-media-and-external-effects.md).
+Schema semantics: [data model](../specs/data-model.md).
+
+## Current boundary
+
+Required Atlas revision: 20261102000300. Apply with `task migration:apply` only to the configured
+local development database, then rebuild the API with `task build:api`. Production migration is
+a separate authorized release step. API startup never migrates.
+
+Only identity kinds 9/10 are persistable today; the core registry reserves all approved 1–11.
+Every further kind needs its typed SQL payload, code, tests and documentation before acceptance.
+
+| Kind | Exact immutable payload | Semantic key |
+| --- | --- | --- |
+| 9 PROVISION_IDENTITY | commandId canonical UUID, canonical email, numeric role 1/2 | email |
+| 10 DEACTIVATE_IDENTITY | identityId canonical external UUID | identityId |
+
+Payloads reject missing/extra keys, JSON nulls/wrong types, string/decimal roles, unknown roles,
+invalid UUIDs and noncanonical email. Serialized JSON is capped at 16 KiB. No password, cookie,
+hash or provider credential belongs in a job payload. The external identity UUID belongs to Ory;
+it deliberately has no cross-database foreign key. The optional creator has a local CMS FK;
+NULL is reserved by the application contract for explicit system/bootstrap operations.
+
+## Data integrity
+
+Active QUEUED/RUNNING jobs have unique (kind, semantic key). Command identity, payload, creator
+and creation time are immutable; terminal job records cannot be edited. Current lease shape is
+bounded by 60 seconds after updated_at. This is a storage bound, not an implemented worker loop.
+
+The generated current_attempt points to an actual row by deferred FK. A second composite FK
+binds its lease owner. Every claim token is unique across all attempts; a process ID is insufficient.
+Deferred consistency checks require complete numbered history, one matching active head and
+closed non-head attempts. Outcome values are NULL while active or terminal job states 3/4/5/6.
+The first numeric failure class is 1 LEASE_EXPIRED; new causes require a migration and domain type.
+
+Closed attempts are immutable. Direct attempt deletion while its job exists is rejected.
+Deleting the whole job deliberately cascades its aggregate, including attempts; this is an
+explicit administrative deletion boundary, not a runtime deletion API. Runtime worker grants
+and operational deletion controls remain pending. Tests run in owned transactions and roll back.
+
+Compound nullable checks use IS TRUE. PostgreSQL otherwise accepts null CHECK results, as both
+the real regression test and [PostgreSQL constraints documentation](https://www.postgresql.org/docs/18/ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS)
+confirm. Cross-row consistency uses deferred triggers/FKs, not a mutable cross-row CHECK function.
+Initial applied migrations stay unchanged; detected defects were fixed with subsequent migrations.
+
+## Verification and remaining work
+
+Run `task migration:replay`, `task generate:check`, and
+`task test:integration -- -race -run TestJobSchema` inside the existing Dev Container.
+Tests cover typed payload insertion, deduplication, immutable commands, NULL lease rejection,
+replaced active attempts, closed attempt mutation, direct deletion and aggregate cascade.
+
+P03.03b1 is schema evidence only. No queue/claim/heartbeat/completion application port or worker is
+implemented by this slice. P03.03b2 must test actual SKIP LOCKED claim races, per-claim ownership,
+reclaim and late completion blocked past expiry. Never infer valid ownership from job state alone.

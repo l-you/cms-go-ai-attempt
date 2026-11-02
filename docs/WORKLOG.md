@@ -1170,3 +1170,34 @@ provider and RSS tests were not used to claim persistence for these isolated cor
 **Gate:** P03.03a domain primitive verified locally. P03.03b real typed payload/schema, semantic
 deduplication, persisted attempts and lease claim/heartbeat/completion races remain next; worker
 lifecycle and full P03.03 acceptance remain pending. The CMS replacement goal remains unchanged.
+
+## 2026-11-02 — Strict identity job and attempt persistence
+
+**What:** Added forward-only Atlas jobs/attempt migrations through 20261102000300, startup version
+guard and numeric FailureClass 1 LEASE_EXPIRED. Initial persisted kinds 9/10 have exact immutable
+identity JSON schemas, canonical semantic keys, 16 KiB cap, actor FK and active semantic uniqueness.
+Deferred head/owner/history constraints retain complete attempt numbering and closed old attempts.
+Closed records cannot mutate; individual attempt deletion rejects while its parent exists. Explicit
+administrative whole-job removal cascades the aggregate; no runtime deletion API is introduced.
+
+**Why:** The generic queue must not accept arbitrary payloads or silently overwrite lease history.
+Missing-table RED preceded schema. A real UPDATE demonstrated NULL lease expiry bypassing a CHECK;
+the forward integrity migration uses IS TRUE rather than editing an applied checksum. Review then
+found an older attempt could remain active behind a replacement head. Its real deferred-constraint
+RED reproduced that defect; the next forward migration requires all replaced attempts to close.
+Review of the fix found no new defect. PostgreSQL NULL/cross-row constraint semantics verified at
+https://www.postgresql.org/docs/18/ddl-constraints.html; cross-row rules use FKs/deferred triggers.
+
+**Verification:** Atlas apply and replay pass with no diagnostics; sqlc regeneration/drift and full
+implemented foundation pass, including normal/resource-tagged default-all lint, source/import/
+type gates, unit/race/build and gqlgen/Atlas drift. Five schema integration race runs pass 1.403s;
+core jobs remain 100% covered. Joint real PostgreSQL/Ory race x5 passes 5.855s/19.223s, public
+verifier 1.127s. Tests cover actual INSERT shape errors (not merely immutable UPDATE rejection),
+dedup, NULL lease, open prior history, completed history mutation, direct delete, aggregate
+cascade and valid deactivation. Owned jobs/attempts/users counts return 0/0/0, legacy gitlink
+unchanged. No production access, container lifecycle, push or quality exception. Cross-model
+skipped under autonomous execution.
+
+**Gate:** P03.03b1 schema verified locally. Claim/heartbeat/completion queries, actual row-lock/
+expiry races and worker lifecycle remain P03.03b2/c. No durable-worker execution or full phase/
+product completion is claimed; decision/spec/runbook/task records preserve this exact boundary.
