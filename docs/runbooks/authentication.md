@@ -126,7 +126,7 @@ The restricted fixture role reads only locales, CMS mappings and Atlas revision 
 Admin adapter or private provider origin enters the public API. Five full integration race runs
 pass. This is an in-process real server/I/O acceptance test, not a separate process memory result.
 Signed-cookie API, measured alias coalescing and selected pre-auth budgets are also verified below.
-Actual disconnect/deadline are verified below; saturated shared quota remains d4 follow-up; protected VmHWM remains P03.06.
+Actual disconnect/deadline are verified below; saturated runtime shared quota is verified below; protected VmHWM remains P03.06.
 
 ## Counted native lookup boundaries
 
@@ -150,3 +150,21 @@ Disconnect observation is 1s, separated from provider 5s and operation 10s deadl
 scenario uses operation 1s and requires REQUEST_TIMEOUT. A temporary negative control detaching
 the HTTP cancellation context fails both disconnect assertions, then restores production code.
 Real time and I/O are used throughout; no synctest or fake successful session substitutes.
+
+## Runtime quota evidence
+
+A real 128-request mixed burst targets GraphQL viewer and gateway whoami on the mounted API.
+Unique opaque runtime cookies let the native forwarding observer distinguish each lookup without
+logging credential values. Each rejected request causes zero native lookups; each admitted invalid
+cookie reaches actual Ory once and returns 401 or nullable viewer. Gateway 429 includes admission
+and quota rejection; only GraphQL RATE_LIMITED is counted as its session quota rejection.
+
+Combined native requests before recovery must fit 20 plus one token per 5ms between client burst
+release and the last observed upstream arrival. This is a conservative monotonic upper bound,
+not a throughput claim. Five runs observed 26–28 against ceilings 27–30. A temporary negative
+control with an independent GraphQL limiter observes 52–57 against 27–30 and fails; source is then
+restored. An actual signed-session viewer succeeds after refill. All fixtures remain local and
+owned. Native mapping fixtures acquire the shared advisory lock before unmapped reads as well
+as inserts, preventing deliberate cancellation locks from interfering with unrelated tests.
+
+This acceptance does not measure a separate API process or establish the 16 MiB resource gate.

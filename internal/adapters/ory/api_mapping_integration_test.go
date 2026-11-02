@@ -17,6 +17,7 @@ func TestAPIProtectedNativeMapping(t *testing.T) {
 	fixture := startOryFixture(t)
 	account := fixture.createPasswordIdentity(t)
 	authenticated := fixture.loginNative(t, account)
+	fixture.lockLocalMappings(t)
 	endpoint, logs := fixture.startAPI(t)
 
 	assert.JSONEq(t, `{"data":{"viewer":null,"again":null}}`,

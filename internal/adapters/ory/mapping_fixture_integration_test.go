@@ -16,19 +16,7 @@ import (
 func (fixture *oryFixture) createLocalMapping(t *testing.T, account fixtureAccount) string {
 	t.Helper()
 
-	// Match the existing destructive PostgreSQL fixture lock without holding a transaction over HTTP.
-	ctx, cancel := context.WithTimeout(t.Context(), fixtureCleanupTimeout)
-	defer cancel()
-
-	_, err := fixture.database.admin.Exec(ctx, "SELECT pg_advisory_lock(763002, 1)")
-	require.NoError(t, err)
-	t.Cleanup(func() {
-		cleanup, stop := cleanupContext(t)
-		defer stop()
-
-		_, unlockErr := fixture.database.admin.Exec(cleanup, "SELECT pg_advisory_unlock(763002, 1)")
-		assert.NoError(t, unlockErr)
-	})
+	fixture.lockLocalMappings(t)
 
 	var userID string
 
@@ -52,10 +40,28 @@ func (fixture *oryFixture) createLocalMapping(t *testing.T, account fixtureAccou
 	})
 
 	// PostgreSQL generates only this synthetic fixture ID; production writes require application UUIDv7.
-	err = fixture.database.admin.QueryRow(t.Context(),
+	err := fixture.database.admin.QueryRow(t.Context(),
 		"INSERT INTO cms_users (id, ory_identity_id, email, user_role, active) "+
 			"VALUES (uuidv7(), $1, $2, 2, true) RETURNING id::text", account.id, account.email).Scan(&userID)
 	require.NoError(t, err)
 
 	return userID
+}
+
+func (fixture *oryFixture) lockLocalMappings(t *testing.T) {
+	t.Helper()
+
+	// Match the existing destructive PostgreSQL fixture lock without holding a transaction over HTTP.
+	ctx, cancel := context.WithTimeout(t.Context(), fixtureCleanupTimeout)
+	defer cancel()
+
+	_, err := fixture.database.admin.Exec(ctx, "SELECT pg_advisory_lock(763002, 1)")
+	require.NoError(t, err)
+	t.Cleanup(func() {
+		cleanup, stop := cleanupContext(t)
+		defer stop()
+
+		_, unlockErr := fixture.database.admin.Exec(cleanup, "SELECT pg_advisory_unlock(763002, 1)")
+		assert.NoError(t, unlockErr)
+	})
 }

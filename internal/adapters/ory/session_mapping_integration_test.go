@@ -22,6 +22,7 @@ func TestSessionLocalMapping(t *testing.T) {
 	fixture := startOryFixture(t)
 	account := fixture.createPasswordIdentity(t)
 	authenticated := fixture.loginNative(t, account)
+	fixture.lockLocalMappings(t)
 	verifier, err := session.NewVerifier(fixture.publicURL, time.Second)
 	require.NoError(t, err)
 	t.Cleanup(verifier.CloseIdleConnections)

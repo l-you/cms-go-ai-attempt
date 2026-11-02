@@ -1069,3 +1069,28 @@ no external CLI or quality exception added. Owned user/role/database cleanup cou
 **Gate:** P03.02d4c1 cancellation verified locally. d4c2 runtime shared-quota saturation and d4d
 preliminary protected process memory remain next, without replacing P03.06/P14 resource gates.
 Provisioning/import, admin/content/workers and full product acceptance remain pending.
+
+## 2026-11-02 — Actual mounted shared session quota
+
+**What:** Added mixed gateway/GraphQL quota acceptance with 128 requests, per-credential native
+lookup observation, conservative monotonic combined-budget accounting and signed-session recovery.
+Rejected credentials never reach native Ory; admitted invalid credentials reach the real provider
+exactly once. Combined calls fit one 20-token bucket with 5ms refill.
+
+**Why:** Independent endpoint rejection does not prove shared runtime wiring. The negative control
+assigns a separate GraphQL limiter and fails the combined bound: 52–57 native lookups against
+ceilings 27–30, versus 26–28 in normal five-run observations. Production source is restored with no
+drift. Review found no quota-test defect. Full integration exposed unrelated unmapped reads
+outside the mapping fixture lock; the existing balanced/reentrant advisory lock now covers those
+first reads too. This prevents deliberate SQL cancellation locks from exhausting another test's
+HTTP budget without weakening production timeouts or assertions. Coordination review found none.
+
+**Verification:** Full implemented foundation, strict normal/tagged lint, source/type/import gates,
+unit/race/build and generated drift pass. Joint real PostgreSQL/Ory integration race x5 passes:
+3.765s/17.937s; public verifier 1.151s. Targeted quota race x5 passes. Negative independent-bucket
+control fails in three runs and restores wiring. No quality exception, Docker lifecycle or push.
+Owned user/role/database cleanup counts are 0/0/0; legacy gitlink unchanged. Cross-model skipped in autonomous context.
+
+**Gate:** P03.02d4c/c2 runtime quota criteria verified locally. Next is d4d preliminary protected
+API-process memory with native Ory/PostgreSQL; P03.06 and final P14 remain required. No memory,
+browser/UI, provisioning/import or full-CMS completion is inferred from this burst test.
