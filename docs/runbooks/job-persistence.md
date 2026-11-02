@@ -54,8 +54,9 @@ Run `task migration:replay`, `task generate:check`, and
 Tests cover typed payload insertion, deduplication, immutable commands, NULL lease rejection,
 replaced active attempts, closed attempt mutation, direct deletion and aggregate cascade.
 
-P03.03b1 is schema evidence. P03.03b2a now adds queued claim below. Reclaim, heartbeat,
-completion fences and worker execution remain pending. Never infer valid ownership from state alone.
+P03.03b1 is schema evidence. P03.03b2a/b add queued claim and expired-undispatched reclaim below.
+Heartbeat, completion fences and worker execution remain pending. Never infer valid ownership
+from state alone.
 
 
 ## Atomic queued claim
@@ -65,7 +66,7 @@ The current adapter requires an exclusively owned idle pgx connection (direct or
 pool); the caller owns acquisition/release. An existing caller transaction is rejected, so the
 single SQL statement and deferred constraints commit before ownership returns.
 
-ClaimQueuedJob selects one eligible requested-kind row ordered by priority, next_run_at and ID
+ClaimReadyJob selects one eligible requested-kind row ordered by priority, next_run_at and ID
 with FOR UPDATE SKIP LOCKED. A materialized clock instant depends on that locked candidate.
 Job lease fields and the new retained attempt use the same grant/expiry values. Duration inputs
 are whole milliseconds in 1..60000; the core lease checks UUIDv7 job/owner, positive attempt and
@@ -78,5 +79,21 @@ also cover priority, distinct owners across jobs, scheduled/kind exclusion, canc
 arguments. Run task test:integration -- -race -run TestJobClaim.
 
 The first real max-duration test caught separate clock reads producing a fractional-millisecond
-grant; the one-instant query fixes that mismatch. This does not establish expired-lease reclaim,
-heartbeat, completion, external effects or worker process restart acceptance.
+grant; the one-instant query fixes that mismatch. This does not establish heartbeat, completion,
+external effects or worker process restart acceptance.
+
+
+## Expired undispatched reclaim
+
+ClaimReadyJob also selects expired RUNNING work only when its current attempt has no dispatch.
+It closes that attempt as FAILED / LEASE_EXPIRED, retains its immutable record and inserts the
+next attempt with a fresh UUIDv7 owner in the same statement. The replacement depends on the
+successful close; no replacement is written if the attempt gained a dispatch marker concurrently.
+All runtime attempt writers must lock the job first, then the attempt. The adversarial marker
+test deliberately bypasses that future protocol to verify the UPDATE still rechecks dispatch.
+
+Run task test:integration -- -race -run TestJobReclaim. Real database time, retained outcome,
+post-dispatch exclusion, twenty-connection contention and an independently committed marker
+while reclaim is actually waiting on a PostgreSQL lock are covered. Five repetitions and the
+joint native regression checkpoint pass. This storage change does not add a dispatched-expiry
+sweeper, heartbeat/completion fences or a worker loop.

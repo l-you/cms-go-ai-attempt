@@ -3,8 +3,6 @@
 package postgres_test
 
 import (
-	"context"
-	"sync"
 	"testing"
 	"time"
 
@@ -49,38 +47,11 @@ func TestJobClaimConcurrentWorkersOwnOneAttempt(t *testing.T) {
 	duration, err := jobs.NewLeaseDuration(30 * time.Second)
 	require.NoError(t, err)
 
-	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
-	defer cancel()
-
-	type result struct {
-		lease jobs.Lease
-		found bool
-		err   error
-	}
-
-	results := make(chan result, 20)
-	start := make(chan struct{})
-
-	var workers sync.WaitGroup
-
-	for range cap(results) {
-		claimer := postgres.NewJobClaimer(localeConnection(t))
-
-		workers.Go(func() {
-			<-start
-
-			lease, found, err := claimer.Claim(ctx, jobs.ProvisionIdentity, duration)
-			results <- result{lease: lease, found: found, err: err}
-		})
-	}
-
-	close(start)
-	workers.Wait()
-	close(results)
+	results := claimJobWave(t, duration)
 
 	winners := 0
 
-	for outcome := range results {
+	for _, outcome := range results {
 		require.NoError(t, outcome.err)
 
 		if outcome.found {

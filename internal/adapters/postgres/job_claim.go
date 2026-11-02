@@ -35,7 +35,7 @@ func (claimer *JobClaimer) Claim(
 		return jobs.Lease{}, false, errJobClaim
 	}
 
-	row, err := sqlgen.New(claimer.connection).ClaimQueuedJob(ctx, sqlgen.ClaimQueuedJobParams{
+	row, err := sqlgen.New(claimer.connection).ClaimReadyJob(ctx, sqlgen.ClaimReadyJobParams{
 		Kind: int16(kind), LeaseMilliseconds: duration.Milliseconds(),
 	})
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -54,7 +54,7 @@ func (claimer *JobClaimer) Claim(
 	return lease, true, nil
 }
 
-func mapJobClaim(row sqlgen.ClaimQueuedJobRow, expected jobs.Kind) (jobs.Lease, error) {
+func mapJobClaim(row sqlgen.ClaimReadyJobRow, expected jobs.Kind) (jobs.Lease, error) {
 	if !row.ID.Valid || !row.LeaseOwner.Valid || jobs.Kind(row.JobKind) != expected ||
 		!validJobClaimTimes(row) {
 		return jobs.Lease{}, errJobClaim
@@ -81,7 +81,7 @@ func mapJobClaim(row sqlgen.ClaimQueuedJobRow, expected jobs.Kind) (jobs.Lease, 
 	return lease, nil
 }
 
-func validJobClaimTimes(row sqlgen.ClaimQueuedJobRow) bool {
+func validJobClaimTimes(row sqlgen.ClaimReadyJobRow) bool {
 	return row.UpdatedAt.Valid && row.UpdatedAt.InfinityModifier == pgtype.Finite &&
 		row.LeaseExpiresAt.Valid && row.LeaseExpiresAt.InfinityModifier == pgtype.Finite
 }

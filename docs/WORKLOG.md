@@ -1226,3 +1226,28 @@ no new quality exception, Docker lifecycle or push.
 **Gate:** P03.03b2a queued-claim subset verified. Expired reclaim, heartbeat/completion after row
 locking, stale owners and worker/runtime effects remain b2b/b2c/c. Typed persistence and a queued
 claim do not establish the full durable worker or complete CMS.
+
+
+## 2026-11-02 — Atomic expired undispatched reclaim
+
+**What:** Extended sqlc ClaimReadyJob to select expired undispatched RUNNING work as well as
+ready QUEUED work. It closes the prior attempt as FAILED / LEASE_EXPIRED and commits a fresh
+owner/attempt atomically. Shared twenty-connection fixtures verify both initial and replacement
+claim contention. No applied migration was edited; no new migration is required.
+
+**Why:** A crashed worker must not strand work it never dispatched, overwrite history or repeat
+a possibly completed external effect. Missing-reclaim RED preceded implementation. Both candidate
+selection and the closing UPDATE check dispatch; a concurrent committed marker therefore prevents
+replacement even after the original snapshot selected the job. Future runtime attempt writers
+must lock job before attempt. Fresh reclaim review found no actionable issue.
+
+**Verification:** Five actual PostgreSQL claim/reclaim race runs pass (4.019s), including retained
+failed history, dispatched exclusion, one replacement among twenty independent connections and
+a marker committed while pg_stat_activity observes reclaim waiting on its row lock. Full
+implemented foundation, strict lint/source/type/unit/race/build, sqlc/gqlgen/Atlas drift and joint
+native integration race x5 pass (13.727s PG / 20.803s Ory; verifier 1.100s).
+No quality exception, Docker lifecycle, production access or push. This is storage evidence;
+the prior protected read resource report does not establish final CMS memory acceptance.
+
+**Gate:** P03.03b2b verified locally. Next: b2c owner/attempt/expiry fences for heartbeat and
+completion after actual row locking, then worker lifecycle. Full P03 and rewrite remain pending.

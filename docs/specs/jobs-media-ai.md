@@ -28,7 +28,11 @@ A claim must finish its storage commit before the worker receives ownership. The
 statement adapter uses an exclusively owned idle connection and rejects caller transactions.
 Grant/expiry share one database clock instant after candidate locking. Current lease durations
 are whole milliseconds in 1..60000. A returned snapshot never replaces fresh owner/attempt/expiry
-checks at dispatch or result application. See the job persistence runbook for verified scope.
+checks at dispatch or result application. Expired undispatched attempts close as FAILED with
+LEASE_EXPIRED before a fresh owner/attempt is atomically committed. Reclaim rechecks the dispatch
+marker when updating the old attempt; a concurrent committed marker prevents replacement.
+Dispatched attempts are excluded from automatic reclaim. Runtime writers lock the job before its
+attempt to preserve one lock order. See the job persistence runbook for verified scope.
 
 ## Retry classification
 
