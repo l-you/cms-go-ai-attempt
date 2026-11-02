@@ -1094,3 +1094,25 @@ Owned user/role/database cleanup counts are 0/0/0; legacy gitlink unchanged. Cro
 **Gate:** P03.02d4c/c2 runtime quota criteria verified locally. Next is d4d preliminary protected
 API-process memory with native Ory/PostgreSQL; P03.06 and final P14 remain required. No memory,
 browser/UI, provisioning/import or full-CMS completion is inferred from this burst test.
+
+## 2026-11-02 — Protected workload principal contract
+
+**What:** Added ExpectedViewer with strict CMS UUIDv7/role, equal live/ready/publicLocales/viewer
+mix, exact principal response checks and RunProtectedWorkload. Shared the existing HTTP pacing,
+concurrency and latency engine without changing the public request mix or report.
+
+**Why:** A null viewer or 200 error response must not count as successful protected memory/load
+acceptance. Initial missing-contract RED failed compilation; real HTTP harness tests now count
+100 complete requests including 25 private reads and reject wrong/null roles/IDs/errors. Client
+credentials remain caller-owned; no session value enters the request model or report.
+
+**Verification:** Full implemented foundation/drift pass; after the final test correction, strict
+load lint and five race repetitions pass (6.039s). Load package unit-only coverage is 59.0% because
+process/runtime I/O remains integration-owned; this does not claim the final aggregate coverage
+gate. One new timing assertion wrongly treated a 1.010s timer wakeup as throughput failure despite
+all 100 responses completing inside the 1s window. It now checks achieved rate against actual
+elapsed time with numerical tolerance only, retaining all 100 in-window successes and the target
+rate. No production limit, requirement, existing assertion or quality exception was changed.
+
+**Gate:** d4d1 workload contract only. d4d2 actual native provider/API-process memory and separate
+report remain pending; P03.06/P14 and full product acceptance are unchanged.

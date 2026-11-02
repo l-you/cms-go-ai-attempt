@@ -6,7 +6,10 @@ import (
 	"net/http"
 )
 
-const probeVariants = 4
+const (
+	probeVariants = 4
+	graphqlPath   = "/graphql"
+)
 
 var errProbeResponse = errors.New("unexpected probe response")
 
@@ -25,7 +28,7 @@ func ProbeRequest(index int) Request {
 	case 1:
 		return Request{Method: http.MethodGet, Path: "/health/ready", Body: ""}
 	default:
-		return Request{Method: http.MethodPost, Path: "/graphql",
+		return Request{Method: http.MethodPost, Path: graphqlPath,
 			Body: `{"query":"{ publicLocales { code displayName isDefault } }"}`}
 	}
 }
@@ -70,7 +73,7 @@ func ValidateResponse(request Request, status int, body []byte) error {
 		if response.Status == "ready" {
 			return nil
 		}
-	case "/graphql":
+	case graphqlPath:
 		return validateLocales(response.Data.Locales)
 	}
 

@@ -45,8 +45,19 @@ type waveState struct {
 	maximum atomic.Int32
 }
 
+type workloadPlan struct {
+	request  func(int) Request
+	validate func(Request, int, []byte) error
+}
+
 // RunWorkload uses real HTTP with waves of twenty every 200 ms; durations are whole seconds.
 func RunWorkload(ctx context.Context, client *http.Client, address string, seconds int) (Workload, error) {
+	return runWorkload(ctx, client, address, seconds, workloadPlan{request: ProbeRequest, validate: ValidateResponse})
+}
+
+func runWorkload(
+	ctx context.Context, client *http.Client, address string, seconds int, plan workloadPlan,
+) (Workload, error) {
 	if seconds < 1 || seconds > measurementSeconds {
 		return Workload{}, errWorkload
 	}
@@ -68,7 +79,7 @@ func RunWorkload(ctx context.Context, client *http.Client, address string, secon
 			return Workload{}, err
 		}
 
-		runWave(ctx, client, address, samples[offset:offset+probeConcurrency], offset, &state)
+		runWave(ctx, client, address, samples[offset:offset+probeConcurrency], offset, &state, plan)
 	}
 
 	err = waitUntil(ctx, boundary)
@@ -80,7 +91,7 @@ func RunWorkload(ctx context.Context, client *http.Client, address string, secon
 }
 
 func runWave(ctx context.Context, client *http.Client, address string, samples []probeSample,
-	offset int, state *waveState,
+	offset int, state *waveState, plan workloadPlan,
 ) {
 	var workers sync.WaitGroup
 
@@ -96,7 +107,7 @@ func runWave(ctx context.Context, client *http.Client, address string, samples [
 			}
 
 			started := time.Now()
-			err := performProbe(ctx, client, address, ProbeRequest(offset+index))
+			err := performPlannedProbe(ctx, client, address, plan.request(offset+index), plan.validate)
 			samples[index] = probeSample{latency: time.Since(started), completed: time.Now(), err: err}
 		})
 	}
@@ -105,6 +116,12 @@ func runWave(ctx context.Context, client *http.Client, address string, samples [
 }
 
 func performProbe(ctx context.Context, client *http.Client, address string, probe Request) error {
+	return performPlannedProbe(ctx, client, address, probe, ValidateResponse)
+}
+
+func performPlannedProbe(ctx context.Context, client *http.Client, address string, probe Request,
+	validate func(Request, int, []byte) error,
+) error {
 	request, err := http.NewRequestWithContext(ctx, probe.Method, address+probe.Path, strings.NewReader(probe.Body))
 	if err != nil {
 		return fmt.Errorf("create probe request: %w", err)
@@ -128,7 +145,7 @@ func performProbe(ctx context.Context, client *http.Client, address string, prob
 		return errWorkload
 	}
 
-	return ValidateResponse(probe, response.StatusCode, body)
+	return validate(probe, response.StatusCode, body)
 }
 
 func waitUntil(ctx context.Context, deadline time.Time) error {
