@@ -2,8 +2,9 @@
 
 What: the idempotency/audit schema binds an accepted owner provision body to one immutable job.
 Why: replay must identify the same accepted work, without a partial receipt or audit-free command.
-Schema version:20261103000200. Local pgx/sqlc adapter acceptance is verified; restricted API grants,
-real commit-acknowledgment-loss recovery and GraphQL wiring remain P03.04b2c/d and c.
+Schema version:20261103000200. Local pgx/sqlc adapter and restricted API login acceptance are verified;
+real commit-acknowledgment-loss recovery and startup-probe/GraphQL wiring remain P03.04b2d and c.
+See [API database role](api-database-role.md) for exact grants and the standalone probe boundary.
 
 ## Typed records
 
@@ -64,7 +65,7 @@ Failed deferred commit removes its tentative job. Other structural tests roll ba
 
 Committed immutable test history is cleaned by dropping only its newly created isolated database.
 Never disable history triggers or weaken constraints for cleanup. This schema proof uses the
-migration owner; API runtime grants and actual transport acknowledgment-loss acceptance remain next.
+migration owner; Restricted runtime grants are now verified separately; actual transport acknowledgment-loss acceptance remains next.
 The real local adapter now verifies actor-lock serialization, replay/conflict/contention and
 rollback/cancellation; these isolated SQL fixtures still use migration-owner credentials. No production
 role, migration or write enablement is authorized by these local results.
@@ -89,4 +90,5 @@ Only unique violation23505 from jobs_active_semantic maps to expected ErrCommand
 receipt from another command is returned for semantic collision. Other SQL failures remain
 redacted infrastructure errors with private causes preserved. The API mutation is not wired yet.
 A commit error can mean the server committed: never compensate with another command ID or claim
-rollback. Real transport loss/recovery and restricted runtime grant evidence remain required.
+rollback. Restricted grant evidence is recorded in the API role runbook. Real transport loss/recovery and
+executable authority-probe/mutation wiring remain required.

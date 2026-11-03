@@ -2419,3 +2419,48 @@ and same-key recovery. Parent b2 remains open until those pass. Next c wires act
 and native worker completion; d implements approved last-active-owner-safe disable/demotion.
 Password import, bootstrap/invitation, API resources and all later CMS scope remain required.
 No Docker lifecycle, production action or push.
+
+## 2026-11-03 — P03.04b2c restricted API acceptance role
+
+**What:** Add exact api.sql object-grant template, generated read-only effective-role query and
+APIReadiness. Actual fresh LOGIN can execute the real application/pgx/sqlc provision acceptance/
+replay and locale read. Only updated_at UPDATE permits actor FOR UPDATE; active/user_role stay
+denied until their separately implemented last-owner-safe commands. Job/key/audit typed inserts
+are allowed; worker transitions/functions, immutable-envelope/history changes and persistent
+DDL remain denied. Startup wiring is explicitly P03.04c, not claimed by this standalone probe.
+
+**Why/source:** PostgreSQL18 SELECT documentation requires UPDATE on at least one selected-table
+column for row locking; actual generated query fails42501 after metadata grant removal. Applied
+deferred invoker checks need linked full records and retained-attempt metadata. Real commit first
+fails42501 for job_attempts; final template grants only job_id/attempt_number/finished_at/outcome.
+Provider/dispatch/lease fields and all attempt writes remain denied. No applied migration or
+invoker-security function is changed; no privilege escalation helper is introduced.
+
+**TDD:** Missing NewAPIReadiness fails compilation before implementation. Restricted-login
+commit catches missing invoker trigger reads, rather than stopping at catalog readiness.
+Thirty-one actual SQL denial probes require42501; private STRICT function tests use non-null
+arguments because NULL calls were optimized into harmless NULL without EXECUTE checks. Twenty
+readiness drift cases cover missing/excess grants, flags, membership/ownership, grant options,
+private/SECURITY DEFINER functions, sequences and unrelated table reads. Dropping required
+updated_at initially yields nil readiness (RED in the0.632s run); explicit expected-column
+existence now refuses. Administrative SET ROLE/SET SESSION AUTHORIZATION also refuse.
+
+**Review/boundary:** Fresh read-only review has no actionable issue under the permanent-object
+contract. Initial review wording said no DDL too broadly; clarified it to no persistent DDL.
+Database PUBLIC CONNECT/TEMPORARY defaults remain separate operator policy, matching existing
+worker role guidance. An actual owned TEMP table remains compatible with readiness, explicitly
+testing that limit. No shared PUBLIC revoke or external deployment action is implied.
+Cross-model skipped: autonomous execution; no external CLI invoked.
+
+**Verification:** Focused role race1.677s, full foundation/drift, full PostgreSQL20.212s and
+native Ory29.372s pass. After making fixture template application an explicitly owned transaction,
+focused role race1.605s and final foundation/drift pass. Native regression covers existing native
+flows; it does not claim new runtime-probe wiring or a new GraphQL/provider round trip.
+Each role is created before its owned Atlas-migrated DB so cleanup drops the DB/grants before
+the role; immutable rows need no deletion/trigger bypass. Cleanup is checked before commit.
+
+**Gate:** b2c template/probe and actual restricted-login acceptance verified locally. b2d real
+transport pre/post-commit acknowledgment-loss proof is next. Then c wires the owner mutation,
+API startup probe and actual native worker completion. Last-active-OWNER-safe disable/demotion
+remains d; bootstrap/invitation/password import, API memory and all later CMS scope stay required.
+No production role/grant/migration/write enablement, Docker lifecycle or push.
