@@ -39,7 +39,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 ## Next action
 
 1. Private identity worker authority, executable, SIGTERM/SIGKILL/restart and separate identity-work resource report are verified locally. See [worker resource report](reports/p03-worker-resource.md).
-2. P03.04a1 canonical provision request/fingerprint is verified. a2 application-owned fresh OWNER/transaction policy is verified through port fixtures. b1 strict idempotency/audit schema and real complete/failed commits are verified. Next b2: runtime pgx/sqlc adapter, grants and lock/replay/rollback acceptance. Continue owner-controlled provisioning and synchronous local disablement with durable private follow-up; retain deactivation reconciliation, bootstrap/invitation and actual authorization matrix.
+2. P03.04a1 canonical provision request/fingerprint is verified. a2 application-owned fresh OWNER/transaction policy is verified through port fixtures. b1 strict idempotency/audit schema and real complete/failed commits are verified. b2a application UUIDv7 dependency is verified; next b2: runtime pgx/sqlc adapter, grants and lock/replay/rollback acceptance. Continue owner-controlled provisioning and synchronous local disablement with durable private follow-up; retain deactivation reconciliation, bootstrap/invitation and actual authorization matrix.
 3. P03.05 legacy password import/login/rehash proof, then P03.06 long-SQL cancellation and protected API resource gate.
 4. Keep admin/content/media/search/AI/import and final P14 mixed acceptance intact. Existing worker figures cover identity only, not future media/AI work.
 

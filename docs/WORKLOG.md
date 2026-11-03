@@ -2334,3 +2334,36 @@ contention/cancellation/ack-loss acceptance. Then c GraphQL/native worker flow. 
 OWNER protection is now approved in ADR-0003 (70b036e); actual disable/demotion serialization
 remains d. Preserve bootstrap/invitation/password import, API resources and all later full CMS
 requirements. Legacy stays pinned; no Docker lifecycle, production access/deploy or push.
+
+## 2026-11-03 — P03.04b2a application-generated UUIDv7
+
+**What:** Add standard-library-only identifier.NewV7 with an explicit supplied clock instant,
+48-bit Unix-millisecond bounds, RFC version/variant and 74 cryptographically random bits. There
+is no mutable generator state, counter or provider/database dependency. Existing parsing stays
+unchanged. Canonical storage ordering continues to use explicit timestamps and ID ties.
+
+**Why:** Durable acceptance needs separate application-generated job and audit IDs; actor-scoped
+client command IDs cannot supply global provider identity. Explicit time makes clock behavior
+testable. Full instant validation precedes UnixMilli because distant instants can wrap into an
+apparently valid integer. A same-millisecond monotonic guarantee is unnecessary for the approved
+ordering contract; concurrent calls use independent OS-backed entropy.
+
+**Sources:** [RFC9562 section5.7](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7) and its
+appendixA.6 timestamp vector define the layout. Installed Go1.27.3 crypto/rand.Read documentation
+confirms full OS-backed random fill and fatal entropy failure; the required returned error is
+still handled. No third-party UUID dependency, fallback entropy or new lint exception.
+
+**TDD/verification:** Missing NewV7 compilation is RED before implementation. RFC timestamp bytes,
+epoch/maximum milliseconds, submillisecond truncation, timezone invariance, parse round trip,
+negative/out-of-range/extreme instants and 512 concurrent same-millisecond IDs pass. Both positive
+and negative UnixMilli wrap-to-zero instants reject. An isolated Go overlay removing the full
+instant guard fails the actual assertion (RED0.001s); original source stays unchanged and owned
+temporary files are removed. Focused race1.011s, identifier coverage95.0%, full foundation and
+generation drift pass. Fresh read-only review reports no actionable issue. Cross-model skipped:
+autonomous execution; no external CLI invoked.
+
+**Gate:** This verifies the ID-generation dependency only. Real pgx/sqlc provisioning transactions,
+restricted API grants, replay/conflict/rollback/contention and commit-acknowledgment handling remain
+P03.04b2; GraphQL/worker acceptance remains c and last-owner-safe disable/demotion remains d.
+No schema migration, container lifecycle, production action or push. All later CMS scope stays
+required.
