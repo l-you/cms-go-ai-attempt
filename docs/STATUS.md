@@ -14,7 +14,7 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
 - Application code: Unicode post kind, strict API configuration, persisted locale registry and copied typed identity job inputs.
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
-- Schema: Atlas006 locale/CMS mappings and strict identity jobs/attempts pass real PostgreSQL. Claim/reclaim, lease/dispatch/result fences, retry and quarantine are verified; see [job persistence](runbooks/job-persistence.md).
+- Schema: Atlas through20261103000200 locale/CMS mappings and strict identity jobs/attempts pass real PostgreSQL. Claim/reclaim, lease/dispatch/result fences, retry and quarantine are verified; see [job persistence](runbooks/job-persistence.md).
 - Identity worker: native Ory/SQL outcomes and bounded fair polling are verified. Restricted-role native workflows, explicit private configuration and read-only startup authority checks and the private executable/SIGTERM lifecycle are verified; actual kill/restart is verified; identity-worker resources are measured separately at VmHWM16453632 bytes; future job kinds remain unmeasured. See [worker execution](runbooks/worker-execution.md) and [worker role](runbooks/worker-database-role.md).
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: public/protected API process passes startup/query/refusal/SIGTERM and full-duration current-subset load.
@@ -39,7 +39,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 ## Next action
 
 1. Private identity worker authority, executable, SIGTERM/SIGKILL/restart and separate identity-work resource report are verified locally. See [worker resource report](reports/p03-worker-resource.md).
-2. P03.04a1 canonical provision request/fingerprint is verified. a2 application-owned fresh OWNER/transaction policy is verified through port fixtures. Next b: actual PostgreSQL idempotency/job/audit persistence and lock/replay/rollback acceptance. Continue owner-controlled provisioning and synchronous local disablement with durable private follow-up; retain deactivation reconciliation, bootstrap/invitation and actual authorization matrix.
+2. P03.04a1 canonical provision request/fingerprint is verified. a2 application-owned fresh OWNER/transaction policy is verified through port fixtures. b1 strict idempotency/audit schema and real complete/failed commits are verified. Next b2: runtime pgx/sqlc adapter, grants and lock/replay/rollback acceptance. Continue owner-controlled provisioning and synchronous local disablement with durable private follow-up; retain deactivation reconciliation, bootstrap/invitation and actual authorization matrix.
 3. P03.05 legacy password import/login/rehash proof, then P03.06 long-SQL cancellation and protected API resource gate.
 4. Keep admin/content/media/search/AI/import and final P14 mixed acceptance intact. Existing worker figures cover identity only, not future media/AI work.
 

@@ -1,4 +1,4 @@
-h1:t2u6QqOBulPDVAECjDfR5dQ/di+690aVnikEsPjB3is=
+h1:iOVQ9ZvOd10TnpA/pdRbK+u1zIIUnQQAUiL8/UrNVtc=
 20261028000100_locales.sql h1:s6hz9cHeLKvrdjD6QKdvMcJlCNyF1vIcn2IA52v8iF4=
 20261028000200_cms_users.sql h1:TLY9iT6PPZQEMEk3wS3ryRzgXqyLUl53HRdekYYWVeQ=
 20261102000100_identity_jobs.sql h1:hVDZF9YQLBHZCysZQRQpB9I5lE4X+E4ZKB8Fs5Z5cYI=
@@ -7,3 +7,5 @@ h1:t2u6QqOBulPDVAECjDfR5dQ/di+690aVnikEsPjB3is=
 20261102000400_identity_result.sql h1:EB7LWk1Vnhl/1RoJ6U1Ey391GvumoxKYGQKmjdImIGU=
 20261102000500_active_job_failure.sql h1:6LMwPbMtgNxtNYZYvqy97PwJ8uLTrYMGOHXMDA2hcrk=
 20261102000600_job_retry.sql h1:O3Tc8ZYTw81mFfgq1mXe0YjkiZ/9BbSALpnXuL3VpYg=
+20261103000100_command_acceptance.sql h1:L9Ce0iXl+fPFt+xo7Wt1uU+KMjXNqsjL4JCu0dCRROs=
+20261103000200_provision_mailbox.sql h1:ByOEKUo56dUjTaUKzrcF4Y+e7B9vJczov+DAwzqUAJE=

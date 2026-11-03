@@ -2282,3 +2282,55 @@ persisted active OWNER and atomic serialized count/change; a pending provisionin
 **Gate:** Documentation-only accepted requirement. P03.04d implementation/real concurrency proof
 remains pending; current provision/schema work continues independently. No last-owner guard is
 claimed implemented by this decision. Bootstrap/import and production gates are unchanged.
+
+
+## 2026-11-03 — P03.04b1 strict acceptance ledger and audit schema
+
+**What:** Added forward migrations20261103000100 and20261103000200, latest compiled schema
+version and Atlas checksums. Typed idempotency keys use actor/operation/client UUID,32-byte hash,
+closed transaction states and one unique job receipt. Strict append-only audit links the same
+command/target, numeric requested role and bounded trusted request ID. Deferred completion checks
+bind actor, private job/provider UUID, canonical body SHA256 and matching audit/time; incomplete
+or mismatched bundles cannot commit. Completed/audit history rejects update/delete/truncate.
+
+**Why:** An accepted local command needs a durable stable receipt, traceable actor and immutable
+intent before private effects. Client UUID scope is separate from the global job/provider UUID.
+IN_PROGRESS exists only inside the transaction; COMPLETED means local acceptance, not provider
+success. Runtime authorization stays application-owned. Other operations/targets require forward
+typed schema extensions, not unbounded result JSON or generic operation strings.
+
+**TDD/actual SQL:** Missing table42P01 fails first (RED0.030s). Real PostgreSQL validates Go/SQL
+fingerprint and job/audit linkage for both requested OWNER/EDITOR roles. Pending/missing audit/
+wrong hash/provider ID/creator/audit-role cases reject. UUID/hash/state/request/time/JSON bounds,
+string/decimal/extra PII metadata and immutable history probes pass. A newly created isolated CMS
+database is migrated by actual Atlas, commits the complete bundle and a second connection sees it.
+An incomplete real commit fails23514 and leaves no tentative job. Isolated DB deletion cleans
+committed immutable history without disabling guards; fixture instructions preserve this workflow.
+
+**Review/fix:** Fresh review finds legacy payload regex accepts a..b@example.test although the
+core cannot construct it. Actual valid-shape/raw-SHA bundle wrongly succeeds (RED0.023s).
+Applied migration20261103000100 is preserved; separate forward20261103000200 adds mailbox grammar
+based on pinned Go1.27.3 consumeAtom/consumeAddrSpec/consumeDomainLiteral/isAtext. SQL/Go oracle
+covers279 ASCII-insertion/Unicode/IP-literal cases within existing stored-job bounds. Both the
+invalid bundle and corpus pass; re-review finds no actionable issue. Cross-model skipped:
+autonomous execution; no external CLI invoked.
+
+**Sources:** PostgreSQL18 built-in SHA256 and deferred/forced constraint triggers were verified
+against official docs (linked in provision-acceptance runbook) and actual SQL. Installed Go parser
+source was read for dot atoms, disallowed specials and IP-literal semantics; no guessed restrictive
+ASCII-only email policy was introduced. This is schema consistency, not a replacement for core
+input validation or an API-role authorization proof.
+
+**Checkpoint:** Atlas CE replay/apply and pinned sqlc generation pass without diagnostics.
+Foundation/drift and rebuilt API pass. Full PostgreSQL race19.715s and native Ory31.761s pass.
+Final both-role/schema focus1.275s plus final foundation/drift pass after added role coverage.
+No existing applied migration source, runtime grants, private worker/query policy, dependency or
+quality threshold is changed. New schema is locally applied only. Remaining temporary rows/
+databases/roles are checked separately before commit.
+
+**Gate:** b1 strict persistence schema and actual complete/failed commits verified locally. b2
+must implement real pgx/sqlc ProvisionStore/LockActor, runtime grants and service replay/conflict/
+contention/cancellation/ack-loss acceptance. Then c GraphQL/native worker flow. Owner's last-active-
+OWNER protection is now approved in ADR-0003 (70b036e); actual disable/demotion serialization
+remains d. Preserve bootstrap/invitation/password import, API resources and all later full CMS
+requirements. Legacy stays pinned; no Docker lifecycle, production access/deploy or push.

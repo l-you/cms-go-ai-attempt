@@ -348,3 +348,14 @@ not every read and not full content bodies.
   drift detection, or test features.
 - CI creates an empty database, replays all migrations, validates expected schema, and also tests
   upgrade from the most recent released fixture.
+
+
+### Current provision acceptance schema
+
+The first implemented idempotency operation is numeric1 PROVISION_IDENTITY, with transaction-local
+IN_PROGRESS1 and accepted-receipt COMPLETED2. Completion binds the unique result job, immutable
+normalized body digest and strict role-only audit through FKs/deferred validation. Missing audit/
+receipt or a mismatched actor/provider command/body cannot commit. Completed keys and audit
+history reject updates/deletes/truncation. Other operations/targets need explicit forward schema
+extensions; generic serialized results are currently a typed job UUID reference, not arbitrary JSON.
+See [acceptance persistence](../runbooks/provision-acceptance.md) for exact schema/evidence/limits.
