@@ -2222,3 +2222,50 @@ audit storage and c protected GraphQL/native workflow. Preserve last-owner quest
 disablement/reconciliation, bootstrap/invitation, password proof, API resources and every later
 admin/content/media/search/AI/import/full-mix requirement. Legacy stays pinned; no Docker
 lifecycle, production access/deploy or push.
+
+
+## 2026-11-03 — P03.04a2 transaction-local provisioning authority policy
+
+**What:** Added application Provisioning and narrow local transaction ports. Bounded context,
+canonical input, ManageUsers and trusted principal/audit validation precede transaction work.
+Inside the callback, the application requests the exact actor lock and independently requires
+matching local ID, active state and current OWNER capability before accepting the command.
+Job UUIDv7 validation occurs before callback success; no receipt escapes a failed transaction.
+No private provider adapter, database library or GraphQL type enters the application boundary.
+
+**Why:** Request-scope authentication may be stale after concurrent local disablement/demotion.
+An accepted owner action must serialize against that actor's authority change through commit.
+The application owns this decision; storage must supply the real row lock and atomic scoped
+idempotency/job/audit acceptance in b. Ports explicitly forbid provider I/O inside the transaction.
+Commit failures can be indeterminate after lost acknowledgment; only same-key replay recovers
+durable state. No claim is made that a failed commit always rolled back.
+
+**TDD:** Missing types/constructor first fail compilation. OWNER success and EDITOR/anonymous
+refusal precede transaction work; missing/inactive/demoted/different current actor blocks writes.
+Cancellation before transaction, after lock and after local writes prevents acceptance/commit
+in the policy fixture. Invalid/zero inputs, nil/unbounded config, invalid receipt and storage
+begin/lock/accept/commit failures fail closed. Business errors keep expected classes and unknown
+diagnostics are redacted with internal cause chains retained. A conflict initially lost its
+joined cause (RED0.007s); wrapper fixed. Refactoring initially classified malformed request as
+an outage (RED0.005s); typed validation classification restored without weakening tests.
+
+**Review/source:** Fresh read-only review finds requested lock ID was ignored by the fixture.
+Record/assert the exact authenticated actor; compile-overlay zero-ID mutation now fails the
+success test (RED0.005s). Production source remains unchanged by overlay and temp files are removed.
+Re-review finds no remaining actionable issue. Cross-model skipped: autonomous context.
+Installed pgx Tx.Commit docs were checked; callback/commit ownership is documented without an
+unsupported rollback guarantee after network acknowledgment loss. Existing legacy/spec evidence
+is retained from a1. Pending last-active-owner question affects disablement, not this provision path.
+
+**Checkpoint:** task validate:foundation and task generate:check pass. Full application race
+coverage95.4%, identity core100%; strict default-all lint/source limits/core/API graph, TS/Biome,
+unit/race/build and codegen remain intact. Complexity diagnostics were fixed with named context/
+principal/current-owner validation helpers, not exclusions. An inactive fixture constant is shared
+with existing viewer tests; assertions and runtime behavior are unchanged. No schema, adapter,
+provider, API wiring, dependency or quality threshold change occurred.
+
+**Gate:** Application authority/transaction policy verified through ports only. P03.04 command
+acceptance remains incomplete until b real PostgreSQL idempotency/audit/job and transaction races,
+then c protected GraphQL/native worker workflow. Preserve disablement/reconciliation, last-owner
+question, bootstrap/invitation/password import, API resources and all later CMS requirements.
+Legacy stays pinned. No Docker lifecycle, production access/deploy or push.

@@ -303,8 +303,21 @@ retain it. This avoids aliasing identities when different owners reuse a client 
 command key and private provider identity are separate ownership concerns. Private worker input
 validation/result fences remain unchanged.
 
-Application authorization runs before storage/network effects. Durable acceptance must re-read/
+Application command authorization precedes transaction writes/private provider effects; public
+session checks and local authority reads remain authentication work. Durable acceptance must re-read/
 lock the actor inside its local transaction and enforce active OWNER authority there as well;
 a request-scoped principal snapshot cannot authorize writes after a concurrent local revocation.
 Idempotency/job/audit writes commit together. Actual persistence and mutation wiring remain
 P03.04b/c; the canonical request value alone is not an implemented provisioning command.
+
+
+The application Provisioning use case requires a bounded operation and ManageUsers before its
+local transaction callback. LockActor must re-read and hold that exact local actor through commit;
+the application independently checks matching ID, active state and current OWNER capability.
+AcceptProvision may compare the scoped key and insert job/receipt/audit only after that check.
+A valid job UUIDv7 is checked inside the callback so a malformed receipt forces rollback.
+A receipt is exposed only after the store confirms successful commit. Commit error/connection
+loss can be indeterminate, not proof of rollback; same-key replay must recover a committed receipt.
+Expected forbidden/unauthenticated/validation/conflict errors remain stable data classifications;
+private cause chains stay available internally through errors.Is/As without diagnostic exposure.
+This policy is unit/race verified; PostgreSQL acceptance and GraphQL wiring remain P03.04b/c.

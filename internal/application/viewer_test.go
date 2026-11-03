@@ -39,14 +39,14 @@ func TestCurrentViewerReturnsOnlyAuthenticatedCMSPrincipal(t *testing.T) {
 func TestCurrentViewerAnonymousStateIsAbsentData(t *testing.T) {
 	t.Parallel()
 
-	for _, scenario := range []string{"revoked", "unmapped", "inactive"} {
+	for _, scenario := range []string{"revoked", "unmapped", inactiveProvisionActor} {
 		t.Run(scenario, func(t *testing.T) {
 			t.Parallel()
 
 			ctx, cancel := context.WithTimeout(t.Context(), time.Second)
 			defer cancel()
 
-			fixture := newAuthFixture(t, identity.Editor, scenario != "inactive")
+			fixture := newAuthFixture(t, identity.Editor, scenario != inactiveProvisionActor)
 
 			if scenario == "revoked" {
 				fixture.sessionError = application.ErrUnauthenticated
