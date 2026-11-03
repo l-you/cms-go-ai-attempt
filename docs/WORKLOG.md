@@ -2269,3 +2269,16 @@ acceptance remains incomplete until b real PostgreSQL idempotency/audit/job and 
 then c protected GraphQL/native worker workflow. Preserve disablement/reconciliation, last-owner
 question, bootstrap/invitation/password import, API resources and all later CMS requirements.
 Legacy stays pinned. No Docker lifecycle, production access/deploy or push.
+
+
+## 2026-11-03 — owner decision: protect the last active OWNER
+
+**What:** Owner explicitly answered "Так, захистити останнього OWNER". Recorded the prohibition
+on disabling/demoting the last active CMS OWNER in ADR-0003 and the auth specification.
+
+**Why:** Prevent lockout and concurrent commands each relying on the other owner. Require another
+persisted active OWNER and atomic serialized count/change; a pending provisioning job is not one.
+
+**Gate:** Documentation-only accepted requirement. P03.04d implementation/real concurrency proof
+remains pending; current provision/schema work continues independently. No last-owner guard is
+claimed implemented by this decision. Bootstrap/import and production gates are unchanged.

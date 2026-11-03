@@ -37,3 +37,18 @@ published reads remain available. Password import requires an actual selected-Or
 
 [GraphQL/auth](../specs/api-auth.md), [jobs](../specs/jobs-media-ai.md), and
 [migration](../specs/operations-migration.md).
+
+
+## Owner-approved safety addition — 2026-11-03
+
+What: ordinary user-management commands cannot disable or demote the last active CMS OWNER.
+Another persisted active OWNER mapping must exist first; queued provisioning without a completed
+mapping does not count. Owner answer: "Так, захистити останнього OWNER".
+
+Why: prevent administrative lockout, including two concurrent commands each assuming the other
+owner remains. Count current local OWNER/active rows and apply authority-reducing changes in one
+transaction under a common serialization guard, with consistent lock order and fresh requester/
+target checks. A stale request principal or a non-atomic count cannot satisfy this requirement.
+
+Status: decision approved; implementation/SQL concurrency acceptance belongs to P03.04d.
+Bootstrap/import and production access/write enablement keep their separately approved boundaries.

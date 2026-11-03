@@ -321,3 +321,13 @@ loss can be indeterminate, not proof of rollback; same-key replay must recover a
 Expected forbidden/unauthenticated/validation/conflict errors remain stable data classifications;
 private cause chains stay available internally through errors.Is/As without diagnostic exposure.
 This policy is unit/race verified; PostgreSQL acceptance and GraphQL wiring remain P03.04b/c.
+
+
+### Last active owner
+
+Owner-approved on2026-11-03: disabling or demoting the last active CMS OWNER is forbidden until
+another persisted active OWNER mapping exists. Pending provision jobs do not count as owners.
+Every ordinary authority-reducing command must serialize the authoritative count and update in
+one local transaction, with fresh requester/target authorization and consistent lock order.
+Concurrent disables/demotions must leave at least one active OWNER. This is an accepted safety
+requirement; implementation and actual SQL race proof remain P03.04d, not schema acceptance b1.
