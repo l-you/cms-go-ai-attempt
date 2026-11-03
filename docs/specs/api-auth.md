@@ -307,8 +307,9 @@ Application command authorization precedes transaction writes/private provider e
 session checks and local authority reads remain authentication work. Durable acceptance must re-read/
 lock the actor inside its local transaction and enforce active OWNER authority there as well;
 a request-scoped principal snapshot cannot authorize writes after a concurrent local revocation.
-Idempotency/job/audit writes commit together. Actual persistence and mutation wiring remain
-P03.04b/c; the canonical request value alone is not an implemented provisioning command.
+Idempotency/job/audit writes commit together. Local SQL acceptance is verified; restricted runtime
+grants/commit-ack recovery and mutation wiring remain P03.04b2c/d and c. The canonical request
+value alone does not establish those runtime guarantees.
 
 
 The application Provisioning use case requires a bounded operation and ManageUsers before its
@@ -320,7 +321,10 @@ A receipt is exposed only after the store confirms successful commit. Commit err
 loss can be indeterminate, not proof of rollback; same-key replay must recover a committed receipt.
 Expected forbidden/unauthenticated/validation/conflict errors remain stable data classifications;
 private cause chains stay available internally through errors.Is/As without diagnostic exposure.
-This policy is unit/race verified; PostgreSQL acceptance and GraphQL wiring remain P03.04b/c.
+This policy and the local pgx/sqlc transaction/lock/replay/conflict/rollback are verified with real
+PostgreSQL. Restricted API runtime grants and real commit-acknowledgment-loss recovery remain
+P03.04b2c/d; GraphQL/private-worker command wiring remains P03.04c. SQL fixtures supply verified
+session facts and do not replace native Ory session acceptance.
 
 
 ### Last active owner

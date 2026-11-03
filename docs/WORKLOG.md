@@ -2367,3 +2367,55 @@ restricted API grants, replay/conflict/rollback/contention and commit-acknowledg
 P03.04b2; GraphQL/worker acceptance remains c and last-owner-safe disable/demotion remains d.
 No schema migration, container lifecycle, production action or push. All later CMS scope stays
 required.
+
+## 2026-11-03 — P03.04b2b real provisioning acceptance adapter
+
+**What:** Implement application.ProvisionStore with the bounded API pgx pool and an explicit
+READ COMMITTED read/write transaction. Authored sqlc queries lock/map the exact actor, read scoped
+receipts, insert the canonical key/job/audit and complete the receipt. Production IDs use the
+application UUIDv7 generator; payload.commandId equals the independent job ID, not the client key.
+Callback/SQL/cancellation failures roll back with a fresh one-second cleanup context. Commit
+errors never return success or assert rollback; network acknowledgment-loss proof remains b2d.
+
+**Why:** Unit policy and schema integrity alone cannot prove real command atomicity or replay.
+Holding the current actor row lock through commit makes cached request authority insufficient
+after a concurrent disable/demotion. READ COMMITTED explicitly rechecks the row after waiting.
+Same-key normalized-body replay returns the existing job without a second audit; changed body
+conflicts. Only jobs_active_semantic23505 is mapped to the expected command conflict for another
+active provision of that mailbox; unrelated SQL failures stay unavailable and redacted.
+
+**Sources:** Installed pinned pgx Pool.BeginTx/Tx documentation confirms begin context does not
+auto-rollback transactions, Commit may fail indeterminately, and Rollback after commit safely
+returns ErrTxClosed. Explicit finalization and bounded independent cleanup follow that contract.
+No provider/network call occurs in the transaction beyond local PostgreSQL; Ory Admin is absent
+from the new storage dependency graph. No new dependency, schema migration or lint exception.
+
+**TDD/actual SQL:** Missing ProvisionStore/NewProvisionStore fails compilation before production
+implementation. Atlas migrates each new owned isolated CMS database. Real application authorization
+uses the SQL user reader and a fixture supplying verified session facts; this is SQL acceptance,
+not a native session-protocol claim. Requested OWNER/EDITOR bundles commit and a separate connection
+verifies hash, actor, payload, job state, typed audit and receipt. Equivalent normalized replay is
+stable; changed mailbox/role and a different command for the active mailbox conflict, retaining
+one bundle. Two owners reuse one client UUID for distinct bodies and get independent stable jobs.
+Callback failure, post-write cancellation and actual audit check23514 remove all tentative records;
+private SQL causes stay errors.As-visible while formatted failures redact mailbox/key/request data.
+
+**Concurrency/review:** Twenty simultaneous same-key service calls commit exactly one bundle.
+pg_stat_activity proves actual FOR UPDATE waits behind a separate authority writer: after its
+commit, inactive/demoted owners are forbidden despite cached OWNER authentication. Cancellation
+while waiting returns no receipt; same-key retry after lock release succeeds. An isolated Go
+overlay removes only the lock clause in a temporary generated-query copy: both lock-wait assertions
+fail RED2.221s. Tracked authored/generated files remain unchanged by the probe and its directory is
+removed. Fresh read-only review finds no actionable issue. Cross-model skipped: autonomous mode.
+
+**Verification:** Focused store race1.293s, default-all lint, full foundation and generation drift
+pass. Full PostgreSQL race19.906s and native Ory race31.634s pass. Existing migration/schema version
+and legacy gitlink stay unchanged. Committed immutable fixtures are cleaned by dropping only their
+owned databases; cleanup counts are checked before commit.
+
+**Gate:** b2b local adapter acceptance verified. b2c must add/verify exact restricted API runtime
+grants without worker/function privileges; b2d must prove real pre/post-commit acknowledgment-loss
+and same-key recovery. Parent b2 remains open until those pass. Next c wires actual owner GraphQL
+and native worker completion; d implements approved last-active-owner-safe disable/demotion.
+Password import, bootstrap/invitation, API resources and all later CMS scope remain required.
+No Docker lifecycle, production action or push.

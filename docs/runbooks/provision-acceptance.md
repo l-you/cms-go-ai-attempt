@@ -2,7 +2,8 @@
 
 What: the idempotency/audit schema binds an accepted owner provision body to one immutable job.
 Why: replay must identify the same accepted work, without a partial receipt or audit-free command.
-Schema version:20261103000200. Runtime pgx/sqlc adapter and GraphQL wiring remain P03.04b2/c.
+Schema version:20261103000200. Local pgx/sqlc adapter acceptance is verified; restricted API grants,
+real commit-acknowledgment-loss recovery and GraphQL wiring remain P03.04b2c/d and c.
 
 ## Typed records
 
@@ -17,9 +18,10 @@ Operation1 is provision identity. Other operations, actions and target bindings 
 migrations; no arbitrary operation strings or untyped result JSON are accepted. A client UUID is
 scoped by actor/operation. It never replaces the globally unique accepted job/provider identity.
 
-Expected adapter sequence, inside one local transaction:
+Implemented local sequence, inside one READ COMMITTED transaction:
 1. Lock/revalidate the active OWNER through the application callback.
-2. Claim actor/operation/client UUID with the canonical request fingerprint.
+2. Read actor/operation/client UUID: equal canonical fingerprint replays the stable job without
+   another audit; changed body conflicts. For a new key, insert its canonical fingerprint.
 3. Insert an application-generated job UUIDv7 and immutable typed payload/creator.
 4. Insert an application-generated audit UUIDv7, trusted request ID and numeric requested role.
 5. Complete the receipt with job UUID and database completion time.
@@ -62,6 +64,29 @@ Failed deferred commit removes its tentative job. Other structural tests roll ba
 
 Committed immutable test history is cleaned by dropping only its newly created isolated database.
 Never disable history triggers or weaken constraints for cleanup. This schema proof uses the
-migration owner; API runtime grants, fresh actor-lock serialization, replay/conflict/contention
-and acknowledgment-loss acceptance must be verified through the real adapter next. No production
+migration owner; API runtime grants and actual transport acknowledgment-loss acceptance remain next.
+The real local adapter now verifies actor-lock serialization, replay/conflict/contention and
+rollback/cancellation; these isolated SQL fixtures still use migration-owner credentials. No production
 role, migration or write enablement is authorized by these local results.
+
+
+## Local transaction adapter
+
+Authored queries: db/queries/provision_acceptance.sql. Handwritten transaction/finalization lives
+in internal/adapters/postgres/provision_store.go; receipt comparison and typed inserts live in
+provision_acceptance.go. Application still owns authorization and calls these transaction ports.
+The bounded API pool owns each connection; pgx does not automatically roll back on cancellation.
+Cleanup therefore uses a fresh one-second context, independent of the canceled operation.
+
+Run task test:integration -- -race -run '^TestProvisionStore'. Tests commit requested OWNER/EDITOR
+bundles, inspect them independently, compare normalized replay, reject changed-body and active
+mailbox conflicts, and verify scoped client keys across owners.20 concurrent callers produce one
+job/key/audit. Actual SQL failure and cancellation roll back all three. An observed PostgreSQL
+actor lock wait precedes fresh authority refusal after disable/demotion; a cancelled waiter can
+retry successfully. Sessions here use fixture verified facts, not a fake PostgreSQL transaction.
+
+Only unique violation23505 from jobs_active_semantic maps to expected ErrCommandConflict; no
+receipt from another command is returned for semantic collision. Other SQL failures remain
+redacted infrastructure errors with private causes preserved. The API mutation is not wired yet.
+A commit error can mean the server committed: never compensate with another command ID or claim
+rollback. Real transport loss/recovery and restricted runtime grant evidence remain required.
