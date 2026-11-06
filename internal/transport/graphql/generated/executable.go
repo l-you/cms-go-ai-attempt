@@ -106,11 +106,30 @@ type ComplexityRoot struct {
 		HasNextPage func(childComplexity int) int
 	}
 
+	AuthorSharedAccepted struct {
+		AuthorID func(childComplexity int) int
+		Head     func(childComplexity int) int
+		Retired  func(childComplexity int) int
+	}
+
+	AuthorSharedInvalidInput struct {
+		Field func(childComplexity int) int
+	}
+
+	AuthorSharedRejected struct {
+		Code func(childComplexity int) int
+	}
+
 	AuthorSharedSnapshot struct {
 		Avatar  func(childComplexity int) int
 		Retired func(childComplexity int) int
 		Slug    func(childComplexity int) int
 		UserID  func(childComplexity int) int
+	}
+
+	AuthorSharedStale struct {
+		Current func(childComplexity int) int
+		Retired func(childComplexity int) int
 	}
 
 	AuthorTranslationAccepted struct {
@@ -160,9 +179,12 @@ type ComplexityRoot struct {
 		ChangeUserRole           func(childComplexity int, input model.ChangeUserRoleInput) int
 		CreateAuthor             func(childComplexity int, input model.CreateAuthorInput) int
 		DisableUser              func(childComplexity int, input model.DisableUserInput) int
+		EditAuthorShared         func(childComplexity int, input model.EditAuthorSharedInput) int
 		EditAuthorTranslation    func(childComplexity int, input model.EditAuthorTranslationInput) int
 		ProvisionIdentity        func(childComplexity int, input model.ProvisionIdentityInput) int
+		RestoreAuthorShared      func(childComplexity int, input model.RestoreAuthorSharedInput) int
 		RestoreAuthorTranslation func(childComplexity int, input model.RestoreAuthorTranslationInput) int
+		RetireAuthor             func(childComplexity int, input model.RetireAuthorInput) int
 	}
 
 	ProvisionAccepted struct {
@@ -220,6 +242,9 @@ type ComplexityRoot struct {
 // region    ************************** generated!.gotpl **************************
 
 type MutationResolver interface {
+	EditAuthorShared(ctx context.Context, input model.EditAuthorSharedInput) (model.AuthorSharedResult, error)
+	RestoreAuthorShared(ctx context.Context, input model.RestoreAuthorSharedInput) (model.AuthorSharedResult, error)
+	RetireAuthor(ctx context.Context, input model.RetireAuthorInput) (model.AuthorSharedResult, error)
 	AddAuthorTranslation(ctx context.Context, input model.AddAuthorTranslationInput) (model.AuthorTranslationResult, error)
 	EditAuthorTranslation(ctx context.Context, input model.EditAuthorTranslationInput) (model.AuthorTranslationResult, error)
 	RestoreAuthorTranslation(ctx context.Context, input model.RestoreAuthorTranslationInput) (model.AuthorTranslationResult, error)
@@ -477,6 +502,39 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.AuthorHistoryPage.HasNextPage(childComplexity), true
 
+	case "AuthorSharedAccepted.authorId":
+		if e.ComplexityRoot.AuthorSharedAccepted.AuthorID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorSharedAccepted.AuthorID(childComplexity), true
+	case "AuthorSharedAccepted.head":
+		if e.ComplexityRoot.AuthorSharedAccepted.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorSharedAccepted.Head(childComplexity), true
+	case "AuthorSharedAccepted.retired":
+		if e.ComplexityRoot.AuthorSharedAccepted.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorSharedAccepted.Retired(childComplexity), true
+
+	case "AuthorSharedInvalidInput.field":
+		if e.ComplexityRoot.AuthorSharedInvalidInput.Field == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorSharedInvalidInput.Field(childComplexity), true
+
+	case "AuthorSharedRejected.code":
+		if e.ComplexityRoot.AuthorSharedRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorSharedRejected.Code(childComplexity), true
+
 	case "AuthorSharedSnapshot.avatar":
 		if e.ComplexityRoot.AuthorSharedSnapshot.Avatar == nil {
 			break
@@ -501,6 +559,19 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.AuthorSharedSnapshot.UserID(childComplexity), true
+
+	case "AuthorSharedStale.current":
+		if e.ComplexityRoot.AuthorSharedStale.Current == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorSharedStale.Current(childComplexity), true
+	case "AuthorSharedStale.retired":
+		if e.ComplexityRoot.AuthorSharedStale.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorSharedStale.Retired(childComplexity), true
 
 	case "AuthorTranslationAccepted.authorId":
 		if e.ComplexityRoot.AuthorTranslationAccepted.AuthorID == nil {
@@ -645,6 +716,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.DisableUser(childComplexity, args["input"].(model.DisableUserInput)), true
+	case "Mutation.editAuthorShared":
+		if e.ComplexityRoot.Mutation.EditAuthorShared == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_editAuthorShared_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.EditAuthorShared(childComplexity, args["input"].(model.EditAuthorSharedInput)), true
 	case "Mutation.editAuthorTranslation":
 		if e.ComplexityRoot.Mutation.EditAuthorTranslation == nil {
 			break
@@ -667,6 +749,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.ProvisionIdentity(childComplexity, args["input"].(model.ProvisionIdentityInput)), true
+	case "Mutation.restoreAuthorShared":
+		if e.ComplexityRoot.Mutation.RestoreAuthorShared == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_restoreAuthorShared_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RestoreAuthorShared(childComplexity, args["input"].(model.RestoreAuthorSharedInput)), true
 	case "Mutation.restoreAuthorTranslation":
 		if e.ComplexityRoot.Mutation.RestoreAuthorTranslation == nil {
 			break
@@ -678,6 +771,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.RestoreAuthorTranslation(childComplexity, args["input"].(model.RestoreAuthorTranslationInput)), true
+	case "Mutation.retireAuthor":
+		if e.ComplexityRoot.Mutation.RetireAuthor == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_retireAuthor_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RetireAuthor(childComplexity, args["input"].(model.RetireAuthorInput)), true
 
 	case "ProvisionAccepted.jobId":
 		if e.ComplexityRoot.ProvisionAccepted.JobID == nil {
@@ -859,13 +963,17 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 			graphql.NewInputUnmarshaler("AdminAuthorSelector", ec.unmarshalInputAdminAuthorSelector),
 			graphql.NewInputUnmarshaler("AuthorHistoryScope", ec.unmarshalInputAuthorHistoryScope),
 			graphql.NewInputUnmarshaler("AuthorRevisionSelector", ec.unmarshalInputAuthorRevisionSelector),
+			graphql.NewInputUnmarshaler("AuthorSharedTarget", ec.unmarshalInputAuthorSharedTarget),
 			graphql.NewInputUnmarshaler("AuthorTranslationTarget", ec.unmarshalInputAuthorTranslationTarget),
 			graphql.NewInputUnmarshaler("ChangeUserRoleInput", ec.unmarshalInputChangeUserRoleInput),
 			graphql.NewInputUnmarshaler("CreateAuthorInput", ec.unmarshalInputCreateAuthorInput),
 			graphql.NewInputUnmarshaler("DisableUserInput", ec.unmarshalInputDisableUserInput),
+			graphql.NewInputUnmarshaler("EditAuthorSharedInput", ec.unmarshalInputEditAuthorSharedInput),
 			graphql.NewInputUnmarshaler("EditAuthorTranslationInput", ec.unmarshalInputEditAuthorTranslationInput),
 			graphql.NewInputUnmarshaler("ProvisionIdentityInput", ec.unmarshalInputProvisionIdentityInput),
+			graphql.NewInputUnmarshaler("RestoreAuthorSharedInput", ec.unmarshalInputRestoreAuthorSharedInput),
 			graphql.NewInputUnmarshaler("RestoreAuthorTranslationInput", ec.unmarshalInputRestoreAuthorTranslationInput),
+			graphql.NewInputUnmarshaler("RetireAuthorInput", ec.unmarshalInputRetireAuthorInput),
 		)
 	}
 	first := true
@@ -1283,7 +1391,79 @@ type AuthorTranslationStale {
 union AuthorTranslationResult = AuthorTranslationAccepted | AuthorTranslationInvalidInput
   | AuthorTranslationRejected | AuthorTranslationStale | CommandConflict
 
+input AuthorSharedTarget {
+  authorId: UUID!
+  expectedRevisionId: UUID!
+  """Canonical positive decimal row version."""
+  expectedVersion: String!
+}
+
+input EditAuthorSharedInput {
+  commandId: UUID!
+  target: AuthorSharedTarget!
+  userId: UUID!
+  avatarId: UUID
+  slug: String!
+}
+
+input RestoreAuthorSharedInput {
+  commandId: UUID!
+  target: AuthorSharedTarget!
+  sourceRevisionId: UUID!
+}
+
+input RetireAuthorInput {
+  commandId: UUID!
+  target: AuthorSharedTarget!
+}
+
+enum AuthorSharedInputField {
+  COMMAND_ID
+  AUTHOR_ID
+  EXPECTED_REVISION_ID
+  EXPECTED_VERSION
+  USER_ID
+  AVATAR_ID
+  SLUG
+  SOURCE_REVISION_ID
+}
+
+enum AuthorSharedRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  AUTHOR_NOT_FOUND
+  SOURCE_NOT_FOUND
+  AUTHOR_RETIRED
+  SLUG_TAKEN
+  REFERENCE_UNAVAILABLE
+}
+
+type AuthorSharedAccepted {
+  authorId: UUID!
+  head: AuthorHead!
+  retired: Boolean!
+}
+
+type AuthorSharedInvalidInput {
+  field: AuthorSharedInputField!
+}
+
+type AuthorSharedRejected {
+  code: AuthorSharedRejectionCode!
+}
+
+type AuthorSharedStale {
+  current: AuthorHead!
+  retired: Boolean!
+}
+
+union AuthorSharedResult = AuthorSharedAccepted | AuthorSharedInvalidInput
+  | AuthorSharedRejected | AuthorSharedStale | CommandConflict
+
 type Mutation {
+  editAuthorShared(input: EditAuthorSharedInput!): AuthorSharedResult!
+  restoreAuthorShared(input: RestoreAuthorSharedInput!): AuthorSharedResult!
+  retireAuthor(input: RetireAuthorInput!): AuthorSharedResult!
   addAuthorTranslation(input: AddAuthorTranslationInput!): AuthorTranslationResult!
   editAuthorTranslation(input: EditAuthorTranslationInput!): AuthorTranslationResult!
   restoreAuthorTranslation(input: RestoreAuthorTranslationInput!): AuthorTranslationResult!
@@ -1654,6 +1834,20 @@ func (ec *executionContext) field_Mutation_disableUser_args(ctx context.Context,
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_editAuthorShared_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.EditAuthorSharedInput, error) {
+			return ec.unmarshalNEditAuthorSharedInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditAuthorSharedInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_editAuthorTranslation_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -1682,12 +1876,40 @@ func (ec *executionContext) field_Mutation_provisionIdentity_args(ctx context.Co
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_restoreAuthorShared_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.RestoreAuthorSharedInput, error) {
+			return ec.unmarshalNRestoreAuthorSharedInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreAuthorSharedInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_restoreAuthorTranslation_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.RestoreAuthorTranslationInput, error) {
 			return ec.unmarshalNRestoreAuthorTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreAuthorTranslationInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_retireAuthor_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.RetireAuthorInput, error) {
+			return ec.unmarshalNRetireAuthorInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRetireAuthorInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -2784,6 +3006,130 @@ func (ec *executionContext) fieldContext_AuthorHistoryPage_hasNextPage(_ context
 	return graphql.NewScalarFieldContext("AuthorHistoryPage", field, false, false, "Boolean")
 }
 
+func (ec *executionContext) _AuthorSharedAccepted_authorId(ctx context.Context, field graphql.CollectedField, obj *model.AuthorSharedAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorSharedAccepted_authorId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AuthorID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorSharedAccepted_authorId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorSharedAccepted", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AuthorSharedAccepted_head(ctx context.Context, field graphql.CollectedField, obj *model.AuthorSharedAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorSharedAccepted_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AuthorHead) graphql.Marshaler {
+			return ec.marshalNAuthorHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorSharedAccepted_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AuthorSharedAccepted",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AuthorHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AuthorSharedAccepted_retired(ctx context.Context, field graphql.CollectedField, obj *model.AuthorSharedAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorSharedAccepted_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorSharedAccepted_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorSharedAccepted", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AuthorSharedInvalidInput_field(ctx context.Context, field graphql.CollectedField, obj *model.AuthorSharedInvalidInput) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorSharedInvalidInput_field(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Field, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorSharedInputField) graphql.Marshaler {
+			return ec.marshalNAuthorSharedInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedInputField(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorSharedInvalidInput_field(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorSharedInvalidInput", field, false, false, "AuthorSharedInputField")
+}
+
+func (ec *executionContext) _AuthorSharedRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.AuthorSharedRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorSharedRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorSharedRejectionCode) graphql.Marshaler {
+			return ec.marshalNAuthorSharedRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorSharedRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorSharedRejected", field, false, false, "AuthorSharedRejectionCode")
+}
+
 func (ec *executionContext) _AuthorSharedSnapshot_slug(ctx context.Context, field graphql.CollectedField, obj *model.AuthorSharedSnapshot) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -2883,6 +3229,61 @@ func (ec *executionContext) _AuthorSharedSnapshot_retired(ctx context.Context, f
 }
 func (ec *executionContext) fieldContext_AuthorSharedSnapshot_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("AuthorSharedSnapshot", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AuthorSharedStale_current(ctx context.Context, field graphql.CollectedField, obj *model.AuthorSharedStale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorSharedStale_current(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Current, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AuthorHead) graphql.Marshaler {
+			return ec.marshalNAuthorHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorSharedStale_current(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AuthorSharedStale",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AuthorHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AuthorSharedStale_retired(ctx context.Context, field graphql.CollectedField, obj *model.AuthorSharedStale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorSharedStale_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorSharedStale_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorSharedStale", field, false, false, "Boolean")
 }
 
 func (ec *executionContext) _AuthorTranslationAccepted_authorId(ctx context.Context, field graphql.CollectedField, obj *model.AuthorTranslationAccepted) (ret graphql.Marshaler) {
@@ -3246,6 +3647,138 @@ func (ec *executionContext) _LocaleDefinition_isDefault(ctx context.Context, fie
 }
 func (ec *executionContext) fieldContext_LocaleDefinition_isDefault(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("LocaleDefinition", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _Mutation_editAuthorShared(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_editAuthorShared(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EditAuthorShared(ctx, fc.Args["input"].(model.EditAuthorSharedInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorSharedResult) graphql.Marshaler {
+			return ec.marshalNAuthorSharedResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_editAuthorShared(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type AuthorSharedResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_editAuthorShared_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_restoreAuthorShared(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_restoreAuthorShared(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RestoreAuthorShared(ctx, fc.Args["input"].(model.RestoreAuthorSharedInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorSharedResult) graphql.Marshaler {
+			return ec.marshalNAuthorSharedResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_restoreAuthorShared(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type AuthorSharedResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_restoreAuthorShared_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_retireAuthor(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_retireAuthor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RetireAuthor(ctx, fc.Args["input"].(model.RetireAuthorInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorSharedResult) graphql.Marshaler {
+			return ec.marshalNAuthorSharedResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_retireAuthor(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type AuthorSharedResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_retireAuthor_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
 }
 
 func (ec *executionContext) _Mutation_addAuthorTranslation(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
@@ -5546,6 +6079,62 @@ func UnmarshalAuthorRevisionSelector(ctx context.Context, raw any) (model.Author
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputAuthorSharedTarget(ctx context.Context, obj any) (model.AuthorSharedTarget, error) {
+	var it model.AuthorSharedTarget
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"authorId", "expectedRevisionId", "expectedVersion"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "authorId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("authorId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AuthorID = data
+		case "expectedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedRevisionID = data
+		case "expectedVersion":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedVersion"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedVersion = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAuthorSharedTarget unmarshals raw into the AuthorSharedTarget input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAuthorSharedTarget(ctx context.Context, raw any) (model.AuthorSharedTarget, error) {
+	var out model.AuthorSharedTarget
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AuthorSharedTarget", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputAuthorTranslationTarget(ctx context.Context, obj any) (model.AuthorTranslationTarget, error) {
 	var it model.AuthorTranslationTarget
 	if obj == nil {
@@ -5798,6 +6387,76 @@ func UnmarshalDisableUserInput(ctx context.Context, raw any) (model.DisableUserI
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputEditAuthorSharedInput(ctx context.Context, obj any) (model.EditAuthorSharedInput, error) {
+	var it model.EditAuthorSharedInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "userId", "avatarId", "slug"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNAuthorSharedTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "userId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("userId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.UserID = data
+		case "avatarId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("avatarId"))
+			data, err := ec.unmarshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AvatarID = data
+		case "slug":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("slug"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Slug = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalEditAuthorSharedInput unmarshals raw into the EditAuthorSharedInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalEditAuthorSharedInput(ctx context.Context, raw any) (model.EditAuthorSharedInput, error) {
+	var out model.EditAuthorSharedInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "EditAuthorSharedInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputEditAuthorTranslationInput(ctx context.Context, obj any) (model.EditAuthorTranslationInput, error) {
 	var it model.EditAuthorTranslationInput
 	if obj == nil {
@@ -5917,6 +6576,62 @@ func UnmarshalProvisionIdentityInput(ctx context.Context, raw any) (model.Provis
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputRestoreAuthorSharedInput(ctx context.Context, obj any) (model.RestoreAuthorSharedInput, error) {
+	var it model.RestoreAuthorSharedInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "sourceRevisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNAuthorSharedTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "sourceRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SourceRevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRestoreAuthorSharedInput unmarshals raw into the RestoreAuthorSharedInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRestoreAuthorSharedInput(ctx context.Context, raw any) (model.RestoreAuthorSharedInput, error) {
+	var out model.RestoreAuthorSharedInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RestoreAuthorSharedInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputRestoreAuthorTranslationInput(ctx context.Context, obj any) (model.RestoreAuthorTranslationInput, error) {
 	var it model.RestoreAuthorTranslationInput
 	if obj == nil {
@@ -5973,9 +6688,106 @@ func UnmarshalRestoreAuthorTranslationInput(ctx context.Context, raw any) (model
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputRetireAuthorInput(ctx context.Context, obj any) (model.RetireAuthorInput, error) {
+	var it model.RetireAuthorInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNAuthorSharedTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRetireAuthorInput unmarshals raw into the RetireAuthorInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRetireAuthorInput(ctx context.Context, raw any) (model.RetireAuthorInput, error) {
+	var out model.RetireAuthorInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RetireAuthorInput", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
+
+func (ec *executionContext) _AuthorSharedResult(ctx context.Context, sel ast.SelectionSet, obj model.AuthorSharedResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	case model.AuthorSharedStale:
+		return ec._AuthorSharedStale(ctx, sel, &obj)
+	case *model.AuthorSharedStale:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorSharedStale(ctx, sel, obj)
+	case model.AuthorSharedRejected:
+		return ec._AuthorSharedRejected(ctx, sel, &obj)
+	case *model.AuthorSharedRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorSharedRejected(ctx, sel, obj)
+	case model.AuthorSharedInvalidInput:
+		return ec._AuthorSharedInvalidInput(ctx, sel, &obj)
+	case *model.AuthorSharedInvalidInput:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorSharedInvalidInput(ctx, sel, obj)
+	case model.AuthorSharedAccepted:
+		return ec._AuthorSharedAccepted(ctx, sel, &obj)
+	case *model.AuthorSharedAccepted:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorSharedAccepted(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of AuthorSharedResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
 
 func (ec *executionContext) _AuthorTranslationResult(ctx context.Context, sel ast.SelectionSet, obj model.AuthorTranslationResult) graphql.Marshaler {
 	switch obj := (obj).(type) {
@@ -6676,6 +7488,115 @@ func (ec *executionContext) _AuthorHistoryPage(ctx context.Context, sel ast.Sele
 	return out
 }
 
+var authorSharedAcceptedImplementors = []string{"AuthorSharedAccepted", "AuthorSharedResult"}
+
+func (ec *executionContext) _AuthorSharedAccepted(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorSharedAccepted) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorSharedAcceptedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorSharedAccepted")
+		case "authorId":
+			out.Values[i] = ec._AuthorSharedAccepted_authorId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "head":
+			out.Values[i] = ec._AuthorSharedAccepted_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._AuthorSharedAccepted_retired(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var authorSharedInvalidInputImplementors = []string{"AuthorSharedInvalidInput", "AuthorSharedResult"}
+
+func (ec *executionContext) _AuthorSharedInvalidInput(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorSharedInvalidInput) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorSharedInvalidInputImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorSharedInvalidInput")
+		case "field":
+			out.Values[i] = ec._AuthorSharedInvalidInput_field(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var authorSharedRejectedImplementors = []string{"AuthorSharedRejected", "AuthorSharedResult"}
+
+func (ec *executionContext) _AuthorSharedRejected(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorSharedRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorSharedRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorSharedRejected")
+		case "code":
+			out.Values[i] = ec._AuthorSharedRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
 var authorSharedSnapshotImplementors = []string{"AuthorSharedSnapshot"}
 
 func (ec *executionContext) _AuthorSharedSnapshot(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorSharedSnapshot) graphql.Marshaler {
@@ -6704,6 +7625,44 @@ func (ec *executionContext) _AuthorSharedSnapshot(ctx context.Context, sel ast.S
 			}
 		case "retired":
 			out.Values[i] = ec._AuthorSharedSnapshot_retired(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var authorSharedStaleImplementors = []string{"AuthorSharedStale", "AuthorSharedResult"}
+
+func (ec *executionContext) _AuthorSharedStale(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorSharedStale) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorSharedStaleImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorSharedStale")
+		case "current":
+			out.Values[i] = ec._AuthorSharedStale_current(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._AuthorSharedStale_retired(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -6975,7 +7934,7 @@ func (ec *executionContext) _AuthorityInvalidInput(ctx context.Context, sel ast.
 	return out
 }
 
-var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult", "CreateAuthorResult", "AuthorTranslationResult"}
+var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult", "CreateAuthorResult", "AuthorTranslationResult", "AuthorSharedResult"}
 
 func (ec *executionContext) _CommandConflict(ctx context.Context, sel ast.SelectionSet, obj *model.CommandConflict) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, commandConflictImplementors)
@@ -7070,6 +8029,27 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		switch field.Name {
 		case "__typename":
 			out.Values[i] = graphql.MarshalString("Mutation")
+		case "editAuthorShared":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_editAuthorShared(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "restoreAuthorShared":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_restoreAuthorShared(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retireAuthor":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_retireAuthor(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		case "addAuthorTranslation":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_addAuthorTranslation(ctx, field)
@@ -7990,6 +8970,39 @@ func (ec *executionContext) unmarshalNAuthorRevisionSelector2githubᚗcomᚋRevo
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) unmarshalNAuthorSharedInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedInputField(ctx context.Context, v any) (model.AuthorSharedInputField, error) {
+	var res model.AuthorSharedInputField
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAuthorSharedInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedInputField(ctx context.Context, sel ast.SelectionSet, v model.AuthorSharedInputField) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNAuthorSharedRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedRejectionCode(ctx context.Context, v any) (model.AuthorSharedRejectionCode, error) {
+	var res model.AuthorSharedRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAuthorSharedRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.AuthorSharedRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) marshalNAuthorSharedResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedResult(ctx context.Context, sel ast.SelectionSet, v model.AuthorSharedResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "AuthorSharedResult!")
+		return graphql.Null
+	}
+	return ec._AuthorSharedResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNAuthorSharedTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorSharedTarget(ctx context.Context, v any) (*model.AuthorSharedTarget, error) {
+	res, err := ec.unmarshalInputAuthorSharedTarget(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNAuthorTranslationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationInputField(ctx context.Context, v any) (model.AuthorTranslationInputField, error) {
 	var res model.AuthorTranslationInputField
 	err := res.UnmarshalGQL(v)
@@ -8106,6 +9119,11 @@ func (ec *executionContext) marshalNDisableUserResult2githubᚗcomᚋRevoTaleᚋ
 	return ec._DisableUserResult(ctx, sel, v)
 }
 
+func (ec *executionContext) unmarshalNEditAuthorSharedInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditAuthorSharedInput(ctx context.Context, v any) (model.EditAuthorSharedInput, error) {
+	res, err := ec.unmarshalInputEditAuthorSharedInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNEditAuthorTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditAuthorTranslationInput(ctx context.Context, v any) (model.EditAuthorTranslationInput, error) {
 	res, err := ec.unmarshalInputEditAuthorTranslationInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
@@ -8198,8 +9216,18 @@ func (ec *executionContext) marshalNProvisionInputField2githubᚗcomᚋRevoTale�
 	return v
 }
 
+func (ec *executionContext) unmarshalNRestoreAuthorSharedInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreAuthorSharedInput(ctx context.Context, v any) (model.RestoreAuthorSharedInput, error) {
+	res, err := ec.unmarshalInputRestoreAuthorSharedInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNRestoreAuthorTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreAuthorTranslationInput(ctx context.Context, v any) (model.RestoreAuthorTranslationInput, error) {
 	res, err := ec.unmarshalInputRestoreAuthorTranslationInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNRetireAuthorInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRetireAuthorInput(ctx context.Context, v any) (model.RetireAuthorInput, error) {
+	res, err := ec.unmarshalInputRetireAuthorInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 

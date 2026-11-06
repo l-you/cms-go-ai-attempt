@@ -51,20 +51,14 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 		return fmt.Errorf("compose user authority management: %w", err)
 	}
 
-	authorCreation, err := application.NewAuthorCreationService(postgres.NewAuthorCreationStore(pool))
+	authorMutations, err := composeAuthorMutations(
+		postgres.NewAuthorCreationStore(pool), postgres.NewAuthorTranslationStore(pool), postgres.NewAuthorSharedStore(pool),
+	)
 	if err != nil {
-		return fmt.Errorf("compose author creation: %w", err)
+		return err
 	}
 
-	authorTranslation, err := application.NewAuthorTranslationService(postgres.NewAuthorTranslationStore(pool))
-	if err != nil {
-		return fmt.Errorf("compose author translation: %w", err)
-	}
-
-	mutations := localMutationServices{
-		provisioning: provisioning, authority: authority,
-		authorCreation: authorCreation, authorTranslation: authorTranslation,
-	}
+	mutations := localMutationServices{provisioning: provisioning, authority: authority, authors: authorMutations}
 
 	resources, err := composeAuthentication(configuration.Authentication, postgres.NewUserReader(pool))
 	if err != nil {
@@ -122,10 +116,37 @@ type localQueryServices struct {
 }
 
 type localMutationServices struct {
-	provisioning      *application.Provisioning
-	authority         *application.AuthorityManagement
-	authorCreation    *application.AuthorCreationService
-	authorTranslation *application.AuthorTranslationService
+	provisioning *application.Provisioning
+	authority    *application.AuthorityManagement
+	authors      localAuthorMutations
+}
+
+type localAuthorMutations struct {
+	creation    *application.AuthorCreationService
+	translation *application.AuthorTranslationService
+	shared      *application.AuthorSharedService
+}
+
+func composeAuthorMutations(
+	creationStore application.AuthorCreationStore, translationStore application.AuthorTranslationStore,
+	sharedStore application.AuthorSharedStore,
+) (localAuthorMutations, error) {
+	creation, err := application.NewAuthorCreationService(creationStore)
+	if err != nil {
+		return localAuthorMutations{}, fmt.Errorf("compose author creation: %w", err)
+	}
+
+	translation, err := application.NewAuthorTranslationService(translationStore)
+	if err != nil {
+		return localAuthorMutations{}, fmt.Errorf("compose author translation: %w", err)
+	}
+
+	shared, err := application.NewAuthorSharedService(sharedStore)
+	if err != nil {
+		return localAuthorMutations{}, fmt.Errorf("compose shared author writes: %w", err)
+	}
+
+	return localAuthorMutations{creation: creation, translation: translation, shared: shared}, nil
 }
 
 func composeServer(
@@ -143,11 +164,11 @@ func composeServer(
 	endpoint, err := graphql.NewHandler(queries.locales, graphql.Options{
 		PublicAuthors: queries.authors, AdminAuthors: queries.adminAuthors,
 		Auth: resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
-		Provisioning: mutations.provisioning, Authority: mutations.authority, AuthorCreation: mutations.authorCreation,
-		AuthorTranslation: mutations.authorTranslation,
-		AllowedOrigins:    configuration.AllowedOrigins,
-		JobBudget:         resources.gateway.AllowJobSubmission,
-		Limits:            configuration.Limits, Introspection: configuration.Environment != config.Production,
+		Provisioning: mutations.provisioning, Authority: mutations.authority, AuthorCreation: mutations.authors.creation,
+		AuthorTranslation: mutations.authors.translation, AuthorShared: mutations.authors.shared,
+		AllowedOrigins: configuration.AllowedOrigins,
+		JobBudget:      resources.gateway.AllowJobSubmission,
+		Limits:         configuration.Limits, Introspection: configuration.Environment != config.Production,
 		Logger: logger,
 	})
 	if err != nil {

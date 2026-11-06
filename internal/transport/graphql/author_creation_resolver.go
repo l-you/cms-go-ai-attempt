@@ -52,7 +52,7 @@ func parseAuthorCreation(input model.CreateAuthorInput) (content.AuthorCreation,
 		return content.AuthorCreation{}, model.AuthorCreationInputFieldCommandID
 	}
 
-	profile, invalid := parseAuthorProfile(input)
+	profile, invalid := parseAuthorProfile(input.Slug, input.UserID, (*[16]byte)(input.AvatarID))
 	if invalid != "" {
 		return content.AuthorCreation{}, invalid
 	}
@@ -79,22 +79,24 @@ func parseAuthorCreation(input model.CreateAuthorInput) (content.AuthorCreation,
 	return request, ""
 }
 
-func parseAuthorProfile(input model.CreateAuthorInput) (content.AuthorProfile, model.AuthorCreationInputField) {
-	user, err := identifier.FromBytes(input.UserID)
+func parseAuthorProfile(
+	slug string, userID [16]byte, avatarID *[16]byte,
+) (content.AuthorProfile, model.AuthorCreationInputField) {
+	user, err := identifier.FromBytes(userID)
 	if err != nil {
 		return content.AuthorProfile{}, model.AuthorCreationInputFieldUserID
 	}
 
 	var avatar identifier.ID
 
-	if input.AvatarID != nil {
-		avatar, err = identifier.FromBytes(*input.AvatarID)
+	if avatarID != nil {
+		avatar, err = identifier.FromBytes(*avatarID)
 		if err != nil {
 			return content.AuthorProfile{}, model.AuthorCreationInputFieldAvatarID
 		}
 	}
 
-	profile, err := content.NewAuthorProfile(input.Slug, user, avatar)
+	profile, err := content.NewAuthorProfile(slug, user, avatar)
 
 	switch {
 	case errors.Is(err, content.ErrAuthorUser):

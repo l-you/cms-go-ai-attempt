@@ -290,3 +290,11 @@ Q-014 covers golangci `ireturn` for the generated `AuthorTranslationResult` unio
 - Scope. Only those four diagnostics in `internal/transport/graphql/author_translation_resolver.go`.
 - Authority. The owner's strict default-all policy permits documented framework requirements.
 - Owner. Project maintainer. Expiry: 2027-02-04.
+
+Q-015 covers golangci `ireturn` for the generated `AuthorSharedResult` union.
+
+- Evidence. gqlgen requires the three shared author resolvers to return the generated union
+  interface. Their private result mapper uses the same closed outcome type.
+- Scope. Only those four diagnostics in `internal/transport/graphql/author_shared_resolver.go`.
+- Authority. The owner's strict default-all policy permits documented framework requirements.
+- Owner. Project maintainer. Expiry: 2027-02-04.

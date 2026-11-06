@@ -168,14 +168,20 @@ func parseAuthorTranslationTarget(input *model.AuthorTranslationTarget) (
 		return absent, model.AuthorTranslationInputFieldExpectedRevisionID
 	}
 
-	version, err := strconv.ParseInt(input.ExpectedVersion, 10, 64)
-	if err != nil || version < 1 || strconv.FormatInt(version, 10) != input.ExpectedVersion {
+	version, valid := parseAuthorExpectedVersion(input.ExpectedVersion)
+	if !valid {
 		return absent, model.AuthorTranslationInputFieldExpectedVersion
 	}
 
 	return content.AuthorTranslationTarget{
 		AuthorID: authorID, Locale: code, ExpectedRevisionID: revisionID, ExpectedVersion: version,
 	}, ""
+}
+
+func parseAuthorExpectedVersion(raw string) (int64, bool) {
+	version, err := strconv.ParseInt(raw, 10, 64)
+
+	return version, err == nil && version > 0 && strconv.FormatInt(version, 10) == raw
 }
 
 func (mutation *mutationResolver) applyAuthorTranslation(

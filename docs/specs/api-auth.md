@@ -132,6 +132,14 @@ reading the receipt. An exact retry returns the original result even if the auth
 or has a newer head. A new command compares the locked shared head and reports the current head
 and retirement status on conflict. The application returns a result after commit succeeds.
 
+`editAuthorShared`, `restoreAuthorShared` and `retireAuthor` take a command UUID and a target
+with the author ID, expected shared revision UUID and canonical decimal version. All three use
+the same exact-origin rule, session budget and local write deadline as localized author writes.
+`AuthorSharedAccepted` returns the resulting shared head and retirement status. A stale target
+returns `AuthorSharedStale` with the locked head and retirement status. Missing scope or source,
+retirement, an occupied slug and unavailable references return typed rejection codes. Malformed
+scalars use redacted `BAD_REQUEST`.
+
 Expected failures are data, not generic GraphQL errors:
 
 - validation failure with field paths and stable codes;

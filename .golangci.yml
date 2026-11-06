@@ -85,6 +85,10 @@ linters:
         text: '^(AddAuthorTranslation|EditAuthorTranslation|RestoreAuthorTranslation|applyAuthorTranslation) returns interface'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/author_shared_resolver\.go$'
+        text: '^(EditAuthorShared|RestoreAuthorShared|RetireAuthor|applyAuthorShared) returns interface'
+        linters:
+          - ireturn
       - path: '^internal/transport/graphql/author_creation_resolver\.go$'
         text: '^CreateAuthor returns interface'
         linters:

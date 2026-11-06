@@ -18,6 +18,7 @@ type resolver struct {
 	authority         *application.AuthorityManagement
 	authorCreation    *application.AuthorCreationService
 	authorTranslation *application.AuthorTranslationService
+	authorShared      *application.AuthorSharedService
 }
 
 func (root *resolver) Query() generated.QueryResolver {

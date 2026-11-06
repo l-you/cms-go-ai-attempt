@@ -12,6 +12,10 @@ import (
 	"github.com/google/uuid"
 )
 
+type AuthorSharedResult interface {
+	IsAuthorSharedResult()
+}
+
 type AuthorTranslationResult interface {
 	IsAuthorTranslationResult()
 }
@@ -131,11 +135,45 @@ type AuthorRevisionSelector struct {
 	RevisionID uuid.UUID           `json:"revisionId"`
 }
 
+type AuthorSharedAccepted struct {
+	AuthorID uuid.UUID   `json:"authorId"`
+	Head     *AuthorHead `json:"head"`
+	Retired  bool        `json:"retired"`
+}
+
+func (AuthorSharedAccepted) IsAuthorSharedResult() {}
+
+type AuthorSharedInvalidInput struct {
+	Field AuthorSharedInputField `json:"field"`
+}
+
+func (AuthorSharedInvalidInput) IsAuthorSharedResult() {}
+
+type AuthorSharedRejected struct {
+	Code AuthorSharedRejectionCode `json:"code"`
+}
+
+func (AuthorSharedRejected) IsAuthorSharedResult() {}
+
 type AuthorSharedSnapshot struct {
 	Slug    string              `json:"slug"`
 	UserID  uuid.UUID           `json:"userId"`
 	Avatar  *PublicAuthorAvatar `json:"avatar,omitempty"`
 	Retired bool                `json:"retired"`
+}
+
+type AuthorSharedStale struct {
+	Current *AuthorHead `json:"current"`
+	Retired bool        `json:"retired"`
+}
+
+func (AuthorSharedStale) IsAuthorSharedResult() {}
+
+type AuthorSharedTarget struct {
+	AuthorID           uuid.UUID `json:"authorId"`
+	ExpectedRevisionID uuid.UUID `json:"expectedRevisionId"`
+	// Canonical positive decimal row version.
+	ExpectedVersion string `json:"expectedVersion"`
 }
 
 type AuthorTranslationAccepted struct {
@@ -214,6 +252,8 @@ func (CommandConflict) IsCreateAuthorResult() {}
 
 func (CommandConflict) IsAuthorTranslationResult() {}
 
+func (CommandConflict) IsAuthorSharedResult() {}
+
 type CreateAuthorInput struct {
 	CommandID uuid.UUID  `json:"commandId"`
 	UserID    uuid.UUID  `json:"userId"`
@@ -227,6 +267,14 @@ type CreateAuthorInput struct {
 type DisableUserInput struct {
 	CommandID uuid.UUID `json:"commandId"`
 	UserID    uuid.UUID `json:"userId"`
+}
+
+type EditAuthorSharedInput struct {
+	CommandID uuid.UUID           `json:"commandId"`
+	Target    *AuthorSharedTarget `json:"target"`
+	UserID    uuid.UUID           `json:"userId"`
+	AvatarID  *uuid.UUID          `json:"avatarId,omitempty"`
+	Slug      string              `json:"slug"`
 }
 
 type EditAuthorTranslationInput struct {
@@ -279,10 +327,21 @@ type PublicAuthorAvatar struct {
 	ID uuid.UUID `json:"id"`
 }
 
+type RestoreAuthorSharedInput struct {
+	CommandID        uuid.UUID           `json:"commandId"`
+	Target           *AuthorSharedTarget `json:"target"`
+	SourceRevisionID uuid.UUID           `json:"sourceRevisionId"`
+}
+
 type RestoreAuthorTranslationInput struct {
 	CommandID        uuid.UUID                `json:"commandId"`
 	Target           *AuthorTranslationTarget `json:"target"`
 	SourceRevisionID uuid.UUID                `json:"sourceRevisionId"`
+}
+
+type RetireAuthorInput struct {
+	CommandID uuid.UUID           `json:"commandId"`
+	Target    *AuthorSharedTarget `json:"target"`
 }
 
 type UserDisabled struct {
@@ -422,6 +481,138 @@ func (e *AuthorCreationRejectionCode) UnmarshalJSON(b []byte) error {
 }
 
 func (e AuthorCreationRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type AuthorSharedInputField string
+
+const (
+	AuthorSharedInputFieldCommandID          AuthorSharedInputField = "COMMAND_ID"
+	AuthorSharedInputFieldAuthorID           AuthorSharedInputField = "AUTHOR_ID"
+	AuthorSharedInputFieldExpectedRevisionID AuthorSharedInputField = "EXPECTED_REVISION_ID"
+	AuthorSharedInputFieldExpectedVersion    AuthorSharedInputField = "EXPECTED_VERSION"
+	AuthorSharedInputFieldUserID             AuthorSharedInputField = "USER_ID"
+	AuthorSharedInputFieldAvatarID           AuthorSharedInputField = "AVATAR_ID"
+	AuthorSharedInputFieldSlug               AuthorSharedInputField = "SLUG"
+	AuthorSharedInputFieldSourceRevisionID   AuthorSharedInputField = "SOURCE_REVISION_ID"
+)
+
+var AllAuthorSharedInputField = []AuthorSharedInputField{
+	AuthorSharedInputFieldCommandID,
+	AuthorSharedInputFieldAuthorID,
+	AuthorSharedInputFieldExpectedRevisionID,
+	AuthorSharedInputFieldExpectedVersion,
+	AuthorSharedInputFieldUserID,
+	AuthorSharedInputFieldAvatarID,
+	AuthorSharedInputFieldSlug,
+	AuthorSharedInputFieldSourceRevisionID,
+}
+
+func (e AuthorSharedInputField) IsValid() bool {
+	switch e {
+	case AuthorSharedInputFieldCommandID, AuthorSharedInputFieldAuthorID, AuthorSharedInputFieldExpectedRevisionID, AuthorSharedInputFieldExpectedVersion, AuthorSharedInputFieldUserID, AuthorSharedInputFieldAvatarID, AuthorSharedInputFieldSlug, AuthorSharedInputFieldSourceRevisionID:
+		return true
+	}
+	return false
+}
+
+func (e AuthorSharedInputField) String() string {
+	return string(e)
+}
+
+func (e *AuthorSharedInputField) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = AuthorSharedInputField(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid AuthorSharedInputField", str)
+	}
+	return nil
+}
+
+func (e AuthorSharedInputField) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *AuthorSharedInputField) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e AuthorSharedInputField) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type AuthorSharedRejectionCode string
+
+const (
+	AuthorSharedRejectionCodeUnauthenticated      AuthorSharedRejectionCode = "UNAUTHENTICATED"
+	AuthorSharedRejectionCodeForbidden            AuthorSharedRejectionCode = "FORBIDDEN"
+	AuthorSharedRejectionCodeAuthorNotFound       AuthorSharedRejectionCode = "AUTHOR_NOT_FOUND"
+	AuthorSharedRejectionCodeSourceNotFound       AuthorSharedRejectionCode = "SOURCE_NOT_FOUND"
+	AuthorSharedRejectionCodeAuthorRetired        AuthorSharedRejectionCode = "AUTHOR_RETIRED"
+	AuthorSharedRejectionCodeSlugTaken            AuthorSharedRejectionCode = "SLUG_TAKEN"
+	AuthorSharedRejectionCodeReferenceUnavailable AuthorSharedRejectionCode = "REFERENCE_UNAVAILABLE"
+)
+
+var AllAuthorSharedRejectionCode = []AuthorSharedRejectionCode{
+	AuthorSharedRejectionCodeUnauthenticated,
+	AuthorSharedRejectionCodeForbidden,
+	AuthorSharedRejectionCodeAuthorNotFound,
+	AuthorSharedRejectionCodeSourceNotFound,
+	AuthorSharedRejectionCodeAuthorRetired,
+	AuthorSharedRejectionCodeSlugTaken,
+	AuthorSharedRejectionCodeReferenceUnavailable,
+}
+
+func (e AuthorSharedRejectionCode) IsValid() bool {
+	switch e {
+	case AuthorSharedRejectionCodeUnauthenticated, AuthorSharedRejectionCodeForbidden, AuthorSharedRejectionCodeAuthorNotFound, AuthorSharedRejectionCodeSourceNotFound, AuthorSharedRejectionCodeAuthorRetired, AuthorSharedRejectionCodeSlugTaken, AuthorSharedRejectionCodeReferenceUnavailable:
+		return true
+	}
+	return false
+}
+
+func (e AuthorSharedRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *AuthorSharedRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = AuthorSharedRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid AuthorSharedRejectionCode", str)
+	}
+	return nil
+}
+
+func (e AuthorSharedRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *AuthorSharedRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e AuthorSharedRejectionCode) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

@@ -339,7 +339,79 @@ type AuthorTranslationStale {
 union AuthorTranslationResult = AuthorTranslationAccepted | AuthorTranslationInvalidInput
   | AuthorTranslationRejected | AuthorTranslationStale | CommandConflict
 
+input AuthorSharedTarget {
+  authorId: UUID!
+  expectedRevisionId: UUID!
+  """Canonical positive decimal row version."""
+  expectedVersion: String!
+}
+
+input EditAuthorSharedInput {
+  commandId: UUID!
+  target: AuthorSharedTarget!
+  userId: UUID!
+  avatarId: UUID
+  slug: String!
+}
+
+input RestoreAuthorSharedInput {
+  commandId: UUID!
+  target: AuthorSharedTarget!
+  sourceRevisionId: UUID!
+}
+
+input RetireAuthorInput {
+  commandId: UUID!
+  target: AuthorSharedTarget!
+}
+
+enum AuthorSharedInputField {
+  COMMAND_ID
+  AUTHOR_ID
+  EXPECTED_REVISION_ID
+  EXPECTED_VERSION
+  USER_ID
+  AVATAR_ID
+  SLUG
+  SOURCE_REVISION_ID
+}
+
+enum AuthorSharedRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  AUTHOR_NOT_FOUND
+  SOURCE_NOT_FOUND
+  AUTHOR_RETIRED
+  SLUG_TAKEN
+  REFERENCE_UNAVAILABLE
+}
+
+type AuthorSharedAccepted {
+  authorId: UUID!
+  head: AuthorHead!
+  retired: Boolean!
+}
+
+type AuthorSharedInvalidInput {
+  field: AuthorSharedInputField!
+}
+
+type AuthorSharedRejected {
+  code: AuthorSharedRejectionCode!
+}
+
+type AuthorSharedStale {
+  current: AuthorHead!
+  retired: Boolean!
+}
+
+union AuthorSharedResult = AuthorSharedAccepted | AuthorSharedInvalidInput
+  | AuthorSharedRejected | AuthorSharedStale | CommandConflict
+
 type Mutation {
+  editAuthorShared(input: EditAuthorSharedInput!): AuthorSharedResult!
+  restoreAuthorShared(input: RestoreAuthorSharedInput!): AuthorSharedResult!
+  retireAuthor(input: RetireAuthorInput!): AuthorSharedResult!
   addAuthorTranslation(input: AddAuthorTranslationInput!): AuthorTranslationResult!
   editAuthorTranslation(input: EditAuthorTranslationInput!): AuthorTranslationResult!
   restoreAuthorTranslation(input: RestoreAuthorTranslationInput!): AuthorTranslationResult!

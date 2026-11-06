@@ -129,17 +129,22 @@ func mutationInputCoercionError(ctx context.Context, failure *gqlerror.Error) bo
 		return false
 	}
 
-	name := field.Field.Name
+	return knownMutationInputPath(field.Field.Name, path[2:])
+}
+
+func knownMutationInputPath(name string, path ast.Path) bool {
 	switch name {
 	case "addAuthorTranslation":
-		return addTranslationInputPath(path[2:])
+		return addTranslationInputPath(path)
 	case "editAuthorTranslation", "restoreAuthorTranslation":
-		return translationInputPath(name, path[2:])
+		return translationInputPath(name, path)
+	case "editAuthorShared", "restoreAuthorShared", "retireAuthor":
+		return sharedAuthorInputPath(name, path)
 	}
 
-	input, _ := path[2].(ast.PathName)
+	input, _ := path[0].(ast.PathName)
 
-	return len(path) == 3 && slices.Contains(ownerCommandInputFields(name), input)
+	return len(path) == 1 && slices.Contains(ownerCommandInputFields(name), input)
 }
 
 func addTranslationInputPath(path ast.Path) bool {
@@ -178,6 +183,32 @@ func translationInputPath(name string, path ast.Path) bool {
 		return name == "restoreAuthorTranslation"
 	case ast.PathName("name"), ast.PathName("bio"):
 		return name == "editAuthorTranslation"
+	default:
+		return false
+	}
+}
+
+func sharedAuthorInputPath(name string, path ast.Path) bool {
+	if len(path) == 2 && path[0] == ast.PathName("target") {
+		switch path[1] {
+		case ast.PathName("authorId"), ast.PathName("expectedRevisionId"), ast.PathName("expectedVersion"):
+			return true
+		default:
+			return false
+		}
+	}
+
+	if len(path) != 1 {
+		return false
+	}
+
+	switch path[0] {
+	case ast.PathName("commandId"), ast.PathName("target"):
+		return true
+	case ast.PathName("sourceRevisionId"):
+		return name == "restoreAuthorShared"
+	case ast.PathName("userId"), ast.PathName("avatarId"), ast.PathName("slug"):
+		return name == "editAuthorShared"
 	default:
 		return false
 	}

@@ -3441,3 +3441,24 @@ architecture and source limits passed.
 **Gate:** P04.03g3 still needs the GraphQL mutations and the API memory probe. The P06 post
 relationship schema must enforce and verify retirement conflicts on canonical references,
 including restores that retire the author.
+
+## 2026-11-06 — P04.03g3 expose shared author mutations
+
+**What:** Mounted `editAuthorShared`, `restoreAuthorShared` and `retireAuthor` with typed receipts,
+field validation and stale shared heads. Reused the existing editorial deadline, session and
+origin checks. The exact gqlgen union interface exception is documented in Q-015.
+
+**Why:** The admin needs versioned operations on the shared profile that preserve locale history.
+Stable receipts allow retries after retirement, restoration or a subsequent edit.
+
+**Verification:** The native test first failed on the absent mutations. The full Ory race suite
+then passed (41.296 s), including same-origin cookies, bearer authentication, scope and replay
+conflicts, redacted UUID errors and public visibility after retirement and restore. Codegen drift,
+strict lint, architecture, source limits and Go race tests passed. The protected-read probe
+passed (70.876 s) with 7,000 successes at target 100 req/s and concurrency 20. The maximum
+independent VmHWM was 16,523,264 bytes (15.76 MiB). The raw report is
+`docs/reports/p04-author-shared-protected-resource.json`.
+
+**Gate:** P04.03 still needs the browser editor and P06 needs its canonical-reference guard.
+The full mixed load remains open in P14. P04.04a tag values can proceed independently while
+the static shell dependency gate remains in effect.
