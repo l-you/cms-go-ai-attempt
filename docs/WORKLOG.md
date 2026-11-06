@@ -2990,3 +2990,29 @@ passed in 20.609s. Default-all Go lint and codegen drift checks passed.
 
 **Gate:** P08.01a verified for authors. The restricted author-create adapter, search
 reads, post/tag projection and rebuild workflow remain open.
+
+## 2026-11-06 — Connect author creation to the restricted PostgreSQL role
+
+**What:** Implement the pgx transaction adapter for author creation and receipt replay.
+Reuse actor locking and transaction cleanup, insert the canonical initial search document,
+and commit it with the author, snapshots, receipt and audit. Extend the exact role
+probe and grants only for reads and inserts needed by creation and its integrity checks.
+Add availability-aware avatar foreign keys on current and historical author rows.
+
+**Why:** The application must use the same restricted authority in local tests and at
+runtime. Author creation requires every effect to commit together. An availability-aware
+foreign key also protects retained avatars from concurrent soft deletion without
+granting the author command direct access to the media table.
+
+**Verification:** The adapter tests initially failed to compile and the soft-delete
+regression failed before the composite keys. The real restricted editor now creates,
+replays and rejects conflicting requests, a disabled actor cannot replay a cached session,
+and direct author UPDATE/search DELETE return SQLSTATE 42501. PostgreSQL blocks both hard
+and soft deletion of historical avatar media. Atlas replay and a populated disposable
+upgrade passed. Atlas reported generic generated-column, unique-index and replaced-FK
+warnings, with the populated upgrade and preflight documented in the database runbook.
+Full PostgreSQL race tests passed in 23.016s and native Ory provision/authority race tests
+in 2.673s. Default-all Go lint and codegen drift passed.
+
+**Gate:** P04.03c3 verified. Author GraphQL mounting, complete editing and the public
+search endpoint remain open.

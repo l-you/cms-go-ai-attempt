@@ -12,11 +12,11 @@ import (
 	"github.com/RevoTale/cms-go/internal/adapters/postgres/sqlgen"
 )
 
-var errOwnerTransaction = errors.New("invalid owner transaction configuration")
+var errLocalTransaction = errors.New("invalid local transaction configuration")
 
-func transactOwnerCommand(ctx context.Context, pool *pgxpool.Pool, work func(*sqlgen.Queries) error) (result error) {
+func transactLocalCommand(ctx context.Context, pool *pgxpool.Pool, work func(*sqlgen.Queries) error) (result error) {
 	if _, bounded := ctx.Deadline(); !bounded {
-		return errOwnerTransaction
+		return errLocalTransaction
 	}
 
 	transaction, err := pool.BeginTx(ctx, pgx.TxOptions{
@@ -24,10 +24,10 @@ func transactOwnerCommand(ctx context.Context, pool *pgxpool.Pool, work func(*sq
 		BeginQuery: "", CommitQuery: "",
 	})
 	if err != nil {
-		return fmt.Errorf("begin owner command: %w", connectionError{cause: err})
+		return fmt.Errorf("begin local command: %w", connectionError{cause: err})
 	}
 
-	defer func() { result = rollbackOwnerCommand(ctx, transaction, result) }()
+	defer func() { result = rollbackLocalCommand(ctx, transaction, result) }()
 
 	err = work(sqlgen.New(transaction))
 	if err != nil {
@@ -36,18 +36,18 @@ func transactOwnerCommand(ctx context.Context, pool *pgxpool.Pool, work func(*sq
 
 	err = ctx.Err()
 	if err != nil {
-		return fmt.Errorf("cancel owner command: %w", connectionError{cause: err})
+		return fmt.Errorf("cancel local command: %w", connectionError{cause: err})
 	}
 
 	err = transaction.Commit(ctx)
 	if err != nil {
-		return fmt.Errorf("commit owner command: %w", connectionError{cause: err})
+		return fmt.Errorf("commit local command: %w", connectionError{cause: err})
 	}
 
 	return nil
 }
 
-func rollbackOwnerCommand(ctx context.Context, transaction pgx.Tx, result error) error {
+func rollbackLocalCommand(ctx context.Context, transaction pgx.Tx, result error) error {
 	cleanup, cancel := context.WithTimeout(context.WithoutCancel(ctx), time.Second)
 	defer cancel()
 

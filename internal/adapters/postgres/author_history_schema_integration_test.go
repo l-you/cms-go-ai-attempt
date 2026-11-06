@@ -114,6 +114,13 @@ func TestAuthorHistorySchemaRetainsHistoricalAvatar(t *testing.T) {
 
 	_, err = transaction.Exec(t.Context(), authorSchemaImmediate)
 	require.NoError(t, err)
+	_, err = transaction.Exec(t.Context(), "SAVEPOINT before_avatar_deletion")
+	require.NoError(t, err)
+	_, err = transaction.Exec(t.Context(), `UPDATE public.media
+        SET deleted_at = statement_timestamp(), updated_at = statement_timestamp() WHERE id = $1`, mediaID)
+	requireJobSQLState(t, err, "23001")
+	_, err = transaction.Exec(t.Context(), "ROLLBACK TO SAVEPOINT before_avatar_deletion")
+	require.NoError(t, err)
 	_, err = transaction.Exec(t.Context(), "DELETE FROM public.media WHERE id = $1", mediaID)
 	requireJobSQLState(t, err, "23001")
 }

@@ -41,6 +41,10 @@ type AuthorCreationStore interface {
 var (
 	// ErrInvalidAuthorCreation identifies an invalid normalized author creation.
 	ErrInvalidAuthorCreation = errors.New("invalid author creation")
+	// ErrAuthorSlugTaken indicates a canonical slug already owned by another author.
+	ErrAuthorSlugTaken = errors.New("author slug already exists")
+	// ErrAuthorReferenceUnavailable indicates a missing linked user or missing/deleted avatar.
+	ErrAuthorReferenceUnavailable = errors.New("author reference unavailable")
 	// ErrAuthorCreationUnavailable redacts infrastructure and commit diagnostics.
 	ErrAuthorCreationUnavailable = errors.New("author creation unavailable")
 	errAuthorCreationStore       = errors.New("invalid author creation configuration or receipt")
@@ -191,5 +195,5 @@ func authorCreationPrincipal(ctx context.Context, authorization Authorization) (
 
 func authorCreationFailure(cause error) error {
 	return localCommandFailure(cause, ErrAuthorCreationUnavailable, ErrForbidden, ErrUnauthenticated,
-		ErrCommandConflict, ErrInvalidAuthorCreation)
+		ErrCommandConflict, ErrInvalidAuthorCreation, ErrAuthorSlugTaken, ErrAuthorReferenceUnavailable)
 }

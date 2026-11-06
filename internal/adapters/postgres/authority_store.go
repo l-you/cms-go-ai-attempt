@@ -36,7 +36,7 @@ func (store *AuthorityStore) TransactAuthority(
 		return errAuthorityStore
 	}
 
-	return transactOwnerCommand(ctx, store.pool, func(queries *sqlgen.Queries) error {
+	return transactLocalCommand(ctx, store.pool, func(queries *sqlgen.Queries) error {
 		err := queries.LockAuthorityGuard(ctx)
 		if err != nil {
 			return fmt.Errorf("lock authority guard: %w", connectionError{cause: err})
@@ -51,7 +51,7 @@ type authorityTransaction struct{ queries *sqlgen.Queries }
 func (transaction *authorityTransaction) LockUser(
 	ctx context.Context, userID identifier.ID,
 ) (identity.User, bool, error) {
-	return lockOwnerCommandUser(ctx, transaction.queries, userID)
+	return lockLocalCommandUser(ctx, transaction.queries, userID)
 }
 
 func (transaction *authorityTransaction) HasOtherActiveOwner(ctx context.Context, target identifier.ID) (bool, error) {

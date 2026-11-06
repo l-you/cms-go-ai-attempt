@@ -12,8 +12,11 @@ job/receipt/audit writes while keeping worker transitions and retained history i
 | locales | SELECT code/enabled/default/display/order/search configuration |
 | cms_users | SELECT id/external id/email/role/active; UPDATE active/role/updated_at only |
 | jobs | SELECT complete envelope; INSERT id/kind/semantic key/payload/creator |
-| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state/result job/result user/completion only |
-| audit_events | SELECT; INSERT typed event columns including local target, excluding creation-time override |
+| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results and completion |
+| audit_events | SELECT; INSERT typed event columns including the author target, excluding creation-time override |
+| authors and author translations | SELECT columns needed by creation and checks; INSERT initial head columns |
+| author revisions and metadata changes | SELECT columns needed by acceptance checks; INSERT immutable snapshots and change |
+| search_documents | SELECT columns needed by creation checks; INSERT the initial projection |
 | job_attempts | SELECT job_id/attempt_number/finished_at/outcome only |
 | Atlas history | SELECT version/applied/total/error |
 | Schemas | USAGE public and atlas_schema_revisions |
@@ -23,6 +26,10 @@ mapping UPDATE grants and observes SQLSTATE 42501 on actor locking. See
 [SELECT](https://www.postgresql.org/docs/18/sql-select.html). The API adapter acquires the
 transaction-scoped advisory lock (763002, 3) before actor and target row locks at READ COMMITTED.
 It checks active owners and writes the local effect and acceptance records with this lock held.
+Author creation locks the actor row, reads the scoped receipt, and on a new command inserts
+the heads, snapshots, projection and audit before completing the receipt. The role has no
+author or search UPDATE/DELETE and no media-table access.
+
 The API login is a trusted service credential. Standalone SQL issued as that login can change
 local authority without recording a command and can bypass the last-owner rule. The application
 adapter applies the rule before accepting an authority change.

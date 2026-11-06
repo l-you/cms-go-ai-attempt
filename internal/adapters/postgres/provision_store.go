@@ -35,7 +35,7 @@ func (store *ProvisionStore) TransactProvision(
 		return errProvisionStore
 	}
 
-	return transactOwnerCommand(ctx, store.pool, func(queries *sqlgen.Queries) error {
+	return transactLocalCommand(ctx, store.pool, func(queries *sqlgen.Queries) error {
 		return work(&provisionTransaction{queries: queries})
 	})
 }
@@ -45,14 +45,14 @@ type provisionTransaction struct{ queries *sqlgen.Queries }
 func (transaction *provisionTransaction) LockActor(
 	ctx context.Context, actor identifier.ID,
 ) (identity.User, bool, error) {
-	return lockOwnerCommandUser(ctx, transaction.queries, actor)
+	return lockLocalCommandUser(ctx, transaction.queries, actor)
 }
 
-func lockOwnerCommandUser(
+func lockLocalCommandUser(
 	ctx context.Context, queries *sqlgen.Queries, actor identifier.ID,
 ) (identity.User, bool, error) {
 	if !actor.IsV7() {
-		return identity.User{}, false, errOwnerTransaction
+		return identity.User{}, false, errLocalTransaction
 	}
 
 	row, err := queries.LockProvisionActor(ctx, pgtype.UUID{Bytes: actor.Bytes(), Valid: true})
@@ -61,7 +61,7 @@ func lockOwnerCommandUser(
 	}
 
 	if err != nil {
-		return identity.User{}, false, fmt.Errorf("lock owner command user: %w", connectionError{cause: err})
+		return identity.User{}, false, fmt.Errorf("lock local command user: %w", connectionError{cause: err})
 	}
 
 	user, err := mapUser(sqlgen.FindUserByIdentityRow(row))

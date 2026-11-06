@@ -160,7 +160,9 @@ at commit. Versions start at one and advance one at a time when the pointer chan
 inserts require that the same scope reaches the new version. Restore provenance must resolve to
 a snapshot for the same author and, for localized text, the exact locale. Author snapshot tables
 reject updates, deletes and truncation. Current and historical avatar IDs reference the media
-registry. Worker-side soft deletion and S3 cleanup must also check retained references.
+registry. Composite keys require a live media row for both current and historical avatars, so
+PostgreSQL rejects a concurrent or later soft deletion while either reference exists. Worker-side
+S3 cleanup must also recheck retained references before deleting bytes.
 
 Author creation inserts the shared head and one explicit initial locale, with both initial
 snapshots linked to one metadata change. The localized write compares the expected scope

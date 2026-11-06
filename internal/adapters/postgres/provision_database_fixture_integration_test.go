@@ -28,7 +28,21 @@ func (acceptanceDatabaseFixture) String() string { return "[owned CMS database]"
 
 func (fixture acceptanceDatabaseFixture) GoString() string { return fixture.String() }
 
+type acceptanceMigrationMode uint8
+
+const (
+	acceptanceAllMigrations acceptanceMigrationMode = iota + 1
+	acceptanceBeforeAuthorAvatar
+	acceptanceNextMigration
+)
+
 func newAcceptanceDatabaseFixture(t *testing.T) acceptanceDatabaseFixture {
+	t.Helper()
+
+	return newAcceptanceDatabaseFixtureAt(t, acceptanceAllMigrations)
+}
+
+func newAcceptanceDatabaseFixtureAt(t *testing.T, mode acceptanceMigrationMode) acceptanceDatabaseFixture {
 	t.Helper()
 
 	base := os.Getenv("CMS_TEST_DATABASE_URL")
@@ -56,22 +70,8 @@ func newAcceptanceDatabaseFixture(t *testing.T) acceptanceDatabaseFixture {
 
 	address.Path, address.RawPath = "/"+name, ""
 
-	environment := make([]string, 0, len(os.Environ())+1)
+	applyAcceptanceMigrations(t, address.String(), mode)
 
-	for _, entry := range os.Environ() {
-		if !strings.HasPrefix(entry, "DATABASE_URL=") {
-			environment = append(environment, entry)
-		}
-	}
-
-	environment = append(environment, "DATABASE_URL="+address.String())
-
-	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
-	defer cancel()
-
-	command := exec.CommandContext(ctx, "./bin/atlas-community", "migrate", "apply", "--env", "local", "--tx-mode", "file")
-	command.Dir, command.Env = "../../..", environment
-	require.NoError(t, command.Run(), "owned isolated CMS migration failed")
 	connection, err := pgx.Connect(t.Context(), address.String())
 	require.NoError(t, err)
 	t.Cleanup(func() {
@@ -82,4 +82,42 @@ func newAcceptanceDatabaseFixture(t *testing.T) acceptanceDatabaseFixture {
 	})
 
 	return acceptanceDatabaseFixture{connection: connection, address: address.String()}
+}
+
+func applyAcceptanceMigrations(t *testing.T, address string, mode acceptanceMigrationMode) {
+	t.Helper()
+
+	environment := make([]string, 0, len(os.Environ())+1)
+
+	for _, entry := range os.Environ() {
+		if !strings.HasPrefix(entry, "DATABASE_URL=") {
+			environment = append(environment, entry)
+		}
+	}
+
+	environment = append(environment, "DATABASE_URL="+address)
+
+	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
+	defer cancel()
+
+	command := acceptanceMigrationCommand(ctx, mode)
+	require.NotNil(t, command)
+
+	command.Dir, command.Env = "../../..", environment
+	require.NoError(t, command.Run(), "owned isolated CMS migration failed")
+}
+
+func acceptanceMigrationCommand(ctx context.Context, mode acceptanceMigrationMode) *exec.Cmd {
+	switch mode {
+	case acceptanceBeforeAuthorAvatar:
+		return exec.CommandContext(ctx, "./bin/atlas-community",
+			"migrate", "apply", "--env", "local", "--tx-mode", "file", "16")
+	case acceptanceNextMigration:
+		return exec.CommandContext(ctx, "./bin/atlas-community",
+			"migrate", "apply", "--env", "local", "--tx-mode", "file", "1")
+	case acceptanceAllMigrations:
+		return exec.CommandContext(ctx, "./bin/atlas-community", "migrate", "apply", "--env", "local", "--tx-mode", "file")
+	default:
+		return nil
+	}
 }

@@ -50,6 +50,26 @@ binary refuses the new version. For migration 20261106000200, the PostgreSQL int
 also creates an owned empty database, applies all Atlas files, and commits a synthetic metadata
 import change and restore. Rejection cases use rolled-back transactions.
 
+## Author avatar upgrade
+
+Atlas revision 20261106000700 replaces the two avatar foreign keys with availability-aware
+composite keys. A populated disposable database verifies backfill of an existing live avatar
+and its retained revision. Before applying to a populated installation, inspect existing
+references that target deleted media:
+
+~~~sql
+SELECT 'author' AS scope, a.id, a.avatar_id
+FROM public.authors AS a JOIN public.media AS m ON m.id = a.avatar_id
+WHERE m.deleted_at IS NOT NULL
+UNION ALL
+SELECT 'author_revision', r.id, r.avatar_id
+FROM public.author_revisions AS r JOIN public.media AS m ON m.id = r.avatar_id
+WHERE m.deleted_at IS NOT NULL;
+~~~
+
+Any returned row requires operator resolution before the migration. The migration preserves
+the references and fails if existing history points to unavailable media.
+
 ## Woodpecker connection
 
 The declarative postgres workflow depends on quality and targets only its fixed private `postgres`

@@ -18,10 +18,37 @@ GRANT INSERT (id, job_kind, semantic_key, payload, created_by)
     ON public.jobs TO :"api_role";
 GRANT INSERT (actor_id, operation_code, command_id, request_hash)
     ON public.idempotency_keys TO :"api_role";
-GRANT UPDATE (command_state, result_job_id, result_user_id, completed_at)
+GRANT UPDATE (command_state, result_job_id, result_user_id, completed_at,
+    result_author_id, result_author_global_revision_id, result_author_locale_revision_id)
     ON public.idempotency_keys TO :"api_role";
 GRANT INSERT (
-    id, actor_id, operation_code, action_code, target_type, target_id, target_user_id, command_id, request_id, metadata
+    id, actor_id, operation_code, action_code, target_type, target_id, target_user_id, target_author_id, command_id, request_id, metadata
 ) ON public.audit_events TO :"api_role";
 GRANT SELECT (version, applied, total, error)
     ON atlas_schema_revisions.atlas_schema_revisions TO :"api_role";
+
+-- Author creation inserts new heads, immutable snapshots and the initial search document.
+GRANT SELECT (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id)
+    ON public.metadata_changes TO :"api_role";
+GRANT INSERT (id, actor_id, subject_kind, action, origin, command_id)
+    ON public.metadata_changes TO :"api_role";
+GRANT SELECT (id, slug, user_id, avatar_id, row_version, current_revision_id)
+    ON public.authors TO :"api_role";
+GRANT INSERT (id, slug, user_id, avatar_id, row_version, current_revision_id)
+    ON public.authors TO :"api_role";
+GRANT SELECT (id, author_id, row_version, change_id, slug, user_id, avatar_id, deleted_at, created_at)
+    ON public.author_revisions TO :"api_role";
+GRANT INSERT (id, author_id, row_version, change_id, slug, user_id, avatar_id)
+    ON public.author_revisions TO :"api_role";
+GRANT SELECT (author_id, locale, name, bio, row_version, current_revision_id)
+    ON public.author_translations TO :"api_role";
+GRANT INSERT (author_id, locale, name, bio, origin, row_version, current_revision_id)
+    ON public.author_translations TO :"api_role";
+GRANT SELECT (id, author_id, locale, row_version, change_id, name, bio, created_at)
+    ON public.author_translation_revisions TO :"api_role";
+GRANT INSERT (id, author_id, locale, row_version, change_id, name, bio)
+    ON public.author_translation_revisions TO :"api_role";
+GRANT SELECT (subject_kind, subject_id, locale, author_global_revision_id, author_locale_revision_id, display_title, body_text)
+    ON public.search_documents TO :"api_role";
+GRANT INSERT (subject_kind, subject_id, locale, author_id, author_global_version, author_locale_version, author_global_revision_id, author_locale_revision_id, display_title, body_text, search_config, subject_priority, source_updated_at)
+    ON public.search_documents TO :"api_role";

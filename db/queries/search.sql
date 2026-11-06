@@ -33,3 +33,18 @@ ON CONFLICT (subject_kind, subject_id, locale) DO UPDATE SET
     body_text = excluded.body_text,
     search_config = excluded.search_config,
     source_updated_at = excluded.source_updated_at;
+
+-- name: InsertInitialAuthorSearchDocument :exec
+INSERT INTO public.search_documents (
+    subject_kind, subject_id, locale, author_id, author_global_version, author_locale_version,
+    author_global_revision_id, author_locale_revision_id, display_title, body_text,
+    search_config, subject_priority, source_updated_at
+)
+SELECT 2, shared.author_id, localized.locale, shared.author_id, shared.row_version, localized.row_version,
+    shared.id, localized.id, localized.name, coalesce(localized.bio, ''),
+    registry.search_config, 20, greatest(shared.created_at, localized.created_at)
+FROM public.author_revisions AS shared
+JOIN public.author_translation_revisions AS localized
+    ON localized.author_id = shared.author_id AND localized.change_id = shared.change_id
+JOIN public.locales AS registry ON registry.code = localized.locale AND registry.enabled
+WHERE shared.id = sqlc.arg(global_revision_id)::uuid AND localized.id = sqlc.arg(locale_revision_id)::uuid;

@@ -11,6 +11,32 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const insertInitialAuthorSearchDocument = `-- name: InsertInitialAuthorSearchDocument :exec
+INSERT INTO public.search_documents (
+    subject_kind, subject_id, locale, author_id, author_global_version, author_locale_version,
+    author_global_revision_id, author_locale_revision_id, display_title, body_text,
+    search_config, subject_priority, source_updated_at
+)
+SELECT 2, shared.author_id, localized.locale, shared.author_id, shared.row_version, localized.row_version,
+    shared.id, localized.id, localized.name, coalesce(localized.bio, ''),
+    registry.search_config, 20, greatest(shared.created_at, localized.created_at)
+FROM public.author_revisions AS shared
+JOIN public.author_translation_revisions AS localized
+    ON localized.author_id = shared.author_id AND localized.change_id = shared.change_id
+JOIN public.locales AS registry ON registry.code = localized.locale AND registry.enabled
+WHERE shared.id = $1::uuid AND localized.id = $2::uuid
+`
+
+type InsertInitialAuthorSearchDocumentParams struct {
+	GlobalRevisionID pgtype.UUID
+	LocaleRevisionID pgtype.UUID
+}
+
+func (q *Queries) InsertInitialAuthorSearchDocument(ctx context.Context, arg InsertInitialAuthorSearchDocumentParams) error {
+	_, err := q.db.Exec(ctx, insertInitialAuthorSearchDocument, arg.GlobalRevisionID, arg.LocaleRevisionID)
+	return err
+}
+
 const refreshAuthorSearchDocument = `-- name: RefreshAuthorSearchDocument :execrows
 WITH eligible AS (
     SELECT author.id, localized.locale, author.row_version AS global_version, localized.row_version AS locale_version,
