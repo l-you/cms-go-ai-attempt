@@ -88,3 +88,55 @@ func (q *Queries) RefreshAuthorSearchDocument(ctx context.Context, arg RefreshAu
 	}
 	return result.RowsAffected(), nil
 }
+
+const refreshTagSearchDocuments = `-- name: RefreshTagSearchDocuments :execrows
+WITH eligible AS (
+    SELECT tag.id, localized.locale, tag.row_version AS global_version, localized.row_version AS locale_version,
+        tag.current_revision_id AS global_revision_id, localized.current_revision_id AS locale_revision_id,
+        localized.title, tag.identifier, registry.search_config,
+        greatest(tag.updated_at, revision.created_at) AS source_updated_at
+    FROM public.tags AS tag
+    JOIN public.tag_translations AS localized ON localized.tag_id = tag.id
+    JOIN public.tag_translation_revisions AS revision ON revision.id = localized.current_revision_id
+    JOIN public.locales AS registry ON registry.code = localized.locale AND registry.enabled
+    WHERE tag.id = $1::uuid
+        AND ($2::text IS NULL OR localized.locale = $2::text)
+        AND tag.deleted_at IS NULL
+), removed AS (
+    DELETE FROM public.search_documents AS document
+    WHERE document.subject_kind = 3 AND document.subject_id = $1::uuid
+        AND ($2::text IS NULL OR document.locale = $2::text)
+        AND NOT EXISTS (SELECT 1 FROM eligible WHERE eligible.locale = document.locale)
+)
+INSERT INTO public.search_documents (
+    subject_kind, subject_id, locale, tag_id, tag_global_version, tag_locale_version,
+    tag_global_revision_id, tag_locale_revision_id, display_title, body_text,
+    search_config, subject_priority, source_updated_at
+)
+SELECT 3, id, locale, id, global_version, locale_version, global_revision_id, locale_revision_id,
+    title, identifier, search_config, 15, source_updated_at
+FROM eligible
+ON CONFLICT (subject_kind, subject_id, locale) DO UPDATE SET
+    tag_global_version = excluded.tag_global_version,
+    tag_locale_version = excluded.tag_locale_version,
+    tag_global_revision_id = excluded.tag_global_revision_id,
+    tag_locale_revision_id = excluded.tag_locale_revision_id,
+    display_title = excluded.display_title,
+    body_text = excluded.body_text,
+    search_config = excluded.search_config,
+    source_updated_at = excluded.source_updated_at
+`
+
+type RefreshTagSearchDocumentsParams struct {
+	TagID  pgtype.UUID
+	Locale pgtype.Text
+}
+
+// Existing tags must be locked by the caller in a preceding statement. NULL refreshes all locales.
+func (q *Queries) RefreshTagSearchDocuments(ctx context.Context, arg RefreshTagSearchDocumentsParams) (int64, error) {
+	result, err := q.db.Exec(ctx, refreshTagSearchDocuments, arg.TagID, arg.Locale)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}

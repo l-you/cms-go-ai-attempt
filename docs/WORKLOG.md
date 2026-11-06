@@ -3483,3 +3483,24 @@ local apply, codegen drift, strict lint, source limits and architecture passed.
 
 **Gate:** P04.04c1 tag search projection is next. Restricted tag writes, GraphQL and the
 browser editor remain open.
+
+## 2026-11-06 — P04.04c1 project tags into public search
+
+**What:** Extended the typed search table with mutually exclusive TAG and AUTHOR revision
+references. The tag refresh uses the exact localized title and shared identifier, the locale
+dictionary and legacy priority 15. It removes ineligible projections and can refresh all
+locales for a tag in one SQL statement.
+
+**Why:** The legacy search excerpt indexes both tag title and name. Each new row needs the
+exact shared and localized revisions so stale or cross-tag snapshots cannot be indexed as
+the current tag.
+
+**Verification:** Red tests failed on the absent tag query. The focused search suite then
+passed (1.766 s), covering ranking, title and identifier matching, wrong-tag and mixed-subject
+references, disabled/retired removal and migration of a populated author projection. Full
+PostgreSQL race tests passed (22.224 s), and the native Ory author regression passed on the
+new schema (2.412 s). Atlas replay and local apply, codegen drift, strict lint, architecture
+and source limits passed.
+
+**Gate:** P04.04c2 must connect tag creation to this projection through the restricted writer.
+Public search queries and the full mixed runtime probe remain open.

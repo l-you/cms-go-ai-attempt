@@ -304,6 +304,12 @@ Refresh writes one locale from canonical rows or removes its document if the aut
 is deleted, the locale is disabled, or the translation is absent. A completed author
 create for an enabled locale requires its exact initial projection at commit.
 
+TAG (3) uses priority 15. Its display title comes from the exact locale and its searchable
+body is the case-preserved shared identifier, matching the legacy tag excerpt. Tag and author
+revision keys are mutually exclusive. A tag refresh replaces an eligible locale or removes its
+projection when the tag is retired, the locale is disabled, or the translation is absent. A
+shared change refreshes all locales in one statement while the caller holds the tag row lock.
+
 [Legacy search priorities](https://github.com/RevoTale/cms/blob/ee21e311dc38e5353cfb5ca1218b4613484cb687/src/payload/plugins/createSearchPlugin.ts)
 and [PostgreSQL stored search vectors](https://www.postgresql.org/docs/18/textsearch-tables.html).
 
