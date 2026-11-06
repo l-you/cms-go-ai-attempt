@@ -2651,3 +2651,23 @@ PostgreSQL race in 20.018s. Foundation and generation drift pass.
 
 **Gate:** P03.05b verified with synthetic data. Import checkpoints, first-owner selection, and
 invitation remain open. No production credential import was performed.
+
+## 2026-11-06 — Active SQL cancellation and protected resource rerun
+
+**What:** Exercised disconnect and GraphQL deadline on the real restricted API executable.
+An invoker policy in an owned fixture database makes the actual user lookup execute
+`pg_sleep(30)`. The observer checks PgSleep before cancellation and checks that the whole
+lookup is no longer active before removing the delay. A new authenticated read then succeeds.
+
+**Why:** A successful HTTP timeout alone cannot prove the PostgreSQL backend stopped
+executing. The protected-load rerun measures the current API without the injected fixture
+delay and establishes the identity milestone's memory margin.
+
+**Verification:** Focused real-process race tests passed in 2.999s before tightening the
+postcondition to cover the whole active lookup. Full native Ory race passed in 33.759s with
+the tightened assertion. Foundation, generation drift and fresh review pass. The read
+profile completed 7,000 correct responses at concurrency 20, achieved 99.996 req/s and
+peaked at 16,531,456 bytes VmHWM. See the [protected report](reports/p03-protected-resource.md).
+
+**Gate:** P03.06 verified locally. P03.07a native recovery, invitation delivery, first-owner
+import, browser UI and final P14 mixed acceptance remain open.

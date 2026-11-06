@@ -59,3 +59,19 @@ The initial attempted task invocation failed before load because a Taskfile inse
 corrupted; it was repaired and parsed before this actual run. The Go test timeout includes
 setup/owned cleanup headroom; it does not extend the fixed 70-second workload. The resource tag
 keeps long probes out of routine unit/integration runs, while normal strict lint includes the tag.
+
+## P03.06 rerun on 2026-11-06
+
+The production-linked API with authority mutations ran under a restricted PostgreSQL login
+with real Kratos v26.2.0 and the same protected read workload. It returned 7,000 of 7,000
+expected responses, including 6,000 in the measurement window. Maximum concurrency was 20,
+achieved rate was 99.996 req/s and p95/p99 latency was 5.775/8.497 ms. Kernel VmHWM was
+16,531,456 bytes (15.766 MiB) against the 16 MiB limit. The remaining margin was 240 KiB.
+
+Separately, the standalone API canceled an executing PostgreSQL user lookup on client
+disconnect and request deadline. The test observes the query in PgSleep, checks that the
+lookup stops before removing the fixture delay, then verifies the next authenticated read.
+The load run used the ordinary schema and excludes test delay and write traffic. The final
+P14 mix remains required.
+
+[Raw P03.06 observations](p03-protected-sql-cancel-resource.json)

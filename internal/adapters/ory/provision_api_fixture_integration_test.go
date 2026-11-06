@@ -84,7 +84,7 @@ func applyProvisionFixtureSchema(t *testing.T, address string) {
 	require.NoError(t, command.Run(), "owned provision CMS migration failed")
 }
 
-func startProvisionAPIProcess(t *testing.T, fixture *oryFixture) (string, *fixtureLogs) {
+func startProvisionAPIProcess(t *testing.T, fixture *oryFixture, settings ...string) (string, *fixtureLogs) {
 	t.Helper()
 
 	address, _, release := fixtureAddresses(t)
@@ -96,6 +96,7 @@ func startProvisionAPIProcess(t *testing.T, fixture *oryFixture) (string, *fixtu
 	command := exec.CommandContext(ctx, "../../../bin/cms-api")
 	command.Env = load.ProbeEnvironment(os.Environ(), fixture.database.apiURL, address)
 	command.Env = append(command.Env, "CMS_ORY_PUBLIC_ORIGIN="+fixture.publicURL)
+	command.Env = append(command.Env, settings...)
 
 	var logs fixtureLogs
 
