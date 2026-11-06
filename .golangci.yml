@@ -96,6 +96,10 @@ linters:
         linters:
           - gosec
 
+      - path: '^internal/adapters/ory/importer/wire\.go$'
+        text: "^json[(]camel[)]: got '(schema_id|external_id|hashed_password)' want '(schemaId|externalId|hashedPassword)'$"
+        linters:
+          - tagliatelle
       - path: '^internal/transport/authproxy/exchange\.go$'
         text: '^G704: SSRF via taint analysis$'
         source: '^\s*response, err := gateway\.client\.Do\(upstream\)$'

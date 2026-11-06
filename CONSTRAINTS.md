@@ -249,3 +249,11 @@ Q-009 covers golangci `ireturn` on the two generated authority result signatures
   `DisableUser returns interface` or `ChangeUserRole returns interface`.
 - Authority. The owner's strict default-all policy permits documented framework requirements.
 - Owner. Project maintainer. Expiry 2027-02-04.
+
+Q-010 covers golangci `tagliatelle` for Ory's credential import JSON.
+
+- Evidence. The pinned Admin API uses `schema_id`, `external_id` and `hashed_password`
+  on the credential request and identity reply. The native import test exercises these names.
+- Scope. Only those fields in `internal/adapters/ory/importer/wire.go`.
+- Authority. The owner's strict default-all policy permits documented external protocol requirements.
+- Owner. Project maintainer. Expiry 2027-02-04.

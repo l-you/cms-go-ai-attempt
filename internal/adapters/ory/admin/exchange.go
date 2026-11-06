@@ -8,6 +8,8 @@ import (
 	"io"
 	"mime"
 	"net/http"
+
+	"github.com/RevoTale/cms-go/internal/adapters/ory/internal/adminhttp"
 )
 
 func (directory *Directory) exchange(
@@ -64,10 +66,10 @@ func (directory *Directory) exchange(
 }
 
 func readReply(ctx context.Context, response *http.Response) (identityReply, error) {
-	encoded, readErr := io.ReadAll(io.LimitReader(response.Body, maximumResponseBytes+1))
+	encoded, readErr := io.ReadAll(io.LimitReader(response.Body, adminhttp.MaximumResponseBytes+1))
 
 	closeErr := response.Body.Close()
-	if readErr != nil || closeErr != nil || len(encoded) > maximumResponseBytes {
+	if readErr != nil || closeErr != nil || len(encoded) > adminhttp.MaximumResponseBytes {
 		return identityReply{}, unavailable(ctx, errors.Join(readErr, closeErr, errProvider))
 	}
 

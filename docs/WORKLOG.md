@@ -2628,3 +2628,26 @@ Foundation checks pass. The source parameters were verified against
 and the [Ory PHC documentation](https://www.ory.com/docs/kratos/manage-identities/import-user-accounts-identities#hashed-passwords).
 
 **Gate:** P03.05a verified. Native import, login and persisted rehash remain P03.05b.
+
+## 2026-11-06 — Native Ory credential import and rehash
+
+**What:** Added a private create-only importer for validated Payload hashes and shared the
+bounded HTTP client configuration with the credential-free worker adapter. Import requires
+HTTPS outside literal loopback, uses stable external IDs and preserves redacted cancellation
+or conflict classifications. The imported hash and provider response never enter diagnostics.
+
+**Why:** Migration needs to preserve sign-in without exposing credentials to the API or
+worker. A duplicate or unconfirmed POST cannot authorize changing an existing identity.
+A successful login must replace the legacy hash with the configured stronger algorithm.
+
+**Verification:** The native test initially failed because the private importer did not exist.
+With pinned Kratos v26.2.0 and an owned PostgreSQL database, the exact imported PHC survives a
+wrong password. A correct password starts a native session and replaces the stored hash with
+bcrypt cost 12. Another wrong password fails, and duplicate creation returns conflict without
+reverting the rehash. HTTP tests prove refusal/redirect redaction, no redirected POST, and a
+bounded response-body timeout that preserves the timeout cause. Review identified inconsistent
+cancellation after headers, now fixed and covered. Full native Ory race passed in 32.419s and
+PostgreSQL race in 20.018s. Foundation and generation drift pass.
+
+**Gate:** P03.05b verified with synthetic data. Import checkpoints, first-owner selection, and
+invitation remain open. No production credential import was performed.

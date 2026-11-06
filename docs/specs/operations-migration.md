@@ -196,6 +196,13 @@ encrypted in transit/at rest, excluded from logs, and destroyed after the verifi
 Payload 3.82.1 uses a now-insufficient work factor, so Ory's successful-login rehash is required,
 not optional compatibility behavior.
 
+The private credential adapter creates an identity with a stable external import ID. It requires
+HTTPS outside literal loopback, refuses redirects, and returns a conflict on duplicate creation.
+Checkpoint reconciliation belongs to the importer. A lookup alone cannot establish which
+credential was imported, and an ambiguous response never authorizes replacing a hash. The
+native synthetic fixture verifies the exact stored PBKDF2 before login and the configured
+bcrypt cost after login.
+
 The first legacy user ordered by `(created_at, id)` is assigned `OWNER`; all others are `EDITOR`.
 The dry-run and final report identify the selected owner and counts by role. Sessions are not
 migrated.
