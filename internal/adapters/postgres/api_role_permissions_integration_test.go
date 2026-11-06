@@ -25,8 +25,8 @@ func TestAPIRoleDeniesWorkerHistoryAuthorityAndPersistentDDL(t *testing.T) {
 	require.NoError(t, postgres.NewAPIReadiness(fixture.connection).Ready(t.Context()))
 
 	for _, test := range []struct{ name, statement string }{
-		{"change authority", "UPDATE cms_users SET user_role = 1 WHERE false"},
-		{"reactivate", "UPDATE cms_users SET active = true WHERE false"},
+		{"replace external identity", "UPDATE cms_users SET ory_identity_id = gen_random_uuid() WHERE false"},
+		{"replace mapping email", "UPDATE cms_users SET email = 'altered@example.test' WHERE false"},
 		{"insert mapping", "INSERT INTO cms_users DEFAULT VALUES"},
 		{"delete mapping", "DELETE FROM cms_users WHERE false"},
 		{"read unneeded mapping columns", "SELECT updated_at FROM cms_users WHERE false"},
@@ -88,7 +88,7 @@ func TestAPIRoleDeniesWorkerHistoryAuthorityAndPersistentDDL(t *testing.T) {
 	})
 }
 
-func TestAPIRoleActorLockRequiresOnlyMetadataUpdateGrant(t *testing.T) {
+func TestAPIRoleActorLockRequiresMappingUpdateGrant(t *testing.T) {
 	t.Parallel()
 
 	fixture := newAPIRoleFixture(t)
@@ -104,7 +104,7 @@ func TestAPIRoleActorLockRequiresOnlyMetadataUpdateGrant(t *testing.T) {
 	assert.Equal(t, actor.Bytes(), row.ID.Bytes)
 
 	_, err = fixture.database.connection.Exec(t.Context(),
-		"REVOKE UPDATE(updated_at) ON cms_users FROM "+pgx.Identifier{fixture.role}.Sanitize())
+		"REVOKE UPDATE(active, user_role, updated_at) ON cms_users FROM "+pgx.Identifier{fixture.role}.Sanitize())
 	require.NoError(t, err)
 	require.Error(t, postgres.NewAPIReadiness(fixture.connection).Ready(t.Context()))
 	_, err = sqlgen.New(fixture.connection).LockProvisionActor(t.Context(), parameter)

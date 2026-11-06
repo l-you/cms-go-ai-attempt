@@ -2,27 +2,30 @@
 
 **What:** [api.sql](../../db/roles/api.sql) prepares exact permanent-object grants for a fresh API
 login; [api_role.sql](../../db/queries/api_role.sql) and APIReadiness verify effective authority
-read-only. **Why:** local acceptance needs actor locking and complete job/key/audit writes while
-private worker transitions, existing-user authority changes and retained history stay denied.
+read-only. **Why:** local acceptance needs actor locking, targeted mapping updates and complete
+job/receipt/audit writes while keeping worker transitions and retained history isolated.
 
 ## Capability boundary
 
 | Object | Granted capability |
 | --- | --- |
 | locales | SELECT code/enabled/default/display/order/search configuration |
-| cms_users | SELECT id/external id/email/role/active; UPDATE updated_at only for actor locking |
+| cms_users | SELECT id/external id/email/role/active; UPDATE active/role/updated_at only |
 | jobs | SELECT complete envelope; INSERT id/kind/semantic key/payload/creator |
-| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state/result/completion only |
-| audit_events | SELECT; INSERT typed event columns, excluding creation-time override |
+| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state/result job/result user/completion only |
+| audit_events | SELECT; INSERT typed event columns including local target, excluding creation-time override |
 | job_attempts | SELECT job_id/attempt_number/finished_at/outcome only |
 | Atlas history | SELECT version/applied/total/error |
 | Schemas | USAGE public and atlas_schema_revisions |
 
-PostgreSQL SELECT FOR UPDATE needs UPDATE on at least one column. The updated_at grant supplies
-that requirement without allowing active/user_role mutation. Actual generated actor locking
-fails42501 when this grant is removed. See [SELECT](https://www.postgresql.org/docs/18/sql-select.html).
-Later disable/role commands must extend grants together with their application policy and
-approved last-active-OWNER safety; those commands are not implemented by this role slice.
+The API can lock user rows because it has column-level UPDATE. The test revokes all three
+mapping UPDATE grants and observes SQLSTATE 42501 on actor locking. See
+[SELECT](https://www.postgresql.org/docs/18/sql-select.html). The API adapter acquires the
+transaction-scoped advisory lock (763002, 3) before actor and target row locks at READ COMMITTED.
+It checks active owners and writes the local effect and acceptance records with this lock held.
+The API login is a trusted service credential. Standalone SQL issued as that login can change
+local authority without recording a command and can bypass the last-owner rule. The application
+adapter applies the rule before accepting an authority change.
 
 Deferred invoker-security checks read full linked job/key/audit records. Queue-head validation
 counts attempts; retained-attempt validation also reads finished_at/outcome. Real commit first
@@ -31,7 +34,7 @@ dispatch, provider request ID, retries and attempt writes remain inaccessible. E
 migrations and invoker-security functions stay unchanged.
 
 No private apply-result/failure/retry function EXECUTE is granted. There is no job state/payload
-UPDATE, mapping INSERT/DELETE, active/role UPDATE, ledger identity/hash UPDATE, audit mutation,
+UPDATE, mapping INSERT/DELETE or identity/email UPDATE, ledger identity/hash UPDATE, audit mutation,
 retained-history deletion/truncation, persistent DDL, ownership, membership or grant option.
 
 Database PUBLIC CONNECT/TEMPORARY defaults are separate operator policy, as in the worker role
@@ -71,7 +74,13 @@ PGSERVICE=cms_admin psql --single-transaction --set=ON_ERROR_STOP=1 \
 ~~~
 
 The file has an identifier-quoted placeholder and no password. This is a prepared procedure,
-not a production action performed by these changes. Runtime startup must only validate grants.
+not a production action performed by these changes. Runtime startup only validates grants. For an approved upgrade, quiesce API and worker
+traffic before applying the new Atlas revision and updating the API login grants. Start the
+matching API and worker, verify readiness, then resume traffic. Exact readiness prevents
+overlap across schema versions and prevents either API build from accepting the other grant
+matrix. For rollback, use a compatible build against the new schema or restore the previous
+database and grants from the approved backup with writes paused. Restarting an older binary
+alone cannot restore service after the schema change.
 
 ## Actual local evidence
 
@@ -79,7 +88,7 @@ Run task test:integration -- -race -run '^TestAPIRole'.
 
 An actual fresh restricted login commits and replays one complete bundle through the application/
 pgx/sqlc path, reads locales and satisfies the probe.31 real SQL probes require42501 for private
-worker effects, authority/history/envelope changes and persistent DDL. Private STRICT functions
+worker effects, mapping identity/history/envelope changes and persistent DDL. Private STRICT functions
 use non-null synthetic arguments: NULL calls can be folded without executing the function, so
 they cannot prove an EXECUTE denial. No source credential or provider effect is used.
 

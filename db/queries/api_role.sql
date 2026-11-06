@@ -14,15 +14,15 @@ WITH role AS MATERIALIZED (
     SELECT 'public.locales'::text AS table_name, 'SELECT'::text AS access_type,
         ARRAY['code', 'enabled', 'is_default', 'display_name', 'display_order', 'search_config'] AS column_names
     UNION ALL SELECT 'public.cms_users'::text, 'SELECT'::text, ARRAY['id', 'ory_identity_id', 'email', 'user_role', 'active']
-    UNION ALL SELECT 'public.cms_users'::text, 'UPDATE'::text, ARRAY['updated_at']
+    UNION ALL SELECT 'public.cms_users'::text, 'UPDATE'::text, ARRAY['active', 'user_role', 'updated_at']
     UNION ALL SELECT 'public.job_attempts'::text, 'SELECT'::text, ARRAY['job_id', 'attempt_number', 'finished_at', 'outcome']
     UNION ALL SELECT 'public.jobs'::text, 'SELECT'::text, NULL::text[]
     UNION ALL SELECT 'public.jobs'::text, 'INSERT'::text, ARRAY['id', 'job_kind', 'semantic_key', 'payload', 'created_by']
     UNION ALL SELECT 'public.idempotency_keys'::text, 'SELECT'::text, NULL::text[]
     UNION ALL SELECT 'public.idempotency_keys'::text, 'INSERT'::text, ARRAY['actor_id', 'operation_code', 'command_id', 'request_hash']
-    UNION ALL SELECT 'public.idempotency_keys'::text, 'UPDATE'::text, ARRAY['command_state', 'result_job_id', 'completed_at']
+    UNION ALL SELECT 'public.idempotency_keys'::text, 'UPDATE'::text, ARRAY['command_state', 'result_job_id', 'result_user_id', 'completed_at']
     UNION ALL SELECT 'public.audit_events'::text, 'SELECT'::text, NULL::text[]
-    UNION ALL SELECT 'public.audit_events'::text, 'INSERT'::text, ARRAY['id', 'actor_id', 'operation_code', 'action_code', 'target_type', 'target_id', 'command_id', 'request_id', 'metadata']
+    UNION ALL SELECT 'public.audit_events'::text, 'INSERT'::text, ARRAY['id', 'actor_id', 'operation_code', 'action_code', 'target_type', 'target_id', 'target_user_id', 'command_id', 'request_id', 'metadata']
     UNION ALL SELECT 'atlas_schema_revisions.atlas_schema_revisions'::text, 'SELECT'::text, ARRAY['version', 'applied', 'total', 'error']
 ), required AS (
     SELECT pg_catalog.to_regclass(expected.table_name) AS relation_id, attribute.attnum, expected.access_type

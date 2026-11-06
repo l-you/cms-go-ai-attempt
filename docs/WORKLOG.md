@@ -2561,3 +2561,28 @@ subsequent raw SQL. The adapter must keep the check deferred and own the seriali
 
 **Gate:** P03.04d1/d2 verified locally. P03.04d3 must prove serialized pgx transactions and
 restricted grants before d4 exposes GraphQL and exercises native deactivation.
+
+## 2026-11-06 — Guarded PostgreSQL authority writes
+
+**What:** Implemented the pgx/sqlc authority transaction and shared provision commit/cleanup.
+The transaction acquires advisory lock (763002, 3) before user rows at READ COMMITTED.
+Expanded only the API columns needed for the local effect, user receipt and audit. Updated the
+exact grant probe and the operator procedure for matching schema, grants and binaries.
+
+**Why:** Concurrent disable and demotion must serialize before either counts active owners.
+A fresh actor read under the guard prevents a waiting command from using stale authority.
+Commit must include the target, audit, receipt and optional deactivation job.
+
+**Verification:** The old grants rejected the restricted write with SQLSTATE 42501.
+Through a restricted LOGIN, two transactions waited on the same advisory lock and exactly one
+self-removal committed. The other returned last-owner refusal. Both command variants return
+stable replay receipts, reject changed targets under the same key and take effect on the next
+authorization. Demoting an actor while its command waits yields forbidden. Revoking the audit
+target grant after startup causes a real SQL failure and rolls back the local effect, job and
+receipt. Focused PostgreSQL race passed in 1.226s, full PostgreSQL race in 20.363s, native Ory
+regression race in 31.999s. Foundation and generation drift pass. A read-only review found no
+lock cycle with provision or worker paths. The API credential can issue standalone authority SQL,
+so the protected invariant applies to application transactions.
+
+**Gate:** P03.04d3 verified. The next slice exposes GraphQL and checks native deactivation and
+API resources. No production data, deployment or grant changes were made.

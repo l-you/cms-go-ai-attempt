@@ -39,12 +39,21 @@ func newProvisionStoreFixture(t *testing.T) provisionStoreFixture {
 	t.Helper()
 
 	database := newAcceptanceDatabaseFixture(t)
+
+	return newProvisionStoreFixtureAt(t, database, database.address)
+}
+
+func newProvisionStoreFixtureAt(
+	t *testing.T, database acceptanceDatabaseFixture, address string,
+) provisionStoreFixture {
+	t.Helper()
+
 	_, err := database.connection.Exec(t.Context(), userFixtureSQL)
 	require.NoError(t, err)
 	_, err = database.connection.Exec(t.Context(), "UPDATE cms_users SET user_role = 1")
 	require.NoError(t, err)
 
-	pool, err := postgres.Open(t.Context(), database.address, 20)
+	pool, err := postgres.Open(t.Context(), address, 20)
 	require.NoError(t, err)
 	t.Cleanup(pool.Close)
 

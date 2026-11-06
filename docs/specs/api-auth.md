@@ -347,5 +347,5 @@ commit.
 
 Disablement changes the local active flag and queues private Ory deactivation in the same
 transaction. A role change only changes the local role. PostgreSQL accepts the matching audit
-and receipt with each effect. The application policy and acceptance schema are verified.
-The pgx guard, restricted writer and real concurrent-command proof remain P03.04d3.
+and receipt with each effect. Real PostgreSQL tests verify the restricted writer, common guard and last-owner race.
+GraphQL wiring and native worker deactivation remain P03.04d4.

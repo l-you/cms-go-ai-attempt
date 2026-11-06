@@ -16,10 +16,10 @@ func TestAPIRoleReadinessRejectsMissingAndExcessAuthority(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct{ name, statement string }{
-		{"missing lock grant", "REVOKE UPDATE(updated_at) ON cms_users FROM {role}"},
+		{"missing update timestamp grant", "REVOKE UPDATE(updated_at) ON cms_users FROM {role}"},
 		{"missing audit read", "REVOKE SELECT ON audit_events FROM {role}"},
 		{"missing attempt read", "REVOKE SELECT(job_id, attempt_number, finished_at, outcome) ON job_attempts FROM {role}"},
-		{"extra user authority", "GRANT UPDATE(active) ON cms_users TO {role}"},
+		{"extra user authority", "GRANT UPDATE(email) ON cms_users TO {role}"},
 		{"extra job update", "GRANT UPDATE(payload) ON jobs TO {role}"},
 		{"grant option", "GRANT SELECT ON jobs TO {role} WITH GRANT OPTION"},
 		{"schema create", "GRANT CREATE ON SCHEMA public TO {role}"},
