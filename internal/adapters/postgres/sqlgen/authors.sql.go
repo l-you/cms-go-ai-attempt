@@ -258,6 +258,54 @@ func (q *Queries) FindSharedAuthorRevision(ctx context.Context, arg FindSharedAu
 	return i, err
 }
 
+const listAdminAuthors = `-- name: ListAdminAuthors :many
+SELECT author.id, author.slug, author.deleted_at, localized.name
+FROM public.authors AS author
+LEFT JOIN public.author_translations AS localized
+    ON localized.author_id = author.id AND localized.locale = $1::text
+WHERE author.id > COALESCE($2::uuid, '00000000-0000-0000-0000-000000000000'::uuid)
+ORDER BY author.id
+LIMIT $3::integer
+`
+
+type ListAdminAuthorsParams struct {
+	Locale   string
+	AfterID  pgtype.UUID
+	PageSize int32
+}
+
+type ListAdminAuthorsRow struct {
+	ID        pgtype.UUID
+	Slug      string
+	DeletedAt pgtype.Timestamptz
+	Name      pgtype.Text
+}
+
+func (q *Queries) ListAdminAuthors(ctx context.Context, arg ListAdminAuthorsParams) ([]ListAdminAuthorsRow, error) {
+	rows, err := q.db.Query(ctx, listAdminAuthors, arg.Locale, arg.AfterID, arg.PageSize)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListAdminAuthorsRow{}
+	for rows.Next() {
+		var i ListAdminAuthorsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Slug,
+			&i.DeletedAt,
+			&i.Name,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listLocalizedAuthorHistory = `-- name: ListLocalizedAuthorHistory :many
 SELECT revision.id, revision.row_version, revision.created_at, change.action
 FROM public.author_translation_revisions AS revision

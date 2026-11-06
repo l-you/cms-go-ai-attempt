@@ -171,6 +171,13 @@ includes the source revision UUID and version from the same scope. Missing and c
 revision IDs yield `null` after authorization. The admin can compare this result with
 `adminAuthor` or another historical snapshot.
 
+`adminAuthors(locale, first, after)` applies the same read permission to a bounded index.
+Each entry contains the stable ID, shared slug, retirement state and nullable name for the
+requested locale. The index includes retired authors and retains stored names in disabled
+locales for editorial inspection. Entries sort by ascending author ID. The versioned
+cursor binds that ID to the requested locale. Cross-locale or malformed cursors return
+`BAD_REQUEST`. Page size and operation complexity follow the history limits.
+
 Schema-level grouping does not replace application authorization.
 
 ## Ory browser flow

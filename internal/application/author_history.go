@@ -10,8 +10,8 @@ import (
 	"github.com/RevoTale/cms-go/internal/core/locale"
 )
 
-// MaxAuthorHistoryPage bounds the number of history summaries in an editorial response.
-const MaxAuthorHistoryPage = 100
+// MaxAuthorPageSize bounds the number of author rows or revision summaries in a response.
+const MaxAuthorPageSize = 100
 
 // ErrInvalidAuthorHistoryPage identifies an invalid scope, page size or continuation.
 var ErrInvalidAuthorHistoryPage = errors.New("invalid author history page")
@@ -62,7 +62,7 @@ func (service *AdminAuthors) History(
 		return AuthorHistoryPage{}, err
 	}
 
-	if !scope.valid() || first < 1 || first > MaxAuthorHistoryPage {
+	if !scope.valid() || first < 1 || first > MaxAuthorPageSize {
 		return AuthorHistoryPage{}, ErrInvalidAuthorHistoryPage
 	}
 

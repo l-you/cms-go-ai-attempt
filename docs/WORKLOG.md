@@ -3126,3 +3126,25 @@ codegen drift and Atlas validation passed.
 
 **Gate:** P04.03d4 covers comparison reads. The author index, editorial commands,
 rendered admin and final mixed-load acceptance remain open.
+
+## 2026-11-06 — Protected author index
+
+**What:** Add `adminAuthors` with stable UUID ordering, an exact-locale display name
+and a locale-bound cursor. Use one bounded PostgreSQL query under existing grants.
+The index includes retirement state so editors can locate retained authors.
+
+**Why:** The admin list must navigate directly to the edit and history screens.
+A missing translation must remain distinguishable from a different locale's name.
+UUID ordering keeps the continuation independent of edits to slug or name.
+
+**Verification:** The native request failed before the field existed, then passed
+with the real API, restricted PostgreSQL role and native Ory. It verified two pages,
+retired entries, English and Ukrainian display names, missing translations, and denial
+of a cross-locale cursor, oversized page and anonymous request. PostgreSQL and Ory
+race suites passed in 21.120s and 38.983s. Application and transport race tests,
+page-weighted complexity, default-all lint, architecture, codegen drift and Atlas
+validation passed.
+
+**Gate:** P04.03d5 covers the author index. P04.03e1/e2 specify the next localized
+edit and restore slices. Editorial write acceptance, rendered admin and final
+mixed-load acceptance remain open.

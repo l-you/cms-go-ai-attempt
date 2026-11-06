@@ -120,7 +120,21 @@ type AdminAuthorRevision {
   translation: AuthorTranslationSnapshot
 }
 
+type AdminAuthorListEntry {
+  id: UUID!
+  slug: String!
+  name: String
+  retired: Boolean!
+}
+
+type AdminAuthorListPage {
+  entries: [AdminAuthorListEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
 type Query {
+  adminAuthors(locale: Locale!, first: Int! = 20, after: String): AdminAuthorListPage
   adminAuthorRevision(selector: AuthorRevisionSelector!): AdminAuthorRevision
   adminAuthorHistory(scope: AuthorHistoryScope!, first: Int! = 20, after: String): AuthorHistoryPage
   adminAuthor(selector: AdminAuthorSelector!): AdminAuthor

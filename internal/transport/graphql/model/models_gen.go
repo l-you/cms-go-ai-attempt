@@ -38,6 +38,19 @@ type AdminAuthor struct {
 	Translation *AdminAuthorTranslation `json:"translation,omitempty"`
 }
 
+type AdminAuthorListEntry struct {
+	ID      uuid.UUID `json:"id"`
+	Slug    string    `json:"slug"`
+	Name    *string   `json:"name,omitempty"`
+	Retired bool      `json:"retired"`
+}
+
+type AdminAuthorListPage struct {
+	Entries     []AdminAuthorListEntry `json:"entries"`
+	EndCursor   *string                `json:"endCursor,omitempty"`
+	HasNextPage bool                   `json:"hasNextPage"`
+}
+
 type AdminAuthorRevision struct {
 	Summary      *AuthorHistoryEntry        `json:"summary"`
 	RestoredFrom *AuthorHead                `json:"restoredFrom,omitempty"`

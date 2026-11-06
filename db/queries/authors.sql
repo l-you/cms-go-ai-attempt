@@ -118,3 +118,12 @@ LEFT JOIN public.author_translation_revisions AS source ON source.author_id = re
     AND source.change_id = change.restored_from_change_id AND source.locale = revision.locale
 WHERE revision.author_id = sqlc.arg(author_id)::uuid AND revision.locale = sqlc.arg(locale)::text
     AND revision.id = sqlc.arg(revision_id)::uuid;
+
+-- name: ListAdminAuthors :many
+SELECT author.id, author.slug, author.deleted_at, localized.name
+FROM public.authors AS author
+LEFT JOIN public.author_translations AS localized
+    ON localized.author_id = author.id AND localized.locale = sqlc.arg(locale)::text
+WHERE author.id > COALESCE(sqlc.narg(after_id)::uuid, '00000000-0000-0000-0000-000000000000'::uuid)
+ORDER BY author.id
+LIMIT sqlc.arg(page_size)::integer;

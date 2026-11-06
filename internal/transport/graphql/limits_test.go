@@ -51,6 +51,10 @@ func TestGraphQLLimits(t *testing.T) {
 				`entries{head{version}action}hasNextPage}}"}`,
 			code:      complexityLimitCode,
 			configure: func(options *graphql.Options) { options.Limits.Complexity = 60 }},
+		{name: "weighted author index",
+			body:      `{"query":"{adminAuthors(locale:EN_US){entries{id slug name}hasNextPage}}"}`,
+			code:      complexityLimitCode,
+			configure: func(options *graphql.Options) { options.Limits.Complexity = 60 }},
 		{name: "variables", body: `{"query":"{ publicLocales { code } }","variables":` +
 			strings.Repeat(`{"x":`, 21) + "0" + strings.Repeat("}", 21) + "}",
 			code: "VARIABLE_DEPTH_LIMIT", configure: nil},

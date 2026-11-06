@@ -76,7 +76,11 @@ func wireMetadataAction(action application.MetadataAction) (model.MetadataAction
 }
 
 func authorHistoryComplexity(child int, _ model.AuthorHistoryScope, first int, _ *string) int {
-	if first < 1 || first > application.MaxAuthorHistoryPage {
+	return authorPageComplexity(child, first)
+}
+
+func authorPageComplexity(child, first int) int {
+	if first < 1 || first > application.MaxAuthorPageSize {
 		return 1 + child
 	}
 

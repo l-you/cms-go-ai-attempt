@@ -37,6 +37,9 @@ type AdminAuthorStore interface {
 	ListAuthorHistory(
 		ctx context.Context, scope AuthorHistoryScope, before AuthorHead, limit int32,
 	) ([]AuthorHistoryEntry, error)
+	ListAdminAuthors(
+		ctx context.Context, code locale.Code, after identifier.ID, limit int32,
+	) ([]AdminAuthorListEntry, error)
 	FindAuthorRevision(
 		ctx context.Context, scope AuthorHistoryScope, revisionID identifier.ID,
 	) (AuthorRevision, bool, error)
