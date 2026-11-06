@@ -3,6 +3,7 @@ package application
 import (
 	"context"
 	"errors"
+	"fmt"
 
 	"github.com/RevoTale/cms-go/internal/core/identifier"
 	"github.com/RevoTale/cms-go/internal/core/identity"
@@ -32,6 +33,8 @@ var (
 	// ErrProvisionUnavailable redacts unexpected acceptance infrastructure failures.
 	ErrProvisionUnavailable   = errors.New("provisioning unavailable")
 	errProvisionConfiguration = errors.New("invalid provisioning configuration or receipt")
+	errOwnerCommandContext    = errors.New("owner command requires a bounded context")
+	errOwnerPrincipal         = errors.New("invalid owner principal")
 )
 
 // Provisioning owns authorization and transaction-local authority policy without private provider access.
@@ -60,7 +63,7 @@ func (service *Provisioning) Provision(
 		return identifier.ID{}, provisionFailure(err)
 	}
 
-	err = validateProvisionPrincipal(principal)
+	err = validateOwnerPrincipal(principal)
 	if err != nil {
 		return identifier.ID{}, provisionFailure(err)
 	}
@@ -92,7 +95,7 @@ func acceptProvision(
 		return identifier.ID{}, errProvisionConfiguration
 	}
 
-	err := provisionContext(ctx)
+	err := ownerCommandContext(ctx)
 	if err != nil {
 		return identifier.ID{}, provisionFailure(err)
 	}
@@ -102,12 +105,12 @@ func acceptProvision(
 		return identifier.ID{}, provisionFailure(err)
 	}
 
-	err = provisionContext(ctx)
+	err = ownerCommandContext(ctx)
 	if err != nil {
 		return identifier.ID{}, provisionFailure(err)
 	}
 
-	if !currentProvisionOwner(actor, found, principal.ID()) {
+	if !currentOwner(actor, found, principal.ID()) {
 		return identifier.ID{}, ErrForbidden
 	}
 
@@ -117,7 +120,7 @@ func acceptProvision(
 		return identifier.ID{}, provisionFailure(err)
 	}
 
-	err = provisionContext(ctx)
+	err = ownerCommandContext(ctx)
 	if err != nil {
 		return identifier.ID{}, provisionFailure(err)
 	}
@@ -129,28 +132,29 @@ func acceptProvision(
 	return receipt, nil
 }
 
-type provisionError struct {
+type ownerCommandError struct {
 	kind  error
 	cause error
 }
 
-func (failure provisionError) Error() string        { return failure.kind.Error() }
-func (failure provisionError) GoString() string     { return failure.kind.Error() }
-func (failure provisionError) Unwrap() error        { return failure.cause }
-func (failure provisionError) Is(target error) bool { return target == failure.kind }
+func (failure ownerCommandError) Error() string        { return failure.kind.Error() }
+func (failure ownerCommandError) GoString() string     { return failure.kind.Error() }
+func (failure ownerCommandError) Unwrap() error        { return failure.cause }
+func (failure ownerCommandError) Is(target error) bool { return target == failure.kind }
 
 func provisionFailure(cause error) error {
-	kind := ErrProvisionUnavailable
+	return ownerCommandFailure(cause, ErrProvisionUnavailable, ErrForbidden, ErrUnauthenticated, ErrCommandConflict,
+		ErrInvalidProvisionRequest)
+}
 
-	for _, expected := range []error{ErrForbidden, ErrUnauthenticated, ErrCommandConflict, ErrInvalidProvisionRequest} {
-		if errors.Is(cause, expected) {
-			kind = expected
-
-			break
+func ownerCommandFailure(cause, unavailable error, expected ...error) error {
+	for _, kind := range expected {
+		if errors.Is(cause, kind) {
+			return ownerCommandError{kind: kind, cause: cause}
 		}
 	}
 
-	return provisionError{kind: kind, cause: cause}
+	return ownerCommandError{kind: unavailable, cause: cause}
 }
 
 func validateProvision(
@@ -160,7 +164,7 @@ func validateProvision(
 		return errProvisionConfiguration
 	}
 
-	err := provisionContext(ctx)
+	err := ownerCommandContext(ctx)
 	if err != nil {
 		return err
 	}
@@ -173,35 +177,36 @@ func validateProvision(
 	return nil
 }
 
-func provisionContext(ctx context.Context) error {
+func ownerCommandContext(ctx context.Context) error {
 	if ctx == nil {
-		return errProvisionConfiguration
+		return errOwnerCommandContext
 	}
 
 	if _, bounded := ctx.Deadline(); !bounded {
-		return errProvisionConfiguration
+		return errOwnerCommandContext
 	}
 
-	if ctx.Err() != nil {
-		return provisionFailure(ctx.Err())
+	cause := ctx.Err()
+	if cause != nil {
+		return fmt.Errorf("owner command context: %w", cause)
 	}
 
 	return nil
 }
 
-func validateProvisionPrincipal(principal Principal) error {
+func validateOwnerPrincipal(principal Principal) error {
 	if !principal.Role().Allows(identity.ManageUsers) {
 		return ErrForbidden
 	}
 
 	if !principal.ID().IsV7() || principal.RequestID() == "" ||
 		len(principal.RequestID()) > maximumAuditRequestIDBytes {
-		return errProvisionConfiguration
+		return errOwnerPrincipal
 	}
 
 	return nil
 }
 
-func currentProvisionOwner(actor identity.User, found bool, expected identifier.ID) bool {
+func currentOwner(actor identity.User, found bool, expected identifier.ID) bool {
 	return found && actor.ID() == expected && actor.Active() && actor.Role().Allows(identity.ManageUsers)
 }

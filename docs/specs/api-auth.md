@@ -334,9 +334,18 @@ of one token every six seconds. The session quota is independent.
 
 ### Last active owner
 
-Owner-approved on2026-11-03: disabling or demoting the last active CMS OWNER is forbidden until
-another persisted active OWNER mapping exists. Pending provision jobs do not count as owners.
-Every ordinary authority-reducing command must serialize the authoritative count and update in
-one local transaction, with fresh requester/target authorization and consistent lock order.
-Concurrent disables/demotions must leave at least one active OWNER. This is an accepted safety
-requirement; implementation and actual SQL race proof remain P03.04d, not schema acceptance b1.
+The owner approved this rule on 2026-11-03. Disabling or demoting the last active CMS OWNER
+requires another persisted active OWNER mapping. Pending provision jobs do not count.
+
+The application checks the caller's current OWNER role inside a local transaction. The store
+must acquire the common transaction guard before locking the actor and target rows and hold it
+through commit. This serializes competing reductions before either counts the remaining owners.
+If the actor is still authorized, an exact retry returns its stored receipt before checking the
+target's current state. A new command against an inactive target or requesting its existing role
+is rejected without an audit or receipt. The application returns a receipt only after a confirmed
+commit.
+
+Disablement changes the local active flag and queues private Ory deactivation in the same
+transaction. A role change only changes the local role. PostgreSQL accepts the matching audit
+and receipt with each effect. The application policy and acceptance schema are verified.
+The pgx guard, restricted writer and real concurrent-command proof remain P03.04d3.

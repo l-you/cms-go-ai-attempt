@@ -2537,3 +2537,27 @@ ephemeral restricted API fixture. The remote pipeline remains unverified.
 
 **Gate.** P03.04c verified locally. Proceed with P03.04d synchronous local disablement,
 role changes and atomic last-OWNER protection.
+
+## 2026-11-06 — Local authority policy and acceptance schema
+
+**What:** Added validated disable and role commands, fresh-owner application policy, and a
+forward Atlas migration for typed receipts and audit. Recorded the last-OWNER rule in the
+application contract. An exact retry requires current OWNER authority and returns the receipt
+before inspecting the target. A new command for an inactive target or the same role is rejected.
+
+**Why:** The user authorized protection of the last active OWNER. A request-scoped snapshot or
+a queued provision cannot authorize the change. A successful disable requires the local effect
+and private deactivation job in one transaction, with enough durable evidence for retry.
+
+**Verification:** Domain and application race tests pass. The PostgreSQL acceptance test first
+failed at the old operation-code constraint and then passed. It verifies disable and role
+commits, rejection of missing effects or a wrong digest, and rejection of removing the only
+active owner. Full PostgreSQL race passed in 20.281s and native Ory race passed in 34.454s.
+Atlas replay and local apply, generation drift, and foundation checks pass. Atlas reports two
+unique-index warnings. The receipt index extends the existing primary key, and no prior
+operation can satisfy the new audit index predicate. Read-only adversarial review found no
+provision regression. Forcing the deferred check early can bypass effect validation through
+subsequent raw SQL. The adapter must keep the check deferred and own the serialization guard.
+
+**Gate:** P03.04d1/d2 verified locally. P03.04d3 must prove serialized pgx transactions and
+restricted grants before d4 exposes GraphQL and exercises native deactivation.

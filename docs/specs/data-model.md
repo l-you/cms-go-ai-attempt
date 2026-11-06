@@ -354,12 +354,19 @@ not every read and not full content bodies.
   upgrade from the most recent released fixture.
 
 
-### Current provision acceptance schema
+### Identity command acceptance
 
-The first implemented idempotency operation is numeric1 PROVISION_IDENTITY, with transaction-local
-IN_PROGRESS1 and accepted-receipt COMPLETED2. Completion binds the unique result job, immutable
-normalized body digest and strict role-only audit through FKs/deferred validation. Missing audit/
-receipt or a mismatched actor/provider command/body cannot commit. Completed keys and audit
-history reject updates/deletes/truncation. Other operations/targets need explicit forward schema
-extensions; generic serialized results are currently a typed job UUID reference, not arbitrary JSON.
-See [acceptance persistence](../runbooks/provision-acceptance.md) for exact schema/evidence/limits.
+The ledger uses transaction-local IN_PROGRESS (1) and COMPLETED (2). Results use typed UUID
+references. PROVISION_IDENTITY (1) keeps its job receipt and numeric role audit.
+DISABLE_USER (2) binds the local user and deactivation job, with empty audit metadata.
+CHANGE_USER_ROLE (3) binds the local user and audits the new numeric role. Completed receipts
+and audit history are immutable. Each authority command has at most one audit event.
+
+Authority fingerprints hash a versioned domain prefix, a zero byte and the target UUID's 16
+network-order bytes. Role changes include the desired role byte after the separator. The scoped
+actor, operation and client command ID stay in the ledger key. The schema compares the
+fingerprint, receipt, audit and target state when the deferred trigger runs. Disablement also
+requires a job for the target's external identity. Keep the check deferred and acquire the
+shared transaction guard before user row locks. Direct privileged SQL and transactions that
+force constraint checks early are outside the application invariant. See
+[provision acceptance](../runbooks/provision-acceptance.md) for the earlier job-only operation.
