@@ -1,4 +1,5 @@
-import { type BrowserForm, isObject, parseBrowserForm, wireValue } from "./browser-form.ts";
+import { type BrowserForm, parseBrowserForm } from "./browser-form.ts";
+import { isObject, jsonMediaType, requestOptions, wireValue } from "./browser-wire.ts";
 import {
   type BrowserFlowKind,
   browserFlowAction,
@@ -153,17 +154,9 @@ function decodeReply(
 
 async function exchange(context: ClientContext, operation: Exchange): Promise<BrowserFlowResult> {
   const { body, path, signal } = operation;
-  const headers = new Headers();
-  headers.set("Accept", "application/json");
-  const options: RequestInit = {
-    headers,
-    cache: "no-store",
-    credentials: "same-origin",
-    redirect: "error",
-    signal: signal ?? null,
-  };
+  const options = requestOptions(signal);
   if (body !== undefined) {
-    headers.set("Content-Type", "application/json");
+    options.headers.set("Content-Type", "application/json");
     options.method = "POST";
     options.body = body;
   }
@@ -179,7 +172,7 @@ async function exchange(context: ClientContext, operation: Exchange): Promise<Br
     return failed(failureCode(response.status));
   }
 
-  const mime = response.headers.get("Content-Type")?.split(";")[0]?.trim().toLowerCase();
+  const mime = jsonMediaType(response);
   if (mime !== "application/json") {
     return failed("invalid-flow");
   }

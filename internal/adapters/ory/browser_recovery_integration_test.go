@@ -52,6 +52,11 @@ func TestProvisionedIdentityBrowserRecoveryThroughAPI(t *testing.T) {
 	assert.Contains(t, string(viewer.body), localID)
 	assert.Contains(t, string(viewer.body), `"role":"EDITOR"`)
 
+	revoked := browser.logoutBrowser(t, authenticated)
+	require.Equal(t, http.StatusNoContent, revoked.status)
+	afterLogout := apiViewerReply(t, endpoint, "", sessionCookies(authenticated)...)
+	assert.JSONEq(t, `{"data":{"viewer":null,"again":null}}`, string(afterLogout.body))
+
 	for _, value := range []string{code, account.password, authenticated.token} {
 		assert.False(t, fixture.logs.contains(value), "recovery secrets must stay out of provider logs")
 	}

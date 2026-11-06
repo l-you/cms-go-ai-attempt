@@ -1,3 +1,4 @@
+import { isObject, wireValue } from "./browser-wire.ts";
 import {
   type BrowserFlowKind,
   browserFlowAction,
@@ -30,14 +31,6 @@ type ParsedField = Readonly<{ field: BrowserField; csrf: string }>;
 const maxFields = 24;
 const maxCsrfLength = 512;
 const maxSubmitEmailLength = 254;
-
-function isObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function wireValue(object: Record<string, unknown>, key: string): unknown {
-  return object[key];
-}
 
 function fieldType(name: unknown, type: unknown): type is FieldType {
   switch (name) {
@@ -199,4 +192,4 @@ function parseBrowserForm(
 }
 
 export type { BrowserField, BrowserForm, FieldName };
-export { isObject, parseBrowserForm, wireValue };
+export { parseBrowserForm };

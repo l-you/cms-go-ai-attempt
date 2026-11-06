@@ -185,3 +185,20 @@ viewer and does not establish CMS authority.
 The Go gateway owns request and response limits, including its 64 KiB upstream response cap.
 The client consumes these endpoints through the same origin. Browser acceptance will exercise
 the transport from the built static forms, including logout and cache clearing.
+
+### Principal and logout coordination
+
+The admin session controller owns the GraphQL viewer observation and invokes the in-memory
+cache reset on logout, confirmed session absence or a change to principal ID or role.
+HTTP 401, an unauthenticated GraphQL error, and a successful nullable viewer all establish
+session absence. Provider, network and malformed-reply failures stay unavailable. Among
+overlapping refreshes, a newer conclusive observation supersedes older replies. An outage or
+cancellation cannot suppress a valid earlier result. Starting logout fences in-flight viewer
+reads because Kratos may change the browser cookie before returning a response.
+
+The logout client validates the exact same-origin nonce URL and consumes it using a JSON
+request with automatic redirects disabled. It accepts the pinned Kratos 204 confirmation
+or an already absent session. The static UI must coordinate logout with login and recovery
+and connect the reset callback to the query cache.
+
+[Kratos v26.2.0 logout protocol](https://github.com/ory/kratos/blob/v26.2.0/selfservice/flow/logout/handler.go)

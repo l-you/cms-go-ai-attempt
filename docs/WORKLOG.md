@@ -2761,3 +2761,25 @@ and generation drift pass.
 
 **Gate:** P04.02b2 verified at the transport boundary. Static forms, logout/cache behavior,
 real browser acceptance and invitation delivery are still required.
+
+## 2026-11-06 — Browser logout and viewer cache boundaries
+
+**What:** Added a typed viewer and logout client and an in-memory session controller with a
+cache reset callback. Validate the Ory nonce against the exact same-origin action. Reuse
+the browser request policy. Reset cached data on confirmed absence, revoked session, or
+principal ID/role change. Guard refresh ordering and fence outstanding reads when logout starts.
+
+**Why:** A forged redirect or lost provider response must not lead to a false logout claim.
+An older response cannot restore a prior viewer after logout, and a failed refresh cannot
+hide an authoritative absence that would clear a previous user's cache.
+
+**Verification:** The standalone API/Kratos recovery fixture returns 204 on logout and the
+old cookie yields a null GraphQL viewer. The existing gateway fixture verifies deletion of
+the session cookie. TypeScript tests cover validated nonce routing, unavailable vs anonymous,
+role/identity changes, stale refreshes and the concurrent ordering regression. Review found
+that a newer failed refresh could discard an earlier authoritative response. The regression
+failed before the conclusive-observation change and now passes. Full Ory race passed in
+35.809s. Strict lint/typecheck, foundation and codegen drift passed.
+
+**Gate:** P04.02b3 verified. Static forms, TanStack Query wiring, cross-flow UI coordination,
+real browser acceptance and SMTP delivery are still open.
