@@ -89,6 +89,14 @@ biography presence byte and the length-prefixed biography when present. Restore 
 the raw source revision UUID. Text lengths use unsigned varint byte counts. The separate
 client command UUID scopes the receipt and is excluded from the hash.
 
+The application requires `EditContent` and rechecks the locked persisted actor before reading
+any receipt. Edit and restore share one author-translation command scope. An identical replay
+returns the original receipt before inspecting the current head. A new command locks the owning
+author before reading the translation and rejects a stale UUID or version with the current
+head only. The port must resolve restore sources in that same author and locale and commit the
+snapshot, receipt, redacted audit and search refresh together. The application returns a receipt
+only after commit succeeds.
+
 Expected failures are data, not generic GraphQL errors:
 
 - validation failure with field paths and stable codes;

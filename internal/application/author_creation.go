@@ -80,7 +80,7 @@ func (service *AuthorCreationService) Create(
 		return AuthorCreationReceipt{}, authorCreationFailure(ErrInvalidAuthorCreation)
 	}
 
-	principal, err := authorCreationPrincipal(ctx, authorization)
+	principal, err := authorCommandPrincipal(ctx, authorization)
 	if err != nil {
 		return AuthorCreationReceipt{}, authorCreationFailure(err)
 	}
@@ -109,7 +109,7 @@ func acceptAuthorCreation(
 	ctx context.Context, transaction AuthorCreationTransaction, principal Principal,
 	request content.AuthorCreation, fingerprint [32]byte,
 ) (AuthorCreationReceipt, error) {
-	actor, err := lockAuthorCreationActor(ctx, transaction, principal.ID())
+	actor, err := lockAuthorCommandActor(ctx, transaction, principal.ID())
 	if err != nil {
 		return AuthorCreationReceipt{}, err
 	}
@@ -143,11 +143,17 @@ func acceptAuthorCreation(
 	return receipt, nil
 }
 
-func lockAuthorCreationActor(
-	ctx context.Context, transaction AuthorCreationTransaction, expected identifier.ID,
+type authorCommandActorLocker interface {
+	LockActor(ctx context.Context, actor identifier.ID) (identity.User, bool, error)
+}
+
+var errAuthorCommandConfiguration = errors.New("invalid author command authorization or actor locker")
+
+func lockAuthorCommandActor(
+	ctx context.Context, locker authorCommandActorLocker, expected identifier.ID,
 ) (identifier.ID, error) {
-	if transaction == nil {
-		return identifier.ID{}, errAuthorCreationStore
+	if locker == nil {
+		return identifier.ID{}, errAuthorCommandConfiguration
 	}
 
 	err := localCommandContext(ctx)
@@ -155,9 +161,9 @@ func lockAuthorCreationActor(
 		return identifier.ID{}, err
 	}
 
-	actor, found, err := transaction.LockActor(ctx, expected)
+	actor, found, err := locker.LockActor(ctx, expected)
 	if err != nil {
-		return identifier.ID{}, fmt.Errorf("lock author creation actor: %w", err)
+		return identifier.ID{}, fmt.Errorf("lock editorial command actor: %w", err)
 	}
 
 	err = localCommandContext(ctx)
@@ -172,14 +178,14 @@ func lockAuthorCreationActor(
 	return actor.ID(), nil
 }
 
-func authorCreationPrincipal(ctx context.Context, authorization Authorization) (Principal, error) {
+func authorCommandPrincipal(ctx context.Context, authorization Authorization) (Principal, error) {
 	if authorization == nil {
-		return Principal{}, errAuthorCreationStore
+		return Principal{}, errAuthorCommandConfiguration
 	}
 
 	principal, err := authorization.Require(ctx, identity.EditContent)
 	if err != nil {
-		return Principal{}, fmt.Errorf("authorize author creation: %w", err)
+		return Principal{}, fmt.Errorf("authorize editorial command: %w", err)
 	}
 
 	if !principal.Role().Allows(identity.EditContent) {
@@ -187,7 +193,7 @@ func authorCreationPrincipal(ctx context.Context, authorization Authorization) (
 	}
 
 	if !principal.ID().IsV7() || principal.RequestID() == "" || len(principal.RequestID()) > maximumAuditRequestIDBytes {
-		return Principal{}, errAuthorCreationStore
+		return Principal{}, errAuthorCommandConfiguration
 	}
 
 	return principal, nil

@@ -3166,3 +3166,23 @@ and architecture checks also passed.
 
 **Gate:** P04.03e1 verifies command values only. Application authorization,
 PostgreSQL acceptance and the GraphQL mutation are subsequent slices.
+
+## 2026-11-06 — Author translation write policy
+
+**What:** Add the application service for existing translation edits and restores.
+Check the locked editor before receipt lookup, compare both expected head fields
+on a new command, and return the accepted scope and new head only after commit.
+Reuse the fresh editorial authority checks from author creation.
+
+**Why:** Replaying accepted commands must survive subsequent edits without
+granting access after the editor is disabled. Conflicts need the safe current
+head so the admin can reload before choosing to retry.
+
+**Verification:** Application race tests verify fresh OWNER/EDITOR authority,
+head conflict, matching and conflicting retries, and receipt withholding on
+commit failure. Core and application race tests, default-all lint and architecture
+checks passed. The native Ory create-author regression passed in 2.342s.
+
+**Gate:** P04.03e2a verifies application policy against a transaction port. Real
+PostgreSQL acceptance, projection refresh, GraphQL mounting and admin flows
+remain open.
