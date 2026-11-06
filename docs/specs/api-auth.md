@@ -348,4 +348,14 @@ commit.
 Disablement changes the local active flag and queues private Ory deactivation in the same
 transaction. A role change only changes the local role. PostgreSQL accepts the matching audit
 and receipt with each effect. Real PostgreSQL tests verify the restricted writer, common guard and last-owner race.
-GraphQL wiring and native worker deactivation remain P03.04d4.
+GraphQL exposes `disableUser` and `changeUserRole` as typed mutations. Both take a client
+command UUID and a local user UUIDv7. Role changes also take the closed desired role. A
+successful disable returns the local user and deactivation job IDs. A role change returns the
+local user ID. Typed denials distinguish last active owner, missing or inactive target, unchanged
+role and authorization failures. Both mutations use exact Origin and write deadlines.
+Only disablement creates a job and consumes the shared job quota after authorization.
+
+A native process test verifies the local access denial while the Ory token still works.
+A separate restricted worker completes the queued job and Ory subsequently refuses the token.
+The same test verifies that the next request sees the new role and that disable replay returns
+the original job ID.

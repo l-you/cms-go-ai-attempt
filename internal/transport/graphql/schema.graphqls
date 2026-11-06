@@ -71,6 +71,54 @@ type CommandConflict {
 
 union ProvisionIdentityResult = ProvisionAccepted | ProvisionInvalidInput | ProvisionDenied | CommandConflict
 
+input DisableUserInput {
+  commandId: UUID!
+  userId: UUID!
+}
+
+input ChangeUserRoleInput {
+  commandId: UUID!
+  userId: UUID!
+  role: UserRole!
+}
+
+enum AuthorityInputField {
+  COMMAND_ID
+  USER_ID
+  ROLE
+}
+
+enum AuthorityDenialCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  USER_NOT_FOUND
+  USER_INACTIVE
+  ROLE_UNCHANGED
+  LAST_ACTIVE_OWNER
+}
+
+type AuthorityInvalidInput {
+  field: AuthorityInputField!
+}
+
+type AuthorityDenied {
+  code: AuthorityDenialCode!
+}
+
+type UserDisabled {
+  userId: UUID!
+  jobId: UUID!
+}
+
+type UserRoleChanged {
+  userId: UUID!
+}
+
+union DisableUserResult = UserDisabled | AuthorityInvalidInput | AuthorityDenied | CommandConflict
+union ChangeUserRoleResult = UserRoleChanged | AuthorityInvalidInput | AuthorityDenied | CommandConflict
+
 type Mutation {
+  disableUser(input: DisableUserInput!): DisableUserResult!
+  changeUserRole(input: ChangeUserRoleInput!): ChangeUserRoleResult!
   provisionIdentity(input: ProvisionIdentityInput!): ProvisionIdentityResult!
 }

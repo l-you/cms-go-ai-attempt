@@ -37,6 +37,14 @@ type DirectiveRoot struct {
 }
 
 type ComplexityRoot struct {
+	AuthorityDenied struct {
+		Code func(childComplexity int) int
+	}
+
+	AuthorityInvalidInput struct {
+		Field func(childComplexity int) int
+	}
+
 	CommandConflict struct {
 		Code func(childComplexity int) int
 	}
@@ -48,6 +56,8 @@ type ComplexityRoot struct {
 	}
 
 	Mutation struct {
+		ChangeUserRole    func(childComplexity int, input model.ChangeUserRoleInput) int
+		DisableUser       func(childComplexity int, input model.DisableUserInput) int
 		ProvisionIdentity func(childComplexity int, input model.ProvisionIdentityInput) int
 	}
 
@@ -68,6 +78,15 @@ type ComplexityRoot struct {
 		Viewer        func(childComplexity int) int
 	}
 
+	UserDisabled struct {
+		JobID  func(childComplexity int) int
+		UserID func(childComplexity int) int
+	}
+
+	UserRoleChanged struct {
+		UserID func(childComplexity int) int
+	}
+
 	Viewer struct {
 		ID   func(childComplexity int) int
 		Role func(childComplexity int) int
@@ -79,6 +98,8 @@ type ComplexityRoot struct {
 // region    ************************** generated!.gotpl **************************
 
 type MutationResolver interface {
+	DisableUser(ctx context.Context, input model.DisableUserInput) (model.DisableUserResult, error)
+	ChangeUserRole(ctx context.Context, input model.ChangeUserRoleInput) (model.ChangeUserRoleResult, error)
 	ProvisionIdentity(ctx context.Context, input model.ProvisionIdentityInput) (model.ProvisionIdentityResult, error)
 }
 type QueryResolver interface {
@@ -103,6 +124,20 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 	ec := newExecutionContext(nil, e, nil)
 	_ = ec
 	switch typeName + "." + field {
+
+	case "AuthorityDenied.code":
+		if e.ComplexityRoot.AuthorityDenied.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorityDenied.Code(childComplexity), true
+
+	case "AuthorityInvalidInput.field":
+		if e.ComplexityRoot.AuthorityInvalidInput.Field == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorityInvalidInput.Field(childComplexity), true
 
 	case "CommandConflict.code":
 		if e.ComplexityRoot.CommandConflict.Code == nil {
@@ -130,6 +165,28 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.LocaleDefinition.IsDefault(childComplexity), true
 
+	case "Mutation.changeUserRole":
+		if e.ComplexityRoot.Mutation.ChangeUserRole == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_changeUserRole_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.ChangeUserRole(childComplexity, args["input"].(model.ChangeUserRoleInput)), true
+	case "Mutation.disableUser":
+		if e.ComplexityRoot.Mutation.DisableUser == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_disableUser_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.DisableUser(childComplexity, args["input"].(model.DisableUserInput)), true
 	case "Mutation.provisionIdentity":
 		if e.ComplexityRoot.Mutation.ProvisionIdentity == nil {
 			break
@@ -176,6 +233,26 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.Query.Viewer(childComplexity), true
 
+	case "UserDisabled.jobId":
+		if e.ComplexityRoot.UserDisabled.JobID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.UserDisabled.JobID(childComplexity), true
+	case "UserDisabled.userId":
+		if e.ComplexityRoot.UserDisabled.UserID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.UserDisabled.UserID(childComplexity), true
+
+	case "UserRoleChanged.userId":
+		if e.ComplexityRoot.UserRoleChanged.UserID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.UserRoleChanged.UserID(childComplexity), true
+
 	case "Viewer.id":
 		if e.ComplexityRoot.Viewer.ID == nil {
 			break
@@ -198,6 +275,8 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	ec := newExecutionContext(opCtx, e, make(chan graphql.DeferredResult))
 	inputUnmarshalers := func() *graphql.InputUnmarshalerIndex {
 		return graphql.NewInputUnmarshalerIndex(
+			graphql.NewInputUnmarshaler("ChangeUserRoleInput", ec.unmarshalInputChangeUserRoleInput),
+			graphql.NewInputUnmarshaler("DisableUserInput", ec.unmarshalInputDisableUserInput),
 			graphql.NewInputUnmarshaler("ProvisionIdentityInput", ec.unmarshalInputProvisionIdentityInput),
 		)
 	}
@@ -348,7 +427,55 @@ type CommandConflict {
 
 union ProvisionIdentityResult = ProvisionAccepted | ProvisionInvalidInput | ProvisionDenied | CommandConflict
 
+input DisableUserInput {
+  commandId: UUID!
+  userId: UUID!
+}
+
+input ChangeUserRoleInput {
+  commandId: UUID!
+  userId: UUID!
+  role: UserRole!
+}
+
+enum AuthorityInputField {
+  COMMAND_ID
+  USER_ID
+  ROLE
+}
+
+enum AuthorityDenialCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  USER_NOT_FOUND
+  USER_INACTIVE
+  ROLE_UNCHANGED
+  LAST_ACTIVE_OWNER
+}
+
+type AuthorityInvalidInput {
+  field: AuthorityInputField!
+}
+
+type AuthorityDenied {
+  code: AuthorityDenialCode!
+}
+
+type UserDisabled {
+  userId: UUID!
+  jobId: UUID!
+}
+
+type UserRoleChanged {
+  userId: UUID!
+}
+
+union DisableUserResult = UserDisabled | AuthorityInvalidInput | AuthorityDenied | CommandConflict
+union ChangeUserRoleResult = UserRoleChanged | AuthorityInvalidInput | AuthorityDenied | CommandConflict
+
 type Mutation {
+  disableUser(input: DisableUserInput!): DisableUserResult!
+  changeUserRole(input: ChangeUserRoleInput!): ChangeUserRoleResult!
   provisionIdentity(input: ProvisionIdentityInput!): ProvisionIdentityResult!
 }
 `, BuiltIn: false},
@@ -497,6 +624,34 @@ func (ec *executionContext) childFields___Type(ctx context.Context, field graphq
 
 // region    ***************************** args.gotpl *****************************
 
+func (ec *executionContext) field_Mutation_changeUserRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.ChangeUserRoleInput, error) {
+			return ec.unmarshalNChangeUserRoleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐChangeUserRoleInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_disableUser_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.DisableUserInput, error) {
+			return ec.unmarshalNDisableUserInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDisableUserInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_provisionIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -584,6 +739,52 @@ func (ec *executionContext) field___Type_fields_args(ctx context.Context, rawArg
 // endregion ***************************** args.gotpl *****************************
 
 // region    **************************** field.gotpl *****************************
+
+func (ec *executionContext) _AuthorityDenied_code(ctx context.Context, field graphql.CollectedField, obj *model.AuthorityDenied) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorityDenied_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorityDenialCode) graphql.Marshaler {
+			return ec.marshalNAuthorityDenialCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorityDenialCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorityDenied_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorityDenied", field, false, false, "AuthorityDenialCode")
+}
+
+func (ec *executionContext) _AuthorityInvalidInput_field(ctx context.Context, field graphql.CollectedField, obj *model.AuthorityInvalidInput) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorityInvalidInput_field(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Field, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorityInputField) graphql.Marshaler {
+			return ec.marshalNAuthorityInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorityInputField(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorityInvalidInput_field(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorityInvalidInput", field, false, false, "AuthorityInputField")
+}
 
 func (ec *executionContext) _CommandConflict_code(ctx context.Context, field graphql.CollectedField, obj *model.CommandConflict) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
@@ -675,6 +876,94 @@ func (ec *executionContext) _LocaleDefinition_isDefault(ctx context.Context, fie
 }
 func (ec *executionContext) fieldContext_LocaleDefinition_isDefault(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("LocaleDefinition", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _Mutation_disableUser(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_disableUser(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DisableUser(ctx, fc.Args["input"].(model.DisableUserInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.DisableUserResult) graphql.Marshaler {
+			return ec.marshalNDisableUserResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDisableUserResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_disableUser(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type DisableUserResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_disableUser_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_changeUserRole(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_changeUserRole(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().ChangeUserRole(ctx, fc.Args["input"].(model.ChangeUserRoleInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ChangeUserRoleResult) graphql.Marshaler {
+			return ec.marshalNChangeUserRoleResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐChangeUserRoleResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_changeUserRole(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type ChangeUserRoleResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_changeUserRole_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
 }
 
 func (ec *executionContext) _Mutation_provisionIdentity(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
@@ -928,6 +1217,75 @@ func (ec *executionContext) fieldContext_Query___schema(_ context.Context, field
 		},
 	}
 	return fc, nil
+}
+
+func (ec *executionContext) _UserDisabled_userId(ctx context.Context, field graphql.CollectedField, obj *model.UserDisabled) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_UserDisabled_userId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UserID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_UserDisabled_userId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("UserDisabled", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _UserDisabled_jobId(ctx context.Context, field graphql.CollectedField, obj *model.UserDisabled) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_UserDisabled_jobId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.JobID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_UserDisabled_jobId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("UserDisabled", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _UserRoleChanged_userId(ctx context.Context, field graphql.CollectedField, obj *model.UserRoleChanged) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_UserRoleChanged_userId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UserID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_UserRoleChanged_userId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("UserRoleChanged", field, false, false, "UUID")
 }
 
 func (ec *executionContext) _Viewer_id(ctx context.Context, field graphql.CollectedField, obj *model.Viewer) (ret graphql.Marshaler) {
@@ -2035,6 +2393,111 @@ func (ec *executionContext) fieldContext___Type_isOneOf(_ context.Context, field
 
 // region    **************************** input.gotpl *****************************
 
+func (ec *executionContext) unmarshalInputChangeUserRoleInput(ctx context.Context, obj any) (model.ChangeUserRoleInput, error) {
+	var it model.ChangeUserRoleInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "userId", "role"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "userId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("userId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.UserID = data
+		case "role":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("role"))
+			data, err := ec.unmarshalNUserRole2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUserRole(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Role = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalChangeUserRoleInput unmarshals raw into the ChangeUserRoleInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalChangeUserRoleInput(ctx context.Context, raw any) (model.ChangeUserRoleInput, error) {
+	var out model.ChangeUserRoleInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ChangeUserRoleInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputDisableUserInput(ctx context.Context, obj any) (model.DisableUserInput, error) {
+	var it model.DisableUserInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "userId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "userId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("userId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.UserID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalDisableUserInput unmarshals raw into the DisableUserInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalDisableUserInput(ctx context.Context, raw any) (model.DisableUserInput, error) {
+	var out model.DisableUserInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "DisableUserInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputProvisionIdentityInput(ctx context.Context, obj any) (model.ProvisionIdentityInput, error) {
 	var it model.ProvisionIdentityInput
 	if obj == nil {
@@ -2095,6 +2558,88 @@ func UnmarshalProvisionIdentityInput(ctx context.Context, raw any) (model.Provis
 
 // region    ************************** interface.gotpl ***************************
 
+func (ec *executionContext) _ChangeUserRoleResult(ctx context.Context, sel ast.SelectionSet, obj model.ChangeUserRoleResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.UserRoleChanged:
+		return ec._UserRoleChanged(ctx, sel, &obj)
+	case *model.UserRoleChanged:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._UserRoleChanged(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	case model.AuthorityInvalidInput:
+		return ec._AuthorityInvalidInput(ctx, sel, &obj)
+	case *model.AuthorityInvalidInput:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorityInvalidInput(ctx, sel, obj)
+	case model.AuthorityDenied:
+		return ec._AuthorityDenied(ctx, sel, &obj)
+	case *model.AuthorityDenied:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorityDenied(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of ChangeUserRoleResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _DisableUserResult(ctx context.Context, sel ast.SelectionSet, obj model.DisableUserResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.UserDisabled:
+		return ec._UserDisabled(ctx, sel, &obj)
+	case *model.UserDisabled:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._UserDisabled(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	case model.AuthorityInvalidInput:
+		return ec._AuthorityInvalidInput(ctx, sel, &obj)
+	case *model.AuthorityInvalidInput:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorityInvalidInput(ctx, sel, obj)
+	case model.AuthorityDenied:
+		return ec._AuthorityDenied(ctx, sel, &obj)
+	case *model.AuthorityDenied:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorityDenied(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of DisableUserResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
 func (ec *executionContext) _ProvisionIdentityResult(ctx context.Context, sel ast.SelectionSet, obj model.ProvisionIdentityResult) graphql.Marshaler {
 	switch obj := (obj).(type) {
 	case nil:
@@ -2140,7 +2685,73 @@ func (ec *executionContext) _ProvisionIdentityResult(ctx context.Context, sel as
 
 // region    **************************** object.gotpl ****************************
 
-var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult"}
+var authorityDeniedImplementors = []string{"AuthorityDenied", "DisableUserResult", "ChangeUserRoleResult"}
+
+func (ec *executionContext) _AuthorityDenied(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorityDenied) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorityDeniedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorityDenied")
+		case "code":
+			out.Values[i] = ec._AuthorityDenied_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var authorityInvalidInputImplementors = []string{"AuthorityInvalidInput", "DisableUserResult", "ChangeUserRoleResult"}
+
+func (ec *executionContext) _AuthorityInvalidInput(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorityInvalidInput) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorityInvalidInputImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorityInvalidInput")
+		case "field":
+			out.Values[i] = ec._AuthorityInvalidInput_field(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult"}
 
 func (ec *executionContext) _CommandConflict(ctx context.Context, sel ast.SelectionSet, obj *model.CommandConflict) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, commandConflictImplementors)
@@ -2235,6 +2846,20 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		switch field.Name {
 		case "__typename":
 			out.Values[i] = graphql.MarshalString("Mutation")
+		case "disableUser":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_disableUser(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "changeUserRole":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_changeUserRole(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		case "provisionIdentity":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_provisionIdentity(ctx, field)
@@ -2402,6 +3027,77 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 			})
 			if out.Values[i] == graphql.RequiredNull {
 				atomic.AddUint32(&out.Invalids, 1)
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var userDisabledImplementors = []string{"UserDisabled", "DisableUserResult"}
+
+func (ec *executionContext) _UserDisabled(ctx context.Context, sel ast.SelectionSet, obj *model.UserDisabled) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, userDisabledImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("UserDisabled")
+		case "userId":
+			out.Values[i] = ec._UserDisabled_userId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "jobId":
+			out.Values[i] = ec._UserDisabled_jobId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var userRoleChangedImplementors = []string{"UserRoleChanged", "ChangeUserRoleResult"}
+
+func (ec *executionContext) _UserRoleChanged(ctx context.Context, sel ast.SelectionSet, obj *model.UserRoleChanged) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, userRoleChangedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("UserRoleChanged")
+		case "userId":
+			out.Values[i] = ec._UserRoleChanged_userId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
 			}
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
@@ -2820,6 +3516,26 @@ func (ec *executionContext) ___Type(ctx context.Context, sel ast.SelectionSet, o
 
 // region    ***************************** type.gotpl *****************************
 
+func (ec *executionContext) unmarshalNAuthorityDenialCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorityDenialCode(ctx context.Context, v any) (model.AuthorityDenialCode, error) {
+	var res model.AuthorityDenialCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAuthorityDenialCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorityDenialCode(ctx context.Context, sel ast.SelectionSet, v model.AuthorityDenialCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNAuthorityInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorityInputField(ctx context.Context, v any) (model.AuthorityInputField, error) {
+	var res model.AuthorityInputField
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAuthorityInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorityInputField(ctx context.Context, sel ast.SelectionSet, v model.AuthorityInputField) graphql.Marshaler {
+	return v
+}
+
 func (ec *executionContext) unmarshalNBoolean2bool(ctx context.Context, v any) (bool, error) {
 	res, err := graphql.UnmarshalBoolean(v)
 	return res, graphql.ErrorOnPath(ctx, err)
@@ -2834,6 +3550,19 @@ func (ec *executionContext) marshalNBoolean2bool(ctx context.Context, sel ast.Se
 	return res
 }
 
+func (ec *executionContext) unmarshalNChangeUserRoleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐChangeUserRoleInput(ctx context.Context, v any) (model.ChangeUserRoleInput, error) {
+	res, err := ec.unmarshalInputChangeUserRoleInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNChangeUserRoleResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐChangeUserRoleResult(ctx context.Context, sel ast.SelectionSet, v model.ChangeUserRoleResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "ChangeUserRoleResult!")
+		return graphql.Null
+	}
+	return ec._ChangeUserRoleResult(ctx, sel, v)
+}
+
 func (ec *executionContext) unmarshalNCommandConflictCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCommandConflictCode(ctx context.Context, v any) (model.CommandConflictCode, error) {
 	var res model.CommandConflictCode
 	err := res.UnmarshalGQL(v)
@@ -2842,6 +3571,19 @@ func (ec *executionContext) unmarshalNCommandConflictCode2githubᚗcomᚋRevoTal
 
 func (ec *executionContext) marshalNCommandConflictCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCommandConflictCode(ctx context.Context, sel ast.SelectionSet, v model.CommandConflictCode) graphql.Marshaler {
 	return v
+}
+
+func (ec *executionContext) unmarshalNDisableUserInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDisableUserInput(ctx context.Context, v any) (model.DisableUserInput, error) {
+	res, err := ec.unmarshalInputDisableUserInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNDisableUserResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDisableUserResult(ctx context.Context, sel ast.SelectionSet, v model.DisableUserResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "DisableUserResult!")
+		return graphql.Null
+	}
+	return ec._DisableUserResult(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx context.Context, v any) (model.Locale, error) {

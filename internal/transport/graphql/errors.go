@@ -6,6 +6,7 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"slices"
 
 	gql "github.com/99designs/gqlgen/graphql"
 	"github.com/99designs/gqlgen/graphql/errcode"
@@ -51,7 +52,7 @@ func safeErrorCode(ctx context.Context, err error) string {
 		return codeInternal
 	}
 
-	if provisionCoercionError(ctx, graphError) {
+	if ownerCommandCoercionError(ctx, graphError) {
 		return codeBadRequest
 	}
 
@@ -117,9 +118,9 @@ func (handler *Handler) reject(writer http.ResponseWriter, request *http.Request
 	}
 }
 
-func provisionCoercionError(ctx context.Context, failure *gqlerror.Error) bool {
+func ownerCommandCoercionError(ctx context.Context, failure *gqlerror.Error) bool {
 	field := gql.GetFieldContext(ctx)
-	if field == nil || field.Object != "Mutation" || field.Field.Name != "provisionIdentity" || field.Args != nil {
+	if field == nil || field.Object != "Mutation" || field.Args != nil {
 		return false
 	}
 
@@ -128,10 +129,22 @@ func provisionCoercionError(ctx context.Context, failure *gqlerror.Error) bool {
 		return false
 	}
 
-	switch path[2] {
-	case ast.PathName("commandId"), ast.PathName("email"), ast.PathName("role"):
-		return true
+	input, ok := path[2].(ast.PathName)
+
+	return ok && slices.Contains(ownerCommandInputFields(field.Field.Name), input)
+}
+
+func ownerCommandInputFields(name string) []ast.PathName {
+	const commandID ast.PathName = "commandId"
+
+	switch name {
+	case "provisionIdentity":
+		return []ast.PathName{commandID, "email", "role"}
+	case "disableUser":
+		return []ast.PathName{commandID, "userId"}
+	case "changeUserRole":
+		return []ast.PathName{commandID, "userId", "role"}
 	default:
-		return false
+		return nil
 	}
 }

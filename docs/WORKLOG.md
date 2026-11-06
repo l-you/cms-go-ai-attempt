@@ -2586,3 +2586,26 @@ so the protected invariant applies to application transactions.
 
 **Gate:** P03.04d3 verified. The next slice exposes GraphQL and checks native deactivation and
 API resources. No production data, deployment or grant changes were made.
+
+## 2026-11-06 — GraphQL authority and native reconciliation
+
+**What:** Wired typed disable and role-change mutations to the guarded authority store.
+Both use exact Origin and session authorization. Only disablement submits a job and uses the
+job quota. Malformed input is redacted. The exact gqlgen-required interface signatures have
+a documented lint allowance.
+
+**Why:** Owners need to manage CMS access without reaching Ory Admin from the API.
+CMS authority must take effect immediately while the private worker mirrors disablement to Ory.
+
+**Verification:** The transport test first failed because authority options were absent.
+The native process test returned INTERNAL_ERROR before the service was composed. It now
+proves last-owner refusal, role visibility on the next request, stable disable replay, and
+immediate CMS denial while the same session still works in Ory. The restricted worker commits
+job success and Ory then refuses the session. Focused native race passed in 2.507s. Full
+PostgreSQL race passed in 20.658s and native Ory race in 32.945s. Foundation and generated drift
+passed. Both 7,000-request read profiles met 16 MiB. See
+[resource evidence](reports/p03-api-authority-resource.md). Adversarial review confirmed the
+interface lint scope and found no Origin, auth or quota bypass.
+
+**Gate:** P03.04d4 verified locally. Legacy password conversion/login/rehash, first-owner import,
+invitation and full product acceptance remain open.

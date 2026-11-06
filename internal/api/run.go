@@ -36,6 +36,11 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 		return fmt.Errorf("compose identity provisioning: %w", err)
 	}
 
+	authority, err := application.NewAuthorityManagement(postgres.NewAuthorityStore(pool))
+	if err != nil {
+		return fmt.Errorf("compose user authority management: %w", err)
+	}
+
 	resources, err := composeAuthentication(configuration.Authentication, postgres.NewUserReader(pool))
 	if err != nil {
 		return err
@@ -43,7 +48,7 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 
 	defer resources.close()
 
-	server, err := composeServer(configuration, locales, provisioning, readiness, resources, logger)
+	server, err := composeServer(configuration, locales, provisioning, authority, readiness, resources, logger)
 	if err != nil {
 		return err
 	}
@@ -83,7 +88,7 @@ func verifyStartup(ctx context.Context, readiness application.Readiness) error {
 
 func composeServer(
 	configuration config.Config, locales *application.Locales, provisioning *application.Provisioning,
-	readiness application.Readiness,
+	authority *application.AuthorityManagement, readiness application.Readiness,
 	resources *authenticationResources, logger *slog.Logger,
 ) (*transport.Server, error) {
 	const (
@@ -94,7 +99,7 @@ func composeServer(
 
 	endpoint, err := graphql.NewHandler(locales, graphql.Options{
 		Auth: resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
-		Provisioning: provisioning, AllowedOrigins: configuration.AllowedOrigins,
+		Provisioning: provisioning, Authority: authority, AllowedOrigins: configuration.AllowedOrigins,
 		JobBudget: resources.gateway.AllowJobSubmission,
 		Limits:    configuration.Limits, Introspection: configuration.Environment != config.Production, Logger: logger,
 	})

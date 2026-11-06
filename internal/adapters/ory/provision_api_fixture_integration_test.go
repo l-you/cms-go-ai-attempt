@@ -15,6 +15,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/RevoTale/cms-go/internal/core/identity"
 	"github.com/RevoTale/cms-go/internal/load"
 )
 
@@ -119,4 +120,17 @@ func startProvisionAPIProcess(t *testing.T, fixture *oryFixture) (string, *fixtu
 		fixtureCleanupTimeout, fixturePollInterval)
 
 	return "http://" + address, &logs
+}
+
+func insertIsolatedMapping(t *testing.T, fixture *oryFixture, account fixtureAccount, role identity.Role) string {
+	t.Helper()
+
+	var mappingID string
+
+	err := fixture.database.admin.QueryRow(t.Context(),
+		"INSERT INTO cms_users (id, ory_identity_id, email, user_role, active) "+
+			"VALUES (uuidv7(), $1, $2, $3, true) RETURNING id::text", account.id, account.email, int16(role)).Scan(&mappingID)
+	require.NoError(t, err)
+
+	return mappingID
 }

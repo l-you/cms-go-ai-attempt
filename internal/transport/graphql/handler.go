@@ -23,6 +23,7 @@ import (
 type Options struct {
 	Auth           *application.Auth
 	Provisioning   *application.Provisioning
+	Authority      *application.AuthorityManagement
 	AllowedOrigins []string
 	JobBudget      JobBudget
 	SessionBudget  authentication.SessionBudget
@@ -43,10 +44,7 @@ func (optionsError) Error() string { return "invalid GraphQL handler configurati
 
 // NewHandler composes bounded POST transport without enabling multipart, GET or batching.
 func NewHandler(locales *application.Locales, options Options) (*Handler, error) {
-	if locales == nil || options.Logger == nil || !validLimits(options.Limits) ||
-		(options.Auth == nil) != (options.SessionBudget == nil) ||
-		(options.Provisioning == nil) != (options.JobBudget == nil) ||
-		(options.Provisioning != nil && (options.Auth == nil || len(options.AllowedOrigins) == 0)) {
+	if locales == nil || options.Logger == nil || !validLimits(options.Limits) || !validAuthenticationOptions(options) {
 		return nil, optionsError{}
 	}
 
@@ -54,7 +52,7 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 
 	var configuration generated.Config
 
-	configuration.Resolvers = &resolver{locales: locales, provisioning: options.Provisioning}
+	configuration.Resolvers = &resolver{locales: locales, provisioning: options.Provisioning, authority: options.Authority}
 	configuration.Complexity.Query.PublicLocales = localeComplexity
 	server := handler.New(generated.NewExecutableSchema(configuration))
 	server.AddTransport(transport.POST{ResponseHeaders: nil, UseGrapQLResponseJsonByDefault: true})
@@ -110,6 +108,15 @@ func (handler *Handler) ServeHTTP(writer http.ResponseWriter, request *http.Requ
 
 	request.Body = io.NopCloser(bytes.NewReader(body))
 	handler.server.ServeHTTP(writer, captureAuthentication(request))
+}
+
+func validAuthenticationOptions(options Options) bool {
+	hasOwnerCommands := options.Provisioning != nil || options.Authority != nil
+	if (options.Auth == nil) != (options.SessionBudget == nil) || hasOwnerCommands != (options.JobBudget != nil) {
+		return false
+	}
+
+	return !hasOwnerCommands || (options.Auth != nil && len(options.AllowedOrigins) > 0)
 }
 
 func validLimits(limits config.Limits) bool {

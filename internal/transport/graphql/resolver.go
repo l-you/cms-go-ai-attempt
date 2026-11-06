@@ -13,6 +13,7 @@ import (
 type resolver struct {
 	locales      *application.Locales
 	provisioning *application.Provisioning
+	authority    *application.AuthorityManagement
 }
 
 func (root *resolver) Query() generated.QueryResolver {

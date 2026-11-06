@@ -26,12 +26,7 @@ func TestProvisionNativeAPIAndWorkerProcesses(t *testing.T) {
 	authenticated := native.loginNative(t, account)
 	fixture, workerURL := isolateProvisionCMS(t, native)
 
-	var actor string
-
-	err := fixture.database.admin.QueryRow(t.Context(),
-		"INSERT INTO cms_users (id, ory_identity_id, email, user_role, active) "+
-			"VALUES (uuidv7(), $1, $2, 1, true) RETURNING id::text", account.id, account.email).Scan(&actor)
-	require.NoError(t, err)
+	actor := insertIsolatedMapping(t, fixture, account, identity.Owner)
 
 	endpoint, logs := startProvisionAPIProcess(t, fixture)
 	email := strings.ToLower(rand.Text()) + "@example.test"

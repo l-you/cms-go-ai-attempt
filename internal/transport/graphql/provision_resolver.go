@@ -13,11 +13,12 @@ import (
 )
 
 func (root *resolver) Mutation() generated.MutationResolver {
-	return &mutationResolver{provisioning: root.provisioning}
+	return &mutationResolver{provisioning: root.provisioning, authority: root.authority}
 }
 
 type mutationResolver struct {
 	provisioning *application.Provisioning
+	authority    *application.AuthorityManagement
 }
 
 func (mutation *mutationResolver) ProvisionIdentity(
@@ -54,7 +55,7 @@ func parseProvisionInput(input model.ProvisionIdentityInput) (identity.Provision
 		return identity.ProvisionRequest{}, model.ProvisionInputFieldCommandID
 	}
 
-	role := provisionRole(input.Role)
+	role := parseUserRole(input.Role)
 	if !role.Valid() {
 		return identity.ProvisionRequest{}, model.ProvisionInputFieldRole
 	}
@@ -67,7 +68,7 @@ func parseProvisionInput(input model.ProvisionIdentityInput) (identity.Provision
 	return request, ""
 }
 
-func provisionRole(role model.UserRole) identity.Role {
+func parseUserRole(role model.UserRole) identity.Role {
 	switch role {
 	case model.UserRoleOwner:
 		return identity.Owner

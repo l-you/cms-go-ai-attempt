@@ -11,8 +11,38 @@ import (
 	"github.com/google/uuid"
 )
 
+type ChangeUserRoleResult interface {
+	IsChangeUserRoleResult()
+}
+
+type DisableUserResult interface {
+	IsDisableUserResult()
+}
+
 type ProvisionIdentityResult interface {
 	IsProvisionIdentityResult()
+}
+
+type AuthorityDenied struct {
+	Code AuthorityDenialCode `json:"code"`
+}
+
+func (AuthorityDenied) IsDisableUserResult() {}
+
+func (AuthorityDenied) IsChangeUserRoleResult() {}
+
+type AuthorityInvalidInput struct {
+	Field AuthorityInputField `json:"field"`
+}
+
+func (AuthorityInvalidInput) IsDisableUserResult() {}
+
+func (AuthorityInvalidInput) IsChangeUserRoleResult() {}
+
+type ChangeUserRoleInput struct {
+	CommandID uuid.UUID `json:"commandId"`
+	UserID    uuid.UUID `json:"userId"`
+	Role      UserRole  `json:"role"`
 }
 
 type CommandConflict struct {
@@ -20,6 +50,15 @@ type CommandConflict struct {
 }
 
 func (CommandConflict) IsProvisionIdentityResult() {}
+
+func (CommandConflict) IsDisableUserResult() {}
+
+func (CommandConflict) IsChangeUserRoleResult() {}
+
+type DisableUserInput struct {
+	CommandID uuid.UUID `json:"commandId"`
+	UserID    uuid.UUID `json:"userId"`
+}
 
 type LocaleDefinition struct {
 	Code        Locale `json:"code"`
@@ -51,9 +90,142 @@ type ProvisionInvalidInput struct {
 
 func (ProvisionInvalidInput) IsProvisionIdentityResult() {}
 
+type UserDisabled struct {
+	UserID uuid.UUID `json:"userId"`
+	JobID  uuid.UUID `json:"jobId"`
+}
+
+func (UserDisabled) IsDisableUserResult() {}
+
+type UserRoleChanged struct {
+	UserID uuid.UUID `json:"userId"`
+}
+
+func (UserRoleChanged) IsChangeUserRoleResult() {}
+
 type Viewer struct {
 	ID   uuid.UUID `json:"id"`
 	Role UserRole  `json:"role"`
+}
+
+type AuthorityDenialCode string
+
+const (
+	AuthorityDenialCodeUnauthenticated AuthorityDenialCode = "UNAUTHENTICATED"
+	AuthorityDenialCodeForbidden       AuthorityDenialCode = "FORBIDDEN"
+	AuthorityDenialCodeUserNotFound    AuthorityDenialCode = "USER_NOT_FOUND"
+	AuthorityDenialCodeUserInactive    AuthorityDenialCode = "USER_INACTIVE"
+	AuthorityDenialCodeRoleUnchanged   AuthorityDenialCode = "ROLE_UNCHANGED"
+	AuthorityDenialCodeLastActiveOwner AuthorityDenialCode = "LAST_ACTIVE_OWNER"
+)
+
+var AllAuthorityDenialCode = []AuthorityDenialCode{
+	AuthorityDenialCodeUnauthenticated,
+	AuthorityDenialCodeForbidden,
+	AuthorityDenialCodeUserNotFound,
+	AuthorityDenialCodeUserInactive,
+	AuthorityDenialCodeRoleUnchanged,
+	AuthorityDenialCodeLastActiveOwner,
+}
+
+func (e AuthorityDenialCode) IsValid() bool {
+	switch e {
+	case AuthorityDenialCodeUnauthenticated, AuthorityDenialCodeForbidden, AuthorityDenialCodeUserNotFound, AuthorityDenialCodeUserInactive, AuthorityDenialCodeRoleUnchanged, AuthorityDenialCodeLastActiveOwner:
+		return true
+	}
+	return false
+}
+
+func (e AuthorityDenialCode) String() string {
+	return string(e)
+}
+
+func (e *AuthorityDenialCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = AuthorityDenialCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid AuthorityDenialCode", str)
+	}
+	return nil
+}
+
+func (e AuthorityDenialCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *AuthorityDenialCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e AuthorityDenialCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type AuthorityInputField string
+
+const (
+	AuthorityInputFieldCommandID AuthorityInputField = "COMMAND_ID"
+	AuthorityInputFieldUserID    AuthorityInputField = "USER_ID"
+	AuthorityInputFieldRole      AuthorityInputField = "ROLE"
+)
+
+var AllAuthorityInputField = []AuthorityInputField{
+	AuthorityInputFieldCommandID,
+	AuthorityInputFieldUserID,
+	AuthorityInputFieldRole,
+}
+
+func (e AuthorityInputField) IsValid() bool {
+	switch e {
+	case AuthorityInputFieldCommandID, AuthorityInputFieldUserID, AuthorityInputFieldRole:
+		return true
+	}
+	return false
+}
+
+func (e AuthorityInputField) String() string {
+	return string(e)
+}
+
+func (e *AuthorityInputField) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = AuthorityInputField(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid AuthorityInputField", str)
+	}
+	return nil
+}
+
+func (e AuthorityInputField) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *AuthorityInputField) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e AuthorityInputField) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
 }
 
 type CommandConflictCode string

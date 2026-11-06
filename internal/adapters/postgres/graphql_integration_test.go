@@ -72,8 +72,9 @@ func localeGraphQLOptions(t *testing.T) graphql.Options {
 	require.NoError(t, err)
 
 	return graphql.Options{
-		Auth: nil, SessionBudget: nil, Provisioning: nil, JobBudget: nil, AllowedOrigins: configuration.AllowedOrigins,
-		Limits: configuration.Limits, Introspection: true,
+		Auth: nil, SessionBudget: nil, Authority: nil, Provisioning: nil, JobBudget: nil,
+		AllowedOrigins: configuration.AllowedOrigins,
+		Limits:         configuration.Limits, Introspection: true,
 		Logger: slog.New(slog.DiscardHandler),
 	}
 }

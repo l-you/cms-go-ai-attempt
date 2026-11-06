@@ -240,3 +240,12 @@ Q-008: golangci `ireturn` for the generated mutation root and provision union si
   `Mutation returns interface` or `ProvisionIdentity returns interface`.
 - Authority. The owner's default-all policy allows documented, demonstrably harmful applicability changes.
 - Owner. Project maintainer. Expiry 2026-11-27.
+
+Q-009 covers golangci `ireturn` on the two generated authority result signatures.
+
+- Evidence. gqlgen requires the resolver to return the generated result interface for each union.
+  A concrete return type does not implement the generated resolver interface in Go.
+- Scope. Only `internal/transport/graphql/authority_resolver.go` diagnostics beginning
+  `DisableUser returns interface` or `ChangeUserRole returns interface`.
+- Authority. The owner's strict default-all policy permits documented framework requirements.
+- Owner. Project maintainer. Expiry 2027-02-04.
