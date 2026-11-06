@@ -96,6 +96,14 @@ linters:
         linters:
           - gosec
 
+      - path: '^internal/adapters/ory/recovery_integration_test\.go$'
+        text: "^json[(]camel[)]: got '(identity_id|flow_type|recovery_code|recovery_link|session_token|ory_session_token|continue_with)'"
+        linters:
+          - tagliatelle
+      - path: '^internal/adapters/ory/recovery_integration_test\.go$'
+        text: '^G117: Marshaled struct field "Password" \(JSON key "password"\) matches secret pattern$'
+        linters:
+          - gosec
       - path: '^internal/adapters/ory/importer/wire\.go$'
         text: "^json[(]camel[)]: got '(schema_id|external_id|hashed_password)' want '(schemaId|externalId|hashedPassword)'$"
         linters:

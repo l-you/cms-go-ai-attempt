@@ -2671,3 +2671,24 @@ peaked at 16,531,456 bytes VmHWM. See the [protected report](reports/p03-protect
 
 **Gate:** P03.06 verified locally. P03.07a native recovery, invitation delivery, first-owner
 import, browser UI and final P14 mixed acceptance remain open.
+
+## 2026-11-06 — Native recovery for provisioned accounts
+
+**What:** Added a pinned real-process recovery test. Provision the EDITOR via GraphQL and the
+worker, verify no password hash exists and password login initially fails, and generate a synthetic Admin recovery code.
+Wrong code and replay issue no token or cookie and create no additional session. Use the
+valid continuation to set the initial password, sign in and read the mapped principal.
+Keep the native continuation flag confined to this fixture.
+
+**Why:** Provisioning an identity without credentials is incomplete unless the recipient can
+set a password. Testing the private code and persisted sessions proves the one-time recovery
+behavior without introducing a recovery secret into the CMS API or worker.
+
+**Verification:** The pinned Admin endpoint returned 201. With the default transition flag the
+native JSON challenge returned 422. Enabling the documented native continuation for this
+fixture produced the settings flow and session token. Focused native race passed, full Ory
+race passed in 37.294s, and foundation and codegen drift passed. The strict lint exceptions
+are scoped to the external wire names and synthetic password field.
+
+**Gate:** P03.07a verified. P04 same-origin browser recovery and invitation delivery, first-owner
+import, and final product acceptance remain open.

@@ -173,3 +173,18 @@ Run go test -race ./internal/application ./internal/adapters/ory/admin and nativ
 task test:integration:ory -- -race -run TestIdentityDirectory, followed by foundation/drift and
 sequential shared-database native checks. Typed evidence does not yet persist terminal outcomes,
 reconcile uncertain results or implement durable backoff/polling/process restart.
+
+### Provisioned identity recovery evidence
+
+`task test:integration:ory -- -race -run '^TestProvisionedIdentityNativeRecovery$'` creates an
+identity without a password hash through GraphQL and the private worker. A synthetic account receives a
+code from the private Admin endpoint. The fixture verifies no stored session after a wrong code,
+one session after the valid code, and still one after replay. It sets the initial password through
+native settings, signs in again and reads the mapped EDITOR principal through GraphQL.
+
+Only this fixture enables `FEATURE_FLAGS_USE_CONTINUE_WITH_TRANSITIONS=true` to consume native
+JSON settings and token continuations. Production browser configuration stays as recorded above.
+No recovery code is returned through CMS GraphQL. The test does not send mail. P04 still needs to
+verify the browser forms, CSRF, same-origin continuations and invitation delivery.
+
+[Kratos v26.2.0 recovery implementation](https://github.com/ory/kratos/blob/v26.2.0/selfservice/strategy/code/strategy_recovery.go)

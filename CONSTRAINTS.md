@@ -257,3 +257,11 @@ Q-010 covers golangci `tagliatelle` for Ory's credential import JSON.
 - Scope. Only those fields in `internal/adapters/ory/importer/wire.go`.
 - Authority. The owner's strict default-all policy permits documented external protocol requirements.
 - Owner. Project maintainer. Expiry 2027-02-04.
+
+Q-011 covers golangci `tagliatelle` and `gosec G117` in the native recovery fixture.
+
+- Evidence. Kratos v26.2.0 requires the exact snake-case recovery/continuation fields and a
+  password field when the isolated test client submits a synthetic password to native settings.
+- Scope. Only `internal/adapters/ory/recovery_integration_test.go` and the listed diagnostics.
+- Authority. The owner's strict default-all policy permits exact external wire requirements.
+- Owner. Project maintainer. Expiry 2027-02-04.

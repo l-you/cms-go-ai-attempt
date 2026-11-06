@@ -41,7 +41,7 @@ func startOryFixture(t *testing.T) *oryFixture {
 	return startOryFixtureWithSchema(t, "")
 }
 
-func startOryFixtureWithSchema(t *testing.T, additionalSchema string) *oryFixture {
+func startOryFixtureWithSchema(t *testing.T, additionalSchema string, settings ...string) *oryFixture {
 	t.Helper()
 
 	root, err := filepath.Abs("../../..")
@@ -55,6 +55,7 @@ func startOryFixtureWithSchema(t *testing.T, additionalSchema string) *oryFixtur
 	defer releaseAddresses()
 
 	environment := fixtureEnvironment(t, database.oryURL, publicAddress, adminAddress)
+	environment = append(environment, settings...)
 
 	migrateFixture(t, directory, environment)
 
