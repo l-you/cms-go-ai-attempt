@@ -117,7 +117,7 @@ func (api *ownedAPI) measureWith(ctx context.Context, plan measurementPlan) (Rep
 		return report, fmt.Errorf("measure API: %w", errors.Join(err, observationErr))
 	}
 
-	err = ValidateAPIPeak(report.Final.Kernel)
+	err = ValidateAPIPeak(report.Baseline.Kernel, report.Warm.Kernel, report.Final.Kernel)
 	if err != nil {
 		return report, err
 	}

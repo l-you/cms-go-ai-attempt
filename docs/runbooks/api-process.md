@@ -72,7 +72,9 @@ written to docs/reports/p03-api-provision-resource.json after measurement. Stand
 `go run ./cmd/cms-load` takes an explicit restricted local CMS_API_DATABASE_URL and writes the
 same current report. Setup failures preserve recorded evidence.
 Unsuccessful responses, late completions, unavailable counters, startup/shutdown errors or peak
-above 16 MiB return failure. Ctrl-C cancels the generator and its child.
+above 16 MiB return failure. The gate checks the startup, warm-up and final kernel observations.
+A lower later reading cannot hide an earlier observed peak. Ctrl-C cancels the generator
+and its child.
 
 See [actual checkpoint](../reports/p02-resource.md) for measured scope and remaining gates.
 Woodpecker runs the same Go runner after its real PostgreSQL integration suite; its remote result

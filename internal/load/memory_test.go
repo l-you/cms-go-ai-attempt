@@ -61,3 +61,15 @@ func TestAPIPeakGateBoundary(t *testing.T) {
 	require.Error(t, load.ValidateAPIPeak(load.ProcessMemory{PeakBytes: 0, RSSBytes: 0}))
 	require.Error(t, load.ValidateAPIPeak(load.ProcessMemory{PeakBytes: limit, RSSBytes: limit + 1}))
 }
+
+func TestAPIPeakRejectsEarlierOvershoot(t *testing.T) {
+	t.Parallel()
+
+	const limit = 16 * 1024 * 1024
+
+	final := load.ProcessMemory{PeakBytes: limit, RSSBytes: limit}
+	warm := load.ProcessMemory{PeakBytes: limit + 1, RSSBytes: limit}
+	require.Error(t, load.ValidateAPIPeak(final, warm, final))
+	require.NoError(t, load.ValidateAPIPeak(final, final, final))
+	require.Error(t, load.ValidateAPIPeak())
+}

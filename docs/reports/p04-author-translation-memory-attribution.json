@@ -1,0 +1,157 @@
+{
+  "scope": "Owned native protected read subset: live, ready, publicLocales, viewer",
+  "ceilingBytes": 16777216,
+  "samplerIntervalMilliseconds": 100,
+  "note": "Status and mapping snapshots are consecutive reads, so their totals may differ.",
+  "excludedControls": "Two exploratory builds linked libc and were not comparable to the static build.",
+  "runs": [
+    {
+      "configuration": "b4991e4 static control",
+      "startedUtc": "2026-11-06T18:46:50.092788119Z",
+      "probePeakBytes": 17436672,
+      "totalGoAllocatedBytes": 172024296,
+      "warmupSuccessful": 1000,
+      "measurementSuccessful": 6000,
+      "ratePerSecond": 99.99807732696743,
+      "concurrency": 20,
+      "p99Nanoseconds": 20989094,
+      "passed": false,
+      "sampledAtHighest": {
+        "statusKiB": {
+          "VmHWM": 17312,
+          "VmRSS": 17312,
+          "RssAnon": 6548,
+          "RssFile": 10764,
+          "RssShmem": 0,
+          "Threads": 7
+        },
+        "mappedRssKiB": {
+          "api:r-xp": 5008,
+          "api:r--p": 5424,
+          "api:rw-p": 420,
+          "anonymous": 6164,
+          "[vvar]": 12,
+          "[vdso]": 4,
+          "[stack]": 24
+        }
+      }
+    },
+    {
+      "configuration": "P04.03e3 static control",
+      "startedUtc": "2026-11-06T18:34:06.230041672Z",
+      "probePeakBytes": 17637376,
+      "totalGoAllocatedBytes": 172049768,
+      "warmupSuccessful": 1000,
+      "measurementSuccessful": 6000,
+      "ratePerSecond": 99.99935654247373,
+      "concurrency": 20,
+      "p99Nanoseconds": 9422659,
+      "passed": false,
+      "sampledAtHighest": {
+        "statusKiB": {
+          "VmHWM": 17400,
+          "VmRSS": 17400,
+          "RssAnon": 6608,
+          "RssFile": 10792,
+          "RssShmem": 0,
+          "Threads": 8
+        },
+        "mappedRssKiB": {
+          "api:r-xp": 5068,
+          "api:r--p": 5392,
+          "api:rw-p": 420,
+          "anonymous": 6480,
+          "[vvar]": 12,
+          "[vdso]": 4,
+          "[stack]": 24
+        }
+      }
+    },
+    {
+      "configuration": "P04.03e3 static with four bounded read cache entries",
+      "startedUtc": "2026-11-06T18:36:26.445003868Z",
+      "probePeakBytes": 17211392,
+      "totalGoAllocatedBytes": 126664200,
+      "warmupSuccessful": 1000,
+      "measurementSuccessful": 6000,
+      "ratePerSecond": 99.99958915502128,
+      "concurrency": 20,
+      "p99Nanoseconds": 7403160,
+      "passed": false
+    },
+    {
+      "configuration": "P04.03e3 cached static with early Go runtime environment",
+      "startedUtc": "2026-11-06T18:39:01.135624416Z",
+      "probePeakBytes": 18546688,
+      "totalGoAllocatedBytes": 126457888,
+      "warmupSuccessful": 1000,
+      "measurementSuccessful": 6000,
+      "ratePerSecond": 99.99433893882761,
+      "concurrency": 20,
+      "p99Nanoseconds": 11428962,
+      "passed": false
+    },
+    {
+      "configuration": "P04.03e3 static without bundled HTTP/2",
+      "startedUtc": "2026-11-06T18:43:30.823668807Z",
+      "probePeakBytes": 17137664,
+      "totalGoAllocatedBytes": 172033576,
+      "warmupSuccessful": 1000,
+      "measurementSuccessful": 6000,
+      "ratePerSecond": 99.99913096421896,
+      "concurrency": 20,
+      "p99Nanoseconds": 10024497,
+      "passed": false,
+      "sampledAtHighest": {
+        "statusKiB": {
+          "VmHWM": 16760,
+          "VmRSS": 16760,
+          "RssAnon": 6352,
+          "RssFile": 10408,
+          "RssShmem": 0,
+          "Threads": 7
+        },
+        "mappedRssKiB": {
+          "api:r-xp": 4904,
+          "api:r--p": 5120,
+          "api:rw-p": 464,
+          "anonymous": 6244,
+          "[vvar]": 12,
+          "[vdso]": 4,
+          "[stack]": 12
+        }
+      }
+    },
+    {
+      "configuration": "P04.03e3 static with bounded cache and without bundled HTTP/2",
+      "startedUtc": "2026-11-06T18:45:19.302082703Z",
+      "probePeakBytes": 16994304,
+      "totalGoAllocatedBytes": 126672344,
+      "warmupSuccessful": 1000,
+      "measurementSuccessful": 6000,
+      "ratePerSecond": 99.99285696193304,
+      "concurrency": 20,
+      "p99Nanoseconds": 9065065,
+      "passed": false,
+      "sampledAtHighest": {
+        "statusKiB": {
+          "VmHWM": 16872,
+          "VmRSS": 16872,
+          "RssAnon": 6464,
+          "RssFile": 10408,
+          "RssShmem": 0,
+          "Threads": 8
+        },
+        "mappedRssKiB": {
+          "api:r-xp": 4908,
+          "api:r--p": 5116,
+          "api:rw-p": 464,
+          "anonymous": 6348,
+          "[vvar]": 12,
+          "[vdso]": 4,
+          "[stack]": 20
+        }
+      }
+    }
+  ]
+}
