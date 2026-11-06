@@ -2737,3 +2737,27 @@ and now pass 21 target cases. Strict Biome and source limits pass.
 
 **Gate:** P04.02a protocol and P04.02b URL validation verified. Browser transport/forms,
 actual SMTP delivery, cache clearing and real browser UI verification remain open.
+
+## 2026-11-06 — Typed browser flow client
+
+**What:** Added a TypeScript client for starting, reading and submitting browser login,
+recovery, settings and verification forms. It restricts requests to the exact same-origin
+gateway routes and projects provider JSON into a closed form/redirect/completion/error
+result. It binds form replies to the requested ID, disallows automatic redirects, and
+drops unneeded provider values and raw messages. The client relies on the Go gateway's
+bounded upstream response reads.
+
+**Why:** Static forms need a credential-safe transport that cannot accidentally post to
+another origin or switch to an unrelated flow. Provider failures need to remain distinct
+from unauthenticated responses so the UI can preserve the correct session state.
+
+**Verification:** The new test initially failed on the missing client. Seven tests verify
+the request shape, forged actions, alternate IDs, wrong media types, resend control and
+redacted errors. A fresh read-only review found an unbound read response ID and missing
+media-type validation. Both are fixed and tested. Observed input types from the actual
+worker/API/Kratos recovery fixture, including the email submit control for resending and
+the successful settings state. All 38 TypeScript tests, strict lint/typecheck, foundation
+and generation drift pass.
+
+**Gate:** P04.02b2 verified at the transport boundary. Static forms, logout/cache behavior,
+real browser acceptance and invitation delivery are still required.

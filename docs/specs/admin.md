@@ -171,3 +171,17 @@ not the current name/bio/title of referenced authors or tags.
 The admin is not offline-first. Static assets may be cached, but authenticated GraphQL responses,
 editor drafts, Ory flows, and presigned URLs are not stored by a service worker. TanStack Query
 caches in memory only and clears on logout or principal change.
+
+### Browser transport boundary
+
+Use the typed browser flow client for initiation, reads and typed form submissions. The client
+takes the current browser origin, uses relative `/auth` requests with same-origin cookies,
+disables automatic redirects and requires JSON for form/continuation responses. A returned
+form must match the flow ID of an explicit read or submission. Only known input names, types,
+disabled/required flags, the CSRF value and known submit values reach the view. Provider messages
+and session payloads stay out of the view model. A completed login is a cue to query GraphQL
+viewer and does not establish CMS authority.
+
+The Go gateway owns request and response limits, including its 64 KiB upstream response cap.
+The client consumes these endpoints through the same origin. Browser acceptance will exercise
+the transport from the built static forms, including logout and cache clearing.
