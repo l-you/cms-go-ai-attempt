@@ -36,6 +36,7 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 
 	readiness := postgres.NewReadiness(pool)
 	locales := application.NewLocales(postgres.NewLocaleReader(pool))
+	authors := application.NewPublicAuthors(postgres.NewPublicAuthorReader(pool))
 
 	provisioning, err := application.NewProvisioning(postgres.NewProvisionStore(pool))
 	if err != nil {
@@ -61,7 +62,7 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 
 	defer resources.close()
 
-	server, err := composeServer(configuration, locales, mutations, readiness, resources, admin, logger)
+	server, err := composeServer(configuration, locales, authors, mutations, readiness, resources, admin, logger)
 	if err != nil {
 		return err
 	}
@@ -110,7 +111,8 @@ type localMutationServices struct {
 }
 
 func composeServer(
-	configuration config.Config, locales *application.Locales, mutations localMutationServices,
+	configuration config.Config, locales *application.Locales, authors *application.PublicAuthors,
+	mutations localMutationServices,
 	readiness application.Readiness,
 	resources *authenticationResources, admin *transport.StaticAdmin, logger *slog.Logger,
 ) (*transport.Server, error) {
@@ -121,7 +123,8 @@ func composeServer(
 	)
 
 	endpoint, err := graphql.NewHandler(locales, graphql.Options{
-		Auth: resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
+		PublicAuthors: authors,
+		Auth:          resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
 		Provisioning: mutations.provisioning, Authority: mutations.authority, AuthorCreation: mutations.authorCreation,
 		AllowedOrigins: configuration.AllowedOrigins,
 		JobBudget:      resources.gateway.AllowJobSubmission,

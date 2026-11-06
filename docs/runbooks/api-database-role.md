@@ -14,7 +14,7 @@ job/receipt/audit writes while keeping worker transitions and retained history i
 | jobs | SELECT complete envelope; INSERT id/kind/semantic key/payload/creator |
 | idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results and completion |
 | audit_events | SELECT; INSERT typed event columns including the author target, excluding creation-time override |
-| authors and author translations | SELECT columns needed by creation and checks; INSERT initial head columns |
+| authors and author translations | SELECT fields needed by creation, checks and public lookup; INSERT initial head columns |
 | author revisions and metadata changes | SELECT columns needed by acceptance checks; INSERT immutable snapshots and change |
 | search_documents | SELECT columns needed by creation checks; INSERT the initial projection |
 | job_attempts | SELECT job_id/attempt_number/finished_at/outcome only |
@@ -27,7 +27,8 @@ mapping UPDATE grants and observes SQLSTATE 42501 on actor locking. See
 transaction-scoped advisory lock (763002, 3) before actor and target row locks at READ COMMITTED.
 It checks active owners and writes the local effect and acceptance records with this lock held.
 Author creation locks the actor row, reads the scoped receipt, and on a new command inserts
-the heads, snapshots, projection and audit before completing the receipt. The role has no
+the heads, snapshots, projection and audit before completing the receipt. Public author lookup
+adds read access to the author deletion marker so the SQL selector can exclude retired authors. The role has no
 author or search UPDATE/DELETE and no media-table access.
 
 The API login is a trusted service credential. Standalone SQL issued as that login can change

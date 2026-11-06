@@ -126,6 +126,11 @@ Public operations expose only published localized projections:
 - public media metadata;
 - sitemap/feed-oriented listing fields.
 
+`publicAuthorBySlug(slug, locale)` uses the canonical author slug and one exact enabled
+locale in a single query. It returns the author ID, slug, locale, name, nullable biography
+and optional avatar ID. A missing translation, disabled locale, retired author or invalid
+slug produces `null`. The avatar ID is a media reference for presentation.
+
 No public response exposes draft pointers, user identities, job details, audit metadata, provider
 diagnostics, or raw object-storage credentials.
 

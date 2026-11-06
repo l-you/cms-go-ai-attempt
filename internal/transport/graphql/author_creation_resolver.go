@@ -8,7 +8,6 @@ import (
 	"github.com/RevoTale/cms-go/internal/application"
 	"github.com/RevoTale/cms-go/internal/core/content"
 	"github.com/RevoTale/cms-go/internal/core/identifier"
-	"github.com/RevoTale/cms-go/internal/core/locale"
 	"github.com/RevoTale/cms-go/internal/transport/graphql/model"
 )
 
@@ -58,7 +57,7 @@ func parseAuthorCreation(input model.CreateAuthorInput) (content.AuthorCreation,
 		return content.AuthorCreation{}, invalid
 	}
 
-	code := authorLocale(input.Locale)
+	code := coreLocale(input.Locale)
 	if code == "" {
 		return content.AuthorCreation{}, model.AuthorCreationInputFieldLocale
 	}
@@ -106,28 +105,5 @@ func parseAuthorProfile(input model.CreateAuthorInput) (content.AuthorProfile, m
 		return content.AuthorProfile{}, model.AuthorCreationInputFieldSlug
 	default:
 		return profile, ""
-	}
-}
-
-func authorLocale(value model.Locale) locale.Code {
-	switch value {
-	case model.LocaleEnUs:
-		return locale.English
-	case model.LocaleUkUa:
-		return locale.Ukrainian
-	case model.LocaleDeDe:
-		return locale.German
-	case model.LocaleHiIn:
-		return locale.Hindi
-	case model.LocaleJaJp:
-		return locale.Japanese
-	case model.LocaleRuRu:
-		return locale.Russian
-	case model.LocaleFrFr:
-		return locale.French
-	case model.LocaleEsEs:
-		return locale.Spanish
-	default:
-		return ""
 	}
 }

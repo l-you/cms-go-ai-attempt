@@ -11,6 +11,7 @@ import (
 )
 
 type resolver struct {
+	authors        *application.PublicAuthors
 	locales        *application.Locales
 	provisioning   *application.Provisioning
 	authority      *application.AuthorityManagement
@@ -18,10 +19,11 @@ type resolver struct {
 }
 
 func (root *resolver) Query() generated.QueryResolver {
-	return &queryResolver{locales: root.locales}
+	return &queryResolver{locales: root.locales, authors: root.authors}
 }
 
 type queryResolver struct {
+	authors *application.PublicAuthors
 	locales *application.Locales
 }
 
@@ -71,5 +73,28 @@ func wireLocale(code locale.Code) (model.Locale, error) {
 		return model.LocaleEsEs, nil
 	default:
 		return "", unknownLocaleError{}
+	}
+}
+
+func coreLocale(value model.Locale) locale.Code {
+	switch value {
+	case model.LocaleEnUs:
+		return locale.English
+	case model.LocaleUkUa:
+		return locale.Ukrainian
+	case model.LocaleDeDe:
+		return locale.German
+	case model.LocaleHiIn:
+		return locale.Hindi
+	case model.LocaleJaJp:
+		return locale.Japanese
+	case model.LocaleRuRu:
+		return locale.Russian
+	case model.LocaleFrFr:
+		return locale.French
+	case model.LocaleEsEs:
+		return locale.Spanish
+	default:
+		return ""
 	}
 }

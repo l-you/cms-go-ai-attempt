@@ -126,6 +126,19 @@ type ProvisionInvalidInput struct {
 
 func (ProvisionInvalidInput) IsProvisionIdentityResult() {}
 
+type PublicAuthor struct {
+	ID     uuid.UUID           `json:"id"`
+	Slug   string              `json:"slug"`
+	Locale Locale              `json:"locale"`
+	Name   string              `json:"name"`
+	Bio    *string             `json:"bio,omitempty"`
+	Avatar *PublicAuthorAvatar `json:"avatar,omitempty"`
+}
+
+type PublicAuthorAvatar struct {
+	ID uuid.UUID `json:"id"`
+}
+
 type UserDisabled struct {
 	UserID uuid.UUID `json:"userId"`
 	JobID  uuid.UUID `json:"jobId"`

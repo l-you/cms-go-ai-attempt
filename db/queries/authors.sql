@@ -56,3 +56,11 @@ INSERT INTO public.author_translation_revisions (id, author_id, locale, row_vers
 SELECT head.current_revision_id, head.author_id, head.locale, head.row_version, change.id, head.name, head.bio
 FROM locale_head AS head CROSS JOIN accepted_change AS change
 RETURNING id AS revision_id, row_version;
+
+-- name: FindPublicAuthor :one
+SELECT author.id, author.slug, author.avatar_id, localized.name, localized.bio
+FROM public.authors AS author
+JOIN public.author_translations AS localized ON localized.author_id = author.id
+JOIN public.locales AS registry ON registry.code = localized.locale AND registry.enabled
+WHERE author.slug = sqlc.arg(slug)::text AND localized.locale = sqlc.arg(locale)::text
+    AND author.deleted_at IS NULL;

@@ -27,7 +27,21 @@ type Viewer {
  role: UserRole!
 }
 
+type PublicAuthorAvatar {
+  id: UUID!
+}
+
+type PublicAuthor {
+  id: UUID!
+  slug: String!
+  locale: Locale!
+  name: String!
+  bio: String
+  avatar: PublicAuthorAvatar
+}
+
 type Query {
+  publicAuthorBySlug(slug: String!, locale: Locale!): PublicAuthor
  viewer: Viewer
   publicLocales: [LocaleDefinition!]!
 }

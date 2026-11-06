@@ -32,13 +32,9 @@ type AuthorProfile struct {
 
 // NewAuthorProfile normalizes an explicit slug and accepts only local CMS identifiers.
 func NewAuthorProfile(slug string, userID, avatarID identifier.ID) (AuthorProfile, error) {
-	if !validAuthorText(slug) {
-		return AuthorProfile{}, errAuthorSlug
-	}
-
-	slug = strings.Map(authorSlugCharacter, slug)
-	if slug == "" {
-		return AuthorProfile{}, errAuthorSlug
+	normalized, err := NormalizeAuthorSlug(slug)
+	if err != nil {
+		return AuthorProfile{}, err
 	}
 
 	if !userID.IsV7() {
@@ -49,7 +45,7 @@ func NewAuthorProfile(slug string, userID, avatarID identifier.ID) (AuthorProfil
 		return AuthorProfile{}, ErrAuthorAvatar
 	}
 
-	return AuthorProfile{slug: slug, userID: userID, avatarID: avatarID}, nil
+	return AuthorProfile{slug: normalized, userID: userID, avatarID: avatarID}, nil
 }
 
 // Slug returns the canonical locale-independent slug.
@@ -101,6 +97,20 @@ func (translation AuthorTranslation) Name() string { return translation.name }
 
 // Bio returns the localized biography and whether it is present.
 func (translation AuthorTranslation) Bio() (string, bool) { return translation.bio, translation.hasBio }
+
+// NormalizeAuthorSlug applies the legacy slug format shared by author creation and lookup.
+func NormalizeAuthorSlug(value string) (string, error) {
+	if !validAuthorText(value) {
+		return "", errAuthorSlug
+	}
+
+	normalized := strings.Map(authorSlugCharacter, value)
+	if normalized == "" {
+		return "", errAuthorSlug
+	}
+
+	return normalized, nil
+}
 
 func validAuthorText(text string) bool {
 	return utf8.ValidString(text) && !strings.ContainsRune(text, 0)

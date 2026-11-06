@@ -32,7 +32,7 @@ GRANT SELECT (id, actor_id, subject_kind, action, origin, command_id, restored_f
     ON public.metadata_changes TO :"api_role";
 GRANT INSERT (id, actor_id, subject_kind, action, origin, command_id)
     ON public.metadata_changes TO :"api_role";
-GRANT SELECT (id, slug, user_id, avatar_id, row_version, current_revision_id)
+GRANT SELECT (id, slug, user_id, avatar_id, row_version, current_revision_id, deleted_at)
     ON public.authors TO :"api_role";
 GRANT INSERT (id, slug, user_id, avatar_id, row_version, current_revision_id)
     ON public.authors TO :"api_role";

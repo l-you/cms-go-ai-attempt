@@ -83,6 +83,41 @@ func (q *Queries) CreateAuthorWithInitialTranslation(ctx context.Context, arg Cr
 	return i, err
 }
 
+const findPublicAuthor = `-- name: FindPublicAuthor :one
+SELECT author.id, author.slug, author.avatar_id, localized.name, localized.bio
+FROM public.authors AS author
+JOIN public.author_translations AS localized ON localized.author_id = author.id
+JOIN public.locales AS registry ON registry.code = localized.locale AND registry.enabled
+WHERE author.slug = $1::text AND localized.locale = $2::text
+    AND author.deleted_at IS NULL
+`
+
+type FindPublicAuthorParams struct {
+	Slug   string
+	Locale string
+}
+
+type FindPublicAuthorRow struct {
+	ID       pgtype.UUID
+	Slug     string
+	AvatarID pgtype.UUID
+	Name     string
+	Bio      pgtype.Text
+}
+
+func (q *Queries) FindPublicAuthor(ctx context.Context, arg FindPublicAuthorParams) (FindPublicAuthorRow, error) {
+	row := q.db.QueryRow(ctx, findPublicAuthor, arg.Slug, arg.Locale)
+	var i FindPublicAuthorRow
+	err := row.Scan(
+		&i.ID,
+		&i.Slug,
+		&i.AvatarID,
+		&i.Name,
+		&i.Bio,
+	)
+	return i, err
+}
+
 const saveAuthorTranslationRevision = `-- name: SaveAuthorTranslationRevision :one
 WITH selected_fields AS (
     SELECT $1::text AS name, $2::text AS bio

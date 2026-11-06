@@ -88,9 +88,23 @@ type ComplexityRoot struct {
 		Field func(childComplexity int) int
 	}
 
+	PublicAuthor struct {
+		Avatar func(childComplexity int) int
+		Bio    func(childComplexity int) int
+		ID     func(childComplexity int) int
+		Locale func(childComplexity int) int
+		Name   func(childComplexity int) int
+		Slug   func(childComplexity int) int
+	}
+
+	PublicAuthorAvatar struct {
+		ID func(childComplexity int) int
+	}
+
 	Query struct {
-		PublicLocales func(childComplexity int) int
-		Viewer        func(childComplexity int) int
+		PublicAuthorBySlug func(childComplexity int, slug string, locale model.Locale) int
+		PublicLocales      func(childComplexity int) int
+		Viewer             func(childComplexity int) int
 	}
 
 	UserDisabled struct {
@@ -119,6 +133,7 @@ type MutationResolver interface {
 	ProvisionIdentity(ctx context.Context, input model.ProvisionIdentityInput) (model.ProvisionIdentityResult, error)
 }
 type QueryResolver interface {
+	PublicAuthorBySlug(ctx context.Context, slug string, locale model.Locale) (*model.PublicAuthor, error)
 	Viewer(ctx context.Context) (*model.Viewer, error)
 	PublicLocales(ctx context.Context) ([]model.LocaleDefinition, error)
 }
@@ -280,6 +295,61 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.ProvisionInvalidInput.Field(childComplexity), true
 
+	case "PublicAuthor.avatar":
+		if e.ComplexityRoot.PublicAuthor.Avatar == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicAuthor.Avatar(childComplexity), true
+	case "PublicAuthor.bio":
+		if e.ComplexityRoot.PublicAuthor.Bio == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicAuthor.Bio(childComplexity), true
+	case "PublicAuthor.id":
+		if e.ComplexityRoot.PublicAuthor.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicAuthor.ID(childComplexity), true
+	case "PublicAuthor.locale":
+		if e.ComplexityRoot.PublicAuthor.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicAuthor.Locale(childComplexity), true
+	case "PublicAuthor.name":
+		if e.ComplexityRoot.PublicAuthor.Name == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicAuthor.Name(childComplexity), true
+	case "PublicAuthor.slug":
+		if e.ComplexityRoot.PublicAuthor.Slug == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicAuthor.Slug(childComplexity), true
+
+	case "PublicAuthorAvatar.id":
+		if e.ComplexityRoot.PublicAuthorAvatar.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicAuthorAvatar.ID(childComplexity), true
+
+	case "Query.publicAuthorBySlug":
+		if e.ComplexityRoot.Query.PublicAuthorBySlug == nil {
+			break
+		}
+
+		args, err := ec.field_Query_publicAuthorBySlug_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.PublicAuthorBySlug(childComplexity, args["slug"].(string), args["locale"].(model.Locale)), true
 	case "Query.publicLocales":
 		if e.ComplexityRoot.Query.PublicLocales == nil {
 			break
@@ -444,7 +514,21 @@ type Viewer {
  role: UserRole!
 }
 
+type PublicAuthorAvatar {
+  id: UUID!
+}
+
+type PublicAuthor {
+  id: UUID!
+  slug: String!
+  locale: Locale!
+  name: String!
+  bio: String
+  avatar: PublicAuthorAvatar
+}
+
 type Query {
+  publicAuthorBySlug(slug: String!, locale: Locale!): PublicAuthor
  viewer: Viewer
   publicLocales: [LocaleDefinition!]!
 }
@@ -601,6 +685,32 @@ func (ec *executionContext) childFields_LocaleDefinition(ctx context.Context, fi
 		return ec.fieldContext_LocaleDefinition_isDefault(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type LocaleDefinition", field.Name)
+}
+
+func (ec *executionContext) childFields_PublicAuthor(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_PublicAuthor_id(ctx, field)
+	case "slug":
+		return ec.fieldContext_PublicAuthor_slug(ctx, field)
+	case "locale":
+		return ec.fieldContext_PublicAuthor_locale(ctx, field)
+	case "name":
+		return ec.fieldContext_PublicAuthor_name(ctx, field)
+	case "bio":
+		return ec.fieldContext_PublicAuthor_bio(ctx, field)
+	case "avatar":
+		return ec.fieldContext_PublicAuthor_avatar(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PublicAuthor", field.Name)
+}
+
+func (ec *executionContext) childFields_PublicAuthorAvatar(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_PublicAuthorAvatar_id(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PublicAuthorAvatar", field.Name)
 }
 
 func (ec *executionContext) childFields_Viewer(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -796,6 +906,28 @@ func (ec *executionContext) field_Query___type_args(ctx context.Context, rawArgs
 		return nil, err
 	}
 	args["name"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_publicAuthorBySlug_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "slug",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNString2string(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["slug"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "locale",
+		func(ctx context.Context, v any) (model.Locale, error) {
+			return ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["locale"] = arg1
 	return args, nil
 }
 
@@ -1355,6 +1487,220 @@ func (ec *executionContext) _ProvisionInvalidInput_field(ctx context.Context, fi
 }
 func (ec *executionContext) fieldContext_ProvisionInvalidInput_field(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("ProvisionInvalidInput", field, false, false, "ProvisionInputField")
+}
+
+func (ec *executionContext) _PublicAuthor_id(ctx context.Context, field graphql.CollectedField, obj *model.PublicAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicAuthor_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicAuthor_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicAuthor", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PublicAuthor_slug(ctx context.Context, field graphql.CollectedField, obj *model.PublicAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicAuthor_slug(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Slug, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicAuthor_slug(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicAuthor", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicAuthor_locale(ctx context.Context, field graphql.CollectedField, obj *model.PublicAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicAuthor_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicAuthor_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicAuthor", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PublicAuthor_name(ctx context.Context, field graphql.CollectedField, obj *model.PublicAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicAuthor_name(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Name, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicAuthor_name(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicAuthor", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicAuthor_bio(ctx context.Context, field graphql.CollectedField, obj *model.PublicAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicAuthor_bio(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Bio, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PublicAuthor_bio(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicAuthor", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicAuthor_avatar(ctx context.Context, field graphql.CollectedField, obj *model.PublicAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicAuthor_avatar(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Avatar, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PublicAuthorAvatar) graphql.Marshaler {
+			return ec.marshalOPublicAuthorAvatar2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicAuthorAvatar(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PublicAuthor_avatar(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "PublicAuthor",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PublicAuthorAvatar(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _PublicAuthorAvatar_id(ctx context.Context, field graphql.CollectedField, obj *model.PublicAuthorAvatar) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicAuthorAvatar_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicAuthorAvatar_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicAuthorAvatar", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _Query_publicAuthorBySlug(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_publicAuthorBySlug(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().PublicAuthorBySlug(ctx, fc.Args["slug"].(string), fc.Args["locale"].(model.Locale))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PublicAuthor) graphql.Marshaler {
+			return ec.marshalOPublicAuthor2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicAuthor(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_publicAuthorBySlug(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PublicAuthor(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_publicAuthorBySlug_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
 }
 
 func (ec *executionContext) _Query_viewer(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
@@ -3502,6 +3848,97 @@ func (ec *executionContext) _ProvisionInvalidInput(ctx context.Context, sel ast.
 	return out
 }
 
+var publicAuthorImplementors = []string{"PublicAuthor"}
+
+func (ec *executionContext) _PublicAuthor(ctx context.Context, sel ast.SelectionSet, obj *model.PublicAuthor) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, publicAuthorImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PublicAuthor")
+		case "id":
+			out.Values[i] = ec._PublicAuthor_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "slug":
+			out.Values[i] = ec._PublicAuthor_slug(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._PublicAuthor_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "name":
+			out.Values[i] = ec._PublicAuthor_name(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "bio":
+			out.Values[i] = ec._PublicAuthor_bio(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "avatar":
+			out.Values[i] = ec._PublicAuthor_avatar(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var publicAuthorAvatarImplementors = []string{"PublicAuthorAvatar"}
+
+func (ec *executionContext) _PublicAuthorAvatar(ctx context.Context, sel ast.SelectionSet, obj *model.PublicAuthorAvatar) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, publicAuthorAvatarImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PublicAuthorAvatar")
+		case "id":
+			out.Values[i] = ec._PublicAuthorAvatar_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
 var queryImplementors = []string{"Query"}
 
 func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) graphql.Marshaler {
@@ -3521,6 +3958,12 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 		switch field.Name {
 		case "__typename":
 			out.Values[i] = graphql.MarshalString("Query")
+		case "publicAuthorBySlug":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_publicAuthorBySlug(ctx, field)
+				})
 		case "viewer":
 			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
 				true, false,
@@ -4401,6 +4844,20 @@ func (ec *executionContext) marshalOBoolean2ᚖbool(ctx context.Context, sel ast
 	_ = ctx
 	res := graphql.MarshalBoolean(*v)
 	return res
+}
+
+func (ec *executionContext) marshalOPublicAuthor2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicAuthor(ctx context.Context, sel ast.SelectionSet, v *model.PublicAuthor) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._PublicAuthor(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOPublicAuthorAvatar2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicAuthorAvatar(ctx context.Context, sel ast.SelectionSet, v *model.PublicAuthorAvatar) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._PublicAuthorAvatar(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalOString2ᚖstring(ctx context.Context, v any) (*string, error) {

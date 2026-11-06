@@ -3039,3 +3039,24 @@ locale and viewer reads. See the [raw report](reports/p04-author-create-protecte
 
 **Gate:** P04.03c4 covers author creation. Author reads, updates, restore and rendered
 admin flows remain open.
+
+## 2026-11-06 — Public author lookup
+
+**What:** Add `publicAuthorBySlug` with a canonical slug and one exact enabled locale.
+Return the localized name and optional bio and avatar media ID. The restricted API
+role reads the projection in one statement.
+
+**Why:** The legacy author page resolves a slug within the requested locale. The public
+contract preserves locale isolation, omits the linked CMS account, and hides retired
+profiles and unavailable translations.
+
+**Verification:** The native test first failed because the schema lacked the field.
+It then passed against the standalone API, native Ory and restricted PostgreSQL role.
+It checks canonical slugs, avatar and bio projection, denial of the private user field,
+missing and disabled locales, and retirement. The application tests cover invalid
+selectors and read failures. Full PostgreSQL and native Ory race suites passed in
+20.412s and 37.078s. Default-all Go lint, architecture checks, codegen drift and Atlas
+migration validation passed.
+
+**Gate:** P04.03d1 verifies public reading. Admin reading, updates, restore, and final
+mixed-load acceptance remain open.

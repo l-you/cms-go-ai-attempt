@@ -36,7 +36,7 @@ WITH role AS MATERIALIZED (
     UNION ALL SELECT 'public.audit_events'::text, 'INSERT'::text, ARRAY['id', 'actor_id', 'operation_code', 'action_code', 'target_type', 'target_id', 'target_user_id', 'target_author_id', 'command_id', 'request_id', 'metadata']
     UNION ALL SELECT 'public.metadata_changes'::text, 'SELECT'::text, ARRAY['id', 'actor_id', 'subject_kind', 'action', 'origin', 'command_id', 'restored_from_change_id']
     UNION ALL SELECT 'public.metadata_changes'::text, 'INSERT'::text, ARRAY['id', 'actor_id', 'subject_kind', 'action', 'origin', 'command_id']
-    UNION ALL SELECT 'public.authors'::text, 'SELECT'::text, ARRAY['id', 'slug', 'user_id', 'avatar_id', 'row_version', 'current_revision_id']
+    UNION ALL SELECT 'public.authors'::text, 'SELECT'::text, ARRAY['id', 'slug', 'user_id', 'avatar_id', 'row_version', 'current_revision_id', 'deleted_at']
     UNION ALL SELECT 'public.authors'::text, 'INSERT'::text, ARRAY['id', 'slug', 'user_id', 'avatar_id', 'row_version', 'current_revision_id']
     UNION ALL SELECT 'public.author_revisions'::text, 'SELECT'::text, ARRAY['id', 'author_id', 'row_version', 'change_id', 'slug', 'user_id', 'avatar_id', 'deleted_at', 'created_at']
     UNION ALL SELECT 'public.author_revisions'::text, 'INSERT'::text, ARRAY['id', 'author_id', 'row_version', 'change_id', 'slug', 'user_id', 'avatar_id']
