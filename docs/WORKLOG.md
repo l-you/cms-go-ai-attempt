@@ -2716,3 +2716,24 @@ generation drift passed. The fixture is not a Next build or a browser CSP measur
 **Gate:** P04.01b1 verified. The real export, manifest generation, Next client navigation/404,
 browser flow and mounted-bundle memory measurements remain pending. See
 [static delivery](runbooks/static-admin.md).
+
+## 2026-11-06 — Same-origin recovery protocol and browser URL boundary
+
+**What:** Exercised worker provisioning, browser recovery, settings and fresh login through
+the real API and Kratos. Added strict TypeScript validation for provider form actions and
+redirects. Accept the exact action for the flow and return only relative destinations on the
+approved admin routes. Normalize a known admin page to its exported trailing-slash URL.
+
+**Why:** The browser must keep password and code submissions on the same origin and refuse
+encoded aliases, duplicate or malformed flow parameters, and unknown destinations. The CSRF
+failure must not enqueue a recovery message. The checked HTTP contract can proceed while
+the Next package age gate is pending.
+
+**Verification:** The real API rejects a missing CSRF cookie and queues zero messages.
+A valid request queues exactly one synthetic message, then the code leads to same-origin
+settings, password enrollment and the expected GraphQL EDITOR. Review tightened the queue,
+URL parsing and captured log assertions. TypeScript tests first failed at the missing module
+and now pass 21 target cases. Strict Biome and source limits pass.
+
+**Gate:** P04.02a protocol and P04.02b URL validation verified. Browser transport/forms,
+actual SMTP delivery, cache clearing and real browser UI verification remain open.

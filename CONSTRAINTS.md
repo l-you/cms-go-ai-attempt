@@ -265,3 +265,11 @@ Q-011 covers golangci `tagliatelle` and `gosec G117` in the native recovery fixt
 - Scope. Only `internal/adapters/ory/recovery_integration_test.go` and the listed diagnostics.
 - Authority. The owner's strict default-all policy permits exact external wire requirements.
 - Owner. Project maintainer. Expiry 2027-02-04.
+
+Q-012 covers golangci `tagliatelle` and `gosec G117` in the browser recovery fixture.
+
+- Evidence. Kratos v26.2.0 requires `csrf_token`, `redirect_browser_to` and the synthetic
+  password field in the exact browser recovery/settings protocol.
+- Scope. Only the listed diagnostics in `internal/adapters/ory/browser_recovery_integration_test.go`.
+- Authority. The owner's strict default-all policy permits exact external wire requirements.
+- Owner. Project maintainer. Expiry 2027-02-04.

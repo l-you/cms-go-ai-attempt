@@ -60,7 +60,7 @@ func (fixture *oryFixture) logoutBrowser(t *testing.T, session fixtureSession) f
 	validURL := parseErr == nil
 	require.True(t, validURL, "logout URL must parse without exposing its nonce")
 
-	validTarget := target.Scheme == "https" && target.Host == "cms.example.test" &&
+	validTarget := target.Scheme == fixtureBrowserScheme && target.Host == fixtureBrowserHost &&
 		target.Path == "/auth/self-service/logout" && target.User == nil
 	require.True(t, validTarget, "logout destination must match the configured public boundary")
 

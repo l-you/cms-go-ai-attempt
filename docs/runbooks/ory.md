@@ -188,3 +188,17 @@ No recovery code is returned through CMS GraphQL. The test does not send mail. P
 verify the browser forms, CSRF, same-origin continuations and invitation delivery.
 
 [Kratos v26.2.0 recovery implementation](https://github.com/ory/kratos/blob/v26.2.0/selfservice/strategy/code/strategy_recovery.go)
+
+### Same-origin browser recovery protocol
+
+`task test:integration:ory -- -race -run '^TestProvisionedIdentityBrowserRecoveryThroughAPI$'`
+exercises the standalone CMS API with pinned Kratos and the actual worker. A missing CSRF cookie
+returns 403 and leaves zero messages for the synthetic recipient. A valid submit queues one
+message. The fixture reads the code from its isolated Kratos courier database. It validates
+the exact provider form actions, the same-origin settings redirect and the scoped session
+cookie before setting the password. Fresh browser-protocol login through `/auth` yields the
+mapped EDITOR in GraphQL. The fixture checks that recovery codes, CSRF values, cookies and the
+synthetic password do not enter captured Kratos logs.
+
+This is HTTP protocol evidence using explicit cookies and an owned queue. SMTP delivery and
+the static admin UI remain separate P04 acceptance checks.
