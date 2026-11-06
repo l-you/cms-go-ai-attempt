@@ -24,16 +24,19 @@ WITH role AS MATERIALIZED (
     UNION ALL SELECT 'public.audit_events'::text, 'SELECT'::text, NULL::text[]
     UNION ALL SELECT 'public.audit_events'::text, 'INSERT'::text, ARRAY['id', 'actor_id', 'operation_code', 'action_code', 'target_type', 'target_id', 'target_user_id', 'target_author_id', 'command_id', 'request_id', 'metadata']
     UNION ALL SELECT 'public.metadata_changes'::text, 'SELECT'::text, ARRAY['id', 'actor_id', 'subject_kind', 'action', 'origin', 'command_id', 'restored_from_change_id']
-    UNION ALL SELECT 'public.metadata_changes'::text, 'INSERT'::text, ARRAY['id', 'actor_id', 'subject_kind', 'action', 'origin', 'command_id']
-    UNION ALL SELECT 'public.authors'::text, 'SELECT'::text, ARRAY['id', 'slug', 'user_id', 'avatar_id', 'row_version', 'current_revision_id', 'deleted_at']
+    UNION ALL SELECT 'public.metadata_changes'::text, 'INSERT'::text, ARRAY['id', 'actor_id', 'subject_kind', 'action', 'origin', 'command_id', 'restored_from_change_id']
+    UNION ALL SELECT 'public.authors'::text, 'SELECT'::text, ARRAY['id', 'slug', 'user_id', 'avatar_id', 'row_version', 'current_revision_id', 'deleted_at', 'updated_at']
     UNION ALL SELECT 'public.authors'::text, 'INSERT'::text, ARRAY['id', 'slug', 'user_id', 'avatar_id', 'row_version', 'current_revision_id']
+    UNION ALL SELECT 'public.authors'::text, 'UPDATE'::text, ARRAY['id']
     UNION ALL SELECT 'public.author_revisions'::text, 'SELECT'::text, ARRAY['id', 'author_id', 'row_version', 'change_id', 'slug', 'user_id', 'avatar_id', 'deleted_at', 'created_at']
     UNION ALL SELECT 'public.author_revisions'::text, 'INSERT'::text, ARRAY['id', 'author_id', 'row_version', 'change_id', 'slug', 'user_id', 'avatar_id']
     UNION ALL SELECT 'public.author_translations'::text, 'SELECT'::text, ARRAY['author_id', 'locale', 'name', 'bio', 'row_version', 'current_revision_id']
     UNION ALL SELECT 'public.author_translations'::text, 'INSERT'::text, ARRAY['author_id', 'locale', 'name', 'bio', 'origin', 'row_version', 'current_revision_id']
+    UNION ALL SELECT 'public.author_translations'::text, 'UPDATE'::text, ARRAY['name', 'bio', 'origin', 'row_version', 'current_revision_id']
     UNION ALL SELECT 'public.author_translation_revisions'::text, 'SELECT'::text, ARRAY['id', 'author_id', 'locale', 'row_version', 'change_id', 'name', 'bio', 'created_at']
     UNION ALL SELECT 'public.author_translation_revisions'::text, 'INSERT'::text, ARRAY['id', 'author_id', 'locale', 'row_version', 'change_id', 'name', 'bio']
-    UNION ALL SELECT 'public.search_documents'::text, 'SELECT'::text, ARRAY['subject_kind', 'subject_id', 'locale', 'author_global_revision_id', 'author_locale_revision_id', 'display_title', 'body_text']
+    UNION ALL SELECT 'public.search_documents'::text, 'SELECT'::text, ARRAY['subject_kind', 'subject_id', 'locale', 'author_global_revision_id', 'author_locale_revision_id', 'display_title', 'body_text', 'author_global_version', 'author_locale_version', 'search_config', 'source_updated_at']
+    UNION ALL SELECT 'public.search_documents'::text, 'UPDATE'::text, ARRAY['author_global_version', 'author_locale_version', 'author_global_revision_id', 'author_locale_revision_id', 'display_title', 'body_text', 'search_config', 'source_updated_at']
     UNION ALL SELECT 'public.search_documents'::text, 'INSERT'::text, ARRAY['subject_kind', 'subject_id', 'locale', 'author_id', 'author_global_version', 'author_locale_version', 'author_global_revision_id', 'author_locale_revision_id', 'display_title', 'body_text', 'search_config', 'subject_priority', 'source_updated_at']
     UNION ALL SELECT 'atlas_schema_revisions.atlas_schema_revisions'::text, 'SELECT'::text, ARRAY['version', 'applied', 'total', 'error']
 ), required AS (
@@ -90,9 +93,12 @@ SELECT coalesce(
     AND NOT EXISTS (SELECT * FROM actual EXCEPT SELECT * FROM required)
     AND NOT EXISTS (SELECT 1 FROM actual
         WHERE pg_catalog.has_column_privilege(relation_id, attnum, access_type || ' WITH GRANT OPTION'))
+    AND pg_catalog.has_table_privilege('public.search_documents', 'DELETE')
+    AND NOT pg_catalog.has_table_privilege('public.search_documents', 'DELETE WITH GRANT OPTION')
     AND NOT EXISTS (
         SELECT 1 FROM relations CROSS JOIN (SELECT unnest(ARRAY['DELETE', 'TRUNCATE', 'TRIGGER', 'MAINTAIN']) AS access_type) AS p
         WHERE pg_catalog.has_table_privilege(relations.oid, p.access_type)
+            AND (p.access_type <> 'DELETE' OR relations.oid <> pg_catalog.to_regclass('public.search_documents'))
     )
     AND NOT EXISTS (
         SELECT 1 FROM pg_catalog.pg_class AS sequence

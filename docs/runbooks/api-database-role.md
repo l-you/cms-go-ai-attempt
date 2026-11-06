@@ -14,9 +14,10 @@ job/receipt/audit writes while keeping worker transitions and retained history i
 | jobs | SELECT complete envelope; INSERT id/kind/semantic key/payload/creator |
 | idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results and completion |
 | audit_events | SELECT; INSERT typed event columns including the author target, excluding creation-time override |
-| authors and author translations | SELECT fields needed by creation, checks and public lookup; INSERT initial head columns |
+| authors | SELECT identity, profile, revision state and timestamps needed by queries; INSERT initial head; UPDATE id for row locking |
+| author_translations | SELECT and INSERT profile text and revision head; UPDATE name/bio/origin/version/current revision |
 | author revisions and metadata changes | SELECT columns needed by acceptance checks; INSERT immutable snapshots and change |
-| search_documents | SELECT columns needed by creation checks; INSERT the initial projection |
+| search_documents | SELECT projection inputs; INSERT and UPDATE derived author fields; table-level DELETE for projection removal |
 | job_attempts | SELECT job_id/attempt_number/finished_at/outcome only |
 | Atlas history | SELECT version/applied/total/error |
 | Schemas | USAGE public and atlas_schema_revisions |
@@ -28,8 +29,12 @@ transaction-scoped advisory lock (763002, 3) before actor and target row locks a
 It checks active owners and writes the local effect and acceptance records with this lock held.
 Author creation locks the actor row, reads the scoped receipt, and on a new command inserts
 the heads, snapshots, projection and audit before completing the receipt. Public author lookup
-adds read access to the author deletion marker so the SQL selector can exclude retired authors. The role has no
-author or search UPDATE/DELETE and no media-table access.
+adds read access to the author deletion marker so the SQL selector can exclude retired authors.
+Translation edits lock the author root with `FOR NO KEY UPDATE`. PostgreSQL requires UPDATE
+on at least one column for that lock. The grant covers `authors.id`, whose changes are blocked
+by the retained revision foreign key. The adapter locks the actor first and reads the exact
+translation head after acquiring the author lock. The role can refresh and remove derived
+search documents. It cannot delete canonical author or revision rows or access media tables.
 
 The API login is a trusted service credential. Standalone SQL issued as that login can change
 local authority without recording a command and can bypass the last-owner rule. The application

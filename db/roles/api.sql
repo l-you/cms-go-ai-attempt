@@ -30,12 +30,14 @@ GRANT SELECT (version, applied, total, error)
 -- Author creation inserts new heads, immutable snapshots and the initial search document.
 GRANT SELECT (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id)
     ON public.metadata_changes TO :"api_role";
-GRANT INSERT (id, actor_id, subject_kind, action, origin, command_id)
+GRANT INSERT (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id)
     ON public.metadata_changes TO :"api_role";
-GRANT SELECT (id, slug, user_id, avatar_id, row_version, current_revision_id, deleted_at)
+GRANT SELECT (id, slug, user_id, avatar_id, row_version, current_revision_id, deleted_at, updated_at)
     ON public.authors TO :"api_role";
 GRANT INSERT (id, slug, user_id, avatar_id, row_version, current_revision_id)
     ON public.authors TO :"api_role";
+-- PostgreSQL row locking requires UPDATE on at least one column. Retained history restricts ID changes.
+GRANT UPDATE (id) ON public.authors TO :"api_role";
 GRANT SELECT (id, author_id, row_version, change_id, slug, user_id, avatar_id, deleted_at, created_at)
     ON public.author_revisions TO :"api_role";
 GRANT INSERT (id, author_id, row_version, change_id, slug, user_id, avatar_id)
@@ -44,11 +46,19 @@ GRANT SELECT (author_id, locale, name, bio, row_version, current_revision_id)
     ON public.author_translations TO :"api_role";
 GRANT INSERT (author_id, locale, name, bio, origin, row_version, current_revision_id)
     ON public.author_translations TO :"api_role";
+GRANT UPDATE (name, bio, origin, row_version, current_revision_id)
+    ON public.author_translations TO :"api_role";
 GRANT SELECT (id, author_id, locale, row_version, change_id, name, bio, created_at)
     ON public.author_translation_revisions TO :"api_role";
 GRANT INSERT (id, author_id, locale, row_version, change_id, name, bio)
     ON public.author_translation_revisions TO :"api_role";
-GRANT SELECT (subject_kind, subject_id, locale, author_global_revision_id, author_locale_revision_id, display_title, body_text)
+GRANT SELECT (subject_kind, subject_id, locale, author_global_revision_id, author_locale_revision_id, display_title, body_text,
+    author_global_version, author_locale_version, search_config, source_updated_at)
     ON public.search_documents TO :"api_role";
 GRANT INSERT (subject_kind, subject_id, locale, author_id, author_global_version, author_locale_version, author_global_revision_id, author_locale_revision_id, display_title, body_text, search_config, subject_priority, source_updated_at)
     ON public.search_documents TO :"api_role";
+
+GRANT UPDATE (author_global_version, author_locale_version, author_global_revision_id, author_locale_revision_id,
+    display_title, body_text, search_config, source_updated_at) ON public.search_documents TO :"api_role";
+-- Disabled locales remove only their derived search document. Canonical tables still deny DELETE.
+GRANT DELETE ON public.search_documents TO :"api_role";

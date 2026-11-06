@@ -130,6 +130,25 @@ func (q *Queries) FindAdminAuthor(ctx context.Context, arg FindAdminAuthorParams
 	return i, err
 }
 
+const findAuthorTranslationRestoreSource = `-- name: FindAuthorTranslationRestoreSource :one
+SELECT change_id FROM public.author_translation_revisions
+WHERE id = $1::uuid AND author_id = $2::uuid
+    AND locale = $3::text
+`
+
+type FindAuthorTranslationRestoreSourceParams struct {
+	RevisionID pgtype.UUID
+	AuthorID   pgtype.UUID
+	Locale     string
+}
+
+func (q *Queries) FindAuthorTranslationRestoreSource(ctx context.Context, arg FindAuthorTranslationRestoreSourceParams) (pgtype.UUID, error) {
+	row := q.db.QueryRow(ctx, findAuthorTranslationRestoreSource, arg.RevisionID, arg.AuthorID, arg.Locale)
+	var change_id pgtype.UUID
+	err := row.Scan(&change_id)
+	return change_id, err
+}
+
 const findLocalizedAuthorRevision = `-- name: FindLocalizedAuthorRevision :one
 SELECT revision.id, revision.row_version, revision.created_at, change.action,
     revision.name, revision.bio,
@@ -418,6 +437,42 @@ func (q *Queries) ListSharedAuthorHistory(ctx context.Context, arg ListSharedAut
 		return nil, err
 	}
 	return items, nil
+}
+
+const lockAuthorForTranslationWrite = `-- name: LockAuthorForTranslationWrite :one
+SELECT id FROM public.authors
+WHERE id = $1::uuid AND deleted_at IS NULL
+FOR NO KEY UPDATE
+`
+
+func (q *Queries) LockAuthorForTranslationWrite(ctx context.Context, authorID pgtype.UUID) (pgtype.UUID, error) {
+	row := q.db.QueryRow(ctx, lockAuthorForTranslationWrite, authorID)
+	var id pgtype.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
+const readAuthorTranslationHead = `-- name: ReadAuthorTranslationHead :one
+SELECT current_revision_id, row_version
+FROM public.author_translations
+WHERE author_id = $1::uuid AND locale = $2::text
+`
+
+type ReadAuthorTranslationHeadParams struct {
+	AuthorID pgtype.UUID
+	Locale   string
+}
+
+type ReadAuthorTranslationHeadRow struct {
+	CurrentRevisionID pgtype.UUID
+	RowVersion        int64
+}
+
+func (q *Queries) ReadAuthorTranslationHead(ctx context.Context, arg ReadAuthorTranslationHeadParams) (ReadAuthorTranslationHeadRow, error) {
+	row := q.db.QueryRow(ctx, readAuthorTranslationHead, arg.AuthorID, arg.Locale)
+	var i ReadAuthorTranslationHeadRow
+	err := row.Scan(&i.CurrentRevisionID, &i.RowVersion)
+	return i, err
 }
 
 const saveAuthorTranslationRevision = `-- name: SaveAuthorTranslationRevision :one

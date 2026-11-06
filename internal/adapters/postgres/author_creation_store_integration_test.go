@@ -46,7 +46,9 @@ func TestAuthorCreationStoreCommitsAndReplaysThroughRestrictedEditor(t *testing.
 
 	_, err = fixture.connection.Exec(ctx, "UPDATE public.authors SET slug = 'changed'")
 	requireJobSQLState(t, err, "42501")
-	_, err = fixture.connection.Exec(ctx, "DELETE FROM public.search_documents")
+	_, err = fixture.connection.Exec(ctx, "UPDATE public.authors SET id = uuidv7()")
+	requireJobSQLState(t, err, "23001")
+	_, err = fixture.connection.Exec(ctx, "DELETE FROM public.author_revisions")
 	requireJobSQLState(t, err, "42501")
 	_, err = fixture.database.connection.Exec(ctx, "UPDATE public.cms_users SET active = false")
 	require.NoError(t, err)

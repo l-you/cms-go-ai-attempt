@@ -127,3 +127,18 @@ LEFT JOIN public.author_translations AS localized
 WHERE author.id > COALESCE(sqlc.narg(after_id)::uuid, '00000000-0000-0000-0000-000000000000'::uuid)
 ORDER BY author.id
 LIMIT sqlc.arg(page_size)::integer;
+
+-- name: LockAuthorForTranslationWrite :one
+SELECT id FROM public.authors
+WHERE id = sqlc.arg(author_id)::uuid AND deleted_at IS NULL
+FOR NO KEY UPDATE;
+
+-- name: ReadAuthorTranslationHead :one
+SELECT current_revision_id, row_version
+FROM public.author_translations
+WHERE author_id = sqlc.arg(author_id)::uuid AND locale = sqlc.arg(locale)::text;
+
+-- name: FindAuthorTranslationRestoreSource :one
+SELECT change_id FROM public.author_translation_revisions
+WHERE id = sqlc.arg(revision_id)::uuid AND author_id = sqlc.arg(author_id)::uuid
+    AND locale = sqlc.arg(locale)::text;

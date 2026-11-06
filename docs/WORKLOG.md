@@ -3204,3 +3204,26 @@ partial-index warning. PostgreSQL and native Ory race suites passed in 23.271s a
 
 **Gate:** P04.03e2b covers the database contract. The restricted transaction adapter,
 GraphQL mutation, browser editor and final mixed-load acceptance remain open.
+
+## 2026-11-06 — Restricted author translation transactions
+
+**What:** Wire the application translation service to pgx and sqlc. Lock the actor and
+author root, read the exact locale head, resolve a restore source in that scope and
+commit the receipt, snapshot, audit and search refresh together. Update the exact
+readiness matrix for the necessary writes and derived projection deletion.
+
+**Why:** A PostgreSQL transaction must enforce the same preconditions as the application
+while preserving search coherence and stable replay under the real API role. An
+author-root lock serializes localized work with future shared edits and rebuilds.
+
+**Verification:** The test first failed on the absent adapter and then on the prior
+API grants. Restricted cases verified edit, restore, exact replay, stale heads,
+wrong-scope sources and disabled projection removal. A separate backend observed the
+writer blocked on the author root before release. The observer uses its own connection
+and synchronous polling, avoiding a stale activity snapshot and a race with fixture cleanup.
+The restricted role still cannot change an existing author ID (SQLSTATE 23001) or delete
+retained snapshots. Full PostgreSQL and Ory race suites passed in 21.658s and 41.880s.
+Default-all Go lint, architecture and codegen drift passed.
+
+**Gate:** P04.03e2c covers the restricted persistence path. GraphQL mutation, browser
+editor and final mixed-load acceptance remain open.
