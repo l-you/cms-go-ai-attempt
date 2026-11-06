@@ -117,7 +117,7 @@ func validateAuthorityChange(
 		return errAuthorityConfiguration
 	}
 
-	err := ownerCommandContext(ctx)
+	err := localCommandContext(ctx)
 	if err != nil {
 		return err
 	}
@@ -131,6 +131,6 @@ func validateAuthorityChange(
 }
 
 func authorityFailure(cause error) error {
-	return ownerCommandFailure(cause, ErrAuthorityUnavailable, ErrForbidden, ErrUnauthenticated, ErrCommandConflict,
+	return localCommandFailure(cause, ErrAuthorityUnavailable, ErrForbidden, ErrUnauthenticated, ErrCommandConflict,
 		ErrInvalidAuthorityChange, ErrAuthorityUserNotFound, ErrAuthorityInactive, ErrAuthorityUnchanged, ErrLastActiveOwner)
 }

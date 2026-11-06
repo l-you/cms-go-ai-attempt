@@ -3,7 +3,6 @@ package application
 import (
 	"context"
 	"errors"
-	"fmt"
 
 	"github.com/RevoTale/cms-go/internal/core/identifier"
 	"github.com/RevoTale/cms-go/internal/core/identity"
@@ -33,7 +32,6 @@ var (
 	// ErrProvisionUnavailable redacts unexpected acceptance infrastructure failures.
 	ErrProvisionUnavailable   = errors.New("provisioning unavailable")
 	errProvisionConfiguration = errors.New("invalid provisioning configuration or receipt")
-	errOwnerCommandContext    = errors.New("owner command requires a bounded context")
 	errOwnerPrincipal         = errors.New("invalid owner principal")
 )
 
@@ -95,7 +93,7 @@ func acceptProvision(
 		return identifier.ID{}, errProvisionConfiguration
 	}
 
-	err := ownerCommandContext(ctx)
+	err := localCommandContext(ctx)
 	if err != nil {
 		return identifier.ID{}, provisionFailure(err)
 	}
@@ -105,7 +103,7 @@ func acceptProvision(
 		return identifier.ID{}, provisionFailure(err)
 	}
 
-	err = ownerCommandContext(ctx)
+	err = localCommandContext(ctx)
 	if err != nil {
 		return identifier.ID{}, provisionFailure(err)
 	}
@@ -120,7 +118,7 @@ func acceptProvision(
 		return identifier.ID{}, provisionFailure(err)
 	}
 
-	err = ownerCommandContext(ctx)
+	err = localCommandContext(ctx)
 	if err != nil {
 		return identifier.ID{}, provisionFailure(err)
 	}
@@ -132,29 +130,9 @@ func acceptProvision(
 	return receipt, nil
 }
 
-type ownerCommandError struct {
-	kind  error
-	cause error
-}
-
-func (failure ownerCommandError) Error() string        { return failure.kind.Error() }
-func (failure ownerCommandError) GoString() string     { return failure.kind.Error() }
-func (failure ownerCommandError) Unwrap() error        { return failure.cause }
-func (failure ownerCommandError) Is(target error) bool { return target == failure.kind }
-
 func provisionFailure(cause error) error {
-	return ownerCommandFailure(cause, ErrProvisionUnavailable, ErrForbidden, ErrUnauthenticated, ErrCommandConflict,
+	return localCommandFailure(cause, ErrProvisionUnavailable, ErrForbidden, ErrUnauthenticated, ErrCommandConflict,
 		ErrInvalidProvisionRequest)
-}
-
-func ownerCommandFailure(cause, unavailable error, expected ...error) error {
-	for _, kind := range expected {
-		if errors.Is(cause, kind) {
-			return ownerCommandError{kind: kind, cause: cause}
-		}
-	}
-
-	return ownerCommandError{kind: unavailable, cause: cause}
 }
 
 func validateProvision(
@@ -164,7 +142,7 @@ func validateProvision(
 		return errProvisionConfiguration
 	}
 
-	err := ownerCommandContext(ctx)
+	err := localCommandContext(ctx)
 	if err != nil {
 		return err
 	}
@@ -172,23 +150,6 @@ func validateProvision(
 	_, err = request.Fingerprint()
 	if err != nil {
 		return ErrInvalidProvisionRequest
-	}
-
-	return nil
-}
-
-func ownerCommandContext(ctx context.Context) error {
-	if ctx == nil {
-		return errOwnerCommandContext
-	}
-
-	if _, bounded := ctx.Deadline(); !bounded {
-		return errOwnerCommandContext
-	}
-
-	cause := ctx.Err()
-	if cause != nil {
-		return fmt.Errorf("owner command context: %w", cause)
 	}
 
 	return nil

@@ -60,6 +60,19 @@ The idempotency record is claimed in the same transaction as local effects. A re
 request returns the original stable result. Reusing a command ID with different normalized input
 returns `CommandConflict`.
 
+Author creation requires `EditContent` and an active persisted actor. The application
+rechecks the locked actor before looking up a scoped receipt. It returns the original
+author and initial revision IDs for the same fingerprint, or `CommandConflict` if the
+input differs. Commit failure returns no receipt. PostgreSQL receipt and projection
+wiring is required before exposing this command through GraphQL.
+
+The author-create fingerprint is SHA-256 over `cms.author.create/v1` and a zero byte,
+then the binary linked user and avatar UUIDs. An absent avatar is the zero UUID.
+The normalized slug, exact locale and name are UTF-8 byte strings prefixed by their
+unsigned varint lengths. A one-byte biography presence marker distinguishes absent
+from present, followed by the same length-prefixed encoding when present. The actor
+and command ID scope the receipt separately.
+
 Expected failures are data, not generic GraphQL errors:
 
 - validation failure with field paths and stable codes;

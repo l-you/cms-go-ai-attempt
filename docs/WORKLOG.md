@@ -2928,3 +2928,22 @@ and sqlc/gqlgen/Atlas drift checks passed.
 
 **Gate:** P04.03b3 verified. Author authorization, no-op policy, durable response replay, audit,
 search projection, global updates and GraphQL/admin wiring remain open.
+
+## 2026-11-06 — Guard author creation and receipt replay
+
+**What:** Add a normalized author-create command with a versioned SHA-256 fingerprint and
+a Go use case for authorization, transaction-local actor validation, receipt comparison
+and commit-aware return. Reuse the existing local-command deadline and error redaction.
+
+**Why:** A cached authenticated principal can outlive local account disablement. A
+replayed command needs the same actor check as a new write. A canonical fingerprint lets
+the caller retry equivalent input while detecting changed content or biography presence.
+
+**Verification:** The tests failed before the command and use case existed. Application port
+tests verify OWNER/EDITOR acceptance, denial before receipt access, identical replay,
+conflicting input and receipt suppression after a simulated commit acknowledgement failure.
+The fingerprint matches an independently calculated test vector. Core and application
+tests passed with `-race`. Default-all Go lint and the architecture check passed.
+
+**Gate:** P04.03c1 verified at the Go application boundary. The PostgreSQL adapter still
+needs durable receipts, audit and search projection, followed by GraphQL integration.
