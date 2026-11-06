@@ -81,3 +81,10 @@ repository merge protection remain unverified because no push/CI connection acti
 
 What: reproducible SQL generation, Community migration checks, and real local DB evidence.
 Why: database constraints and generator drift require actual tools and PostgreSQL, not fake ports.
+
+## Author translation acceptance upgrade
+
+Atlas revision 20261106000800 introduces operation 5 on the existing immutable command ledger.
+A populated disposable upgrade proves existing creation receipts remain readable before the
+new edit operation is accepted. Atlas warns about the new unique audit index. Its predicate
+is operation 5, which the preceding schema rejects, so valid pre-upgrade rows cannot collide.

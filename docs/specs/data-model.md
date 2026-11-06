@@ -397,6 +397,19 @@ with target type `3 AUTHOR` and empty metadata. The completed result remains imm
 continues to identify the initial snapshots after later edits. The application computes
 the canonical request hash and compares it before replay.
 
+### Author translation write acceptance
+
+Operation `5 WRITE_AUTHOR_TRANSLATION` records one immutable localized revision, its author
+and the request digest. Edit and restore share this receipt scope. The completed receipt
+contains no shared revision pointer. SQL resolves the accepted locale and version from the
+immutable snapshot, so replay does not depend on the current head.
+
+At commit the active actor, human change, current localized head and live author must agree.
+The matching redacted audit uses action `5 AUTHOR_TRANSLATION_EDITED` or
+`6 AUTHOR_TRANSLATION_RESTORED`. An enabled locale must have a search document with the
+current shared and localized revision IDs and the accepted text. A disabled locale must have
+no search document for the author. Deferred checks reject a partial command.
+
 ## Audit
 
 `audit_events` is append-only and records actor, action code, target type/ID, command ID, request

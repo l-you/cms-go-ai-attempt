@@ -33,6 +33,7 @@ type acceptanceMigrationMode uint8
 const (
 	acceptanceAllMigrations acceptanceMigrationMode = iota + 1
 	acceptanceBeforeAuthorAvatar
+	acceptanceBeforeAuthorTranslation
 	acceptanceNextMigration
 )
 
@@ -112,6 +113,9 @@ func acceptanceMigrationCommand(ctx context.Context, mode acceptanceMigrationMod
 	case acceptanceBeforeAuthorAvatar:
 		return exec.CommandContext(ctx, "./bin/atlas-community",
 			"migrate", "apply", "--env", "local", "--tx-mode", "file", "16")
+	case acceptanceBeforeAuthorTranslation:
+		return exec.CommandContext(ctx, "./bin/atlas-community",
+			"migrate", "apply", "--env", "local", "--tx-mode", "file", "17")
 	case acceptanceNextMigration:
 		return exec.CommandContext(ctx, "./bin/atlas-community",
 			"migrate", "apply", "--env", "local", "--tx-mode", "file", "1")

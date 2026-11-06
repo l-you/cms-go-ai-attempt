@@ -3186,3 +3186,21 @@ checks passed. The native Ory create-author regression passed in 2.342s.
 **Gate:** P04.03e2a verifies application policy against a transaction port. Real
 PostgreSQL acceptance, projection refresh, GraphQL mounting and admin flows
 remain open.
+
+## 2026-11-06 — PostgreSQL author translation acceptance
+
+**What:** Add a forward migration and typed sqlc receipt and audit queries. Operation 5
+accepts one localized edit or restore with its matching audit, current immutable snapshot
+and coherent search projection. Disabled locales require removal of their search document.
+
+**Why:** Editorial success must commit its durable receipt, history, audit and public search
+state together. Existing create receipts must remain replayable after upgrading.
+
+**Verification:** The new acceptance test first failed at the old operation-code check.
+Real PostgreSQL cases then verified edit, restore, incomplete bundle rejection, projection
+removal and a populated upgrade. Atlas replay and local apply passed with the documented
+partial-index warning. PostgreSQL and native Ory race suites passed in 23.271s and
+39.258s. The focused final race run passed in 1.427s. Default-all lint and codegen drift passed.
+
+**Gate:** P04.03e2b covers the database contract. The restricted transaction adapter,
+GraphQL mutation, browser editor and final mixed-load acceptance remain open.

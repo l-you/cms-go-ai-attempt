@@ -27,6 +27,22 @@ func (q *Queries) ClaimAuthorCreation(ctx context.Context, arg ClaimAuthorCreati
 	return err
 }
 
+const claimAuthorTranslation = `-- name: ClaimAuthorTranslation :exec
+INSERT INTO public.idempotency_keys (actor_id, operation_code, command_id, request_hash)
+VALUES ($1::uuid, 5, $2::uuid, $3::bytea)
+`
+
+type ClaimAuthorTranslationParams struct {
+	ActorID     pgtype.UUID
+	CommandID   pgtype.UUID
+	RequestHash []byte
+}
+
+func (q *Queries) ClaimAuthorTranslation(ctx context.Context, arg ClaimAuthorTranslationParams) error {
+	_, err := q.db.Exec(ctx, claimAuthorTranslation, arg.ActorID, arg.CommandID, arg.RequestHash)
+	return err
+}
+
 const completeAuthorCreation = `-- name: CompleteAuthorCreation :execrows
 UPDATE public.idempotency_keys
 SET command_state = 2, completed_at = clock_timestamp(), result_author_id = $1::uuid,
@@ -49,6 +65,34 @@ func (q *Queries) CompleteAuthorCreation(ctx context.Context, arg CompleteAuthor
 		arg.AuthorID,
 		arg.GlobalRevisionID,
 		arg.LocaleRevisionID,
+		arg.ActorID,
+		arg.CommandID,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const completeAuthorTranslation = `-- name: CompleteAuthorTranslation :execrows
+UPDATE public.idempotency_keys
+SET command_state = 2, completed_at = clock_timestamp(), result_author_id = $1::uuid,
+    result_author_locale_revision_id = $2::uuid
+WHERE actor_id = $3::uuid AND operation_code = 5
+    AND command_id = $4::uuid AND command_state = 1
+`
+
+type CompleteAuthorTranslationParams struct {
+	AuthorID   pgtype.UUID
+	RevisionID pgtype.UUID
+	ActorID    pgtype.UUID
+	CommandID  pgtype.UUID
+}
+
+func (q *Queries) CompleteAuthorTranslation(ctx context.Context, arg CompleteAuthorTranslationParams) (int64, error) {
+	result, err := q.db.Exec(ctx, completeAuthorTranslation,
+		arg.AuthorID,
+		arg.RevisionID,
 		arg.ActorID,
 		arg.CommandID,
 	)
@@ -84,6 +128,34 @@ func (q *Queries) InsertAuthorCreationAudit(ctx context.Context, arg InsertAutho
 	return err
 }
 
+const insertAuthorTranslationAudit = `-- name: InsertAuthorTranslationAudit :exec
+INSERT INTO public.audit_events
+    (id, actor_id, operation_code, action_code, target_type, target_author_id, command_id, request_id, metadata)
+VALUES ($1::uuid, $2::uuid, 5, $3::smallint,
+    3, $4::uuid, $5::uuid, $6::text, '{}'::jsonb)
+`
+
+type InsertAuthorTranslationAuditParams struct {
+	AuditID    pgtype.UUID
+	ActorID    pgtype.UUID
+	ActionCode int16
+	AuthorID   pgtype.UUID
+	CommandID  pgtype.UUID
+	RequestID  string
+}
+
+func (q *Queries) InsertAuthorTranslationAudit(ctx context.Context, arg InsertAuthorTranslationAuditParams) error {
+	_, err := q.db.Exec(ctx, insertAuthorTranslationAudit,
+		arg.AuditID,
+		arg.ActorID,
+		arg.ActionCode,
+		arg.AuthorID,
+		arg.CommandID,
+		arg.RequestID,
+	)
+	return err
+}
+
 const readAuthorCreationReceipt = `-- name: ReadAuthorCreationReceipt :one
 SELECT request_hash, result_author_id, result_author_global_revision_id, result_author_locale_revision_id
 FROM public.idempotency_keys
@@ -111,6 +183,40 @@ func (q *Queries) ReadAuthorCreationReceipt(ctx context.Context, arg ReadAuthorC
 		&i.ResultAuthorID,
 		&i.ResultAuthorGlobalRevisionID,
 		&i.ResultAuthorLocaleRevisionID,
+	)
+	return i, err
+}
+
+const readAuthorTranslationReceipt = `-- name: ReadAuthorTranslationReceipt :one
+SELECT command.request_hash, revision.author_id, revision.id AS revision_id, revision.locale, revision.row_version
+FROM public.idempotency_keys AS command
+JOIN public.author_translation_revisions AS revision ON revision.id = command.result_author_locale_revision_id
+WHERE command.actor_id = $1::uuid AND command.operation_code = 5
+    AND command.command_id = $2::uuid AND command.command_state = 2
+`
+
+type ReadAuthorTranslationReceiptParams struct {
+	ActorID   pgtype.UUID
+	CommandID pgtype.UUID
+}
+
+type ReadAuthorTranslationReceiptRow struct {
+	RequestHash []byte
+	AuthorID    pgtype.UUID
+	RevisionID  pgtype.UUID
+	Locale      string
+	RowVersion  int64
+}
+
+func (q *Queries) ReadAuthorTranslationReceipt(ctx context.Context, arg ReadAuthorTranslationReceiptParams) (ReadAuthorTranslationReceiptRow, error) {
+	row := q.db.QueryRow(ctx, readAuthorTranslationReceipt, arg.ActorID, arg.CommandID)
+	var i ReadAuthorTranslationReceiptRow
+	err := row.Scan(
+		&i.RequestHash,
+		&i.AuthorID,
+		&i.RevisionID,
+		&i.Locale,
+		&i.RowVersion,
 	)
 	return i, err
 }
