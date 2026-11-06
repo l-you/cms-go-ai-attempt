@@ -2464,3 +2464,25 @@ transport pre/post-commit acknowledgment-loss proof is next. Then c wires the ow
 API startup probe and actual native worker completion. Last-active-OWNER-safe disable/demotion
 remains d; bootstrap/invitation/password import, API memory and all later CMS scope stay required.
 No production role/grant/migration/write enablement, Docker lifecycle or push.
+
+## 2026-11-06 — P03.04b2d PostgreSQL commit transport loss
+
+**What.** Add real TCP integration tests under the restricted API login. Cut before sending
+COMMIT or after the server sends COMMIT and idle, then inspect the bundle independently and
+retry the same key. The pass-through case confirms that the connection fixture can deliver
+a successful receipt. The fault socket and plaintext connection belong to the owned local
+test fixture.
+
+**Why.** A failed client acknowledgment has two possible outcomes. The application must
+withhold the receipt until it confirms commit. A retry with the original key recovers work
+that the server accepted and creates one bundle if the original transaction rolled back.
+
+**Evidence.** Both faults return unavailable and an empty receipt, and both backends exit.
+Independent SQL sees zero bundles before COMMIT and one after COMMIT. Retry after a committed
+fault returns the exact stored job ID. Ignoring commit errors in an isolated Go overlay
+failed both assertions in 0.307s. Three focused races passed in 1.752s, PostgreSQL race
+in 20.169s, native Ory race in 31.079s, foundation and drift passed on 2026-11-03.
+The 2026-11-06 focused rerun passed in 1.489s. Read-only review found no actionable issue.
+
+**Gate.** P03.04b local acceptance is verified. P03.04c covers executable authority and
+GraphQL mutation wiring plus native worker completion.

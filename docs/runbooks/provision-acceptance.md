@@ -2,8 +2,8 @@
 
 What: the idempotency/audit schema binds an accepted owner provision body to one immutable job.
 Why: replay must identify the same accepted work, without a partial receipt or audit-free command.
-Schema version:20261103000200. Local pgx/sqlc adapter and restricted API login acceptance are verified;
-real commit-acknowledgment-loss recovery and startup-probe/GraphQL wiring remain P03.04b2d and c.
+Schema version:20261103000200. Local pgx/sqlc adapter and restricted API login acceptance are verified,
+including real commit acknowledgment loss. Startup-probe and GraphQL wiring remain P03.04c.
 See [API database role](api-database-role.md) for exact grants and the standalone probe boundary.
 
 ## Typed records
@@ -65,7 +65,8 @@ Failed deferred commit removes its tentative job. Other structural tests roll ba
 
 Committed immutable test history is cleaned by dropping only its newly created isolated database.
 Never disable history triggers or weaken constraints for cleanup. This schema proof uses the
-migration owner; Restricted runtime grants are now verified separately; actual transport acknowledgment-loss acceptance remains next.
+migration owner. Restricted runtime grants and transport acknowledgment loss have separate
+acceptance tests.
 The real local adapter now verifies actor-lock serialization, replay/conflict/contention and
 rollback/cancellation; these isolated SQL fixtures still use migration-owner credentials. No production
 role, migration or write enablement is authorized by these local results.
@@ -90,5 +91,23 @@ Only unique violation23505 from jobs_active_semantic maps to expected ErrCommand
 receipt from another command is returned for semantic collision. Other SQL failures remain
 redacted infrastructure errors with private causes preserved. The API mutation is not wired yet.
 A commit error can mean the server committed: never compensate with another command ID or claim
-rollback. Restricted grant evidence is recorded in the API role runbook. Real transport loss/recovery and
-executable authority-probe/mutation wiring remain required.
+rollback. Restricted grant evidence is recorded in the API role runbook. Executable authority-probe and mutation wiring remain required.
+
+## Commit transport loss
+
+Run `task test:integration -- -race -run 'TestProvisionStoreCommitTransport|TestCommitFaultPassThrough'`.
+The fixture connects a restricted API login to real PostgreSQL in an owned database. It
+intercepts the pinned pgx simple-query COMMIT and uses a 64 KiB cap on backend length fields.
+The local fixture disables TLS to inspect frames and redacts socket formatting. The fault
+pool allows one dial. Recovery uses a fresh connection.
+
+| Cut | Application result | Independent SQL before retry | Same-key retry |
+| --- | --- | --- | --- |
+| Before sending COMMIT | Unavailable, empty receipt | Zero job/key/audit records | Accepts one bundle |
+| After server COMMIT and idle | Unavailable, empty receipt | One committed bundle | Returns its exact job ID |
+| Pass-through control | Valid committed receipt | One committed bundle | Stable receipt |
+
+Both cuts verify the owned backend exits. The post-commit cut withholds CommandComplete and
+ReadyForQuery from pgx. PostgreSQL wire behavior follows the
+[message formats](https://www.postgresql.org/docs/18/protocol-message-formats.html) and
+[simple-query flow](https://www.postgresql.org/docs/18/protocol-flow.html#PROTOCOL-FLOW-SIMPLE-QUERY).

@@ -308,8 +308,7 @@ session checks and local authority reads remain authentication work. Durable acc
 lock the actor inside its local transaction and enforce active OWNER authority there as well;
 a request-scoped principal snapshot cannot authorize writes after a concurrent local revocation.
 Idempotency/job/audit writes commit together. Local SQL and restricted-grant acceptance are verified; real transport
-commit-ack recovery and executable startup/mutation wiring remain P03.04b2d and c. The canonical request
-value alone does not establish those runtime guarantees.
+commit-ack recovery is verified locally. Executable startup and mutation wiring remain P03.04c.
 
 
 The application Provisioning use case requires a bounded operation and ManageUsers before its
@@ -323,7 +322,7 @@ Expected forbidden/unauthenticated/validation/conflict errors remain stable data
 private cause chains stay available internally through errors.Is/As without diagnostic exposure.
 This policy and the local pgx/sqlc transaction/lock/replay/conflict/rollback are verified with real
 PostgreSQL. Restricted API grants and standalone authority-probe acceptance are verified. Real transport
-commit-acknowledgment-loss recovery remains P03.04b2d; executable startup-probe and
+commit-acknowledgment-loss recovery is verified in P03.04b2d. Executable startup-probe and
 GraphQL/private-worker command wiring remain P03.04c. SQL fixtures supply verified
 session facts and do not replace native Ory session acceptance.
 

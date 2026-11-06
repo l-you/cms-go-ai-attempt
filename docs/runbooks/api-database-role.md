@@ -54,7 +54,7 @@ This probe and template are locally verified. Current internal/api.Run still use
 readiness: P03.04c must wire the new probe before exposing the command mutation, update runtime
 fixtures, and verify actual refusal/startup and native worker completion. Standalone role tests
 do not claim that executable gate is already active. Real commit-acknowledgment-loss recovery
-remains P03.04b2d; API final mixed-resource acceptance remains required.
+is verified locally. See [transport-loss tests](provision-acceptance.md#commit-transport-loss).
 
 ## Prepared operator application
 
