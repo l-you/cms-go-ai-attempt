@@ -47,6 +47,13 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 		return fmt.Errorf("compose user authority management: %w", err)
 	}
 
+	authorCreation, err := application.NewAuthorCreationService(postgres.NewAuthorCreationStore(pool))
+	if err != nil {
+		return fmt.Errorf("compose author creation: %w", err)
+	}
+
+	mutations := localMutationServices{provisioning: provisioning, authority: authority, authorCreation: authorCreation}
+
 	resources, err := composeAuthentication(configuration.Authentication, postgres.NewUserReader(pool))
 	if err != nil {
 		return err
@@ -54,14 +61,18 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 
 	defer resources.close()
 
-	server, err := composeServer(configuration, locales, provisioning, authority, readiness, resources, admin, logger)
+	server, err := composeServer(configuration, locales, mutations, readiness, resources, admin, logger)
 	if err != nil {
 		return err
 	}
 
+	return serveAPI(ctx, configuration.ListenAddress, server, logger)
+}
+
+func serveAPI(ctx context.Context, address string, server *transport.Server, logger *slog.Logger) error {
 	var listen net.ListenConfig
 
-	listener, err := listen.Listen(ctx, "tcp", configuration.ListenAddress)
+	listener, err := listen.Listen(ctx, "tcp", address)
 	if err != nil {
 		return fmt.Errorf("bind API listener: %w", err)
 	}
@@ -92,9 +103,15 @@ func verifyStartup(ctx context.Context, readiness application.Readiness) error {
 	return nil
 }
 
+type localMutationServices struct {
+	provisioning   *application.Provisioning
+	authority      *application.AuthorityManagement
+	authorCreation *application.AuthorCreationService
+}
+
 func composeServer(
-	configuration config.Config, locales *application.Locales, provisioning *application.Provisioning,
-	authority *application.AuthorityManagement, readiness application.Readiness,
+	configuration config.Config, locales *application.Locales, mutations localMutationServices,
+	readiness application.Readiness,
 	resources *authenticationResources, admin *transport.StaticAdmin, logger *slog.Logger,
 ) (*transport.Server, error) {
 	const (
@@ -105,9 +122,10 @@ func composeServer(
 
 	endpoint, err := graphql.NewHandler(locales, graphql.Options{
 		Auth: resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
-		Provisioning: provisioning, Authority: authority, AllowedOrigins: configuration.AllowedOrigins,
-		JobBudget: resources.gateway.AllowJobSubmission,
-		Limits:    configuration.Limits, Introspection: configuration.Environment != config.Production, Logger: logger,
+		Provisioning: mutations.provisioning, Authority: mutations.authority, AuthorCreation: mutations.authorCreation,
+		AllowedOrigins: configuration.AllowedOrigins,
+		JobBudget:      resources.gateway.AllowJobSubmission,
+		Limits:         configuration.Limits, Introspection: configuration.Environment != config.Production, Logger: logger,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("compose GraphQL: %w", err)

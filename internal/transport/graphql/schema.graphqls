@@ -117,7 +117,51 @@ type UserRoleChanged {
 union DisableUserResult = UserDisabled | AuthorityInvalidInput | AuthorityDenied | CommandConflict
 union ChangeUserRoleResult = UserRoleChanged | AuthorityInvalidInput | AuthorityDenied | CommandConflict
 
+input CreateAuthorInput {
+  commandId: UUID!
+  userId: UUID!
+  avatarId: UUID
+  slug: String!
+  locale: Locale!
+  name: String!
+  bio: String
+}
+
+enum AuthorCreationInputField {
+  COMMAND_ID
+  USER_ID
+  AVATAR_ID
+  SLUG
+  LOCALE
+  NAME
+  BIO
+}
+
+enum AuthorCreationRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  SLUG_TAKEN
+  REFERENCE_UNAVAILABLE
+}
+
+type AuthorCreated {
+  authorId: UUID!
+  globalRevisionId: UUID!
+  localeRevisionId: UUID!
+}
+
+type AuthorCreationInvalidInput {
+  field: AuthorCreationInputField!
+}
+
+type AuthorCreationRejected {
+  code: AuthorCreationRejectionCode!
+}
+
+union CreateAuthorResult = AuthorCreated | AuthorCreationInvalidInput | AuthorCreationRejected | CommandConflict
+
 type Mutation {
+  createAuthor(input: CreateAuthorInput!): CreateAuthorResult!
   disableUser(input: DisableUserInput!): DisableUserResult!
   changeUserRole(input: ChangeUserRoleInput!): ChangeUserRoleResult!
   provisionIdentity(input: ProvisionIdentityInput!): ProvisionIdentityResult!

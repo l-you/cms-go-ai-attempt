@@ -273,3 +273,12 @@ Q-012 covers golangci `tagliatelle` and `gosec G117` in the browser recovery fix
 - Scope. Only the listed diagnostics in `internal/adapters/ory/browser_recovery_integration_test.go`.
 - Authority. The owner's strict default-all policy permits exact external wire requirements.
 - Owner. Project maintainer. Expiry 2027-02-04.
+
+Q-013 covers golangci `ireturn` for the generated `CreateAuthorResult` union signature.
+
+- Evidence. gqlgen requires `CreateAuthor` to return the schema-derived union interface.
+  Returning a concrete result does not implement the generated mutation resolver.
+- Scope. Only the `CreateAuthor returns interface` diagnostic in
+  `internal/transport/graphql/author_creation_resolver.go`.
+- Authority. The owner's strict default-all policy permits documented framework requirements.
+- Owner. Project maintainer. Expiry: 2027-02-04.

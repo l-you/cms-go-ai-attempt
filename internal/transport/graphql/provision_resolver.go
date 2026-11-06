@@ -13,12 +13,15 @@ import (
 )
 
 func (root *resolver) Mutation() generated.MutationResolver {
-	return &mutationResolver{provisioning: root.provisioning, authority: root.authority}
+	return &mutationResolver{
+		provisioning: root.provisioning, authority: root.authority, authorCreation: root.authorCreation,
+	}
 }
 
 type mutationResolver struct {
-	provisioning *application.Provisioning
-	authority    *application.AuthorityManagement
+	provisioning   *application.Provisioning
+	authority      *application.AuthorityManagement
+	authorCreation *application.AuthorCreationService
 }
 
 func (mutation *mutationResolver) ProvisionIdentity(

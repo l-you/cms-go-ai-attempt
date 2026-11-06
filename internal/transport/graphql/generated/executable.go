@@ -37,6 +37,20 @@ type DirectiveRoot struct {
 }
 
 type ComplexityRoot struct {
+	AuthorCreated struct {
+		AuthorID         func(childComplexity int) int
+		GlobalRevisionID func(childComplexity int) int
+		LocaleRevisionID func(childComplexity int) int
+	}
+
+	AuthorCreationInvalidInput struct {
+		Field func(childComplexity int) int
+	}
+
+	AuthorCreationRejected struct {
+		Code func(childComplexity int) int
+	}
+
 	AuthorityDenied struct {
 		Code func(childComplexity int) int
 	}
@@ -57,6 +71,7 @@ type ComplexityRoot struct {
 
 	Mutation struct {
 		ChangeUserRole    func(childComplexity int, input model.ChangeUserRoleInput) int
+		CreateAuthor      func(childComplexity int, input model.CreateAuthorInput) int
 		DisableUser       func(childComplexity int, input model.DisableUserInput) int
 		ProvisionIdentity func(childComplexity int, input model.ProvisionIdentityInput) int
 	}
@@ -98,6 +113,7 @@ type ComplexityRoot struct {
 // region    ************************** generated!.gotpl **************************
 
 type MutationResolver interface {
+	CreateAuthor(ctx context.Context, input model.CreateAuthorInput) (model.CreateAuthorResult, error)
 	DisableUser(ctx context.Context, input model.DisableUserInput) (model.DisableUserResult, error)
 	ChangeUserRole(ctx context.Context, input model.ChangeUserRoleInput) (model.ChangeUserRoleResult, error)
 	ProvisionIdentity(ctx context.Context, input model.ProvisionIdentityInput) (model.ProvisionIdentityResult, error)
@@ -124,6 +140,39 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 	ec := newExecutionContext(nil, e, nil)
 	_ = ec
 	switch typeName + "." + field {
+
+	case "AuthorCreated.authorId":
+		if e.ComplexityRoot.AuthorCreated.AuthorID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorCreated.AuthorID(childComplexity), true
+	case "AuthorCreated.globalRevisionId":
+		if e.ComplexityRoot.AuthorCreated.GlobalRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorCreated.GlobalRevisionID(childComplexity), true
+	case "AuthorCreated.localeRevisionId":
+		if e.ComplexityRoot.AuthorCreated.LocaleRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorCreated.LocaleRevisionID(childComplexity), true
+
+	case "AuthorCreationInvalidInput.field":
+		if e.ComplexityRoot.AuthorCreationInvalidInput.Field == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorCreationInvalidInput.Field(childComplexity), true
+
+	case "AuthorCreationRejected.code":
+		if e.ComplexityRoot.AuthorCreationRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorCreationRejected.Code(childComplexity), true
 
 	case "AuthorityDenied.code":
 		if e.ComplexityRoot.AuthorityDenied.Code == nil {
@@ -176,6 +225,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.ChangeUserRole(childComplexity, args["input"].(model.ChangeUserRoleInput)), true
+	case "Mutation.createAuthor":
+		if e.ComplexityRoot.Mutation.CreateAuthor == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_createAuthor_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.CreateAuthor(childComplexity, args["input"].(model.CreateAuthorInput)), true
 	case "Mutation.disableUser":
 		if e.ComplexityRoot.Mutation.DisableUser == nil {
 			break
@@ -276,6 +336,7 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	inputUnmarshalers := func() *graphql.InputUnmarshalerIndex {
 		return graphql.NewInputUnmarshalerIndex(
 			graphql.NewInputUnmarshaler("ChangeUserRoleInput", ec.unmarshalInputChangeUserRoleInput),
+			graphql.NewInputUnmarshaler("CreateAuthorInput", ec.unmarshalInputCreateAuthorInput),
 			graphql.NewInputUnmarshaler("DisableUserInput", ec.unmarshalInputDisableUserInput),
 			graphql.NewInputUnmarshaler("ProvisionIdentityInput", ec.unmarshalInputProvisionIdentityInput),
 		)
@@ -473,7 +534,51 @@ type UserRoleChanged {
 union DisableUserResult = UserDisabled | AuthorityInvalidInput | AuthorityDenied | CommandConflict
 union ChangeUserRoleResult = UserRoleChanged | AuthorityInvalidInput | AuthorityDenied | CommandConflict
 
+input CreateAuthorInput {
+  commandId: UUID!
+  userId: UUID!
+  avatarId: UUID
+  slug: String!
+  locale: Locale!
+  name: String!
+  bio: String
+}
+
+enum AuthorCreationInputField {
+  COMMAND_ID
+  USER_ID
+  AVATAR_ID
+  SLUG
+  LOCALE
+  NAME
+  BIO
+}
+
+enum AuthorCreationRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  SLUG_TAKEN
+  REFERENCE_UNAVAILABLE
+}
+
+type AuthorCreated {
+  authorId: UUID!
+  globalRevisionId: UUID!
+  localeRevisionId: UUID!
+}
+
+type AuthorCreationInvalidInput {
+  field: AuthorCreationInputField!
+}
+
+type AuthorCreationRejected {
+  code: AuthorCreationRejectionCode!
+}
+
+union CreateAuthorResult = AuthorCreated | AuthorCreationInvalidInput | AuthorCreationRejected | CommandConflict
+
 type Mutation {
+  createAuthor(input: CreateAuthorInput!): CreateAuthorResult!
   disableUser(input: DisableUserInput!): DisableUserResult!
   changeUserRole(input: ChangeUserRoleInput!): ChangeUserRoleResult!
   provisionIdentity(input: ProvisionIdentityInput!): ProvisionIdentityResult!
@@ -638,6 +743,20 @@ func (ec *executionContext) field_Mutation_changeUserRole_args(ctx context.Conte
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_createAuthor_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.CreateAuthorInput, error) {
+			return ec.unmarshalNCreateAuthorInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateAuthorInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_disableUser_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -739,6 +858,121 @@ func (ec *executionContext) field___Type_fields_args(ctx context.Context, rawArg
 // endregion ***************************** args.gotpl *****************************
 
 // region    **************************** field.gotpl *****************************
+
+func (ec *executionContext) _AuthorCreated_authorId(ctx context.Context, field graphql.CollectedField, obj *model.AuthorCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorCreated_authorId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AuthorID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorCreated_authorId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorCreated", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AuthorCreated_globalRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.AuthorCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorCreated_globalRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.GlobalRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorCreated_globalRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorCreated", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AuthorCreated_localeRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.AuthorCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorCreated_localeRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LocaleRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorCreated_localeRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorCreated", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AuthorCreationInvalidInput_field(ctx context.Context, field graphql.CollectedField, obj *model.AuthorCreationInvalidInput) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorCreationInvalidInput_field(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Field, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorCreationInputField) graphql.Marshaler {
+			return ec.marshalNAuthorCreationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorCreationInputField(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorCreationInvalidInput_field(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorCreationInvalidInput", field, false, false, "AuthorCreationInputField")
+}
+
+func (ec *executionContext) _AuthorCreationRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.AuthorCreationRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorCreationRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorCreationRejectionCode) graphql.Marshaler {
+			return ec.marshalNAuthorCreationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorCreationRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorCreationRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorCreationRejected", field, false, false, "AuthorCreationRejectionCode")
+}
 
 func (ec *executionContext) _AuthorityDenied_code(ctx context.Context, field graphql.CollectedField, obj *model.AuthorityDenied) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
@@ -876,6 +1110,50 @@ func (ec *executionContext) _LocaleDefinition_isDefault(ctx context.Context, fie
 }
 func (ec *executionContext) fieldContext_LocaleDefinition_isDefault(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("LocaleDefinition", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _Mutation_createAuthor(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createAuthor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateAuthor(ctx, fc.Args["input"].(model.CreateAuthorInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.CreateAuthorResult) graphql.Marshaler {
+			return ec.marshalNCreateAuthorResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateAuthorResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_createAuthor(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type CreateAuthorResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_createAuthor_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
 }
 
 func (ec *executionContext) _Mutation_disableUser(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
@@ -2449,6 +2727,90 @@ func UnmarshalChangeUserRoleInput(ctx context.Context, raw any) (model.ChangeUse
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputCreateAuthorInput(ctx context.Context, obj any) (model.CreateAuthorInput, error) {
+	var it model.CreateAuthorInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "userId", "avatarId", "slug", "locale", "name", "bio"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "userId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("userId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.UserID = data
+		case "avatarId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("avatarId"))
+			data, err := ec.unmarshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AvatarID = data
+		case "slug":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("slug"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Slug = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "name":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("name"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Name = data
+		case "bio":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("bio"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Bio = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalCreateAuthorInput unmarshals raw into the CreateAuthorInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalCreateAuthorInput(ctx context.Context, raw any) (model.CreateAuthorInput, error) {
+	var out model.CreateAuthorInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "CreateAuthorInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputDisableUserInput(ctx context.Context, obj any) (model.DisableUserInput, error) {
 	var it model.DisableUserInput
 	if obj == nil {
@@ -2599,6 +2961,47 @@ func (ec *executionContext) _ChangeUserRoleResult(ctx context.Context, sel ast.S
 	}
 }
 
+func (ec *executionContext) _CreateAuthorResult(ctx context.Context, sel ast.SelectionSet, obj model.CreateAuthorResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	case model.AuthorCreationRejected:
+		return ec._AuthorCreationRejected(ctx, sel, &obj)
+	case *model.AuthorCreationRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorCreationRejected(ctx, sel, obj)
+	case model.AuthorCreationInvalidInput:
+		return ec._AuthorCreationInvalidInput(ctx, sel, &obj)
+	case *model.AuthorCreationInvalidInput:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorCreationInvalidInput(ctx, sel, obj)
+	case model.AuthorCreated:
+		return ec._AuthorCreated(ctx, sel, &obj)
+	case *model.AuthorCreated:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorCreated(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of CreateAuthorResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
 func (ec *executionContext) _DisableUserResult(ctx context.Context, sel ast.SelectionSet, obj model.DisableUserResult) graphql.Marshaler {
 	switch obj := (obj).(type) {
 	case nil:
@@ -2685,6 +3088,115 @@ func (ec *executionContext) _ProvisionIdentityResult(ctx context.Context, sel as
 
 // region    **************************** object.gotpl ****************************
 
+var authorCreatedImplementors = []string{"AuthorCreated", "CreateAuthorResult"}
+
+func (ec *executionContext) _AuthorCreated(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorCreated) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorCreatedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorCreated")
+		case "authorId":
+			out.Values[i] = ec._AuthorCreated_authorId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "globalRevisionId":
+			out.Values[i] = ec._AuthorCreated_globalRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "localeRevisionId":
+			out.Values[i] = ec._AuthorCreated_localeRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var authorCreationInvalidInputImplementors = []string{"AuthorCreationInvalidInput", "CreateAuthorResult"}
+
+func (ec *executionContext) _AuthorCreationInvalidInput(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorCreationInvalidInput) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorCreationInvalidInputImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorCreationInvalidInput")
+		case "field":
+			out.Values[i] = ec._AuthorCreationInvalidInput_field(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var authorCreationRejectedImplementors = []string{"AuthorCreationRejected", "CreateAuthorResult"}
+
+func (ec *executionContext) _AuthorCreationRejected(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorCreationRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorCreationRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorCreationRejected")
+		case "code":
+			out.Values[i] = ec._AuthorCreationRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
 var authorityDeniedImplementors = []string{"AuthorityDenied", "DisableUserResult", "ChangeUserRoleResult"}
 
 func (ec *executionContext) _AuthorityDenied(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorityDenied) graphql.Marshaler {
@@ -2751,7 +3263,7 @@ func (ec *executionContext) _AuthorityInvalidInput(ctx context.Context, sel ast.
 	return out
 }
 
-var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult"}
+var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult", "CreateAuthorResult"}
 
 func (ec *executionContext) _CommandConflict(ctx context.Context, sel ast.SelectionSet, obj *model.CommandConflict) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, commandConflictImplementors)
@@ -2846,6 +3358,13 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		switch field.Name {
 		case "__typename":
 			out.Values[i] = graphql.MarshalString("Mutation")
+		case "createAuthor":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_createAuthor(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		case "disableUser":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_disableUser(ctx, field)
@@ -3516,6 +4035,26 @@ func (ec *executionContext) ___Type(ctx context.Context, sel ast.SelectionSet, o
 
 // region    ***************************** type.gotpl *****************************
 
+func (ec *executionContext) unmarshalNAuthorCreationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorCreationInputField(ctx context.Context, v any) (model.AuthorCreationInputField, error) {
+	var res model.AuthorCreationInputField
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAuthorCreationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorCreationInputField(ctx context.Context, sel ast.SelectionSet, v model.AuthorCreationInputField) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNAuthorCreationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorCreationRejectionCode(ctx context.Context, v any) (model.AuthorCreationRejectionCode, error) {
+	var res model.AuthorCreationRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAuthorCreationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorCreationRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.AuthorCreationRejectionCode) graphql.Marshaler {
+	return v
+}
+
 func (ec *executionContext) unmarshalNAuthorityDenialCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorityDenialCode(ctx context.Context, v any) (model.AuthorityDenialCode, error) {
 	var res model.AuthorityDenialCode
 	err := res.UnmarshalGQL(v)
@@ -3571,6 +4110,19 @@ func (ec *executionContext) unmarshalNCommandConflictCode2githubᚗcomᚋRevoTal
 
 func (ec *executionContext) marshalNCommandConflictCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCommandConflictCode(ctx context.Context, sel ast.SelectionSet, v model.CommandConflictCode) graphql.Marshaler {
 	return v
+}
+
+func (ec *executionContext) unmarshalNCreateAuthorInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateAuthorInput(ctx context.Context, v any) (model.CreateAuthorInput, error) {
+	res, err := ec.unmarshalInputCreateAuthorInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNCreateAuthorResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateAuthorResult(ctx context.Context, sel ast.SelectionSet, v model.CreateAuthorResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "CreateAuthorResult!")
+		return graphql.Null
+	}
+	return ec._CreateAuthorResult(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNDisableUserInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDisableUserInput(ctx context.Context, v any) (model.DisableUserInput, error) {
@@ -3866,6 +4418,24 @@ func (ec *executionContext) marshalOString2ᚖstring(ctx context.Context, sel as
 	_ = sel
 	_ = ctx
 	res := graphql.MarshalString(*v)
+	return res
+}
+
+func (ec *executionContext) unmarshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx context.Context, v any) (*uuid.UUID, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := graphql.UnmarshalUUID(v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx context.Context, sel ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	_ = sel
+	_ = ctx
+	res := graphql.MarshalUUID(*v)
 	return res
 }
 

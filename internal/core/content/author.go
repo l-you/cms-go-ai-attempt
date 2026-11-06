@@ -13,11 +13,14 @@ import (
 const authorNameMaxScalars = 32
 
 var (
-	errAuthorSlug      = errors.New("invalid author slug")
-	errAuthorUser      = errors.New("invalid author user ID")
-	errAuthorAvatar    = errors.New("invalid author avatar ID")
-	errAuthorName      = errors.New("invalid author name")
-	errAuthorBiography = errors.New("invalid author biography")
+	errAuthorSlug = errors.New("invalid author slug")
+	// ErrAuthorUser identifies an invalid linked CMS user.
+	ErrAuthorUser = errors.New("invalid author user ID")
+	// ErrAuthorAvatar identifies an invalid avatar ID.
+	ErrAuthorAvatar = errors.New("invalid author avatar ID")
+	errAuthorName   = errors.New("invalid author name")
+	// ErrAuthorBiography identifies invalid optional localized biography text.
+	ErrAuthorBiography = errors.New("invalid author biography")
 )
 
 // AuthorProfile contains the shared editable fields for an author and its revisions.
@@ -39,11 +42,11 @@ func NewAuthorProfile(slug string, userID, avatarID identifier.ID) (AuthorProfil
 	}
 
 	if !userID.IsV7() {
-		return AuthorProfile{}, errAuthorUser
+		return AuthorProfile{}, ErrAuthorUser
 	}
 
 	if avatarID != (identifier.ID{}) && !avatarID.IsV7() {
-		return AuthorProfile{}, errAuthorAvatar
+		return AuthorProfile{}, ErrAuthorAvatar
 	}
 
 	return AuthorProfile{slug: slug, userID: userID, avatarID: avatarID}, nil
@@ -81,7 +84,7 @@ func NewAuthorTranslation(code locale.Code, name string, bio *string) (AuthorTra
 
 	if bio != nil {
 		if !validAuthorText(*bio) {
-			return AuthorTranslation{}, errAuthorBiography
+			return AuthorTranslation{}, ErrAuthorBiography
 		}
 
 		translation.bio = *bio

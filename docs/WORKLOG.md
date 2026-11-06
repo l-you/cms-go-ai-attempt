@@ -3016,3 +3016,26 @@ in 2.673s. Default-all Go lint and codegen drift passed.
 
 **Gate:** P04.03c3 verified. Author GraphQL mounting, complete editing and the public
 search endpoint remain open.
+
+## 2026-11-06 — Mount author creation in GraphQL
+
+**What:** Add the typed `createAuthor` mutation, bind it to the restricted author store,
+and map validated fields and expected application failures into the schema result union.
+The operation uses the common origin policy, session budget and local write deadline.
+Document the narrow gqlgen union signature exception to `ireturn`.
+
+**Why:** The author transaction needs an actual client entrypoint with stable, typed
+results while preserving the application and PostgreSQL authority boundaries.
+
+**Verification:** The executable integration test failed before the schema existed.
+The native test exercises exact-origin cookie creation, native bearer replay, anonymous
+and foreign-origin denial, changed-command conflict, occupied slug, unavailable avatar,
+invalid localized name, log redaction and the committed search document. Full PostgreSQL
+and Ory race tests passed in 21.107s and 36.818s. Default-all Go lint and codegen drift
+passed. The production-linked binary with the mutation mounted passed the existing
+protected-read mix at 16,609,280 bytes VmHWM, 7,000 correct requests, concurrency 20
+and 99.999 measured requests/s. The margin was 164 KiB. The probe exercises health,
+locale and viewer reads. See the [raw report](reports/p04-author-create-protected-resource.json).
+
+**Gate:** P04.03c4 covers author creation. Author reads, updates, restore and rendered
+admin flows remain open.

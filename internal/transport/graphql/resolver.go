@@ -11,9 +11,10 @@ import (
 )
 
 type resolver struct {
-	locales      *application.Locales
-	provisioning *application.Provisioning
-	authority    *application.AuthorityManagement
+	locales        *application.Locales
+	provisioning   *application.Provisioning
+	authority      *application.AuthorityManagement
+	authorCreation *application.AuthorCreationService
 }
 
 func (root *resolver) Query() generated.QueryResolver {

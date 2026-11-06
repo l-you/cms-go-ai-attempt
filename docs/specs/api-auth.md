@@ -63,7 +63,14 @@ returns `CommandConflict`.
 Author creation requires `EditContent` and an active persisted actor. The application
 rechecks the locked actor before looking up a scoped receipt. It returns the original
 author and initial revision IDs for the same fingerprint, or `CommandConflict` if the
-input differs. Commit failure returns no receipt. The restricted PostgreSQL adapter commits author, snapshots, receipt, audit, and search together. GraphQL mounting remains a separate step.
+input differs. Commit failure returns no receipt. The restricted PostgreSQL adapter commits
+the author, snapshots, receipt, audit and search together.
+
+`createAuthor` takes one explicit initial locale and a typed profile. Its result is
+`AuthorCreated`, `AuthorCreationInvalidInput`, `AuthorCreationRejected` or `CommandConflict`.
+The accepted result identifies the author and both initial revisions. Rejections identify
+unauthenticated or forbidden access, an occupied slug, or an unavailable reference.
+The operation uses the standard exact-origin check and local write deadline.
 
 The author-create fingerprint is SHA-256 over `cms.author.create/v1` and a zero byte,
 then the binary linked user and avatar UUIDs. An absent avatar is the zero UUID.

@@ -24,6 +24,7 @@ type Options struct {
 	Auth           *application.Auth
 	Provisioning   *application.Provisioning
 	Authority      *application.AuthorityManagement
+	AuthorCreation *application.AuthorCreationService
 	AllowedOrigins []string
 	JobBudget      JobBudget
 	SessionBudget  authentication.SessionBudget
@@ -52,7 +53,10 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 
 	var configuration generated.Config
 
-	configuration.Resolvers = &resolver{locales: locales, provisioning: options.Provisioning, authority: options.Authority}
+	configuration.Resolvers = &resolver{
+		locales: locales, provisioning: options.Provisioning, authority: options.Authority,
+		authorCreation: options.AuthorCreation,
+	}
 	configuration.Complexity.Query.PublicLocales = localeComplexity
 	server := handler.New(generated.NewExecutableSchema(configuration))
 	server.AddTransport(transport.POST{ResponseHeaders: nil, UseGrapQLResponseJsonByDefault: true})
@@ -116,7 +120,9 @@ func validAuthenticationOptions(options Options) bool {
 		return false
 	}
 
-	return !hasOwnerCommands || (options.Auth != nil && len(options.AllowedOrigins) > 0)
+	hasMutations := hasOwnerCommands || options.AuthorCreation != nil
+
+	return !hasMutations || (options.Auth != nil && len(options.AllowedOrigins) > 0)
 }
 
 func validLimits(limits config.Limits) bool {

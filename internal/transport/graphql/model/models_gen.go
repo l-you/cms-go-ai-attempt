@@ -15,6 +15,10 @@ type ChangeUserRoleResult interface {
 	IsChangeUserRoleResult()
 }
 
+type CreateAuthorResult interface {
+	IsCreateAuthorResult()
+}
+
 type DisableUserResult interface {
 	IsDisableUserResult()
 }
@@ -22,6 +26,26 @@ type DisableUserResult interface {
 type ProvisionIdentityResult interface {
 	IsProvisionIdentityResult()
 }
+
+type AuthorCreated struct {
+	AuthorID         uuid.UUID `json:"authorId"`
+	GlobalRevisionID uuid.UUID `json:"globalRevisionId"`
+	LocaleRevisionID uuid.UUID `json:"localeRevisionId"`
+}
+
+func (AuthorCreated) IsCreateAuthorResult() {}
+
+type AuthorCreationInvalidInput struct {
+	Field AuthorCreationInputField `json:"field"`
+}
+
+func (AuthorCreationInvalidInput) IsCreateAuthorResult() {}
+
+type AuthorCreationRejected struct {
+	Code AuthorCreationRejectionCode `json:"code"`
+}
+
+func (AuthorCreationRejected) IsCreateAuthorResult() {}
 
 type AuthorityDenied struct {
 	Code AuthorityDenialCode `json:"code"`
@@ -54,6 +78,18 @@ func (CommandConflict) IsProvisionIdentityResult() {}
 func (CommandConflict) IsDisableUserResult() {}
 
 func (CommandConflict) IsChangeUserRoleResult() {}
+
+func (CommandConflict) IsCreateAuthorResult() {}
+
+type CreateAuthorInput struct {
+	CommandID uuid.UUID  `json:"commandId"`
+	UserID    uuid.UUID  `json:"userId"`
+	AvatarID  *uuid.UUID `json:"avatarId,omitempty"`
+	Slug      string     `json:"slug"`
+	Locale    Locale     `json:"locale"`
+	Name      string     `json:"name"`
+	Bio       *string    `json:"bio,omitempty"`
+}
 
 type DisableUserInput struct {
 	CommandID uuid.UUID `json:"commandId"`
@@ -106,6 +142,130 @@ func (UserRoleChanged) IsChangeUserRoleResult() {}
 type Viewer struct {
 	ID   uuid.UUID `json:"id"`
 	Role UserRole  `json:"role"`
+}
+
+type AuthorCreationInputField string
+
+const (
+	AuthorCreationInputFieldCommandID AuthorCreationInputField = "COMMAND_ID"
+	AuthorCreationInputFieldUserID    AuthorCreationInputField = "USER_ID"
+	AuthorCreationInputFieldAvatarID  AuthorCreationInputField = "AVATAR_ID"
+	AuthorCreationInputFieldSlug      AuthorCreationInputField = "SLUG"
+	AuthorCreationInputFieldLocale    AuthorCreationInputField = "LOCALE"
+	AuthorCreationInputFieldName      AuthorCreationInputField = "NAME"
+	AuthorCreationInputFieldBio       AuthorCreationInputField = "BIO"
+)
+
+var AllAuthorCreationInputField = []AuthorCreationInputField{
+	AuthorCreationInputFieldCommandID,
+	AuthorCreationInputFieldUserID,
+	AuthorCreationInputFieldAvatarID,
+	AuthorCreationInputFieldSlug,
+	AuthorCreationInputFieldLocale,
+	AuthorCreationInputFieldName,
+	AuthorCreationInputFieldBio,
+}
+
+func (e AuthorCreationInputField) IsValid() bool {
+	switch e {
+	case AuthorCreationInputFieldCommandID, AuthorCreationInputFieldUserID, AuthorCreationInputFieldAvatarID, AuthorCreationInputFieldSlug, AuthorCreationInputFieldLocale, AuthorCreationInputFieldName, AuthorCreationInputFieldBio:
+		return true
+	}
+	return false
+}
+
+func (e AuthorCreationInputField) String() string {
+	return string(e)
+}
+
+func (e *AuthorCreationInputField) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = AuthorCreationInputField(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid AuthorCreationInputField", str)
+	}
+	return nil
+}
+
+func (e AuthorCreationInputField) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *AuthorCreationInputField) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e AuthorCreationInputField) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type AuthorCreationRejectionCode string
+
+const (
+	AuthorCreationRejectionCodeUnauthenticated      AuthorCreationRejectionCode = "UNAUTHENTICATED"
+	AuthorCreationRejectionCodeForbidden            AuthorCreationRejectionCode = "FORBIDDEN"
+	AuthorCreationRejectionCodeSlugTaken            AuthorCreationRejectionCode = "SLUG_TAKEN"
+	AuthorCreationRejectionCodeReferenceUnavailable AuthorCreationRejectionCode = "REFERENCE_UNAVAILABLE"
+)
+
+var AllAuthorCreationRejectionCode = []AuthorCreationRejectionCode{
+	AuthorCreationRejectionCodeUnauthenticated,
+	AuthorCreationRejectionCodeForbidden,
+	AuthorCreationRejectionCodeSlugTaken,
+	AuthorCreationRejectionCodeReferenceUnavailable,
+}
+
+func (e AuthorCreationRejectionCode) IsValid() bool {
+	switch e {
+	case AuthorCreationRejectionCodeUnauthenticated, AuthorCreationRejectionCodeForbidden, AuthorCreationRejectionCodeSlugTaken, AuthorCreationRejectionCodeReferenceUnavailable:
+		return true
+	}
+	return false
+}
+
+func (e AuthorCreationRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *AuthorCreationRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = AuthorCreationRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid AuthorCreationRejectionCode", str)
+	}
+	return nil
+}
+
+func (e AuthorCreationRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *AuthorCreationRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e AuthorCreationRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
 }
 
 type AuthorityDenialCode string
