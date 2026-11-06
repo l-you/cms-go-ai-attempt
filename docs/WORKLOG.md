@@ -3148,3 +3148,21 @@ validation passed.
 **Gate:** P04.03d5 covers the author index. P04.03e1/e2 specify the next localized
 edit and restore slices. Editorial write acceptance, rendered admin and final
 mixed-load acceptance remain open.
+
+## 2026-11-06 — Author translation edit and restore commands
+
+**What:** Add closed edit and restore commands for an existing translation. Bind
+the expected head UUID and version, exact locale and validated text or source
+revision in a versioned fingerprint. Reuse author text encoding while keeping
+the existing author creation digest unchanged.
+
+**Why:** A replay must distinguish changes to the optimistic precondition or
+content. Missing and explicitly empty biography values have different meanings.
+
+**Verification:** The focused test first failed on the absent command types.
+The core race suite passed, including independently calculated SHA-256 fixtures
+and the original creation fingerprint. Application race tests, default-all Go lint
+and architecture checks also passed.
+
+**Gate:** P04.03e1 verifies command values only. Application authorization,
+PostgreSQL acceptance and the GraphQL mutation are subsequent slices.

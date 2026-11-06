@@ -79,6 +79,16 @@ unsigned varint lengths. A one-byte biography presence marker distinguishes abse
 from present, followed by the same length-prefixed encoding when present. The actor
 and command ID scope the receipt separately.
 
+For an existing author translation, edit and restore commands bind the author UUID, exact
+locale, expected revision UUID and expected positive row version. Edit carries validated
+name and optional biography. Restore identifies an immutable source revision by UUID.
+The SHA-256 fingerprint starts with `cms.author.translation/v1` and a zero byte, followed
+by the action byte (1 edit, 2 restore), raw author and expected revision UUIDs, Go signed
+varint version, and length-prefixed locale. Edit appends the length-prefixed name, a
+biography presence byte and the length-prefixed biography when present. Restore appends
+the raw source revision UUID. Text lengths use unsigned varint byte counts. The separate
+client command UUID scopes the receipt and is excluded from the hash.
+
 Expected failures are data, not generic GraphQL errors:
 
 - validation failure with field paths and stable codes;
