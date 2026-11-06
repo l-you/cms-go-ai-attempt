@@ -37,6 +37,9 @@ type AdminAuthorStore interface {
 	ListAuthorHistory(
 		ctx context.Context, scope AuthorHistoryScope, before AuthorHead, limit int32,
 	) ([]AuthorHistoryEntry, error)
+	FindAuthorRevision(
+		ctx context.Context, scope AuthorHistoryScope, revisionID identifier.ID,
+	) (AuthorRevision, bool, error)
 }
 
 // AdminAuthors owns editorial author reads and their authorization.

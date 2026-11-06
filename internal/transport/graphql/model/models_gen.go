@@ -38,6 +38,13 @@ type AdminAuthor struct {
 	Translation *AdminAuthorTranslation `json:"translation,omitempty"`
 }
 
+type AdminAuthorRevision struct {
+	Summary      *AuthorHistoryEntry        `json:"summary"`
+	RestoredFrom *AuthorHead                `json:"restoredFrom,omitempty"`
+	Shared       *AuthorSharedSnapshot      `json:"shared,omitempty"`
+	Translation  *AuthorTranslationSnapshot `json:"translation,omitempty"`
+}
+
 type AdminAuthorSelector struct {
 	ID     uuid.UUID `json:"id"`
 	Locale Locale    `json:"locale"`
@@ -92,6 +99,24 @@ type AuthorHistoryScope struct {
 	ID uuid.UUID `json:"id"`
 	// Omit the locale to read shared author history.
 	Locale *Locale `json:"locale,omitempty"`
+}
+
+type AuthorRevisionSelector struct {
+	Scope      *AuthorHistoryScope `json:"scope"`
+	RevisionID uuid.UUID           `json:"revisionId"`
+}
+
+type AuthorSharedSnapshot struct {
+	Slug    string              `json:"slug"`
+	UserID  uuid.UUID           `json:"userId"`
+	Avatar  *PublicAuthorAvatar `json:"avatar,omitempty"`
+	Retired bool                `json:"retired"`
+}
+
+type AuthorTranslationSnapshot struct {
+	Locale Locale  `json:"locale"`
+	Name   string  `json:"name"`
+	Bio    *string `json:"bio,omitempty"`
 }
 
 type AuthorityDenied struct {

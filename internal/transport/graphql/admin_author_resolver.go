@@ -33,11 +33,8 @@ func (query *queryResolver) AdminAuthor(
 
 	result := &model.AdminAuthor{
 		ID: author.ID.Bytes(), Slug: author.Profile.Slug(), UserID: author.Profile.UserID().Bytes(),
-		Avatar: nil, Retired: author.Retired, Head: wireAuthorHead(author.Head), Translation: nil,
-	}
-
-	if avatar := author.Profile.AvatarID(); avatar.IsV7() {
-		result.Avatar = &model.PublicAuthorAvatar{ID: avatar.Bytes()}
+		Avatar: wireAuthorAvatar(author.Profile.AvatarID()), Retired: author.Retired,
+		Head: wireAuthorHead(author.Head), Translation: nil,
 	}
 
 	if translation := author.Translation; translation != nil {
@@ -50,6 +47,14 @@ func (query *queryResolver) AdminAuthor(
 	}
 
 	return result, nil
+}
+
+func wireAuthorAvatar(avatar identifier.ID) *model.PublicAuthorAvatar {
+	if !avatar.IsV7() {
+		return nil
+	}
+
+	return &model.PublicAuthorAvatar{ID: avatar.Bytes()}
 }
 
 func wireAuthorHead(head application.AuthorHead) *model.AuthorHead {

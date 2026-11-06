@@ -165,6 +165,12 @@ budget. Ordering is descending by scope-local version and revision UUID. Each co
 encodes the author, exact scope and last sort position. Malformed and cross-scope cursors are
 rejected with `BAD_REQUEST` before the history query. An empty history has no cursor.
 
+`adminAuthorRevision(selector: { scope, revisionId })` returns one immutable snapshot in the
+same authorized scope. The result has either shared fields or one exact translation. A restore
+includes the source revision UUID and version from the same scope. Missing and cross-scope
+revision IDs yield `null` after authorization. The admin can compare this result with
+`adminAuthor` or another historical snapshot.
+
 Schema-level grouping does not replace application authorization.
 
 ## Ory browser flow

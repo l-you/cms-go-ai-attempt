@@ -96,3 +96,25 @@ WHERE revision.author_id = sqlc.arg(author_id)::uuid AND revision.locale = sqlc.
          COALESCE(sqlc.narg(before_id)::uuid, 'ffffffff-ffff-ffff-ffff-ffffffffffff'::uuid))
 ORDER BY revision.row_version DESC, revision.id DESC
 LIMIT sqlc.arg(page_size)::integer;
+
+-- name: FindSharedAuthorRevision :one
+SELECT revision.id, revision.row_version, revision.created_at, change.action,
+    revision.slug, revision.user_id, revision.avatar_id, revision.deleted_at,
+    source.id AS source_id, source.row_version AS source_version
+FROM public.author_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+LEFT JOIN public.author_revisions AS source ON source.author_id = revision.author_id
+    AND source.change_id = change.restored_from_change_id
+WHERE revision.author_id = sqlc.arg(author_id)::uuid
+    AND revision.id = sqlc.arg(revision_id)::uuid;
+
+-- name: FindLocalizedAuthorRevision :one
+SELECT revision.id, revision.row_version, revision.created_at, change.action,
+    revision.name, revision.bio,
+    source.id AS source_id, source.row_version AS source_version
+FROM public.author_translation_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+LEFT JOIN public.author_translation_revisions AS source ON source.author_id = revision.author_id
+    AND source.change_id = change.restored_from_change_id AND source.locale = revision.locale
+WHERE revision.author_id = sqlc.arg(author_id)::uuid AND revision.locale = sqlc.arg(locale)::text
+    AND revision.id = sqlc.arg(revision_id)::uuid;

@@ -95,7 +95,33 @@ type AuthorHistoryPage {
   hasNextPage: Boolean!
 }
 
+input AuthorRevisionSelector {
+  scope: AuthorHistoryScope!
+  revisionId: UUID!
+}
+
+type AuthorSharedSnapshot {
+  slug: String!
+  userId: UUID!
+  avatar: PublicAuthorAvatar
+  retired: Boolean!
+}
+
+type AuthorTranslationSnapshot {
+  locale: Locale!
+  name: String!
+  bio: String
+}
+
+type AdminAuthorRevision {
+  summary: AuthorHistoryEntry!
+  restoredFrom: AuthorHead
+  shared: AuthorSharedSnapshot
+  translation: AuthorTranslationSnapshot
+}
+
 type Query {
+  adminAuthorRevision(selector: AuthorRevisionSelector!): AdminAuthorRevision
   adminAuthorHistory(scope: AuthorHistoryScope!, first: Int! = 20, after: String): AuthorHistoryPage
   adminAuthor(selector: AdminAuthorSelector!): AdminAuthor
   publicAuthorBySlug(slug: String!, locale: Locale!): PublicAuthor

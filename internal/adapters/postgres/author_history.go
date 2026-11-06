@@ -46,21 +46,30 @@ func mapAuthorHistory[Row sqlgen.ListSharedAuthorHistoryRow | sqlgen.ListLocaliz
 
 	for _, result := range rows {
 		row := sqlgen.ListSharedAuthorHistoryRow(result)
-		action := application.MetadataAction(row.Action)
 
-		head, err := authorReadHead(row.ID, row.RowVersion)
+		entry, err := authorHistoryEntry(row.ID, row.RowVersion, row.CreatedAt, row.Action)
 		if err != nil {
 			return nil, err
 		}
 
-		if !row.CreatedAt.Valid || action < application.MetadataCreate || action > application.MetadataDelete {
-			return nil, errAdminAuthorRow
-		}
-
-		entries = append(entries, application.AuthorHistoryEntry{
-			Head: head, Action: action, CreatedAt: row.CreatedAt.Time,
-		})
+		entries = append(entries, entry)
 	}
 
 	return entries, nil
+}
+
+func authorHistoryEntry(
+	revisionID pgtype.UUID, version int64, createdAt pgtype.Timestamptz, storedAction int16,
+) (application.AuthorHistoryEntry, error) {
+	head, err := authorReadHead(revisionID, version)
+	if err != nil {
+		return application.AuthorHistoryEntry{}, err
+	}
+
+	action := application.MetadataAction(storedAction)
+	if !createdAt.Valid || action < application.MetadataCreate || action > application.MetadataDelete {
+		return application.AuthorHistoryEntry{}, errAdminAuthorRow
+	}
+
+	return application.AuthorHistoryEntry{Head: head, Action: action, CreatedAt: createdAt.Time}, nil
 }

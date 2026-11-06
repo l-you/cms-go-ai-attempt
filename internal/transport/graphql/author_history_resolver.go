@@ -16,14 +16,7 @@ func (query *queryResolver) AdminAuthorHistory(
 		return nil, internalFaultError{}
 	}
 
-	authorID, _ := identifier.FromBytes(input.ID)
-
-	scope := application.AuthorHistoryScope{AuthorID: authorID, Locale: ""}
-	if input.Locale != nil {
-		scope.Locale = coreLocale(*input.Locale)
-	}
-
-	page, err := query.adminAuthors.History(ctx, currentAuthorization(ctx), scope, first, after)
+	page, err := query.adminAuthors.History(ctx, currentAuthorization(ctx), coreAuthorHistoryScope(input), first, after)
 	if err != nil {
 		return nil, fmt.Errorf("read editorial author history: %w", err)
 	}
@@ -34,17 +27,37 @@ func (query *queryResolver) AdminAuthorHistory(
 	}
 
 	for _, entry := range page.Entries {
-		action, err := wireMetadataAction(entry.Action)
+		wireEntry, err := wireAuthorHistoryEntry(entry)
 		if err != nil {
 			return nil, err
 		}
 
-		result.Entries = append(result.Entries, model.AuthorHistoryEntry{
-			Head: wireAuthorHead(entry.Head), Action: action, CreatedAt: entry.CreatedAt,
-		})
+		result.Entries = append(result.Entries, wireEntry)
 	}
 
 	return result, nil
+}
+
+func coreAuthorHistoryScope(input model.AuthorHistoryScope) application.AuthorHistoryScope {
+	authorID, _ := identifier.FromBytes(input.ID)
+
+	scope := application.AuthorHistoryScope{AuthorID: authorID, Locale: ""}
+	if input.Locale != nil {
+		scope.Locale = coreLocale(*input.Locale)
+	}
+
+	return scope
+}
+
+func wireAuthorHistoryEntry(entry application.AuthorHistoryEntry) (model.AuthorHistoryEntry, error) {
+	action, err := wireMetadataAction(entry.Action)
+	if err != nil {
+		return model.AuthorHistoryEntry{}, err
+	}
+
+	return model.AuthorHistoryEntry{
+		Head: wireAuthorHead(entry.Head), Action: action, CreatedAt: entry.CreatedAt,
+	}, nil
 }
 
 func wireMetadataAction(action application.MetadataAction) (model.MetadataAction, error) {

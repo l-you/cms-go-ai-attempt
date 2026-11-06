@@ -33,6 +33,12 @@ type AuthorHistoryScope struct {
 	Locale   locale.Code
 }
 
+func (scope AuthorHistoryScope) valid() bool {
+	canonical, _ := locale.Parse(string(scope.Locale))
+
+	return scope.AuthorID.IsV7() && scope.Locale == canonical
+}
+
 // AuthorHistoryEntry is the small immutable summary of an accepted revision.
 type AuthorHistoryEntry struct {
 	Head      AuthorHead
@@ -56,8 +62,7 @@ func (service *AdminAuthors) History(
 		return AuthorHistoryPage{}, err
 	}
 
-	canonical, _ := locale.Parse(string(scope.Locale))
-	if !scope.AuthorID.IsV7() || scope.Locale != canonical || first < 1 || first > MaxAuthorHistoryPage {
+	if !scope.valid() || first < 1 || first > MaxAuthorHistoryPage {
 		return AuthorHistoryPage{}, ErrInvalidAuthorHistoryPage
 	}
 

@@ -50,23 +50,9 @@ func (reader *AdminAuthorReader) FindAdminAuthor(
 func adminAuthorFromRow(
 	authorID identifier.ID, row sqlgen.FindAdminAuthorRow, code locale.Code,
 ) (application.AdminAuthor, error) {
-	user, err := identifier.FromBytes(row.UserID.Bytes)
-	if err != nil || !row.UserID.Valid {
-		return application.AdminAuthor{}, errAdminAuthorRow
-	}
-
-	var avatar identifier.ID
-
-	if row.AvatarID.Valid {
-		avatar, err = identifier.FromBytes(row.AvatarID.Bytes)
-		if err != nil || !avatar.IsV7() {
-			return application.AdminAuthor{}, errAdminAuthorRow
-		}
-	}
-
-	profile, err := content.NewAuthorProfile(row.Slug, user, avatar)
-	if err != nil || profile.Slug() != row.Slug {
-		return application.AdminAuthor{}, errAdminAuthorRow
+	profile, err := authorReadProfile(row.Slug, row.UserID, row.AvatarID)
+	if err != nil {
+		return application.AdminAuthor{}, err
 	}
 
 	head, err := authorReadHead(row.CurrentRevisionID, row.RowVersion)
@@ -102,18 +88,50 @@ func adminAuthorTranslation(
 		return nil, err
 	}
 
-	var bio *string
-
-	if row.Bio.Valid {
-		bio = &row.Bio.String
-	}
-
-	text, err := content.NewAuthorTranslation(code, row.Name.String, bio)
+	text, err := authorReadText(code, row.Name.String, row.Bio)
 	if err != nil {
-		return nil, fmt.Errorf("map editorial author translation: %w", err)
+		return nil, err
 	}
 
 	return &application.AdminAuthorTranslation{Text: text, Head: head}, nil
+}
+
+func authorReadProfile(slug string, userID, avatarID pgtype.UUID) (content.AuthorProfile, error) {
+	user, err := identifier.FromBytes(userID.Bytes)
+	if err != nil || !userID.Valid {
+		return content.AuthorProfile{}, errAdminAuthorRow
+	}
+
+	var avatar identifier.ID
+
+	if avatarID.Valid {
+		avatar, err = identifier.FromBytes(avatarID.Bytes)
+		if err != nil || !avatar.IsV7() {
+			return content.AuthorProfile{}, errAdminAuthorRow
+		}
+	}
+
+	profile, err := content.NewAuthorProfile(slug, user, avatar)
+	if err != nil || profile.Slug() != slug {
+		return content.AuthorProfile{}, errAdminAuthorRow
+	}
+
+	return profile, nil
+}
+
+func authorReadText(code locale.Code, name string, biography pgtype.Text) (content.AuthorTranslation, error) {
+	var bio *string
+
+	if biography.Valid {
+		bio = &biography.String
+	}
+
+	text, err := content.NewAuthorTranslation(code, name, bio)
+	if err != nil {
+		return content.AuthorTranslation{}, fmt.Errorf("map editorial author translation: %w", err)
+	}
+
+	return text, nil
 }
 
 func authorReadHead(revision pgtype.UUID, version int64) (application.AuthorHead, error) {

@@ -130,6 +130,51 @@ func (q *Queries) FindAdminAuthor(ctx context.Context, arg FindAdminAuthorParams
 	return i, err
 }
 
+const findLocalizedAuthorRevision = `-- name: FindLocalizedAuthorRevision :one
+SELECT revision.id, revision.row_version, revision.created_at, change.action,
+    revision.name, revision.bio,
+    source.id AS source_id, source.row_version AS source_version
+FROM public.author_translation_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+LEFT JOIN public.author_translation_revisions AS source ON source.author_id = revision.author_id
+    AND source.change_id = change.restored_from_change_id AND source.locale = revision.locale
+WHERE revision.author_id = $1::uuid AND revision.locale = $2::text
+    AND revision.id = $3::uuid
+`
+
+type FindLocalizedAuthorRevisionParams struct {
+	AuthorID   pgtype.UUID
+	Locale     string
+	RevisionID pgtype.UUID
+}
+
+type FindLocalizedAuthorRevisionRow struct {
+	ID            pgtype.UUID
+	RowVersion    int64
+	CreatedAt     pgtype.Timestamptz
+	Action        int16
+	Name          string
+	Bio           pgtype.Text
+	SourceID      pgtype.UUID
+	SourceVersion pgtype.Int8
+}
+
+func (q *Queries) FindLocalizedAuthorRevision(ctx context.Context, arg FindLocalizedAuthorRevisionParams) (FindLocalizedAuthorRevisionRow, error) {
+	row := q.db.QueryRow(ctx, findLocalizedAuthorRevision, arg.AuthorID, arg.Locale, arg.RevisionID)
+	var i FindLocalizedAuthorRevisionRow
+	err := row.Scan(
+		&i.ID,
+		&i.RowVersion,
+		&i.CreatedAt,
+		&i.Action,
+		&i.Name,
+		&i.Bio,
+		&i.SourceID,
+		&i.SourceVersion,
+	)
+	return i, err
+}
+
 const findPublicAuthor = `-- name: FindPublicAuthor :one
 SELECT author.id, author.slug, author.avatar_id, localized.name, localized.bio
 FROM public.authors AS author
@@ -161,6 +206,54 @@ func (q *Queries) FindPublicAuthor(ctx context.Context, arg FindPublicAuthorPara
 		&i.AvatarID,
 		&i.Name,
 		&i.Bio,
+	)
+	return i, err
+}
+
+const findSharedAuthorRevision = `-- name: FindSharedAuthorRevision :one
+SELECT revision.id, revision.row_version, revision.created_at, change.action,
+    revision.slug, revision.user_id, revision.avatar_id, revision.deleted_at,
+    source.id AS source_id, source.row_version AS source_version
+FROM public.author_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+LEFT JOIN public.author_revisions AS source ON source.author_id = revision.author_id
+    AND source.change_id = change.restored_from_change_id
+WHERE revision.author_id = $1::uuid
+    AND revision.id = $2::uuid
+`
+
+type FindSharedAuthorRevisionParams struct {
+	AuthorID   pgtype.UUID
+	RevisionID pgtype.UUID
+}
+
+type FindSharedAuthorRevisionRow struct {
+	ID            pgtype.UUID
+	RowVersion    int64
+	CreatedAt     pgtype.Timestamptz
+	Action        int16
+	Slug          string
+	UserID        pgtype.UUID
+	AvatarID      pgtype.UUID
+	DeletedAt     pgtype.Timestamptz
+	SourceID      pgtype.UUID
+	SourceVersion pgtype.Int8
+}
+
+func (q *Queries) FindSharedAuthorRevision(ctx context.Context, arg FindSharedAuthorRevisionParams) (FindSharedAuthorRevisionRow, error) {
+	row := q.db.QueryRow(ctx, findSharedAuthorRevision, arg.AuthorID, arg.RevisionID)
+	var i FindSharedAuthorRevisionRow
+	err := row.Scan(
+		&i.ID,
+		&i.RowVersion,
+		&i.CreatedAt,
+		&i.Action,
+		&i.Slug,
+		&i.UserID,
+		&i.AvatarID,
+		&i.DeletedAt,
+		&i.SourceID,
+		&i.SourceVersion,
 	)
 	return i, err
 }

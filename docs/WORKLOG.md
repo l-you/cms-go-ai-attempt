@@ -3104,3 +3104,25 @@ codegen drift and Atlas validation passed.
 
 **Gate:** P04.03d3 covers history summaries. Exact snapshot comparison, author listing,
 writes, the rendered admin and final mixed-load acceptance remain open.
+
+## 2026-11-06 — Exact author revision reads
+
+**What:** Add `adminAuthorRevision` for one immutable snapshot by author, scope
+and revision UUID. Return the shared fields or exact localized text and the
+source head of any restore. Reuse the existing protected read policy and SQL
+column grants.
+
+**Why:** The admin needs to compare actual historical values before restoring.
+The source head comes from the same author and locale as the requested snapshot,
+so a shared change ID cannot accidentally join another scope's snapshot.
+
+**Verification:** The real GraphQL test failed before the field existed.
+The native test verifies the original shared profile, an edited translation
+retained after restore, and the restored text and source head. It also checks
+cross-scope absence and anonymous denial. Full PostgreSQL and native Ory race
+suites passed in 21.001s and 37.963s. The final focused race run passed in
+2.054s. Application and transport race tests, default-all Go lint, architecture,
+codegen drift and Atlas validation passed.
+
+**Gate:** P04.03d4 covers comparison reads. The author index, editorial commands,
+rendered admin and final mixed-load acceptance remain open.
