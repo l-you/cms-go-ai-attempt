@@ -81,16 +81,19 @@ and command ID scope the receipt separately.
 
 For an existing author translation, edit and restore commands bind the author UUID, exact
 locale, expected revision UUID and expected positive row version. Edit carries validated
-name and optional biography. Restore identifies an immutable source revision by UUID.
+name and optional biography. Restore identifies an immutable source revision by UUID. Adding
+a locale binds the same text fields as edit and requires an absent exact-locale head on a live
+author. Its first accepted version is 1.
 The SHA-256 fingerprint starts with `cms.author.translation/v1` and a zero byte, followed
-by the action byte (1 edit, 2 restore), raw author and expected revision UUIDs, Go signed
-varint version, and length-prefixed locale. Edit appends the length-prefixed name, a
+by the action byte (1 edit, 2 restore, 3 add), raw author and expected revision UUIDs, Go signed
+varint version, and length-prefixed locale. Add encodes a zero UUID and version 0. Add and edit
+append the length-prefixed name, a
 biography presence byte and the length-prefixed biography when present. Restore appends
 the raw source revision UUID. Text lengths use unsigned varint byte counts. The separate
 client command UUID scopes the receipt and is excluded from the hash.
 
 The application requires `EditContent` and rechecks the locked persisted actor before reading
-any receipt. Edit and restore share one author-translation command scope. An identical replay
+any receipt. Add, edit and restore share one author-translation command scope. An identical replay
 returns the original receipt before inspecting the current head. A new command locks the owning
 author before reading the translation and rejects a stale UUID or version with the current
 head only. The port must resolve restore sources in that same author and locale and commit the

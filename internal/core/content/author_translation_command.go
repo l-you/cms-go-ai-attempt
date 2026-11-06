@@ -11,7 +11,7 @@ import (
 
 var errAuthorTranslationCommand = errors.New("invalid author translation command")
 
-// AuthorTranslationAction distinguishes the two existing-translation write operations.
+// AuthorTranslationAction distinguishes the operations on an author's localized head.
 type AuthorTranslationAction uint8
 
 const (
@@ -19,6 +19,8 @@ const (
 	AuthorTranslationEdit AuthorTranslationAction = 1
 	// AuthorTranslationRestore copies an immutable snapshot in the same locale.
 	AuthorTranslationRestore AuthorTranslationAction = 2
+	// AuthorTranslationAdd creates the first revision for an absent locale.
+	AuthorTranslationAdd AuthorTranslationAction = 3
 )
 
 // AuthorTranslationTarget identifies the exact scope and the head the editor has seen.
@@ -29,7 +31,7 @@ type AuthorTranslationTarget struct {
 	ExpectedVersion    int64
 }
 
-// AuthorTranslationCommand stores one validated edit or restore of an existing translation.
+// AuthorTranslationCommand stores one validated localized author command.
 type AuthorTranslationCommand struct {
 	commandID        identifier.ID
 	target           AuthorTranslationTarget
@@ -72,6 +74,25 @@ func NewAuthorTranslationRestore(
 	return command, nil
 }
 
+// NewAuthorTranslationAdd requires a live author and an absent head for the text's exact locale.
+func NewAuthorTranslationAdd(
+	commandID, authorID identifier.ID, translation AuthorTranslation,
+) (AuthorTranslationCommand, error) {
+	var absent identifier.ID
+
+	command := AuthorTranslationCommand{
+		commandID: commandID, action: AuthorTranslationAdd, translation: translation, sourceRevisionID: absent,
+		target: AuthorTranslationTarget{
+			AuthorID: authorID, Locale: translation.Locale(), ExpectedRevisionID: absent, ExpectedVersion: 0,
+		},
+	}
+	if !command.valid() {
+		return AuthorTranslationCommand{}, errAuthorTranslationCommand
+	}
+
+	return command, nil
+}
+
 // CommandID is the separately scoped client idempotency key.
 func (command AuthorTranslationCommand) CommandID() identifier.ID { return command.commandID }
 
@@ -81,7 +102,7 @@ func (command AuthorTranslationCommand) Target() AuthorTranslationTarget { retur
 // Action identifies the operation.
 func (command AuthorTranslationCommand) Action() AuthorTranslationAction { return command.action }
 
-// Translation returns the validated text for an edit.
+// Translation returns the validated text for an add or edit.
 func (command AuthorTranslationCommand) Translation() AuthorTranslation { return command.translation }
 
 // SourceRevisionID returns the immutable source ID for a restore.
@@ -103,11 +124,11 @@ func (command AuthorTranslationCommand) Fingerprint() ([sha256.Size]byte, error)
 	body = binary.AppendVarint(body, command.target.ExpectedVersion)
 	body = appendAuthorText(body, string(command.target.Locale))
 
-	if command.action == AuthorTranslationEdit {
-		body = appendAuthorTranslationText(body, command.translation)
-	} else {
+	if command.action == AuthorTranslationRestore {
 		source := command.sourceRevisionID.Bytes()
 		body = append(body, source[:]...)
+	} else {
+		body = appendAuthorTranslationText(body, command.translation)
 	}
 
 	return sha256.Sum256(body), nil
@@ -117,17 +138,26 @@ func (command AuthorTranslationCommand) valid() bool {
 	target := command.target
 
 	_, err := locale.Parse(string(target.Locale))
-	if err != nil || !command.commandID.Valid() || !target.AuthorID.IsV7() ||
-		!target.ExpectedRevisionID.IsV7() || target.ExpectedVersion <= 0 {
-		return false
-	}
+
+	return err == nil && command.commandID.Valid() && target.AuthorID.IsV7() && command.validAction()
+}
+
+func (command AuthorTranslationCommand) validAction() bool {
+	target := command.target
+	hasText := command.translation.name != "" && command.translation.code == target.Locale
 
 	switch command.action {
+	case AuthorTranslationAdd:
+		return target.ExpectedRevisionID == (identifier.ID{}) && target.ExpectedVersion == 0 && hasText
 	case AuthorTranslationEdit:
-		return command.translation.name != "" && command.translation.code == target.Locale
+		return target.hasHead() && hasText
 	case AuthorTranslationRestore:
-		return command.sourceRevisionID.IsV7()
+		return target.hasHead() && command.sourceRevisionID.IsV7()
 	default:
 		return false
 	}
+}
+
+func (target AuthorTranslationTarget) hasHead() bool {
+	return target.ExpectedRevisionID.IsV7() && target.ExpectedVersion > 0
 }

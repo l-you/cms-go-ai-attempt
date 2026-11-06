@@ -483,14 +483,26 @@ WITH selected_fields AS (
     SELECT name, bio FROM public.author_translation_revisions
     WHERE author_id = $4::uuid AND locale = $5::text
         AND change_id = $3::uuid
-), locale_head AS (
+), updated_head AS (
     UPDATE public.author_translations AS head
     SET name = selected.name, bio = selected.bio, origin = 1,
         row_version = head.row_version + 1, current_revision_id = $6::uuid
     FROM selected_fields AS selected
     WHERE head.author_id = $4::uuid AND head.locale = $5::text
-        AND head.row_version = $7::bigint
+        AND head.row_version = $7::bigint AND head.row_version > 0
     RETURNING head.author_id, head.locale, head.name, head.bio, head.row_version, head.current_revision_id
+), added_head AS (
+    INSERT INTO public.author_translations (author_id, locale, name, bio, origin, row_version, current_revision_id)
+    SELECT author.id, $5::text, selected.name, selected.bio, 1, 1, $6::uuid
+    FROM selected_fields AS selected CROSS JOIN public.authors AS author
+    WHERE author.id = $4::uuid AND author.deleted_at IS NULL
+        AND $7::bigint = 0 AND $3::uuid IS NULL
+    ON CONFLICT (author_id, locale) DO NOTHING
+    RETURNING author_id, locale, name, bio, row_version, current_revision_id
+), locale_head AS (
+    SELECT author_id, locale, name, bio, row_version, current_revision_id FROM updated_head
+    UNION ALL
+    SELECT author_id, locale, name, bio, row_version, current_revision_id FROM added_head
 ), accepted_change AS (
     INSERT INTO public.metadata_changes (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id)
     SELECT $8::uuid, $9::uuid, 1,

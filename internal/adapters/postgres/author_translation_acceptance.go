@@ -18,6 +18,7 @@ import (
 const (
 	authorTranslationEditedAudit   int16 = 5
 	authorTranslationRestoredAudit int16 = 6
+	authorTranslationAddedAudit    int16 = 7
 )
 
 func (transaction *authorTranslationTransaction) AcceptAuthorTranslation(
@@ -29,9 +30,14 @@ func (transaction *authorTranslationTransaction) AcceptAuthorTranslation(
 		return application.AuthorTranslationReceipt{}, err
 	}
 
-	action := authorTranslationEditedAudit
+	var action int16
 
-	if command.Action() == content.AuthorTranslationRestore {
+	switch command.Action() {
+	case content.AuthorTranslationEdit:
+		action = authorTranslationEditedAudit
+	case content.AuthorTranslationAdd:
+		action = authorTranslationAddedAudit
+	case content.AuthorTranslationRestore:
 		parameters.SourceChangeID, err = transaction.restoreSourceChange(ctx, parameters, command.SourceRevisionID())
 		if err != nil {
 			return application.AuthorTranslationReceipt{}, err

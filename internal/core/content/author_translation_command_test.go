@@ -143,3 +143,36 @@ func translationCommandFingerprint(t *testing.T, request content.AuthorTranslati
 
 	return fingerprint
 }
+
+func TestAuthorTranslationAddFingerprintsExpectedAbsence(t *testing.T) {
+	t.Parallel()
+
+	target, commandID, sourceID := translationCommandFixture(t)
+	text := authorCommandTranslation(t, locale.English, "Marta", nil)
+	add, err := content.NewAuthorTranslationAdd(commandID, target.AuthorID, text)
+	require.NoError(t, err)
+	assert.Equal(t, content.AuthorTranslationAdd, add.Action())
+	assert.Equal(t, target.AuthorID, add.Target().AuthorID)
+	assert.Equal(t, target.Locale, add.Target().Locale)
+	assert.Zero(t, add.Target().ExpectedRevisionID)
+	assert.Zero(t, add.Target().ExpectedVersion)
+
+	first := translationCommandFingerprint(t, add)
+	retry, err := content.NewAuthorTranslationAdd(sourceID, target.AuthorID, text)
+	require.NoError(t, err)
+	assert.Equal(t, first, translationCommandFingerprint(t, retry))
+
+	edit, err := content.NewAuthorTranslationEdit(commandID, target, text)
+	require.NoError(t, err)
+	assert.NotEqual(t, first, translationCommandFingerprint(t, edit))
+
+	other := authorCommandTranslation(t, locale.Ukrainian, "Марта", nil)
+	add, err = content.NewAuthorTranslationAdd(commandID, target.AuthorID, other)
+	require.NoError(t, err)
+	assert.NotEqual(t, first, translationCommandFingerprint(t, add))
+
+	var missing identifier.ID
+
+	_, err = content.NewAuthorTranslationAdd(commandID, missing, text)
+	require.Error(t, err)
+}

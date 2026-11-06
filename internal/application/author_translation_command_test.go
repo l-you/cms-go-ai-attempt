@@ -111,6 +111,7 @@ type authorTranslationPort struct {
 	receipt     application.AuthorTranslationReceipt
 	hash        [32]byte
 	current     application.AuthorHead
+	absent      bool
 	replay      bool
 	commitError error
 	steps       []authorTranslationStep
@@ -183,7 +184,7 @@ func (port *authorTranslationPort) LockAuthorTranslation(
 ) (application.AuthorHead, bool, error) {
 	port.steps = append(port.steps, translationHead)
 
-	return port.current, true, nil
+	return port.current, !port.absent, nil
 }
 
 func (port *authorTranslationPort) AcceptAuthorTranslation(
@@ -195,4 +196,47 @@ func (port *authorTranslationPort) AcceptAuthorTranslation(
 	port.written = command
 
 	return port.receipt, nil
+}
+
+func TestAuthorTranslationAddRequiresAbsentLocaleAndReplaysInitialReceipt(t *testing.T) {
+	t.Parallel()
+
+	ctx, cancel := context.WithTimeout(t.Context(), time.Second)
+	defer cancel()
+
+	auth, port, original := authorTranslationFixture(t, identity.Editor)
+	text, err := content.NewAuthorTranslation(original.Target().Locale, "New text", nil)
+	require.NoError(t, err)
+	add, err := content.NewAuthorTranslationAdd(original.CommandID(), original.Target().AuthorID, text)
+	require.NoError(t, err)
+
+	port.receipt.Head.Version = 1
+	port.absent = true
+	service, err := application.NewAuthorTranslationService(port)
+	require.NoError(t, err)
+
+	accepted, err := service.Apply(ctx, fixtureScope(ctx, t, auth), add)
+	require.NoError(t, err)
+	assert.Equal(t, port.receipt, accepted)
+	assert.Equal(t, add, port.written)
+
+	port.absent = false
+	port.steps = nil
+	port.current = accepted.Head
+	stale, err := service.Apply(ctx, fixtureScope(ctx, t, auth), add)
+	require.ErrorIs(t, err, application.ErrAuthorTranslationStale)
+	assert.Zero(t, stale)
+	assert.Equal(t, []authorTranslationStep{translationActor, translationReceipt, translationHead}, port.steps)
+
+	port.replay = true
+	port.current.Version++
+	port.hash, err = add.Fingerprint()
+	require.NoError(t, err)
+
+	port.steps = nil
+
+	replayed, err := service.Apply(ctx, fixtureScope(ctx, t, auth), add)
+	require.NoError(t, err)
+	assert.Equal(t, accepted, replayed)
+	assert.Equal(t, []authorTranslationStep{translationActor, translationReceipt, translationCommit}, port.steps)
 }

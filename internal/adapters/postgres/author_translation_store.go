@@ -96,7 +96,7 @@ func (transaction *authorTranslationTransaction) LockAuthorTranslation(
 
 	_, err := transaction.queries.LockAuthorForTranslationWrite(ctx, authorSQLUUID(authorID))
 	if errors.Is(err, pgx.ErrNoRows) {
-		return absent, false, nil
+		return absent, false, application.ErrAuthorTranslationNotFound
 	}
 
 	if err != nil {

@@ -3311,3 +3311,21 @@ observed peaks of 16,384,000 and 16,408,576 bytes. The measured p99 values were
 **Gate:** P04.03e3 is accepted for the protected-read checkpoint. The new mutations
 are covered by native functional tests. The final CMS-wide mixed workload and
 rendered admin remain pending.
+
+## 2026-11-06 — P04.03f1a add an author locale
+
+**What:** Added a typed command for an absent author locale. The restricted PostgreSQL
+transaction starts revision 1 and commits its human metadata change, action-7 audit, receipt,
+and exact-locale search projection together. A new command sees the current head if the locale
+exists. An exact retry returns revision 1 even after an edit.
+
+**Why:** Editors need to localize an existing author without treating an absent translation as
+an edit or overwriting a translation another writer already created.
+
+**Verification:** All Go tests and the full PostgreSQL integration suite (21.921 s) passed
+with the race detector. Atlas replay and local apply, SQL and GraphQL drift checks,
+architecture, source limits, and strict Go lint passed. The PostgreSQL race between two
+OWNER removals was also rerun successfully after the owner reconfirmed the existing rule.
+
+**Gate:** P04.03f1b still needs the GraphQL mutation, native Ory verification and a memory
+probe of the resulting API build.

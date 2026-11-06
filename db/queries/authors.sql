@@ -36,14 +36,26 @@ WITH selected_fields AS (
     SELECT name, bio FROM public.author_translation_revisions
     WHERE author_id = sqlc.arg(author_id)::uuid AND locale = sqlc.arg(locale)::text
         AND change_id = sqlc.narg(source_change_id)::uuid
-), locale_head AS (
+), updated_head AS (
     UPDATE public.author_translations AS head
     SET name = selected.name, bio = selected.bio, origin = 1,
         row_version = head.row_version + 1, current_revision_id = sqlc.arg(revision_id)::uuid
     FROM selected_fields AS selected
     WHERE head.author_id = sqlc.arg(author_id)::uuid AND head.locale = sqlc.arg(locale)::text
-        AND head.row_version = sqlc.arg(expected_version)::bigint
+        AND head.row_version = sqlc.arg(expected_version)::bigint AND head.row_version > 0
     RETURNING head.author_id, head.locale, head.name, head.bio, head.row_version, head.current_revision_id
+), added_head AS (
+    INSERT INTO public.author_translations (author_id, locale, name, bio, origin, row_version, current_revision_id)
+    SELECT author.id, sqlc.arg(locale)::text, selected.name, selected.bio, 1, 1, sqlc.arg(revision_id)::uuid
+    FROM selected_fields AS selected CROSS JOIN public.authors AS author
+    WHERE author.id = sqlc.arg(author_id)::uuid AND author.deleted_at IS NULL
+        AND sqlc.arg(expected_version)::bigint = 0 AND sqlc.narg(source_change_id)::uuid IS NULL
+    ON CONFLICT (author_id, locale) DO NOTHING
+    RETURNING author_id, locale, name, bio, row_version, current_revision_id
+), locale_head AS (
+    SELECT * FROM updated_head
+    UNION ALL
+    SELECT * FROM added_head
 ), accepted_change AS (
     INSERT INTO public.metadata_changes (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id)
     SELECT sqlc.arg(change_id)::uuid, sqlc.arg(actor_id)::uuid, 1,

@@ -53,7 +53,7 @@ type AuthorTranslationTransaction interface {
 	FindAuthorTranslationReceipt(
 		ctx context.Context, actor, commandID identifier.ID,
 	) (AuthorTranslationReceipt, [32]byte, bool, error)
-	// LockAuthorTranslation locks the owning author before reading the exact editable locale head.
+	// LockAuthorTranslation locks the live author before checking its exact locale. An absent author is an error.
 	LockAuthorTranslation(ctx context.Context, authorID identifier.ID, code locale.Code) (AuthorHead, bool, error)
 	// AcceptAuthorTranslation writes the validated snapshot, receipt, audit and search projection atomically.
 	AcceptAuthorTranslation(
@@ -67,7 +67,7 @@ type AuthorTranslationStore interface {
 	TransactAuthorTranslation(ctx context.Context, work func(AuthorTranslationTransaction) error) error
 }
 
-// AuthorTranslationService applies authorized edits and restores of existing author translations.
+// AuthorTranslationService applies authorized localized author commands.
 type AuthorTranslationService struct{ store AuthorTranslationStore }
 
 // NewAuthorTranslationService requires a transaction-owning storage port.
@@ -170,16 +170,9 @@ func writeAuthorTranslation(
 		return AuthorTranslationReceipt{}, fmt.Errorf("lock author translation: %w", err)
 	}
 
-	if !found {
-		return AuthorTranslationReceipt{}, ErrAuthorTranslationNotFound
-	}
-
-	if !head.RevisionID.IsV7() || head.Version < 1 {
-		return AuthorTranslationReceipt{}, errAuthorTranslationStore
-	}
-
-	if head.RevisionID != target.ExpectedRevisionID || head.Version != target.ExpectedVersion {
-		return AuthorTranslationReceipt{}, AuthorTranslationStaleError{Current: head}
+	err = checkAuthorTranslationHead(target, command.Action(), head, found)
+	if err != nil {
+		return AuthorTranslationReceipt{}, err
 	}
 
 	audit := AuditContext{RequestID: principal.RequestID()}
@@ -190,6 +183,28 @@ func writeAuthorTranslation(
 	}
 
 	return receipt, nil
+}
+
+func checkAuthorTranslationHead(
+	target content.AuthorTranslationTarget, action content.AuthorTranslationAction, head AuthorHead, found bool,
+) error {
+	if !found {
+		if action == content.AuthorTranslationAdd {
+			return nil
+		}
+
+		return ErrAuthorTranslationNotFound
+	}
+
+	if !head.RevisionID.IsV7() || head.Version < 1 {
+		return errAuthorTranslationStore
+	}
+
+	if head.RevisionID != target.ExpectedRevisionID || head.Version != target.ExpectedVersion {
+		return AuthorTranslationStaleError{Current: head}
+	}
+
+	return nil
 }
 
 func authorTranslationFailure(cause error) error {
