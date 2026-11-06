@@ -1,0 +1,35 @@
+-- name: RefreshAuthorSearchDocument :execrows
+-- Existing authors must be locked by the caller in a preceding statement.
+WITH eligible AS (
+    SELECT author.id, localized.locale, author.row_version AS global_version, localized.row_version AS locale_version,
+        author.current_revision_id AS global_revision_id, localized.current_revision_id AS locale_revision_id,
+        localized.name, coalesce(localized.bio, '') AS body_text, registry.search_config,
+        greatest(author.updated_at, revision.created_at) AS source_updated_at
+    FROM public.authors AS author
+    JOIN public.author_translations AS localized ON localized.author_id = author.id
+    JOIN public.author_translation_revisions AS revision ON revision.id = localized.current_revision_id
+    JOIN public.locales AS registry ON registry.code = localized.locale AND registry.enabled
+    WHERE author.id = sqlc.arg(author_id)::uuid AND localized.locale = sqlc.arg(locale)::text
+        AND author.deleted_at IS NULL
+), removed AS (
+    DELETE FROM public.search_documents
+    WHERE subject_kind = 2 AND subject_id = sqlc.arg(author_id)::uuid AND locale = sqlc.arg(locale)::text
+        AND NOT EXISTS (SELECT 1 FROM eligible)
+)
+INSERT INTO public.search_documents (
+    subject_kind, subject_id, locale, author_id, author_global_version, author_locale_version,
+    author_global_revision_id, author_locale_revision_id, display_title, body_text,
+    search_config, subject_priority, source_updated_at
+)
+SELECT 2, id, locale, id, global_version, locale_version, global_revision_id, locale_revision_id,
+    name, body_text, search_config, 20, source_updated_at
+FROM eligible
+ON CONFLICT (subject_kind, subject_id, locale) DO UPDATE SET
+    author_global_version = excluded.author_global_version,
+    author_locale_version = excluded.author_locale_version,
+    author_global_revision_id = excluded.author_global_revision_id,
+    author_locale_revision_id = excluded.author_locale_revision_id,
+    display_title = excluded.display_title,
+    body_text = excluded.body_text,
+    search_config = excluded.search_config,
+    source_updated_at = excluded.source_updated_at;

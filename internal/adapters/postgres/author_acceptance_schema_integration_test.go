@@ -19,6 +19,7 @@ type authorReceiptScenario uint8
 const (
 	authorReceiptComplete authorReceiptScenario = iota + 1
 	authorReceiptNoAudit
+	authorReceiptNoProjection
 	authorReceiptWrongScope
 	authorReceiptWrongCommand
 	authorReceiptInactiveActor
@@ -34,6 +35,7 @@ func TestAuthorAcceptanceSchema(t *testing.T) {
 	}{
 		{"complete", authorReceiptComplete},
 		{"missing author audit", authorReceiptNoAudit},
+		{"missing author projection", authorReceiptNoProjection},
 		{"wrong locale revision scope", authorReceiptWrongScope},
 		{"different change command", authorReceiptWrongCommand},
 		{"inactive actor", authorReceiptInactiveActor},
@@ -56,16 +58,19 @@ func TestAuthorAcceptanceSchema(t *testing.T) {
 				expected = 0
 			}
 
-			var authors, receipts, audits int
+			var authors, receipts, audits, documents int
 
 			err = database.connection.QueryRow(t.Context(), `SELECT
                 (SELECT count(*) FROM public.authors),
                 (SELECT count(*) FROM public.idempotency_keys WHERE operation_code = 4),
-                (SELECT count(*) FROM public.audit_events WHERE operation_code = 4)`).Scan(&authors, &receipts, &audits)
+                (SELECT count(*) FROM public.audit_events WHERE operation_code = 4),
+                (SELECT count(*) FROM public.search_documents)`).
+				Scan(&authors, &receipts, &audits, &documents)
 			require.NoError(t, err)
 			assert.Equal(t, expected, authors)
 			assert.Equal(t, expected, receipts)
 			assert.Equal(t, expected, audits)
+			assert.Equal(t, expected, documents)
 		})
 	}
 }
@@ -117,6 +122,10 @@ func writeAuthorSchemaReceipt(
 	_, err := queries.CreateAuthorWithInitialTranslation(t.Context(), create)
 	require.NoError(t, err)
 
+	if scenario != authorReceiptNoProjection {
+		refreshAuthorSchemaProjection(t, queries, params)
+	}
+
 	if scenario == authorReceiptWrongScope {
 		other := authorCreateSQLParams(t)
 		other.Slug = "other-author"
@@ -152,14 +161,21 @@ func verifyAuthorSchemaReplay(
 ) {
 	t.Helper()
 
-	queries := sqlgen.New(database.connection)
+	transaction, err := database.connection.Begin(t.Context())
+	require.NoError(t, err)
+
+	defer rollbackProvisionWriter(t, transaction)
+
+	queries := sqlgen.New(transaction)
 	edit := authorTranslationSQLParams(t, params, 1)
 	edit.Name = "Updated after creation"
 	head, err := queries.SaveAuthorTranslationRevision(t.Context(), edit)
 	require.NoError(t, err)
 	require.EqualValues(t, 2, head.RowVersion)
+	refreshAuthorSchemaProjection(t, queries, params)
+	require.NoError(t, transaction.Commit(t.Context()))
 
-	receipt, err := queries.ReadAuthorCreationReceipt(t.Context(),
+	receipt, err := sqlgen.New(database.connection).ReadAuthorCreationReceipt(t.Context(),
 		sqlgen.ReadAuthorCreationReceiptParams{ActorID: params.ActorID, CommandID: params.CommandID})
 	require.NoError(t, err)
 
@@ -168,4 +184,15 @@ func verifyAuthorSchemaReplay(
 	assert.Equal(t, params.AuthorID, receipt.ResultAuthorID)
 	assert.Equal(t, params.GlobalRevisionID, receipt.ResultAuthorGlobalRevisionID)
 	assert.Equal(t, params.LocaleRevisionID, receipt.ResultAuthorLocaleRevisionID)
+}
+
+func refreshAuthorSchemaProjection(
+	t *testing.T, queries *sqlgen.Queries, params sqlgen.CreateAuthorWithInitialTranslationParams,
+) {
+	t.Helper()
+
+	rows, err := queries.RefreshAuthorSearchDocument(t.Context(),
+		sqlgen.RefreshAuthorSearchDocumentParams{AuthorID: params.AuthorID, Locale: params.Locale})
+	require.NoError(t, err)
+	require.EqualValues(t, 1, rows)
 }

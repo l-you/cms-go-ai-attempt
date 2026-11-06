@@ -288,6 +288,16 @@ priority, deterministic timestamps, and source revision IDs. A weighted `tsvecto
 two-argument `to_tsvector`. GIN indexes the vector. Joined domain state cannot be referenced by a
 generated expression; application commands build the projection text explicitly.
 
+The initial projection supports AUTHOR (2) with the legacy priority 20. Its display title
+and body are the exact current localized name and biography. The locale and dictionary
+form one foreign key. Source revision keys bind the author, version and locale.
+Refresh writes one locale from canonical rows or removes its document if the author
+is deleted, the locale is disabled, or the translation is absent. A completed author
+create for an enabled locale requires its exact initial projection at commit.
+
+[Legacy search priorities](https://github.com/RevoTale/cms/blob/ee21e311dc38e5353cfb5ca1218b4613484cb687/src/payload/plugins/createSearchPlugin.ts)
+and [PostgreSQL stored search vectors](https://www.postgresql.org/docs/18/textsearch-tables.html).
+
 Post text indexes only its own title/content/SEO fields. Author/tag names are searchable through
 their separate typed results; related-post filtering uses current published relation IDs. Do not
 copy author/tag text into every post row: that creates unbounded rename fan-out without a legacy

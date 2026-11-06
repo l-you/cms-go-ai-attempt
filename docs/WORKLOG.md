@@ -2969,3 +2969,24 @@ authority race tests in 2.875s. Default-all Go lint and codegen drift checks pas
 
 **Gate:** P04.03c2 verified. The concrete author-create adapter still needs transactional search
 projection and restricted-role grants before GraphQL exposure.
+
+## 2026-11-06 — Project current author locales into search
+
+**What:** Add the author subject to the typed search document table, with exact global and
+localized revision references, a foreign key to the locale dictionary, and a weighted
+stored vector with a GIN index. The sqlc refresh upserts a current locale or removes an
+ineligible document. An enabled initial locale's projection is required at create commit.
+
+**Why:** Author names and biographies need their own language-aware results. A receipt,
+audit event and author record must not commit when the initial public search document
+is missing. The priority of 20 follows the pinned legacy search plugin.
+
+**Verification:** The targeted tests failed before the sqlc method existed. Atlas replay
+and upgrade from 20261106000500 passed. Atlas warned about the new locale/config unique
+index. The existing primary key on locale code already precludes duplicate pairs.
+PostgreSQL verifies stemming, exact source IDs, wrong locale/dictionary rejection,
+disabled-locale cleanup and rollback on missing projection. Full PostgreSQL race suite
+passed in 20.609s. Default-all Go lint and codegen drift checks passed.
+
+**Gate:** P08.01a verified for authors. The restricted author-create adapter, search
+reads, post/tag projection and rebuild workflow remain open.
