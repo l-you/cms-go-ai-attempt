@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -177,7 +178,9 @@ func updateAuthorTranslationFixtureProjection(
 	}
 
 	_, err := sqlgen.New(transaction).RefreshAuthorSearchDocument(t.Context(),
-		sqlgen.RefreshAuthorSearchDocumentParams{AuthorID: initial.AuthorID, Locale: initial.Locale})
+		sqlgen.RefreshAuthorSearchDocumentParams{
+			AuthorID: initial.AuthorID, Locale: pgtype.Text{String: initial.Locale, Valid: true},
+		})
 	require.NoError(t, err)
 }
 

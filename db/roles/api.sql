@@ -19,7 +19,7 @@ GRANT INSERT (id, job_kind, semantic_key, payload, created_by)
 GRANT INSERT (actor_id, operation_code, command_id, request_hash)
     ON public.idempotency_keys TO :"api_role";
 GRANT UPDATE (command_state, result_job_id, result_user_id, completed_at,
-    result_author_id, result_author_global_revision_id, result_author_locale_revision_id, author_translation_unchanged)
+    result_author_id, result_author_global_revision_id, result_author_locale_revision_id, author_translation_unchanged, author_shared_unchanged)
     ON public.idempotency_keys TO :"api_role";
 GRANT INSERT (
     id, actor_id, operation_code, action_code, target_type, target_id, target_user_id, target_author_id, command_id, request_id, metadata
@@ -30,17 +30,19 @@ GRANT SELECT (version, applied, total, error)
 -- Author creation inserts new heads, immutable snapshots and the initial search document.
 GRANT SELECT (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id, command_scope)
     ON public.metadata_changes TO :"api_role";
-GRANT INSERT (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id)
+GRANT INSERT (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id, command_scope)
     ON public.metadata_changes TO :"api_role";
 GRANT SELECT (id, slug, user_id, avatar_id, row_version, current_revision_id, deleted_at, updated_at)
     ON public.authors TO :"api_role";
 GRANT INSERT (id, slug, user_id, avatar_id, row_version, current_revision_id)
     ON public.authors TO :"api_role";
--- PostgreSQL row locking requires UPDATE on at least one column. Retained history restricts ID changes.
-GRANT UPDATE (id) ON public.authors TO :"api_role";
+-- Shared editorial writes also supply the UPDATE privilege required for author row locks.
+REVOKE UPDATE (id) ON public.authors FROM :"api_role";
+GRANT UPDATE (slug, user_id, avatar_id, row_version, current_revision_id, deleted_at, updated_at)
+    ON public.authors TO :"api_role";
 GRANT SELECT (id, author_id, row_version, change_id, slug, user_id, avatar_id, deleted_at, created_at)
     ON public.author_revisions TO :"api_role";
-GRANT INSERT (id, author_id, row_version, change_id, slug, user_id, avatar_id)
+GRANT INSERT (id, author_id, row_version, change_id, slug, user_id, avatar_id, deleted_at)
     ON public.author_revisions TO :"api_role";
 GRANT SELECT (author_id, locale, name, bio, row_version, current_revision_id)
     ON public.author_translations TO :"api_role";

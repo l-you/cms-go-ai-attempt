@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -192,7 +193,9 @@ func refreshAuthorSchemaProjection(
 	t.Helper()
 
 	rows, err := queries.RefreshAuthorSearchDocument(t.Context(),
-		sqlgen.RefreshAuthorSearchDocumentParams{AuthorID: params.AuthorID, Locale: params.Locale})
+		sqlgen.RefreshAuthorSearchDocumentParams{
+			AuthorID: params.AuthorID, Locale: pgtype.Text{String: params.Locale, Valid: true},
+		})
 	require.NoError(t, err)
 	require.EqualValues(t, 1, rows)
 }

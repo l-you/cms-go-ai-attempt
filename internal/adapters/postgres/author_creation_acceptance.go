@@ -33,7 +33,7 @@ func (transaction *authorCreationTransaction) AcceptAuthorCreation(
 
 	created, err := transaction.queries.CreateAuthorWithInitialTranslation(ctx, parameters)
 	if err != nil {
-		return application.AuthorCreationReceipt{}, authorCreationInsertError(err)
+		return application.AuthorCreationReceipt{}, authorWriteError("insert author creation", err)
 	}
 
 	err = transaction.completeAuthorCreation(ctx, parameters, created, auditID, audit.RequestID)
@@ -109,16 +109,17 @@ func authorCreationParameters(
 	return parameters, auditID, nil
 }
 
-func authorCreationInsertError(cause error) error {
+func authorWriteError(operation string, cause error) error {
 	databaseError, found := errors.AsType[*pgconn.PgError](cause)
 	if found {
 		switch databaseError.ConstraintName {
 		case "authors_slug_key":
 			return errors.Join(application.ErrAuthorSlugTaken, connectionError{cause: cause})
-		case "authors_user_id_fkey", "authors_avatar_available_fk":
+		case "authors_user_id_fkey", "authors_avatar_available_fk",
+			"author_revisions_user_id_fkey", "author_revisions_avatar_available_fk":
 			return errors.Join(application.ErrAuthorReferenceUnavailable, connectionError{cause: cause})
 		}
 	}
 
-	return fmt.Errorf("insert author creation: %w", connectionError{cause: cause})
+	return fmt.Errorf("%s: %w", operation, connectionError{cause: cause})
 }

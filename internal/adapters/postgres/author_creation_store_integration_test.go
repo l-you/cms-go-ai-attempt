@@ -45,9 +45,9 @@ func TestAuthorCreationStoreCommitsAndReplaysThroughRestrictedEditor(t *testing.
 	assertAuthorCreationBundle(t, fixture, receipt)
 
 	_, err = fixture.connection.Exec(ctx, "UPDATE public.authors SET slug = 'changed'")
-	requireJobSQLState(t, err, "42501")
+	requireJobSQLState(t, err, "23514")
 	_, err = fixture.connection.Exec(ctx, "UPDATE public.authors SET id = uuidv7()")
-	requireJobSQLState(t, err, "23001")
+	requireJobSQLState(t, err, "42501")
 	_, err = fixture.connection.Exec(ctx, "DELETE FROM public.author_revisions")
 	requireJobSQLState(t, err, "42501")
 	_, err = fixture.database.connection.Exec(ctx, "UPDATE public.cms_users SET active = false")

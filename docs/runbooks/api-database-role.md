@@ -12,9 +12,9 @@ job/receipt/audit writes while keeping worker transitions and retained history i
 | locales | SELECT code/enabled/default/display/order/search configuration |
 | cms_users | SELECT id/external id/email/role/active; UPDATE active/role/updated_at only |
 | jobs | SELECT complete envelope; INSERT id/kind/semantic key/payload/creator |
-| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results, unchanged author-translation flag and completion |
+| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results, unchanged author receipt flags and completion |
 | audit_events | SELECT; INSERT typed event columns including the author target, excluding creation-time override |
-| authors | SELECT identity, profile, revision state and timestamps needed by queries; INSERT initial head; UPDATE id for row locking |
+| authors | SELECT identity, profile, revision state and timestamps needed by queries; INSERT initial head; UPDATE shared profile fields, revision pointers and timestamps |
 | author_translations | SELECT and INSERT profile text and revision head; UPDATE name/bio/origin/version/current revision |
 | author revisions and metadata changes | SELECT columns needed by acceptance checks, including metadata command scope; INSERT immutable snapshots and change |
 | search_documents | SELECT projection inputs; INSERT and UPDATE derived author fields; table-level DELETE for projection removal |
@@ -88,7 +88,8 @@ PGSERVICE=cms_admin psql --single-transaction --set=ON_ERROR_STOP=1 \
 
 The file has an identifier-quoted placeholder and no password. This is a prepared procedure,
 not a production action performed by these changes. Runtime startup only validates grants. For an approved upgrade, quiesce API and worker
-traffic before applying the new Atlas revision and updating the API login grants. Start the
+traffic before applying the new Atlas revision and updating the API login grants. The current
+author grant update also revokes the former column-level UPDATE on the author ID. Start the
 matching API and worker, verify readiness, then resume traffic. Exact readiness prevents
 overlap across schema versions and prevents either API build from accepting the other grant
 matrix. For rollback, use a compatible build against the new schema or restore the previous

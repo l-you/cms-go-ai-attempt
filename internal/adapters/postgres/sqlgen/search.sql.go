@@ -47,12 +47,14 @@ WITH eligible AS (
     JOIN public.author_translations AS localized ON localized.author_id = author.id
     JOIN public.author_translation_revisions AS revision ON revision.id = localized.current_revision_id
     JOIN public.locales AS registry ON registry.code = localized.locale AND registry.enabled
-    WHERE author.id = $1::uuid AND localized.locale = $2::text
+    WHERE author.id = $1::uuid
+        AND ($2::text IS NULL OR localized.locale = $2::text)
         AND author.deleted_at IS NULL
 ), removed AS (
-    DELETE FROM public.search_documents
-    WHERE subject_kind = 2 AND subject_id = $1::uuid AND locale = $2::text
-        AND NOT EXISTS (SELECT 1 FROM eligible)
+    DELETE FROM public.search_documents AS document
+    WHERE document.subject_kind = 2 AND document.subject_id = $1::uuid
+        AND ($2::text IS NULL OR document.locale = $2::text)
+        AND NOT EXISTS (SELECT 1 FROM eligible WHERE eligible.locale = document.locale)
 )
 INSERT INTO public.search_documents (
     subject_kind, subject_id, locale, author_id, author_global_version, author_locale_version,
@@ -75,10 +77,10 @@ ON CONFLICT (subject_kind, subject_id, locale) DO UPDATE SET
 
 type RefreshAuthorSearchDocumentParams struct {
 	AuthorID pgtype.UUID
-	Locale   string
+	Locale   pgtype.Text
 }
 
-// Existing authors must be locked by the caller in a preceding statement.
+// Existing authors must be locked by the caller in a preceding statement. NULL refreshes all locales.
 func (q *Queries) RefreshAuthorSearchDocument(ctx context.Context, arg RefreshAuthorSearchDocumentParams) (int64, error) {
 	result, err := q.db.Exec(ctx, refreshAuthorSearchDocument, arg.AuthorID, arg.Locale)
 	if err != nil {

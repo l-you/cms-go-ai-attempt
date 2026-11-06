@@ -1,5 +1,5 @@
 -- name: RefreshAuthorSearchDocument :execrows
--- Existing authors must be locked by the caller in a preceding statement.
+-- Existing authors must be locked by the caller in a preceding statement. NULL refreshes all locales.
 WITH eligible AS (
     SELECT author.id, localized.locale, author.row_version AS global_version, localized.row_version AS locale_version,
         author.current_revision_id AS global_revision_id, localized.current_revision_id AS locale_revision_id,
@@ -9,12 +9,14 @@ WITH eligible AS (
     JOIN public.author_translations AS localized ON localized.author_id = author.id
     JOIN public.author_translation_revisions AS revision ON revision.id = localized.current_revision_id
     JOIN public.locales AS registry ON registry.code = localized.locale AND registry.enabled
-    WHERE author.id = sqlc.arg(author_id)::uuid AND localized.locale = sqlc.arg(locale)::text
+    WHERE author.id = sqlc.arg(author_id)::uuid
+        AND (sqlc.narg(locale)::text IS NULL OR localized.locale = sqlc.narg(locale)::text)
         AND author.deleted_at IS NULL
 ), removed AS (
-    DELETE FROM public.search_documents
-    WHERE subject_kind = 2 AND subject_id = sqlc.arg(author_id)::uuid AND locale = sqlc.arg(locale)::text
-        AND NOT EXISTS (SELECT 1 FROM eligible)
+    DELETE FROM public.search_documents AS document
+    WHERE document.subject_kind = 2 AND document.subject_id = sqlc.arg(author_id)::uuid
+        AND (sqlc.narg(locale)::text IS NULL OR document.locale = sqlc.narg(locale)::text)
+        AND NOT EXISTS (SELECT 1 FROM eligible WHERE eligible.locale = document.locale)
 )
 INSERT INTO public.search_documents (
     subject_kind, subject_id, locale, author_id, author_global_version, author_locale_version,

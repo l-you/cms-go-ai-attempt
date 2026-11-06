@@ -3419,3 +3419,25 @@ defaults to scope 1, and audit operation 6 is still prohibited by the old constr
 
 **Gate:** P04.03g2b must connect the restricted PostgreSQL writer. P04.03g3 API mutations and
 their runtime probe remain open.
+
+## 2026-11-06 — P04.03g2b write shared authors through the restricted role
+
+**What:** Added the pgx/sqlc adapter for shared edit, restore and retirement. It locks the same
+author row as locale writes. The versioned head, immutable snapshot, command receipt, redacted
+audit and every eligible locale's search row commit together. An unchanged edit writes only
+its receipt. The role can update shared fields but cannot update the author ID or delete history.
+
+**Why:** Shared writes affect every public locale while localized snapshots remain independent.
+One set-based search refresh removes ineligible rows and rebuilds eligible projections from
+canonical state. The same row lock serializes changes in both scopes.
+
+**Verification:** The initial test failed because the restricted writer was absent. The focused
+suite then verified stable replay, no-op edit, retirement, restoration of two projections,
+wrong-scope restores, slug and avatar conflicts, and optimistic conflicts without receipts.
+The full PostgreSQL race suite (20.954 s) also covered disabled-locale removal and exact role
+readiness. The full Ory race suite (44.727 s), Go race tests, codegen drift, strict lint,
+architecture and source limits passed.
+
+**Gate:** P04.03g3 still needs the GraphQL mutations and the API memory probe. The P06 post
+relationship schema must enforce and verify retirement conflicts on canonical references,
+including restores that retire the author.

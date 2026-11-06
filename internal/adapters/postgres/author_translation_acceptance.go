@@ -123,7 +123,7 @@ func (transaction *authorTranslationTransaction) completeAuthorTranslation(
 	}
 
 	_, err := transaction.queries.RefreshAuthorSearchDocument(ctx, sqlgen.RefreshAuthorSearchDocumentParams{
-		AuthorID: parameters.AuthorID, Locale: parameters.Locale,
+		AuthorID: parameters.AuthorID, Locale: pgtype.Text{String: parameters.Locale, Valid: true},
 	})
 	if err != nil {
 		return fmt.Errorf("refresh author translation search: %w", connectionError{cause: err})

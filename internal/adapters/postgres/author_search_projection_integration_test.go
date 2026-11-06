@@ -5,6 +5,7 @@ package postgres_test
 import (
 	"testing"
 
+	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -21,7 +22,9 @@ func TestAuthorSearchProjectionUsesCanonicalLocale(t *testing.T) {
 	_, err := queries.SaveAuthorTranslationRevision(t.Context(), edit)
 	require.NoError(t, err)
 
-	params := sqlgen.RefreshAuthorSearchDocumentParams{AuthorID: initial.AuthorID, Locale: initial.Locale}
+	params := sqlgen.RefreshAuthorSearchDocumentParams{
+		AuthorID: initial.AuthorID, Locale: pgtype.Text{String: initial.Locale, Valid: true},
+	}
 	refreshed, err := queries.RefreshAuthorSearchDocument(t.Context(), params)
 	require.NoError(t, err)
 	require.EqualValues(t, 1, refreshed)
@@ -48,7 +51,7 @@ func TestAuthorSearchProjectionUsesCanonicalLocale(t *testing.T) {
         SET locale = 'uk-UA', search_config = 'pg_catalog.simple'::regconfig WHERE subject_id = $1`, initial.AuthorID)
 	requireJobSQLState(t, err, "23503")
 
-	params.Locale = schemaAuthorUkrainian
+	params.Locale = pgtype.Text{String: schemaAuthorUkrainian, Valid: true}
 	refreshed, err = queries.RefreshAuthorSearchDocument(t.Context(), params)
 	require.NoError(t, err)
 	assert.Zero(t, refreshed)
@@ -70,7 +73,9 @@ func TestAuthorSearchProjectionRemovesDisabledLocale(t *testing.T) {
 	require.NoError(t, err)
 	require.NoError(t, transaction.Commit(t.Context()))
 
-	params := sqlgen.RefreshAuthorSearchDocumentParams{AuthorID: initial.AuthorID, Locale: initial.Locale}
+	params := sqlgen.RefreshAuthorSearchDocumentParams{
+		AuthorID: initial.AuthorID, Locale: pgtype.Text{String: initial.Locale, Valid: true},
+	}
 	refreshed, err := queries.RefreshAuthorSearchDocument(t.Context(), params)
 	require.NoError(t, err)
 	require.EqualValues(t, 1, refreshed)
