@@ -238,12 +238,17 @@ object key, expiry, verification job ID, checksum when available, and timestamps
 
 `media_blobs` stores a content-addressed final object key, SHA-256 digest, byte length, verified
 MIME, width, height, and timestamps. `(sha256_digest, byte_length)` is unique. Worker validation
-streams bytes through fixed bounds before a blob becomes usable.
+streams bytes through fixed bounds before a blob becomes usable. PostgreSQL generates the key as
+`blobs/sha256/<lowercase-hex-digest>/<byte-length>`. The database rejects a malformed digest,
+length outside 1 byte to 20 MiB, SVG, non-image MIME labels and non-positive dimensions.
+Signature, decoder and pixel limits are worker responsibilities.
 
 `media` stores the stable CMS media ID, blob ID, original filename, creator, timestamps, and
 deletion state. Distinct media records may share one verified blob so identical bytes can have
 independent localized metadata and references. Repeated commands return the same media ID through
-idempotency rather than relying on content deduplication.
+idempotency rather than relying on content deduplication. The original filename is a basename
+for display. Blob and creator IDs use restrictive foreign keys. Soft deletion preserves the CMS
+media identity. Deferred object cleanup must coordinate S3 deletion separately from those rows.
 
 `media_translations` stores `(media_id, locale)`, required alt text, optional description,
 optional caption, monotonic row version, origin, and optional AI call ID.

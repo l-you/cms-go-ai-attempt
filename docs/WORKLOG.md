@@ -2860,3 +2860,26 @@ passed in 20.613s and 38.149s. Go lint and sqlc/gqlgen/Atlas drift checks passed
 snapshots, idempotency/audit/search transaction wiring, and AI call provenance remain open.
 
 [PostgreSQL trigger behavior](https://www.postgresql.org/docs/18/trigger-definition.html)
+
+## 2026-11-06 — Add media and content-addressed blob identities
+
+**What:** Add Atlas tables for verified blob facts and separate stable media records. Generate
+the final object key from the digest and length. Constrain the digest, byte count, MIME shape,
+dimensions, basename, timestamps and references. Advance the exact compiled Atlas version.
+
+**Why:** Author avatar columns need a real foreign-key target. Blob deduplication must not
+collapse distinct editorial media identities or captions. A generated key prevents stored key
+drift and leaves worker signature/decoder checks outside the API process.
+
+**Verification:** The first real PostgreSQL test failed because the tables did not exist. Atlas
+lint/replay and upgrade from 20261106000200 passed. A fresh owned database replayed all
+migrations and accepted two distinct media records on the same blob. Constraint cases verify
+the 20 MiB boundary, distinct length-based keys, duplicate digest/length rejection, dangling
+references, forbidden path names and deletion protection. The full PostgreSQL suite with
+`-race` passed in 21.150s. Default-all Go lint and sqlc/gqlgen/Atlas drift checks passed.
+
+**Gate:** P07.03a verified as a dependency for P04 author avatars. No S3 byte transfer,
+validation worker, localization, or retention behavior is evidenced by this schema slice.
+
+[PostgreSQL generated columns](https://www.postgresql.org/docs/18/ddl-generated-columns.html)
+[Legacy move to R2](https://github.com/RevoTale/cms/commit/47e6da5aff217c4bcddfdce52514d18ac193c90c)
