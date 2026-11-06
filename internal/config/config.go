@@ -1,7 +1,10 @@
 // Package config parses composition-root settings without exposing secret values in diagnostics.
 package config
 
-import "time"
+import (
+	"path/filepath"
+	"time"
+)
 
 // Environment is a closed deployment mode; production is never inferred from a typo.
 type Environment uint8
@@ -44,6 +47,7 @@ type Config struct {
 	Authentication     Authentication
 	Environment        Environment
 	ListenAddress      string
+	AdminExportPath    string
 	DatabaseURL        Secret
 	AllowedOrigins     []string
 	PoolMaxConnections int32
@@ -64,6 +68,11 @@ func Load(environment []string) (Config, error) {
 	mode, err := parseMode(values["CMS_ENV"])
 	if err != nil {
 		return Config{}, err
+	}
+
+	directory := values["CMS_ADMIN_EXPORT_PATH"]
+	if directory != "" && (!filepath.IsAbs(directory) || filepath.Clean(directory) != directory || directory == "/") {
+		return Config{}, fieldError("CMS_ADMIN_EXPORT_PATH")
 	}
 
 	return assemble(values, mode)
@@ -113,8 +122,9 @@ func assemble(values map[string]string, mode Environment) (Config, error) {
 	}
 
 	return Config{
-		Authentication: authentication,
-		Environment:    mode, ListenAddress: values["CMS_LISTEN"], DatabaseURL: database,
+		AdminExportPath: values["CMS_ADMIN_EXPORT_PATH"],
+		Authentication:  authentication,
+		Environment:     mode, ListenAddress: values["CMS_LISTEN"], DatabaseURL: database,
 		AllowedOrigins: origins, PoolMaxConnections: pool, Limits: limits,
 	}, nil
 }

@@ -17,6 +17,12 @@ import (
 
 // Run verifies storage/schema before binding and owns all API resources until bounded shutdown.
 func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) error {
+	admin, closeAdmin, err := openStaticAdmin(configuration.AdminExportPath)
+	if err != nil {
+		return err
+	}
+	defer closeAdmin()
+
 	pool, err := postgres.Open(ctx, configuration.DatabaseURL.Value(), configuration.PoolMaxConnections)
 	if err != nil {
 		return fmt.Errorf("initialize API database: %w", err)
@@ -48,7 +54,7 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 
 	defer resources.close()
 
-	server, err := composeServer(configuration, locales, provisioning, authority, readiness, resources, logger)
+	server, err := composeServer(configuration, locales, provisioning, authority, readiness, resources, admin, logger)
 	if err != nil {
 		return err
 	}
@@ -89,7 +95,7 @@ func verifyStartup(ctx context.Context, readiness application.Readiness) error {
 func composeServer(
 	configuration config.Config, locales *application.Locales, provisioning *application.Provisioning,
 	authority *application.AuthorityManagement, readiness application.Readiness,
-	resources *authenticationResources, logger *slog.Logger,
+	resources *authenticationResources, admin *transport.StaticAdmin, logger *slog.Logger,
 ) (*transport.Server, error) {
 	const (
 		readinessTimeout = time.Second
@@ -109,7 +115,7 @@ func composeServer(
 
 	health := transport.NewHealth(readiness, readinessTimeout)
 
-	router, err := transport.NewRouter(endpoint, resources.gateway, health)
+	router, err := transport.NewRouterWithAdmin(endpoint, resources.gateway, health, admin)
 	if err != nil {
 		return nil, fmt.Errorf("compose API router: %w", err)
 	}

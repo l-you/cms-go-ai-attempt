@@ -43,6 +43,8 @@ func parseKnownEnvironment(environment []string, known func(string) bool) (map[s
 
 func knownKey(key string) bool {
 	switch key {
+	case "CMS_ADMIN_EXPORT_PATH":
+		return true
 	case "CMS_ENV", "CMS_LISTEN", "CMS_DATABASE_URL", "CMS_DATABASE_URL_FILE", "CMS_ALLOWED_ORIGINS":
 		return true
 	case "CMS_DB_MAX_CONNS", "CMS_GRAPHQL_BODY_BYTES", "CMS_GRAPHQL_DEPTH", "CMS_GRAPHQL_ALIASES":

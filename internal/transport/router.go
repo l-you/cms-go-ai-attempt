@@ -3,7 +3,9 @@ package transport
 import (
 	"errors"
 	"net/http"
+	"net/url"
 	"path"
+	"strings"
 
 	"github.com/RevoTale/cms-go/internal/transport/authproxy"
 )
@@ -15,27 +17,41 @@ type Router struct {
 	graphql http.Handler
 	auth    http.Handler
 	health  http.Handler
+	admin   *StaticAdmin
 }
 
 // NewRouter requires all owned entrypoints before runtime mounting.
 func NewRouter(graphql, auth, health http.Handler) (*Router, error) {
+	return NewRouterWithAdmin(graphql, auth, health, nil)
+}
+
+// NewRouterWithAdmin also mounts a validated static admin when present.
+func NewRouterWithAdmin(graphql, auth, health http.Handler, admin *StaticAdmin) (*Router, error) {
 	if graphql == nil || auth == nil || health == nil {
 		return nil, errRouterConfiguration
 	}
 
-	return &Router{graphql: graphql, auth: auth, health: health}, nil
+	return &Router{graphql: graphql, auth: auth, health: health, admin: admin}, nil
 }
 
 // ServeHTTP rejects alternate raw spellings before any authenticated endpoint is reached.
 func (router *Router) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
-	if request.URL.IsAbs() || request.URL.Opaque != "" || request.URL.RawPath != "" ||
-		request.URL.EscapedPath() != request.URL.Path || path.Clean(request.URL.Path) != request.URL.Path {
+	location := request.URL.Path
+
+	adminPath := location == adminPrefix || strings.HasPrefix(location, adminPrefix+"/")
+	if !canonicalRoute(request.URL, adminPath) {
 		rejectRoute(writer, request)
 
 		return
 	}
 
-	switch request.URL.Path {
+	if adminPath && router.admin != nil {
+		router.admin.ServeHTTP(writer, request)
+
+		return
+	}
+
+	switch location {
 	case "/graphql":
 		router.graphql.ServeHTTP(writer, request)
 	case "/health/live", "/health/ready":
@@ -50,6 +66,16 @@ func (router *Router) ServeHTTP(writer http.ResponseWriter, request *http.Reques
 
 		rejectRoute(writer, request)
 	}
+}
+
+func canonicalRoute(target *url.URL, adminPath bool) bool {
+	clean := target.Path
+	if adminPath {
+		clean = strings.TrimSuffix(clean, "/")
+	}
+
+	return !target.IsAbs() && target.Opaque == "" && target.RawPath == "" &&
+		target.EscapedPath() == target.Path && path.Clean(clean) == clean
 }
 
 func rejectRoute(writer http.ResponseWriter, request *http.Request) {

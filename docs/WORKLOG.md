@@ -2692,3 +2692,27 @@ are scoped to the external wire names and synthetic password field.
 
 **Gate:** P03.07a verified. P04 same-origin browser recovery and invitation delivery, first-owner
 import, and final product acceptance remain open.
+
+## 2026-11-06 — Go delivery boundary for static administration
+
+**What:** Added `CMS_ADMIN_EXPORT_PATH` and mounted the validated export through the exact-path
+API router. Verify the manifest and all declared files before listen. Serve HTML with an exact
+script CSP and content ETag. Serve digest-fingerprinted asset URLs with immutable caching.
+Other assets revalidate by ETag. Keep the filesystem root scoped and reject unlisted routes.
+
+**Why:** Production admin delivery needs no Node server and must share the API origin without
+weakening the GraphQL or Ory routing boundary. An old timestamp or missing script should not
+silently serve an incompatible deployment. The build-time and runtime sides are independently
+verifiable while the Next dependency gate is pending.
+
+**Verification:** TDD initially failed at the missing static entrypoint. Transport race tests
+prove GET/HEAD, exact route handling, 404/405, no manifest exposure, ETag revalidation, CSP
+and invalid bundle refusal. The real API process serves an owned fixture and refuses an
+incomplete configured bundle before listening. Review exposed timestamp-only 304, heuristic
+fingerprints and metadata-only asset validation. The implementation now uses verified content
+digests and checks regularity before opening. Foundation, full Ory race (34.921s) and
+generation drift passed. The fixture is not a Next build or a browser CSP measurement.
+
+**Gate:** P04.01b1 verified. The real export, manifest generation, Next client navigation/404,
+browser flow and mounted-bundle memory measurements remain pending. See
+[static delivery](runbooks/static-admin.md).
