@@ -101,6 +101,16 @@ required name limited to 32 Unicode scalar values, optional bio, monotonic row v
 and optional AI call ID. Multiple public author records may reference the same CMS user, matching
 the legacy relation cardinality.
 
+The author core normalizes explicit slugs using the pinned legacy formatter. It converts ASCII
+spaces to hyphens, retains ASCII letters, digits, underscores and hyphens, and lowercases ASCII
+letters. It rejects an empty result. User and avatar IDs are local UUIDv7 values. Reference
+existence and uniqueness belong to the transaction. The localized value preserves valid input,
+rejects invalid UTF-8 and NUL, and distinguishes an absent biography from an explicit empty one.
+Name validation rejects blank text and counts Unicode scalars. Locale selection is explicit.
+
+[Legacy slug formatter](https://github.com/RevoTale/cms/blob/ee21e311dc38e5353cfb5ca1218b4613484cb687/src/payload/utilities/formatSlug.ts)
+and [global author fields decision](https://github.com/RevoTale/cms/commit/4797e0cacdbce78f7d5f06f4c0807c153aa1748b).
+
 `tags` stores stable ID, globally unique ASCII identifier matching `[A-Za-z0-9_]+`, and
 timestamps. `tag_translations` stores `(tag_id, locale)`, required display title, monotonic row
 version, origin, and optional AI call ID.

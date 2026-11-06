@@ -2820,3 +2820,21 @@ pnpm audit passed. Go transport admin tests passed separately against the existi
 404, Next navigation payloads, and actual browser/CSP acceptance remain P04.01b2b and P04.01c.
 
 [parse5 HTML parser](https://parse5.js.org/)
+
+## 2026-11-06 — Define author profile and translation values
+
+**What:** Add separate Go values for shared author fields and an exact locale's name and
+optional biography. Normalize explicit slugs using the pinned legacy formatter. Validate local
+UUIDv7 references, PostgreSQL-safe UTF-8, and the 32-scalar name limit. Preserve absent versus
+explicitly empty biography and copy the input value.
+
+**Why:** The legacy history deliberately made slug, avatar and user global. Separate validated
+values give current rows and immutable snapshots the same field policy without coupling either
+to gqlgen, sqlc, or the admin build.
+
+**Verification:** Targeted tests failed before the constructors existed. The content package
+passed with `-race` and 100% statement coverage. Default-all Go lint and the architecture gate
+passed. Legacy source and commit `4797e0c` were inspected at the pinned gitlink.
+
+**Gate:** P04.03a verified. Storage uniqueness and foreign keys, transactional revisions,
+restore, search projection, API and browser acceptance remain open.
