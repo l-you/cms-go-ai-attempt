@@ -3082,3 +3082,25 @@ codegen drift and Atlas validation passed.
 
 **Gate:** P04.03d2 covers edit detail. Paginated browsing and history, mutations,
 the rendered editor and full mixed-load acceptance remain open.
+
+## 2026-11-06 — Protected author history pagination
+
+**What:** Add `adminAuthorHistory` for the shared profile or one exact locale. Return
+immutable summaries with typed actions and a newest-first, scope-bound continuation.
+The SQL queries load only summary columns with a bounded lookahead.
+
+**Why:** Editors need to locate a revision before comparing or restoring it. Exact
+scope avoids presenting a different locale's history, and bounded summaries avoid
+loading full biography snapshots during navigation.
+
+**Verification:** The native request first failed on the missing GraphQL field.
+The native test verified both history scopes, two-page ordering, empty history,
+anonymous denial, and invalid and cross-scope cursor rejection. The transport test
+verifies page-weighted complexity. The native suite caught an oversized page being
+classified as a complexity failure. Invalid sizes now reach input validation without
+charging list work. Full PostgreSQL and native Ory race suites passed in 21.752s and
+42.684s. Application and transport race tests, default-all Go lint, architecture,
+codegen drift and Atlas validation passed.
+
+**Gate:** P04.03d3 covers history summaries. Exact snapshot comparison, author listing,
+writes, the rendered admin and final mixed-load acceptance remain open.

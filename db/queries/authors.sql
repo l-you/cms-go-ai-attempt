@@ -74,3 +74,25 @@ FROM public.authors AS author
 LEFT JOIN public.author_translations AS localized
     ON localized.author_id = author.id AND localized.locale = sqlc.arg(locale)::text
 WHERE author.id = sqlc.arg(id)::uuid;
+
+-- name: ListSharedAuthorHistory :many
+SELECT revision.id, revision.row_version, revision.created_at, change.action
+FROM public.author_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+WHERE revision.author_id = sqlc.arg(author_id)::uuid
+    AND (revision.row_version, revision.id) <
+        (COALESCE(sqlc.narg(before_version)::bigint, 9223372036854775807),
+         COALESCE(sqlc.narg(before_id)::uuid, 'ffffffff-ffff-ffff-ffff-ffffffffffff'::uuid))
+ORDER BY revision.row_version DESC, revision.id DESC
+LIMIT sqlc.arg(page_size)::integer;
+
+-- name: ListLocalizedAuthorHistory :many
+SELECT revision.id, revision.row_version, revision.created_at, change.action
+FROM public.author_translation_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+WHERE revision.author_id = sqlc.arg(author_id)::uuid AND revision.locale = sqlc.arg(locale)::text
+    AND (revision.row_version, revision.id) <
+        (COALESCE(sqlc.narg(before_version)::bigint, 9223372036854775807),
+         COALESCE(sqlc.narg(before_id)::uuid, 'ffffffff-ffff-ffff-ffff-ffffffffffff'::uuid))
+ORDER BY revision.row_version DESC, revision.id DESC
+LIMIT sqlc.arg(page_size)::integer;

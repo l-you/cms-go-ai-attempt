@@ -18,6 +18,8 @@ func operationErrorCode(err error) string {
 		return "AUTH_UNAVAILABLE"
 	case errors.Is(err, authentication.ErrSessionQuota), errors.Is(err, errJobQuota):
 		return "RATE_LIMITED"
+	case errors.Is(err, application.ErrInvalidAuthorHistoryPage):
+		return codeBadRequest
 	case errors.Is(err, application.ErrUnauthenticated):
 		return "UNAUTHENTICATED"
 	case errors.Is(err, application.ErrForbidden):

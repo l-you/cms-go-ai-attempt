@@ -130,7 +130,7 @@ func TestGraphQLViewerBudgetsPrecedeAuthentication(t *testing.T) {
 			configure: func(options *graphql.Options) { options.Limits.Aliases = 1 }},
 		{name: "roots", code: queryLimit, status: http.StatusBadRequest,
 			configure: func(options *graphql.Options) { options.Limits.RootFields = 1 }},
-		{name: "complexity", code: "COMPLEXITY_LIMIT", status: http.StatusBadRequest,
+		{name: "complexity", code: complexityLimitCode, status: http.StatusBadRequest,
 			configure: func(options *graphql.Options) { options.Limits.Complexity = 1 }},
 	}
 

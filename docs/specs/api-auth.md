@@ -157,6 +157,14 @@ Missing translations return `null` without fallback, and a disabled locale remai
 editors for inspection. Anonymous requests fail with `UNAUTHENTICATED`. A missing or non-v7 ID
 returns `null` after authorization.
 
+The same permission gates `adminAuthorHistory(scope, first, after)`. Omitting the scope locale
+selects shared history. Supplying one locale selects only its immutable snapshots, including
+retained data for a disabled locale. Summaries contain the revision head, action and creation
+time. The default page size is 20 and the maximum is 100, subject to the operation complexity
+budget. Ordering is descending by scope-local version and revision UUID. Each continuation
+encodes the author, exact scope and last sort position. Malformed and cross-scope cursors are
+rejected with `BAD_REQUEST` before the history query. An empty history has no cursor.
+
 Schema-level grouping does not replace application authorization.
 
 ## Ory browser flow

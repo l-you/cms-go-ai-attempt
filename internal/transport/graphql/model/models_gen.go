@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"strconv"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -73,6 +74,24 @@ type AuthorHead struct {
 	RevisionID uuid.UUID `json:"revisionId"`
 	// Canonical positive decimal version, encoded as text to preserve all PostgreSQL bigint values.
 	Version string `json:"version"`
+}
+
+type AuthorHistoryEntry struct {
+	Head      *AuthorHead    `json:"head"`
+	Action    MetadataAction `json:"action"`
+	CreatedAt time.Time      `json:"createdAt"`
+}
+
+type AuthorHistoryPage struct {
+	Entries     []AuthorHistoryEntry `json:"entries"`
+	EndCursor   *string              `json:"endCursor,omitempty"`
+	HasNextPage bool                 `json:"hasNextPage"`
+}
+
+type AuthorHistoryScope struct {
+	ID uuid.UUID `json:"id"`
+	// Omit the locale to read shared author history.
+	Locale *Locale `json:"locale,omitempty"`
 }
 
 type AuthorityDenied struct {
@@ -544,6 +563,65 @@ func (e *Locale) UnmarshalJSON(b []byte) error {
 }
 
 func (e Locale) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type MetadataAction string
+
+const (
+	MetadataActionCreate  MetadataAction = "CREATE"
+	MetadataActionUpdate  MetadataAction = "UPDATE"
+	MetadataActionRestore MetadataAction = "RESTORE"
+	MetadataActionDelete  MetadataAction = "DELETE"
+)
+
+var AllMetadataAction = []MetadataAction{
+	MetadataActionCreate,
+	MetadataActionUpdate,
+	MetadataActionRestore,
+	MetadataActionDelete,
+}
+
+func (e MetadataAction) IsValid() bool {
+	switch e {
+	case MetadataActionCreate, MetadataActionUpdate, MetadataActionRestore, MetadataActionDelete:
+		return true
+	}
+	return false
+}
+
+func (e MetadataAction) String() string {
+	return string(e)
+}
+
+func (e *MetadataAction) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = MetadataAction(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid MetadataAction", str)
+	}
+	return nil
+}
+
+func (e MetadataAction) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *MetadataAction) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e MetadataAction) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

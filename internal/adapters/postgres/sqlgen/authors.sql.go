@@ -165,6 +165,120 @@ func (q *Queries) FindPublicAuthor(ctx context.Context, arg FindPublicAuthorPara
 	return i, err
 }
 
+const listLocalizedAuthorHistory = `-- name: ListLocalizedAuthorHistory :many
+SELECT revision.id, revision.row_version, revision.created_at, change.action
+FROM public.author_translation_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+WHERE revision.author_id = $1::uuid AND revision.locale = $2::text
+    AND (revision.row_version, revision.id) <
+        (COALESCE($3::bigint, 9223372036854775807),
+         COALESCE($4::uuid, 'ffffffff-ffff-ffff-ffff-ffffffffffff'::uuid))
+ORDER BY revision.row_version DESC, revision.id DESC
+LIMIT $5::integer
+`
+
+type ListLocalizedAuthorHistoryParams struct {
+	AuthorID      pgtype.UUID
+	Locale        string
+	BeforeVersion pgtype.Int8
+	BeforeID      pgtype.UUID
+	PageSize      int32
+}
+
+type ListLocalizedAuthorHistoryRow struct {
+	ID         pgtype.UUID
+	RowVersion int64
+	CreatedAt  pgtype.Timestamptz
+	Action     int16
+}
+
+func (q *Queries) ListLocalizedAuthorHistory(ctx context.Context, arg ListLocalizedAuthorHistoryParams) ([]ListLocalizedAuthorHistoryRow, error) {
+	rows, err := q.db.Query(ctx, listLocalizedAuthorHistory,
+		arg.AuthorID,
+		arg.Locale,
+		arg.BeforeVersion,
+		arg.BeforeID,
+		arg.PageSize,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListLocalizedAuthorHistoryRow{}
+	for rows.Next() {
+		var i ListLocalizedAuthorHistoryRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.RowVersion,
+			&i.CreatedAt,
+			&i.Action,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listSharedAuthorHistory = `-- name: ListSharedAuthorHistory :many
+SELECT revision.id, revision.row_version, revision.created_at, change.action
+FROM public.author_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+WHERE revision.author_id = $1::uuid
+    AND (revision.row_version, revision.id) <
+        (COALESCE($2::bigint, 9223372036854775807),
+         COALESCE($3::uuid, 'ffffffff-ffff-ffff-ffff-ffffffffffff'::uuid))
+ORDER BY revision.row_version DESC, revision.id DESC
+LIMIT $4::integer
+`
+
+type ListSharedAuthorHistoryParams struct {
+	AuthorID      pgtype.UUID
+	BeforeVersion pgtype.Int8
+	BeforeID      pgtype.UUID
+	PageSize      int32
+}
+
+type ListSharedAuthorHistoryRow struct {
+	ID         pgtype.UUID
+	RowVersion int64
+	CreatedAt  pgtype.Timestamptz
+	Action     int16
+}
+
+func (q *Queries) ListSharedAuthorHistory(ctx context.Context, arg ListSharedAuthorHistoryParams) ([]ListSharedAuthorHistoryRow, error) {
+	rows, err := q.db.Query(ctx, listSharedAuthorHistory,
+		arg.AuthorID,
+		arg.BeforeVersion,
+		arg.BeforeID,
+		arg.PageSize,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListSharedAuthorHistoryRow{}
+	for rows.Next() {
+		var i ListSharedAuthorHistoryRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.RowVersion,
+			&i.CreatedAt,
+			&i.Action,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const saveAuthorTranslationRevision = `-- name: SaveAuthorTranslationRevision :one
 WITH selected_fields AS (
     SELECT $1::text AS name, $2::text AS bio

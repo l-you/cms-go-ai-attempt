@@ -68,7 +68,35 @@ input AdminAuthorSelector {
   locale: Locale!
 }
 
+input AuthorHistoryScope {
+  id: UUID!
+  """Omit the locale to read shared author history."""
+  locale: Locale
+}
+
+enum MetadataAction {
+  CREATE
+  UPDATE
+  RESTORE
+  DELETE
+}
+
+scalar Time
+
+type AuthorHistoryEntry {
+  head: AuthorHead!
+  action: MetadataAction!
+  createdAt: Time!
+}
+
+type AuthorHistoryPage {
+  entries: [AuthorHistoryEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
 type Query {
+  adminAuthorHistory(scope: AuthorHistoryScope!, first: Int! = 20, after: String): AuthorHistoryPage
   adminAuthor(selector: AdminAuthorSelector!): AdminAuthor
   publicAuthorBySlug(slug: String!, locale: Locale!): PublicAuthor
  viewer: Viewer

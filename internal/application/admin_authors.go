@@ -34,6 +34,9 @@ type AdminAuthor struct {
 // AdminAuthorStore reads both author scopes from the same database snapshot.
 type AdminAuthorStore interface {
 	FindAdminAuthor(ctx context.Context, authorID identifier.ID, code locale.Code) (AdminAuthor, bool, error)
+	ListAuthorHistory(
+		ctx context.Context, scope AuthorHistoryScope, before AuthorHead, limit int32,
+	) ([]AuthorHistoryEntry, error)
 }
 
 // AdminAuthors owns editorial author reads and their authorization.
@@ -48,13 +51,9 @@ func NewAdminAuthors(store AdminAuthorStore) *AdminAuthors {
 func (service *AdminAuthors) ByID(
 	ctx context.Context, authorization Authorization, authorID identifier.ID, code locale.Code,
 ) (AdminAuthor, bool, error) {
-	if authorization == nil {
-		return AdminAuthor{}, false, errAuthConfiguration
-	}
-
-	_, err := authorization.Require(ctx, identity.ReadDrafts)
+	err := requireAuthorRead(ctx, authorization)
 	if err != nil {
-		return AdminAuthor{}, false, fmt.Errorf("authorize author read: %w", err)
+		return AdminAuthor{}, false, err
 	}
 
 	canonical, _ := locale.Parse(string(code))
@@ -70,4 +69,17 @@ func (service *AdminAuthors) ByID(
 	}
 
 	return author, found, nil
+}
+
+func requireAuthorRead(ctx context.Context, authorization Authorization) error {
+	if authorization == nil {
+		return errAuthConfiguration
+	}
+
+	_, err := authorization.Require(ctx, identity.ReadDrafts)
+	if err != nil {
+		return fmt.Errorf("authorize author read: %w", err)
+	}
+
+	return nil
 }

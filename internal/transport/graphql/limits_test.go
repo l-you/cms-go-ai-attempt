@@ -13,6 +13,8 @@ import (
 	"github.com/RevoTale/cms-go/internal/transport/graphql"
 )
 
+const complexityLimitCode = "COMPLEXITY_LIMIT"
+
 func TestGraphQLLimits(t *testing.T) {
 	t.Parallel()
 
@@ -42,8 +44,13 @@ func TestGraphQLLimits(t *testing.T) {
 			code: queryLimit, configure: func(options *graphql.Options) { options.Limits.Aliases = 1 }},
 		{name: "roots", body: `{"query":"{ a:publicLocales { code } b:publicLocales { code } }"}`,
 			code: queryLimit, configure: func(options *graphql.Options) { options.Limits.RootFields = 1 }},
-		{name: "weighted complexity", body: query, code: "COMPLEXITY_LIMIT",
+		{name: "weighted complexity", body: query, code: complexityLimitCode,
 			configure: func(options *graphql.Options) { options.Limits.Complexity = 8 }},
+		{name: "weighted author history",
+			body: `{"query":"{adminAuthorHistory(scope:{id:\"019a0000-0000-7000-8000-000000000001\"},first:20){` +
+				`entries{head{version}action}hasNextPage}}"}`,
+			code:      complexityLimitCode,
+			configure: func(options *graphql.Options) { options.Limits.Complexity = 60 }},
 		{name: "variables", body: `{"query":"{ publicLocales { code } }","variables":` +
 			strings.Repeat(`{"x":`, 21) + "0" + strings.Repeat("}", 21) + "}",
 			code: "VARIABLE_DEPTH_LIMIT", configure: nil},
