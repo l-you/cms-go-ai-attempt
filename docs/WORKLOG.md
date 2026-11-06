@@ -3373,3 +3373,25 @@ with 7,000 successes, target 100 req/s, concurrency 20 and a maximum independent
 15,949,824 bytes (15.21 MiB). See `docs/reports/p04-author-translation-noop-protected-resource.json`.
 
 **Gate:** P04.03g shared author writes are next. P14 full mixed load is still open.
+
+## 2026-11-06 — P04.03g1 define and guard shared author commands
+
+**What:** Added typed shared edit, restore and retirement commands and their versioned
+fingerprints. The application rechecks persisted editorial authority, looks up an exact replay
+before reading the current head, and checks the locked shared head before writing. It accepts
+restore against a retired head and returns a receipt only after commit. Existing author
+creation and translation writes use the same command admission checks.
+
+**Why:** Legacy commit `4797e0cacdbce78f7d5f06f4c0807c153aa1748b` explicitly made slug, avatar
+and linked user locale-independent. A separate shared head preserves that distinction and allows
+retirement or shared restore without creating or replacing locale revisions.
+
+**Verification:** Red tests showed the shared commands and application service were absent.
+Golden fingerprints cover all three actions and preserve the existing author-create digest.
+Application tests cover fresh authority, exact replay, changed-command conflict, optimistic
+conflict, retired-head restore and failed-commit redaction. Strict lint, source and architecture
+checks, and all Go race tests passed. The native Ory regression run for existing author creation
+and locale add/edit/restore passed (3.371 s).
+
+**Gate:** P04.03g2 still needs the restricted PostgreSQL adapter and atomic search and audit
+acceptance. P04.03g3 will mount and verify the shared GraphQL mutations.

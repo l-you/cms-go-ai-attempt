@@ -93,17 +93,9 @@ func (service *AuthorTranslationService) Apply(
 		return AuthorTranslationReceipt{}, authorTranslationFailure(errAuthorTranslationStore)
 	}
 
-	err := localCommandContext(ctx)
-	if err != nil {
-		return AuthorTranslationReceipt{}, authorTranslationFailure(err)
-	}
-
-	fingerprint, err := command.Fingerprint()
-	if err != nil {
-		return AuthorTranslationReceipt{}, authorTranslationFailure(ErrInvalidAuthorTranslation)
-	}
-
-	principal, err := authorCommandPrincipal(ctx, authorization)
+	principal, fingerprint, err := prepareAuthorCommand(
+		ctx, authorization, command.Fingerprint, ErrInvalidAuthorTranslation,
+	)
 	if err != nil {
 		return AuthorTranslationReceipt{}, authorTranslationFailure(err)
 	}

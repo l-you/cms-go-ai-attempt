@@ -70,17 +70,7 @@ func (service *AuthorCreationService) Create(
 		return AuthorCreationReceipt{}, authorCreationFailure(errAuthorCreationStore)
 	}
 
-	err := localCommandContext(ctx)
-	if err != nil {
-		return AuthorCreationReceipt{}, authorCreationFailure(err)
-	}
-
-	fingerprint, err := request.Fingerprint()
-	if err != nil {
-		return AuthorCreationReceipt{}, authorCreationFailure(ErrInvalidAuthorCreation)
-	}
-
-	principal, err := authorCommandPrincipal(ctx, authorization)
+	principal, fingerprint, err := prepareAuthorCommand(ctx, authorization, request.Fingerprint, ErrInvalidAuthorCreation)
 	if err != nil {
 		return AuthorCreationReceipt{}, authorCreationFailure(err)
 	}
@@ -176,6 +166,24 @@ func lockAuthorCommandActor(
 	}
 
 	return actor.ID(), nil
+}
+
+func prepareAuthorCommand(
+	ctx context.Context, authorization Authorization, fingerprint func() ([32]byte, error), invalid error,
+) (Principal, [32]byte, error) {
+	err := localCommandContext(ctx)
+	if err != nil {
+		return Principal{}, [32]byte{}, err
+	}
+
+	digest, err := fingerprint()
+	if err != nil {
+		return Principal{}, [32]byte{}, invalid
+	}
+
+	principal, err := authorCommandPrincipal(ctx, authorization)
+
+	return principal, digest, err
 }
 
 func authorCommandPrincipal(ctx context.Context, authorization Authorization) (Principal, error) {

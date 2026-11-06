@@ -44,12 +44,7 @@ func (request AuthorCreation) Fingerprint() ([sha256.Size]byte, error) {
 		return [sha256.Size]byte{}, errAuthorCreation
 	}
 
-	user := request.profile.userID.Bytes()
-	avatar := request.profile.avatarID.Bytes()
-	body := []byte("cms.author.create/v1\x00")
-	body = append(body, user[:]...)
-	body = append(body, avatar[:]...)
-	body = appendAuthorText(body, request.profile.slug)
+	body := appendAuthorProfile([]byte("cms.author.create/v1\x00"), request.profile)
 	body = appendAuthorText(body, string(request.translation.code))
 	body = appendAuthorTranslationText(body, request.translation)
 
@@ -58,6 +53,16 @@ func (request AuthorCreation) Fingerprint() ([sha256.Size]byte, error) {
 
 func (request AuthorCreation) valid() bool {
 	return request.commandID.Valid() && request.profile.slug != "" && request.translation.name != ""
+}
+
+func appendAuthorProfile(body []byte, profile AuthorProfile) []byte {
+	user := profile.userID.Bytes()
+	avatar := profile.avatarID.Bytes()
+
+	body = append(body, user[:]...)
+	body = append(body, avatar[:]...)
+
+	return appendAuthorText(body, profile.slug)
 }
 
 func appendAuthorTranslationText(body []byte, text AuthorTranslation) []byte {

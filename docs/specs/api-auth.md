@@ -112,6 +112,26 @@ Missing translation or source, authorization, invalid fields and changed replays
 typed outcomes. Malformed scalar inputs use redacted `BAD_REQUEST`. All three operations
 use the same exact-origin rule, session budget and local write deadline as author creation.
 
+Shared author writes use a separate actor/operation/command receipt scope. The command binds the
+author UUID and the expected shared revision UUID and positive version. Edit carries the canonical
+slug, required linked user UUID and optional avatar UUID. Restore selects one shared snapshot of
+the same author and copies its shared fields and retirement state into a new revision. Retirement
+retains the author ID and history. Edit and retirement require a live author. Restore can use a
+retired current head. Any result that makes a live author retired must enforce the same reference
+checks. None of these operations modifies localized snapshots.
+
+The shared SHA-256 fingerprint starts with `cms.author.shared/v1` and a zero byte, followed
+by the action byte (1 edit, 2 restore, 3 retire), the raw author and expected revision UUIDs,
+and the Go signed varint version. Edit appends the raw user and avatar UUIDs and the canonical
+slug as a UTF-8 byte string prefixed by its unsigned varint length. An absent avatar is the
+zero UUID. Restore appends the raw source revision UUID. Retirement has no additional payload.
+The command UUID scopes the receipt separately.
+
+These commands require `EditContent`. The transaction rechecks the locked active actor before
+reading the receipt. An exact retry returns the original result even if the author is now retired
+or has a newer head. A new command compares the locked shared head and reports the current head
+and retirement status on conflict. The application returns a result after commit succeeds.
+
 Expected failures are data, not generic GraphQL errors:
 
 - validation failure with field paths and stable codes;
