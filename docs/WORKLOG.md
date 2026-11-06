@@ -3227,3 +3227,87 @@ Default-all Go lint, architecture and codegen drift passed.
 
 **Gate:** P04.03e2c covers the restricted persistence path. GraphQL mutation, browser
 editor and final mixed-load acceptance remain open.
+
+## 2026-11-06 — GraphQL author translation edits and restores
+
+**What:** Mount `editAuthorTranslation` and `restoreAuthorTranslation` on the API
+using the restricted pgx store. Map stable receipts, exact current-head conflicts,
+typed rejections and redacted scalar errors. Both operations share the existing
+origin gate and write deadline.
+
+**Why:** The editor needs a usable write path with safe optimistic retries and
+lossless row versions across JavaScript and PostgreSQL.
+
+**Verification:** The native request failed before the mutations existed. The
+focused Ory test verifies same-origin cookie edits, bearer restore and replay,
+foreign-origin and anonymous denial, wrong-scope source, malformed versions
+and UUIDs, stored search projection and redacted session diagnostics. Full PostgreSQL and Ory
+race suites passed in 20.367s and 40.355s. Default-all lint, architecture and codegen drift passed.
+
+**Gate:** The existing protected-read probe fails with the translation mutations mounted.
+All four runs completed 7,000 correct requests at concurrency 20 and about 100 requests/s.
+The mix is live/ready/publicLocales/viewer. It does not execute the new mutations.
+
+| Candidate | Observed peak VmHWM | Measurement p99 | Evidence |
+| --- | ---: | ---: | --- |
+| Current defaults | 17,170,432 B | 8.43 ms | [GC 25](reports/p04-author-translation-protected-gc25.json) |
+| GC 10 | 17,068,032 B | 11.53 ms | [GC 10](reports/p04-author-translation-protected-gc10.json) |
+| 8 MiB Go soft limit | 17,039,360 B | 25.15 ms | [Soft limit](reports/p04-author-translation-protected-limit8.json) |
+| Two PostgreSQL connections | 17,100,800 B | 7.63 ms | [Pool 2](reports/p04-author-translation-protected-pool2.json) |
+
+The soft limit caused 4,073 GC cycles and did not meet the unchanged 16,777,216-byte
+gate. All three tuning candidates were reverted. The slice remains in the working
+tree pending memory attribution and a passing run. Locale creation, shared writes,
+rendered admin and the final mixed-load gate remain open.
+
+## 2026-11-06 — Protected-read RSS attribution
+
+**What:** Compare static API binaries with and without the translation mutations on the same
+native protected-read mix. Attribute sampled RSS to the executable mappings, other file
+mappings and anonymous memory. Check all three recorded kernel observations in the load gate.
+
+**Why:** `VmHWM` reads on this host decreased between observations. A later reading must not
+overwrite evidence of an earlier overshoot. A comparable baseline is needed before assigning
+the increase to the translation changes.
+
+**Verification:** The exact static `b4991e4` binary exceeded 16 MiB before these mutations.
+The static working build's peak observation had 10,792 KiB file-backed and 6,608 KiB anonymous
+RSS in `/proc/status`. The comparison sampler read the owned child every 100 ms and recorded
+new observed peaks. Four short read documents in a bounded cache cut total Go allocation from
+172.05 MB to 126.66 MB. A static build with the standard-library HTTP/2 implementation omitted
+was 655,360 bytes smaller. Its combination with the cache still exceeded the limit. All
+comparable runs completed 7,000 correct responses. Dynamic controls were excluded because
+they mapped libc. See the [attribution report](reports/p04-author-translation-memory-attribution.json).
+
+**Gate:** The earlier-peak regression is covered by a unit test. The translation slice remains
+uncommitted and the unchanged 16 MiB resource check remains red. Neither experimental cache
+nor build option was retained.
+
+## 2026-11-06 — Accept translation mutations with a lean API build
+
+**What:** Build the API with `nopgxregisterdefaulttypes,nethttpomithttp2` in Taskfile
+and Woodpecker. Reject pgx `exec` and `simple_protocol` in the API pool because
+they depend on client type inference. Keep server-described modes, the worker
+build and the existing runtime defaults.
+
+**Why:** Static mapping evidence pointed to executable pages. The API already
+uses described PostgreSQL parameters and HTTP/1.1 behind its ingress. Pruning
+unused code reduced this binary from 12,976,288 to 10,944,672 bytes.
+
+**Verification:** The pool test first accepted both incompatible modes, then
+rejected them before dialing. Strict lint, Woodpecker lint, architecture, codegen
+drift and core/application/transport/load race tests passed. PostgreSQL race tests
+with both build tags passed in 23.710s. The native Ory race suite against the
+tagged API passed in 45.758s. The two unchanged protected-read runs each completed
+7,000 correct requests at concurrency 20 and approximately 100 requests/s.
+The gate peaks were 16,293,888 and 16,089,088 bytes. The separate 100 ms sampler
+observed peaks of 16,384,000 and 16,408,576 bytes. The measured p99 values were
+22.08 and 10.62 ms. A pgx-only diagnostic passed the three snapshots but reached
+16,818,176 bytes in the separate sampler, so it was not accepted.
+[First run](reports/p04-author-translation-lean-resource.json) ·
+[Repeat](reports/p04-author-translation-lean-repeat-resource.json) ·
+[Independent samples](reports/p04-author-translation-lean-samples.json)
+
+**Gate:** P04.03e3 is accepted for the protected-read checkpoint. The new mutations
+are covered by native functional tests. The final CMS-wide mixed workload and
+rendered admin remain pending.

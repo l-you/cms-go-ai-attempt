@@ -21,18 +21,19 @@ import (
 
 // Options contains explicit composition-root budgets and diagnostic policy.
 type Options struct {
-	PublicAuthors  *application.PublicAuthors
-	AdminAuthors   *application.AdminAuthors
-	Auth           *application.Auth
-	Provisioning   *application.Provisioning
-	Authority      *application.AuthorityManagement
-	AuthorCreation *application.AuthorCreationService
-	AllowedOrigins []string
-	JobBudget      JobBudget
-	SessionBudget  authentication.SessionBudget
-	Limits         config.Limits
-	Introspection  bool
-	Logger         *slog.Logger
+	PublicAuthors     *application.PublicAuthors
+	AdminAuthors      *application.AdminAuthors
+	Auth              *application.Auth
+	Provisioning      *application.Provisioning
+	Authority         *application.AuthorityManagement
+	AuthorCreation    *application.AuthorCreationService
+	AuthorTranslation *application.AuthorTranslationService
+	AllowedOrigins    []string
+	JobBudget         JobBudget
+	SessionBudget     authentication.SessionBudget
+	Limits            config.Limits
+	Introspection     bool
+	Logger            *slog.Logger
 }
 
 // Handler bounds requests before they reach gqlgen or application code.
@@ -58,6 +59,7 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 	configuration.Resolvers = &resolver{
 		locales: locales, provisioning: options.Provisioning, authority: options.Authority,
 		authorCreation: options.AuthorCreation, authors: options.PublicAuthors, adminAuthors: options.AdminAuthors,
+		authorTranslation: options.AuthorTranslation,
 	}
 	configuration.Complexity.Query.PublicLocales = localeComplexity
 	configuration.Complexity.Query.AdminAuthorHistory = authorHistoryComplexity
@@ -124,7 +126,7 @@ func validAuthenticationOptions(options Options) bool {
 		return false
 	}
 
-	hasMutations := hasOwnerCommands || options.AuthorCreation != nil
+	hasMutations := hasOwnerCommands || options.AuthorCreation != nil || options.AuthorTranslation != nil
 
 	if options.AdminAuthors != nil && options.Auth == nil {
 		return false

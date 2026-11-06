@@ -97,6 +97,14 @@ head only. The port must resolve restore sources in that same author and locale 
 snapshot, receipt, redacted audit and search refresh together. The application returns a receipt
 only after commit succeeds.
 
+`editAuthorTranslation` and `restoreAuthorTranslation` both accept the target author,
+locale and expected head. The expected version uses a canonical positive decimal string.
+Success returns `AuthorTranslationAccepted` with the author ID, locale and new head.
+A stale head returns `AuthorTranslationStale` with the current UUID and version.
+Missing translation or source, authorization, invalid fields and changed replays have
+typed outcomes. Malformed scalar inputs use redacted `BAD_REQUEST`. Both operations
+use the same exact-origin rule, session budget and local write deadline as author creation.
+
 Expected failures are data, not generic GraphQL errors:
 
 - validation failure with field paths and stable codes;

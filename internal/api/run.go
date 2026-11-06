@@ -56,7 +56,15 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 		return fmt.Errorf("compose author creation: %w", err)
 	}
 
-	mutations := localMutationServices{provisioning: provisioning, authority: authority, authorCreation: authorCreation}
+	authorTranslation, err := application.NewAuthorTranslationService(postgres.NewAuthorTranslationStore(pool))
+	if err != nil {
+		return fmt.Errorf("compose author translation: %w", err)
+	}
+
+	mutations := localMutationServices{
+		provisioning: provisioning, authority: authority,
+		authorCreation: authorCreation, authorTranslation: authorTranslation,
+	}
 
 	resources, err := composeAuthentication(configuration.Authentication, postgres.NewUserReader(pool))
 	if err != nil {
@@ -114,9 +122,10 @@ type localQueryServices struct {
 }
 
 type localMutationServices struct {
-	provisioning   *application.Provisioning
-	authority      *application.AuthorityManagement
-	authorCreation *application.AuthorCreationService
+	provisioning      *application.Provisioning
+	authority         *application.AuthorityManagement
+	authorCreation    *application.AuthorCreationService
+	authorTranslation *application.AuthorTranslationService
 }
 
 func composeServer(
@@ -135,9 +144,11 @@ func composeServer(
 		PublicAuthors: queries.authors, AdminAuthors: queries.adminAuthors,
 		Auth: resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
 		Provisioning: mutations.provisioning, Authority: mutations.authority, AuthorCreation: mutations.authorCreation,
-		AllowedOrigins: configuration.AllowedOrigins,
-		JobBudget:      resources.gateway.AllowJobSubmission,
-		Limits:         configuration.Limits, Introspection: configuration.Environment != config.Production, Logger: logger,
+		AuthorTranslation: mutations.authorTranslation,
+		AllowedOrigins:    configuration.AllowedOrigins,
+		JobBudget:         resources.gateway.AllowJobSubmission,
+		Limits:            configuration.Limits, Introspection: configuration.Environment != config.Production,
+		Logger: logger,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("compose GraphQL: %w", err)

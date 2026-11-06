@@ -81,6 +81,10 @@ linters:
         text: '^(DisableUser|ChangeUserRole) returns interface'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/author_translation_resolver\.go$'
+        text: '^(EditAuthorTranslation|RestoreAuthorTranslation|applyAuthorTranslation) returns interface'
+        linters:
+          - ireturn
       - path: '^internal/transport/graphql/author_creation_resolver\.go$'
         text: '^CreateAuthor returns interface'
         linters:

@@ -241,7 +241,9 @@ tasks:
       CGO_ENABLED: '0'
     cmds:
       - task: go:version
-      - go build -trimpath -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
+      - >-
+        go build -trimpath -tags=nopgxregisterdefaulttypes,nethttpomithttp2
+        -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
 
   validate:foundation:
     desc: Verify the implemented foundation only; full product acceptance remains pending.

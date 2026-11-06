@@ -50,7 +50,9 @@ steps:
       - go tool -modfile=tools/sql/go.mod sqlc diff
       - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/postgres/...
       - go test -tags=integration -race -count=1 ./internal/adapters/postgres
-      - CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
+      - >-
+        CGO_ENABLED=0 go build -trimpath -tags=nopgxregisterdefaulttypes,nethttpomithttp2
+        -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
 
   - name: ory-private-configuration
     image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17

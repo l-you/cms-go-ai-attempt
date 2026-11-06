@@ -12,6 +12,10 @@ import (
 	"github.com/google/uuid"
 )
 
+type AuthorTranslationResult interface {
+	IsAuthorTranslationResult()
+}
+
 type ChangeUserRoleResult interface {
 	IsChangeUserRoleResult()
 }
@@ -126,10 +130,44 @@ type AuthorSharedSnapshot struct {
 	Retired bool                `json:"retired"`
 }
 
+type AuthorTranslationAccepted struct {
+	AuthorID uuid.UUID   `json:"authorId"`
+	Locale   Locale      `json:"locale"`
+	Head     *AuthorHead `json:"head"`
+}
+
+func (AuthorTranslationAccepted) IsAuthorTranslationResult() {}
+
+type AuthorTranslationInvalidInput struct {
+	Field AuthorTranslationInputField `json:"field"`
+}
+
+func (AuthorTranslationInvalidInput) IsAuthorTranslationResult() {}
+
+type AuthorTranslationRejected struct {
+	Code AuthorTranslationRejectionCode `json:"code"`
+}
+
+func (AuthorTranslationRejected) IsAuthorTranslationResult() {}
+
 type AuthorTranslationSnapshot struct {
 	Locale Locale  `json:"locale"`
 	Name   string  `json:"name"`
 	Bio    *string `json:"bio,omitempty"`
+}
+
+type AuthorTranslationStale struct {
+	Current *AuthorHead `json:"current"`
+}
+
+func (AuthorTranslationStale) IsAuthorTranslationResult() {}
+
+type AuthorTranslationTarget struct {
+	AuthorID           uuid.UUID `json:"authorId"`
+	Locale             Locale    `json:"locale"`
+	ExpectedRevisionID uuid.UUID `json:"expectedRevisionId"`
+	// Canonical positive decimal row version.
+	ExpectedVersion string `json:"expectedVersion"`
 }
 
 type AuthorityDenied struct {
@@ -166,6 +204,8 @@ func (CommandConflict) IsChangeUserRoleResult() {}
 
 func (CommandConflict) IsCreateAuthorResult() {}
 
+func (CommandConflict) IsAuthorTranslationResult() {}
+
 type CreateAuthorInput struct {
 	CommandID uuid.UUID  `json:"commandId"`
 	UserID    uuid.UUID  `json:"userId"`
@@ -179,6 +219,13 @@ type CreateAuthorInput struct {
 type DisableUserInput struct {
 	CommandID uuid.UUID `json:"commandId"`
 	UserID    uuid.UUID `json:"userId"`
+}
+
+type EditAuthorTranslationInput struct {
+	CommandID uuid.UUID                `json:"commandId"`
+	Target    *AuthorTranslationTarget `json:"target"`
+	Name      string                   `json:"name"`
+	Bio       *string                  `json:"bio,omitempty"`
 }
 
 type LocaleDefinition struct {
@@ -222,6 +269,12 @@ type PublicAuthor struct {
 
 type PublicAuthorAvatar struct {
 	ID uuid.UUID `json:"id"`
+}
+
+type RestoreAuthorTranslationInput struct {
+	CommandID        uuid.UUID                `json:"commandId"`
+	Target           *AuthorTranslationTarget `json:"target"`
+	SourceRevisionID uuid.UUID                `json:"sourceRevisionId"`
 }
 
 type UserDisabled struct {
@@ -361,6 +414,132 @@ func (e *AuthorCreationRejectionCode) UnmarshalJSON(b []byte) error {
 }
 
 func (e AuthorCreationRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type AuthorTranslationInputField string
+
+const (
+	AuthorTranslationInputFieldCommandID          AuthorTranslationInputField = "COMMAND_ID"
+	AuthorTranslationInputFieldAuthorID           AuthorTranslationInputField = "AUTHOR_ID"
+	AuthorTranslationInputFieldLocale             AuthorTranslationInputField = "LOCALE"
+	AuthorTranslationInputFieldExpectedRevisionID AuthorTranslationInputField = "EXPECTED_REVISION_ID"
+	AuthorTranslationInputFieldExpectedVersion    AuthorTranslationInputField = "EXPECTED_VERSION"
+	AuthorTranslationInputFieldSourceRevisionID   AuthorTranslationInputField = "SOURCE_REVISION_ID"
+	AuthorTranslationInputFieldName               AuthorTranslationInputField = "NAME"
+	AuthorTranslationInputFieldBio                AuthorTranslationInputField = "BIO"
+)
+
+var AllAuthorTranslationInputField = []AuthorTranslationInputField{
+	AuthorTranslationInputFieldCommandID,
+	AuthorTranslationInputFieldAuthorID,
+	AuthorTranslationInputFieldLocale,
+	AuthorTranslationInputFieldExpectedRevisionID,
+	AuthorTranslationInputFieldExpectedVersion,
+	AuthorTranslationInputFieldSourceRevisionID,
+	AuthorTranslationInputFieldName,
+	AuthorTranslationInputFieldBio,
+}
+
+func (e AuthorTranslationInputField) IsValid() bool {
+	switch e {
+	case AuthorTranslationInputFieldCommandID, AuthorTranslationInputFieldAuthorID, AuthorTranslationInputFieldLocale, AuthorTranslationInputFieldExpectedRevisionID, AuthorTranslationInputFieldExpectedVersion, AuthorTranslationInputFieldSourceRevisionID, AuthorTranslationInputFieldName, AuthorTranslationInputFieldBio:
+		return true
+	}
+	return false
+}
+
+func (e AuthorTranslationInputField) String() string {
+	return string(e)
+}
+
+func (e *AuthorTranslationInputField) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = AuthorTranslationInputField(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid AuthorTranslationInputField", str)
+	}
+	return nil
+}
+
+func (e AuthorTranslationInputField) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *AuthorTranslationInputField) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e AuthorTranslationInputField) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type AuthorTranslationRejectionCode string
+
+const (
+	AuthorTranslationRejectionCodeUnauthenticated     AuthorTranslationRejectionCode = "UNAUTHENTICATED"
+	AuthorTranslationRejectionCodeForbidden           AuthorTranslationRejectionCode = "FORBIDDEN"
+	AuthorTranslationRejectionCodeTranslationNotFound AuthorTranslationRejectionCode = "TRANSLATION_NOT_FOUND"
+	AuthorTranslationRejectionCodeSourceNotFound      AuthorTranslationRejectionCode = "SOURCE_NOT_FOUND"
+)
+
+var AllAuthorTranslationRejectionCode = []AuthorTranslationRejectionCode{
+	AuthorTranslationRejectionCodeUnauthenticated,
+	AuthorTranslationRejectionCodeForbidden,
+	AuthorTranslationRejectionCodeTranslationNotFound,
+	AuthorTranslationRejectionCodeSourceNotFound,
+}
+
+func (e AuthorTranslationRejectionCode) IsValid() bool {
+	switch e {
+	case AuthorTranslationRejectionCodeUnauthenticated, AuthorTranslationRejectionCodeForbidden, AuthorTranslationRejectionCodeTranslationNotFound, AuthorTranslationRejectionCodeSourceNotFound:
+		return true
+	}
+	return false
+}
+
+func (e AuthorTranslationRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *AuthorTranslationRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = AuthorTranslationRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid AuthorTranslationRejectionCode", str)
+	}
+	return nil
+}
+
+func (e AuthorTranslationRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *AuthorTranslationRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e AuthorTranslationRejectionCode) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

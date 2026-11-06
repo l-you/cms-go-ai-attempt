@@ -1,0 +1,84 @@
+{
+  "scope": "Native protected read subset, startup plus warm-up and measurement",
+  "ceilingBytes": 16777216,
+  "sampleIntervalMilliseconds": 100,
+  "apiBuildTags": [
+    "nopgxregisterdefaulttypes",
+    "nethttpomithttp2"
+  ],
+  "note": "Status and mapping snapshots are consecutive reads. The typed-pgx diagnostic used only the first tag.",
+  "runs": [
+    {
+      "name": "typed-pgx",
+      "startedUtc": "2026-11-06T19:11:14.055091912Z",
+      "gatePeakBytes": 16478208,
+      "sampledPeakBytes": 16818176,
+      "statusAtPeakKiB": {
+        "VmHWM": 16424,
+        "VmRSS": 16424,
+        "RssAnon": 6384,
+        "RssFile": 10040,
+        "RssShmem": 0,
+        "Threads": 7
+      },
+      "mappedRssAtPeakKiB": {
+        "api:r-xp": 4656,
+        "api:r--p": 5048,
+        "api:rw-p": 420,
+        "anonymous": 6272,
+        "[vvar]": 12,
+        "[vdso]": 4,
+        "[stack]": 12
+      },
+      "accepted": false
+    },
+    {
+      "name": "lean-api",
+      "startedUtc": "2026-11-06T19:13:17.138159564Z",
+      "gatePeakBytes": 16293888,
+      "sampledPeakBytes": 16384000,
+      "statusAtPeakKiB": {
+        "VmHWM": 16000,
+        "VmRSS": 16000,
+        "RssAnon": 6452,
+        "RssFile": 9548,
+        "RssShmem": 0,
+        "Threads": 8
+      },
+      "mappedRssAtPeakKiB": {
+        "api:r-xp": 4508,
+        "api:r--p": 4656,
+        "api:rw-p": 464,
+        "anonymous": 6332,
+        "[vvar]": 12,
+        "[vdso]": 4,
+        "[stack]": 24
+      },
+      "accepted": true
+    },
+    {
+      "name": "lean-api-repeat",
+      "startedUtc": "2026-11-06T19:17:31.623944023Z",
+      "gatePeakBytes": 16089088,
+      "sampledPeakBytes": 16408576,
+      "statusAtPeakKiB": {
+        "VmHWM": 16024,
+        "VmRSS": 16024,
+        "RssAnon": 6348,
+        "RssFile": 9676,
+        "RssShmem": 0,
+        "Threads": 7
+      },
+      "mappedRssAtPeakKiB": {
+        "api:r-xp": 4508,
+        "api:r--p": 4780,
+        "api:rw-p": 464,
+        "anonymous": 6240,
+        "[vvar]": 12,
+        "[vdso]": 4,
+        "[stack]": 16
+      },
+      "accepted": true
+    }
+  ]
+}

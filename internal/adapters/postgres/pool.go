@@ -2,10 +2,14 @@ package postgres
 
 import (
 	"context"
+	"errors"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
+
+var errAPIPoolQueryMode = errors.New("API queries require PostgreSQL parameter descriptions")
 
 type connectionError struct {
 	cause error
@@ -32,6 +36,11 @@ func Open(ctx context.Context, databaseURL string, maximumConnections int32) (*p
 	configuration, err := pgxpool.ParseConfig(databaseURL)
 	if err != nil {
 		return nil, connectionError{cause: err}
+	}
+
+	mode := configuration.ConnConfig.DefaultQueryExecMode
+	if mode == pgx.QueryExecModeExec || mode == pgx.QueryExecModeSimpleProtocol {
+		return nil, connectionError{cause: errAPIPoolQueryMode}
 	}
 
 	configuration.MaxConns = maximumConnections

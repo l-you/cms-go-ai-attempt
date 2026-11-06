@@ -29,6 +29,13 @@ API-only runtime defaults are one Go scheduler processor and GC percentage 25. E
 These defaults do not change host resources or worker settings. No soft memory limit is used as
 proof of RSS compliance.
 
+`task build:api` and Woodpecker build the static API with
+`nopgxregisterdefaulttypes,nethttpomithttp2`. Typed PostgreSQL queries use server-described
+parameter OIDs, which avoids pgx's default Go-type registration. The API listener uses HTTP/1.1
+behind TLS termination, and its Ory clients use custom HTTP/1.1 transports. Ingress can still
+serve HTTP/2 to callers. The private worker build retains its existing flags.
+[pgx type registration](https://pkg.go.dev/github.com/jackc/pgx/v5@v5.11.0/pgtype#hdr-Reducing_Compiled_Binary_Size) · [Go HTTP/2 build tag](https://go.dev/src/net/http/omithttp2.go)
+
 ## Early experiments, not the final acceptance workload
 
 Linux arm64, real PostgreSQL, production linking flags, fresh API process for each run. Parent
@@ -107,7 +114,9 @@ is complemented by actual successful native-provider protected reads and the sep
 ## Protected process resource probe
 
 Run task test:load:auth for the actual native Ory/restricted PostgreSQL/signed-cookie profile.
-The current run saves docs/reports/p03-protected-provision-resource.json. It passes at
-15.309 MiB VmHWM with 7,000 correct responses at concurrency 20. See the
+The task writes docs/reports/p03-protected-provision-resource.json. The earlier provisioning
+checkpoint passed at 15.309 MiB VmHWM with 7,000 correct responses at concurrency 20.
+The P04 translation build passed twice with the lean build tags. Its maximum independent
+sample was 15.65 MiB. [P04 measurements](../reports/p04-author-translation-lean-samples.json) See the
 [provisioning resource report](../reports/p03-api-provision-resource.md). P03.06 and P14
 cover later API slices and the final workload.

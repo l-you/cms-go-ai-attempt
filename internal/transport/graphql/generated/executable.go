@@ -113,10 +113,28 @@ type ComplexityRoot struct {
 		UserID  func(childComplexity int) int
 	}
 
+	AuthorTranslationAccepted struct {
+		AuthorID func(childComplexity int) int
+		Head     func(childComplexity int) int
+		Locale   func(childComplexity int) int
+	}
+
+	AuthorTranslationInvalidInput struct {
+		Field func(childComplexity int) int
+	}
+
+	AuthorTranslationRejected struct {
+		Code func(childComplexity int) int
+	}
+
 	AuthorTranslationSnapshot struct {
 		Bio    func(childComplexity int) int
 		Locale func(childComplexity int) int
 		Name   func(childComplexity int) int
+	}
+
+	AuthorTranslationStale struct {
+		Current func(childComplexity int) int
 	}
 
 	AuthorityDenied struct {
@@ -138,10 +156,12 @@ type ComplexityRoot struct {
 	}
 
 	Mutation struct {
-		ChangeUserRole    func(childComplexity int, input model.ChangeUserRoleInput) int
-		CreateAuthor      func(childComplexity int, input model.CreateAuthorInput) int
-		DisableUser       func(childComplexity int, input model.DisableUserInput) int
-		ProvisionIdentity func(childComplexity int, input model.ProvisionIdentityInput) int
+		ChangeUserRole           func(childComplexity int, input model.ChangeUserRoleInput) int
+		CreateAuthor             func(childComplexity int, input model.CreateAuthorInput) int
+		DisableUser              func(childComplexity int, input model.DisableUserInput) int
+		EditAuthorTranslation    func(childComplexity int, input model.EditAuthorTranslationInput) int
+		ProvisionIdentity        func(childComplexity int, input model.ProvisionIdentityInput) int
+		RestoreAuthorTranslation func(childComplexity int, input model.RestoreAuthorTranslationInput) int
 	}
 
 	ProvisionAccepted struct {
@@ -199,6 +219,8 @@ type ComplexityRoot struct {
 // region    ************************** generated!.gotpl **************************
 
 type MutationResolver interface {
+	EditAuthorTranslation(ctx context.Context, input model.EditAuthorTranslationInput) (model.AuthorTranslationResult, error)
+	RestoreAuthorTranslation(ctx context.Context, input model.RestoreAuthorTranslationInput) (model.AuthorTranslationResult, error)
 	CreateAuthor(ctx context.Context, input model.CreateAuthorInput) (model.CreateAuthorResult, error)
 	DisableUser(ctx context.Context, input model.DisableUserInput) (model.DisableUserResult, error)
 	ChangeUserRole(ctx context.Context, input model.ChangeUserRoleInput) (model.ChangeUserRoleResult, error)
@@ -478,6 +500,39 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.AuthorSharedSnapshot.UserID(childComplexity), true
 
+	case "AuthorTranslationAccepted.authorId":
+		if e.ComplexityRoot.AuthorTranslationAccepted.AuthorID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorTranslationAccepted.AuthorID(childComplexity), true
+	case "AuthorTranslationAccepted.head":
+		if e.ComplexityRoot.AuthorTranslationAccepted.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorTranslationAccepted.Head(childComplexity), true
+	case "AuthorTranslationAccepted.locale":
+		if e.ComplexityRoot.AuthorTranslationAccepted.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorTranslationAccepted.Locale(childComplexity), true
+
+	case "AuthorTranslationInvalidInput.field":
+		if e.ComplexityRoot.AuthorTranslationInvalidInput.Field == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorTranslationInvalidInput.Field(childComplexity), true
+
+	case "AuthorTranslationRejected.code":
+		if e.ComplexityRoot.AuthorTranslationRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorTranslationRejected.Code(childComplexity), true
+
 	case "AuthorTranslationSnapshot.bio":
 		if e.ComplexityRoot.AuthorTranslationSnapshot.Bio == nil {
 			break
@@ -496,6 +551,13 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.AuthorTranslationSnapshot.Name(childComplexity), true
+
+	case "AuthorTranslationStale.current":
+		if e.ComplexityRoot.AuthorTranslationStale.Current == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorTranslationStale.Current(childComplexity), true
 
 	case "AuthorityDenied.code":
 		if e.ComplexityRoot.AuthorityDenied.Code == nil {
@@ -570,6 +632,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.DisableUser(childComplexity, args["input"].(model.DisableUserInput)), true
+	case "Mutation.editAuthorTranslation":
+		if e.ComplexityRoot.Mutation.EditAuthorTranslation == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_editAuthorTranslation_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.EditAuthorTranslation(childComplexity, args["input"].(model.EditAuthorTranslationInput)), true
 	case "Mutation.provisionIdentity":
 		if e.ComplexityRoot.Mutation.ProvisionIdentity == nil {
 			break
@@ -581,6 +654,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.ProvisionIdentity(childComplexity, args["input"].(model.ProvisionIdentityInput)), true
+	case "Mutation.restoreAuthorTranslation":
+		if e.ComplexityRoot.Mutation.RestoreAuthorTranslation == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_restoreAuthorTranslation_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RestoreAuthorTranslation(childComplexity, args["input"].(model.RestoreAuthorTranslationInput)), true
 
 	case "ProvisionAccepted.jobId":
 		if e.ComplexityRoot.ProvisionAccepted.JobID == nil {
@@ -761,10 +845,13 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 			graphql.NewInputUnmarshaler("AdminAuthorSelector", ec.unmarshalInputAdminAuthorSelector),
 			graphql.NewInputUnmarshaler("AuthorHistoryScope", ec.unmarshalInputAuthorHistoryScope),
 			graphql.NewInputUnmarshaler("AuthorRevisionSelector", ec.unmarshalInputAuthorRevisionSelector),
+			graphql.NewInputUnmarshaler("AuthorTranslationTarget", ec.unmarshalInputAuthorTranslationTarget),
 			graphql.NewInputUnmarshaler("ChangeUserRoleInput", ec.unmarshalInputChangeUserRoleInput),
 			graphql.NewInputUnmarshaler("CreateAuthorInput", ec.unmarshalInputCreateAuthorInput),
 			graphql.NewInputUnmarshaler("DisableUserInput", ec.unmarshalInputDisableUserInput),
+			graphql.NewInputUnmarshaler("EditAuthorTranslationInput", ec.unmarshalInputEditAuthorTranslationInput),
 			graphql.NewInputUnmarshaler("ProvisionIdentityInput", ec.unmarshalInputProvisionIdentityInput),
+			graphql.NewInputUnmarshaler("RestoreAuthorTranslationInput", ec.unmarshalInputRestoreAuthorTranslationInput),
 		)
 	}
 	first := true
@@ -1114,7 +1201,69 @@ type AuthorCreationRejected {
 
 union CreateAuthorResult = AuthorCreated | AuthorCreationInvalidInput | AuthorCreationRejected | CommandConflict
 
+input AuthorTranslationTarget {
+  authorId: UUID!
+  locale: Locale!
+  expectedRevisionId: UUID!
+  """Canonical positive decimal row version."""
+  expectedVersion: String!
+}
+
+input EditAuthorTranslationInput {
+  commandId: UUID!
+  target: AuthorTranslationTarget!
+  name: String!
+  bio: String
+}
+
+input RestoreAuthorTranslationInput {
+  commandId: UUID!
+  target: AuthorTranslationTarget!
+  sourceRevisionId: UUID!
+}
+
+enum AuthorTranslationInputField {
+  COMMAND_ID
+  AUTHOR_ID
+  LOCALE
+  EXPECTED_REVISION_ID
+  EXPECTED_VERSION
+  SOURCE_REVISION_ID
+  NAME
+  BIO
+}
+
+enum AuthorTranslationRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  TRANSLATION_NOT_FOUND
+  SOURCE_NOT_FOUND
+}
+
+type AuthorTranslationAccepted {
+  authorId: UUID!
+  locale: Locale!
+  head: AuthorHead!
+}
+
+type AuthorTranslationInvalidInput {
+  field: AuthorTranslationInputField!
+}
+
+type AuthorTranslationRejected {
+  code: AuthorTranslationRejectionCode!
+}
+
+type AuthorTranslationStale {
+  current: AuthorHead!
+}
+
+union AuthorTranslationResult = AuthorTranslationAccepted | AuthorTranslationInvalidInput
+  | AuthorTranslationRejected | AuthorTranslationStale | CommandConflict
+
 type Mutation {
+  editAuthorTranslation(input: EditAuthorTranslationInput!): AuthorTranslationResult!
+  restoreAuthorTranslation(input: RestoreAuthorTranslationInput!): AuthorTranslationResult!
   createAuthor(input: CreateAuthorInput!): CreateAuthorResult!
   disableUser(input: DisableUserInput!): DisableUserResult!
   changeUserRole(input: ChangeUserRoleInput!): ChangeUserRoleResult!
@@ -1468,12 +1617,40 @@ func (ec *executionContext) field_Mutation_disableUser_args(ctx context.Context,
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_editAuthorTranslation_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.EditAuthorTranslationInput, error) {
+			return ec.unmarshalNEditAuthorTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditAuthorTranslationInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_provisionIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.ProvisionIdentityInput, error) {
 			return ec.unmarshalNProvisionIdentityInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionIdentityInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_restoreAuthorTranslation_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.RestoreAuthorTranslationInput, error) {
+			return ec.unmarshalNRestoreAuthorTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreAuthorTranslationInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -2671,6 +2848,130 @@ func (ec *executionContext) fieldContext_AuthorSharedSnapshot_retired(_ context.
 	return graphql.NewScalarFieldContext("AuthorSharedSnapshot", field, false, false, "Boolean")
 }
 
+func (ec *executionContext) _AuthorTranslationAccepted_authorId(ctx context.Context, field graphql.CollectedField, obj *model.AuthorTranslationAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorTranslationAccepted_authorId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AuthorID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorTranslationAccepted_authorId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorTranslationAccepted", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AuthorTranslationAccepted_locale(ctx context.Context, field graphql.CollectedField, obj *model.AuthorTranslationAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorTranslationAccepted_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorTranslationAccepted_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorTranslationAccepted", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _AuthorTranslationAccepted_head(ctx context.Context, field graphql.CollectedField, obj *model.AuthorTranslationAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorTranslationAccepted_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AuthorHead) graphql.Marshaler {
+			return ec.marshalNAuthorHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorTranslationAccepted_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AuthorTranslationAccepted",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AuthorHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AuthorTranslationInvalidInput_field(ctx context.Context, field graphql.CollectedField, obj *model.AuthorTranslationInvalidInput) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorTranslationInvalidInput_field(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Field, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorTranslationInputField) graphql.Marshaler {
+			return ec.marshalNAuthorTranslationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationInputField(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorTranslationInvalidInput_field(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorTranslationInvalidInput", field, false, false, "AuthorTranslationInputField")
+}
+
+func (ec *executionContext) _AuthorTranslationRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.AuthorTranslationRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorTranslationRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorTranslationRejectionCode) graphql.Marshaler {
+			return ec.marshalNAuthorTranslationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorTranslationRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorTranslationRejected", field, false, false, "AuthorTranslationRejectionCode")
+}
+
 func (ec *executionContext) _AuthorTranslationSnapshot_locale(ctx context.Context, field graphql.CollectedField, obj *model.AuthorTranslationSnapshot) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -2738,6 +3039,38 @@ func (ec *executionContext) _AuthorTranslationSnapshot_bio(ctx context.Context, 
 }
 func (ec *executionContext) fieldContext_AuthorTranslationSnapshot_bio(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("AuthorTranslationSnapshot", field, false, false, "String")
+}
+
+func (ec *executionContext) _AuthorTranslationStale_current(ctx context.Context, field graphql.CollectedField, obj *model.AuthorTranslationStale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorTranslationStale_current(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Current, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AuthorHead) graphql.Marshaler {
+			return ec.marshalNAuthorHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorTranslationStale_current(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AuthorTranslationStale",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AuthorHead(ctx, field)
+		},
+	}
+	return fc, nil
 }
 
 func (ec *executionContext) _AuthorityDenied_code(ctx context.Context, field graphql.CollectedField, obj *model.AuthorityDenied) (ret graphql.Marshaler) {
@@ -2876,6 +3209,94 @@ func (ec *executionContext) _LocaleDefinition_isDefault(ctx context.Context, fie
 }
 func (ec *executionContext) fieldContext_LocaleDefinition_isDefault(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("LocaleDefinition", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _Mutation_editAuthorTranslation(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_editAuthorTranslation(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EditAuthorTranslation(ctx, fc.Args["input"].(model.EditAuthorTranslationInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorTranslationResult) graphql.Marshaler {
+			return ec.marshalNAuthorTranslationResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_editAuthorTranslation(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type AuthorTranslationResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_editAuthorTranslation_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_restoreAuthorTranslation(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_restoreAuthorTranslation(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RestoreAuthorTranslation(ctx, fc.Args["input"].(model.RestoreAuthorTranslationInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.AuthorTranslationResult) graphql.Marshaler {
+			return ec.marshalNAuthorTranslationResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_restoreAuthorTranslation(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type AuthorTranslationResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_restoreAuthorTranslation_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
 }
 
 func (ec *executionContext) _Mutation_createAuthor(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
@@ -4974,6 +5395,69 @@ func UnmarshalAuthorRevisionSelector(ctx context.Context, raw any) (model.Author
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputAuthorTranslationTarget(ctx context.Context, obj any) (model.AuthorTranslationTarget, error) {
+	var it model.AuthorTranslationTarget
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"authorId", "locale", "expectedRevisionId", "expectedVersion"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "authorId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("authorId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AuthorID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "expectedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedRevisionID = data
+		case "expectedVersion":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedVersion"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedVersion = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAuthorTranslationTarget unmarshals raw into the AuthorTranslationTarget input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAuthorTranslationTarget(ctx context.Context, raw any) (model.AuthorTranslationTarget, error) {
+	var out model.AuthorTranslationTarget
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AuthorTranslationTarget", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputChangeUserRoleInput(ctx context.Context, obj any) (model.ChangeUserRoleInput, error) {
 	var it model.ChangeUserRoleInput
 	if obj == nil {
@@ -5163,6 +5647,69 @@ func UnmarshalDisableUserInput(ctx context.Context, raw any) (model.DisableUserI
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputEditAuthorTranslationInput(ctx context.Context, obj any) (model.EditAuthorTranslationInput, error) {
+	var it model.EditAuthorTranslationInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "name", "bio"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNAuthorTranslationTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "name":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("name"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Name = data
+		case "bio":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("bio"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Bio = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalEditAuthorTranslationInput unmarshals raw into the EditAuthorTranslationInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalEditAuthorTranslationInput(ctx context.Context, raw any) (model.EditAuthorTranslationInput, error) {
+	var out model.EditAuthorTranslationInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "EditAuthorTranslationInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputProvisionIdentityInput(ctx context.Context, obj any) (model.ProvisionIdentityInput, error) {
 	var it model.ProvisionIdentityInput
 	if obj == nil {
@@ -5219,9 +5766,113 @@ func UnmarshalProvisionIdentityInput(ctx context.Context, raw any) (model.Provis
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputRestoreAuthorTranslationInput(ctx context.Context, obj any) (model.RestoreAuthorTranslationInput, error) {
+	var it model.RestoreAuthorTranslationInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "sourceRevisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNAuthorTranslationTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "sourceRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SourceRevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRestoreAuthorTranslationInput unmarshals raw into the RestoreAuthorTranslationInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRestoreAuthorTranslationInput(ctx context.Context, raw any) (model.RestoreAuthorTranslationInput, error) {
+	var out model.RestoreAuthorTranslationInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RestoreAuthorTranslationInput", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
+
+func (ec *executionContext) _AuthorTranslationResult(ctx context.Context, sel ast.SelectionSet, obj model.AuthorTranslationResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	case model.AuthorTranslationStale:
+		return ec._AuthorTranslationStale(ctx, sel, &obj)
+	case *model.AuthorTranslationStale:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorTranslationStale(ctx, sel, obj)
+	case model.AuthorTranslationRejected:
+		return ec._AuthorTranslationRejected(ctx, sel, &obj)
+	case *model.AuthorTranslationRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorTranslationRejected(ctx, sel, obj)
+	case model.AuthorTranslationInvalidInput:
+		return ec._AuthorTranslationInvalidInput(ctx, sel, &obj)
+	case *model.AuthorTranslationInvalidInput:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorTranslationInvalidInput(ctx, sel, obj)
+	case model.AuthorTranslationAccepted:
+		return ec._AuthorTranslationAccepted(ctx, sel, &obj)
+	case *model.AuthorTranslationAccepted:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._AuthorTranslationAccepted(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of AuthorTranslationResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
 
 func (ec *executionContext) _ChangeUserRoleResult(ctx context.Context, sel ast.SelectionSet, obj model.ChangeUserRoleResult) graphql.Marshaler {
 	switch obj := (obj).(type) {
@@ -5922,6 +6573,115 @@ func (ec *executionContext) _AuthorSharedSnapshot(ctx context.Context, sel ast.S
 	return out
 }
 
+var authorTranslationAcceptedImplementors = []string{"AuthorTranslationAccepted", "AuthorTranslationResult"}
+
+func (ec *executionContext) _AuthorTranslationAccepted(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorTranslationAccepted) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorTranslationAcceptedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorTranslationAccepted")
+		case "authorId":
+			out.Values[i] = ec._AuthorTranslationAccepted_authorId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._AuthorTranslationAccepted_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "head":
+			out.Values[i] = ec._AuthorTranslationAccepted_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var authorTranslationInvalidInputImplementors = []string{"AuthorTranslationInvalidInput", "AuthorTranslationResult"}
+
+func (ec *executionContext) _AuthorTranslationInvalidInput(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorTranslationInvalidInput) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorTranslationInvalidInputImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorTranslationInvalidInput")
+		case "field":
+			out.Values[i] = ec._AuthorTranslationInvalidInput_field(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var authorTranslationRejectedImplementors = []string{"AuthorTranslationRejected", "AuthorTranslationResult"}
+
+func (ec *executionContext) _AuthorTranslationRejected(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorTranslationRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorTranslationRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorTranslationRejected")
+		case "code":
+			out.Values[i] = ec._AuthorTranslationRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
 var authorTranslationSnapshotImplementors = []string{"AuthorTranslationSnapshot"}
 
 func (ec *executionContext) _AuthorTranslationSnapshot(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorTranslationSnapshot) graphql.Marshaler {
@@ -5946,6 +6706,39 @@ func (ec *executionContext) _AuthorTranslationSnapshot(ctx context.Context, sel 
 		case "bio":
 			out.Values[i] = ec._AuthorTranslationSnapshot_bio(ctx, field, obj)
 			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var authorTranslationStaleImplementors = []string{"AuthorTranslationStale", "AuthorTranslationResult"}
+
+func (ec *executionContext) _AuthorTranslationStale(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorTranslationStale) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorTranslationStaleImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorTranslationStale")
+		case "current":
+			out.Values[i] = ec._AuthorTranslationStale_current(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
 		default:
@@ -6031,7 +6824,7 @@ func (ec *executionContext) _AuthorityInvalidInput(ctx context.Context, sel ast.
 	return out
 }
 
-var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult", "CreateAuthorResult"}
+var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult", "CreateAuthorResult", "AuthorTranslationResult"}
 
 func (ec *executionContext) _CommandConflict(ctx context.Context, sel ast.SelectionSet, obj *model.CommandConflict) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, commandConflictImplementors)
@@ -6126,6 +6919,20 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		switch field.Name {
 		case "__typename":
 			out.Values[i] = graphql.MarshalString("Mutation")
+		case "editAuthorTranslation":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_editAuthorTranslation(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "restoreAuthorTranslation":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_restoreAuthorTranslation(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		case "createAuthor":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createAuthor(ctx, field)
@@ -7020,6 +7827,39 @@ func (ec *executionContext) unmarshalNAuthorRevisionSelector2githubᚗcomᚋRevo
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) unmarshalNAuthorTranslationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationInputField(ctx context.Context, v any) (model.AuthorTranslationInputField, error) {
+	var res model.AuthorTranslationInputField
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAuthorTranslationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationInputField(ctx context.Context, sel ast.SelectionSet, v model.AuthorTranslationInputField) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNAuthorTranslationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationRejectionCode(ctx context.Context, v any) (model.AuthorTranslationRejectionCode, error) {
+	var res model.AuthorTranslationRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAuthorTranslationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.AuthorTranslationRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) marshalNAuthorTranslationResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationResult(ctx context.Context, sel ast.SelectionSet, v model.AuthorTranslationResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "AuthorTranslationResult!")
+		return graphql.Null
+	}
+	return ec._AuthorTranslationResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNAuthorTranslationTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorTranslationTarget(ctx context.Context, v any) (*model.AuthorTranslationTarget, error) {
+	res, err := ec.unmarshalInputAuthorTranslationTarget(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNAuthorityDenialCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorityDenialCode(ctx context.Context, v any) (model.AuthorityDenialCode, error) {
 	var res model.AuthorityDenialCode
 	err := res.UnmarshalGQL(v)
@@ -7101,6 +7941,11 @@ func (ec *executionContext) marshalNDisableUserResult2githubᚗcomᚋRevoTaleᚋ
 		return graphql.Null
 	}
 	return ec._DisableUserResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNEditAuthorTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditAuthorTranslationInput(ctx context.Context, v any) (model.EditAuthorTranslationInput, error) {
+	res, err := ec.unmarshalInputEditAuthorTranslationInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
 }
 
 func (ec *executionContext) unmarshalNInt2int(ctx context.Context, v any) (int, error) {
@@ -7188,6 +8033,11 @@ func (ec *executionContext) unmarshalNProvisionInputField2githubᚗcomᚋRevoTal
 
 func (ec *executionContext) marshalNProvisionInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionInputField(ctx context.Context, sel ast.SelectionSet, v model.ProvisionInputField) graphql.Marshaler {
 	return v
+}
+
+func (ec *executionContext) unmarshalNRestoreAuthorTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreAuthorTranslationInput(ctx context.Context, v any) (model.RestoreAuthorTranslationInput, error) {
+	res, err := ec.unmarshalInputRestoreAuthorTranslationInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
 }
 
 func (ec *executionContext) unmarshalNString2string(ctx context.Context, v any) (string, error) {

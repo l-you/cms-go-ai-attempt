@@ -37,7 +37,10 @@ forbids temporary tables from referencing permanent tables.
 The API pool explicitly enforces the configured maximum, zero minimum/idle minimum, 32-entry
 statement/description caches, 3-second connect timeout and 1-second ping timeout. URL pool hints
 cannot increase these limits. Startup errors format without the DSN or underlying diagnostic.
-The pool itself is verified with real PostgreSQL; it is not yet a running standalone API.
+The API pool accepts pgx modes that ask PostgreSQL to describe parameters: `cache_statement`
+(default), `cache_describe` and `describe_exec`. It rejects `exec` and `simple_protocol`
+at startup because the API binary omits pgx's default parameter type registrations.
+The restriction applies to the API pool.
 
 Readiness uses generated SQL against Atlas-owned revision metadata. `db/external/atlas.sql` is a
 sqlc-only projection of the fields used, never an application migration or a replacement table.

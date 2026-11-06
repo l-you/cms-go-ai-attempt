@@ -64,7 +64,7 @@ func testOptions(t *testing.T) graphql.Options {
 
 	return graphql.Options{
 		Auth: nil, SessionBudget: nil, Provisioning: nil, Authority: nil,
-		AuthorCreation: nil, PublicAuthors: nil, AdminAuthors: nil, JobBudget: nil,
+		AuthorCreation: nil, AuthorTranslation: nil, PublicAuthors: nil, AdminAuthors: nil, JobBudget: nil,
 		AllowedOrigins: configuration.AllowedOrigins,
 		Limits:         configuration.Limits, Introspection: true,
 		Logger: slog.New(slog.DiscardHandler),

@@ -52,7 +52,7 @@ func safeErrorCode(ctx context.Context, err error) string {
 		return codeInternal
 	}
 
-	if ownerCommandCoercionError(ctx, graphError) {
+	if mutationInputCoercionError(ctx, graphError) {
 		return codeBadRequest
 	}
 
@@ -118,20 +118,52 @@ func (handler *Handler) reject(writer http.ResponseWriter, request *http.Request
 	}
 }
 
-func ownerCommandCoercionError(ctx context.Context, failure *gqlerror.Error) bool {
+func mutationInputCoercionError(ctx context.Context, failure *gqlerror.Error) bool {
 	field := gql.GetFieldContext(ctx)
 	if field == nil || field.Object != "Mutation" || field.Args != nil {
 		return false
 	}
 
 	path := failure.Path
-	if len(path) != 3 || path[0] != ast.PathName(field.Field.Alias) || path[1] != ast.PathName("input") {
+	if len(path) < 3 || path[0] != ast.PathName(field.Field.Alias) || path[1] != ast.PathName("input") {
 		return false
 	}
 
-	input, ok := path[2].(ast.PathName)
+	name := field.Field.Name
+	if name == "editAuthorTranslation" || name == "restoreAuthorTranslation" {
+		return translationInputPath(name, path[2:])
+	}
 
-	return ok && slices.Contains(ownerCommandInputFields(field.Field.Name), input)
+	input, _ := path[2].(ast.PathName)
+
+	return len(path) == 3 && slices.Contains(ownerCommandInputFields(name), input)
+}
+
+func translationInputPath(name string, path ast.Path) bool {
+	if len(path) == 2 && path[0] == ast.PathName("target") {
+		switch path[1] {
+		case ast.PathName("authorId"), ast.PathName("locale"), ast.PathName("expectedRevisionId"),
+			ast.PathName("expectedVersion"):
+			return true
+		default:
+			return false
+		}
+	}
+
+	if len(path) != 1 {
+		return false
+	}
+
+	switch path[0] {
+	case ast.PathName("commandId"), ast.PathName("target"):
+		return true
+	case ast.PathName("sourceRevisionId"):
+		return name == "restoreAuthorTranslation"
+	case ast.PathName("name"), ast.PathName("bio"):
+		return name == "editAuthorTranslation"
+	default:
+		return false
+	}
 }
 
 func ownerCommandInputFields(name string) []ast.PathName {

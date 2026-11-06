@@ -271,7 +271,69 @@ type AuthorCreationRejected {
 
 union CreateAuthorResult = AuthorCreated | AuthorCreationInvalidInput | AuthorCreationRejected | CommandConflict
 
+input AuthorTranslationTarget {
+  authorId: UUID!
+  locale: Locale!
+  expectedRevisionId: UUID!
+  """Canonical positive decimal row version."""
+  expectedVersion: String!
+}
+
+input EditAuthorTranslationInput {
+  commandId: UUID!
+  target: AuthorTranslationTarget!
+  name: String!
+  bio: String
+}
+
+input RestoreAuthorTranslationInput {
+  commandId: UUID!
+  target: AuthorTranslationTarget!
+  sourceRevisionId: UUID!
+}
+
+enum AuthorTranslationInputField {
+  COMMAND_ID
+  AUTHOR_ID
+  LOCALE
+  EXPECTED_REVISION_ID
+  EXPECTED_VERSION
+  SOURCE_REVISION_ID
+  NAME
+  BIO
+}
+
+enum AuthorTranslationRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  TRANSLATION_NOT_FOUND
+  SOURCE_NOT_FOUND
+}
+
+type AuthorTranslationAccepted {
+  authorId: UUID!
+  locale: Locale!
+  head: AuthorHead!
+}
+
+type AuthorTranslationInvalidInput {
+  field: AuthorTranslationInputField!
+}
+
+type AuthorTranslationRejected {
+  code: AuthorTranslationRejectionCode!
+}
+
+type AuthorTranslationStale {
+  current: AuthorHead!
+}
+
+union AuthorTranslationResult = AuthorTranslationAccepted | AuthorTranslationInvalidInput
+  | AuthorTranslationRejected | AuthorTranslationStale | CommandConflict
+
 type Mutation {
+  editAuthorTranslation(input: EditAuthorTranslationInput!): AuthorTranslationResult!
+  restoreAuthorTranslation(input: RestoreAuthorTranslationInput!): AuthorTranslationResult!
   createAuthor(input: CreateAuthorInput!): CreateAuthorResult!
   disableUser(input: DisableUserInput!): DisableUserResult!
   changeUserRole(input: ChangeUserRoleInput!): ChangeUserRoleResult!

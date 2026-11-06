@@ -11,12 +11,13 @@ import (
 )
 
 type resolver struct {
-	authors        *application.PublicAuthors
-	adminAuthors   *application.AdminAuthors
-	locales        *application.Locales
-	provisioning   *application.Provisioning
-	authority      *application.AuthorityManagement
-	authorCreation *application.AuthorCreationService
+	authors           *application.PublicAuthors
+	adminAuthors      *application.AdminAuthors
+	locales           *application.Locales
+	provisioning      *application.Provisioning
+	authority         *application.AuthorityManagement
+	authorCreation    *application.AuthorCreationService
+	authorTranslation *application.AuthorTranslationService
 }
 
 func (root *resolver) Query() generated.QueryResolver {
