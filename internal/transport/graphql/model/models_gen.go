@@ -27,6 +27,28 @@ type ProvisionIdentityResult interface {
 	IsProvisionIdentityResult()
 }
 
+type AdminAuthor struct {
+	ID          uuid.UUID               `json:"id"`
+	Slug        string                  `json:"slug"`
+	UserID      uuid.UUID               `json:"userId"`
+	Avatar      *PublicAuthorAvatar     `json:"avatar,omitempty"`
+	Retired     bool                    `json:"retired"`
+	Head        *AuthorHead             `json:"head"`
+	Translation *AdminAuthorTranslation `json:"translation,omitempty"`
+}
+
+type AdminAuthorSelector struct {
+	ID     uuid.UUID `json:"id"`
+	Locale Locale    `json:"locale"`
+}
+
+type AdminAuthorTranslation struct {
+	Locale Locale      `json:"locale"`
+	Name   string      `json:"name"`
+	Bio    *string     `json:"bio,omitempty"`
+	Head   *AuthorHead `json:"head"`
+}
+
 type AuthorCreated struct {
 	AuthorID         uuid.UUID `json:"authorId"`
 	GlobalRevisionID uuid.UUID `json:"globalRevisionId"`
@@ -46,6 +68,12 @@ type AuthorCreationRejected struct {
 }
 
 func (AuthorCreationRejected) IsCreateAuthorResult() {}
+
+type AuthorHead struct {
+	RevisionID uuid.UUID `json:"revisionId"`
+	// Canonical positive decimal version, encoded as text to preserve all PostgreSQL bigint values.
+	Version string `json:"version"`
+}
 
 type AuthorityDenied struct {
 	Code AuthorityDenialCode `json:"code"`

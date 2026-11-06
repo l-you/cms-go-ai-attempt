@@ -22,6 +22,7 @@ import (
 // Options contains explicit composition-root budgets and diagnostic policy.
 type Options struct {
 	PublicAuthors  *application.PublicAuthors
+	AdminAuthors   *application.AdminAuthors
 	Auth           *application.Auth
 	Provisioning   *application.Provisioning
 	Authority      *application.AuthorityManagement
@@ -56,7 +57,7 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 
 	configuration.Resolvers = &resolver{
 		locales: locales, provisioning: options.Provisioning, authority: options.Authority,
-		authorCreation: options.AuthorCreation, authors: options.PublicAuthors,
+		authorCreation: options.AuthorCreation, authors: options.PublicAuthors, adminAuthors: options.AdminAuthors,
 	}
 	configuration.Complexity.Query.PublicLocales = localeComplexity
 	server := handler.New(generated.NewExecutableSchema(configuration))
@@ -122,6 +123,10 @@ func validAuthenticationOptions(options Options) bool {
 	}
 
 	hasMutations := hasOwnerCommands || options.AuthorCreation != nil
+
+	if options.AdminAuthors != nil && options.Auth == nil {
+		return false
+	}
 
 	return !hasMutations || (options.Auth != nil && len(options.AllowedOrigins) > 0)
 }

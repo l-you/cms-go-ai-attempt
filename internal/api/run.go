@@ -35,8 +35,11 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 	}
 
 	readiness := postgres.NewReadiness(pool)
-	locales := application.NewLocales(postgres.NewLocaleReader(pool))
-	authors := application.NewPublicAuthors(postgres.NewPublicAuthorReader(pool))
+	queries := localQueryServices{
+		locales:      application.NewLocales(postgres.NewLocaleReader(pool)),
+		authors:      application.NewPublicAuthors(postgres.NewPublicAuthorReader(pool)),
+		adminAuthors: application.NewAdminAuthors(postgres.NewAdminAuthorReader(pool)),
+	}
 
 	provisioning, err := application.NewProvisioning(postgres.NewProvisionStore(pool))
 	if err != nil {
@@ -62,7 +65,7 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 
 	defer resources.close()
 
-	server, err := composeServer(configuration, locales, authors, mutations, readiness, resources, admin, logger)
+	server, err := composeServer(configuration, queries, mutations, readiness, resources, admin, logger)
 	if err != nil {
 		return err
 	}
@@ -104,6 +107,12 @@ func verifyStartup(ctx context.Context, readiness application.Readiness) error {
 	return nil
 }
 
+type localQueryServices struct {
+	locales      *application.Locales
+	authors      *application.PublicAuthors
+	adminAuthors *application.AdminAuthors
+}
+
 type localMutationServices struct {
 	provisioning   *application.Provisioning
 	authority      *application.AuthorityManagement
@@ -111,7 +120,7 @@ type localMutationServices struct {
 }
 
 func composeServer(
-	configuration config.Config, locales *application.Locales, authors *application.PublicAuthors,
+	configuration config.Config, queries localQueryServices,
 	mutations localMutationServices,
 	readiness application.Readiness,
 	resources *authenticationResources, admin *transport.StaticAdmin, logger *slog.Logger,
@@ -122,9 +131,9 @@ func composeServer(
 		shutdownTimeout  = 5 * time.Second
 	)
 
-	endpoint, err := graphql.NewHandler(locales, graphql.Options{
-		PublicAuthors: authors,
-		Auth:          resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
+	endpoint, err := graphql.NewHandler(queries.locales, graphql.Options{
+		PublicAuthors: queries.authors, AdminAuthors: queries.adminAuthors,
+		Auth: resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
 		Provisioning: mutations.provisioning, Authority: mutations.authority, AuthorCreation: mutations.authorCreation,
 		AllowedOrigins: configuration.AllowedOrigins,
 		JobBudget:      resources.gateway.AllowJobSubmission,

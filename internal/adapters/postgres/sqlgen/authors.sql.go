@@ -83,6 +83,53 @@ func (q *Queries) CreateAuthorWithInitialTranslation(ctx context.Context, arg Cr
 	return i, err
 }
 
+const findAdminAuthor = `-- name: FindAdminAuthor :one
+SELECT author.slug, author.user_id, author.avatar_id, author.deleted_at,
+    author.row_version, author.current_revision_id,
+    localized.name, localized.bio, localized.row_version AS locale_version,
+    localized.current_revision_id AS locale_revision_id
+FROM public.authors AS author
+LEFT JOIN public.author_translations AS localized
+    ON localized.author_id = author.id AND localized.locale = $1::text
+WHERE author.id = $2::uuid
+`
+
+type FindAdminAuthorParams struct {
+	Locale string
+	ID     pgtype.UUID
+}
+
+type FindAdminAuthorRow struct {
+	Slug              string
+	UserID            pgtype.UUID
+	AvatarID          pgtype.UUID
+	DeletedAt         pgtype.Timestamptz
+	RowVersion        int64
+	CurrentRevisionID pgtype.UUID
+	Name              pgtype.Text
+	Bio               pgtype.Text
+	LocaleVersion     pgtype.Int8
+	LocaleRevisionID  pgtype.UUID
+}
+
+func (q *Queries) FindAdminAuthor(ctx context.Context, arg FindAdminAuthorParams) (FindAdminAuthorRow, error) {
+	row := q.db.QueryRow(ctx, findAdminAuthor, arg.Locale, arg.ID)
+	var i FindAdminAuthorRow
+	err := row.Scan(
+		&i.Slug,
+		&i.UserID,
+		&i.AvatarID,
+		&i.DeletedAt,
+		&i.RowVersion,
+		&i.CurrentRevisionID,
+		&i.Name,
+		&i.Bio,
+		&i.LocaleVersion,
+		&i.LocaleRevisionID,
+	)
+	return i, err
+}
+
 const findPublicAuthor = `-- name: FindPublicAuthor :one
 SELECT author.id, author.slug, author.avatar_id, localized.name, localized.bio
 FROM public.authors AS author

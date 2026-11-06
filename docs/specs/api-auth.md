@@ -149,6 +149,14 @@ Administration covers:
 - local user/role management and private identity-provisioning jobs for owners;
 - system readiness and migration status for owners.
 
+`adminAuthor(selector: { id, locale })` requires `ReadDrafts` for OWNER and EDITOR. It reads shared fields
+and one exact stored locale in a single snapshot. Each scope returns the current revision UUID
+and a canonical positive decimal version string so JavaScript preserves the PostgreSQL `bigint`.
+The shared response includes the linked CMS user ID, optional avatar ID and retirement state.
+Missing translations return `null` without fallback, and a disabled locale remains readable by
+editors for inspection. Anonymous requests fail with `UNAUTHENTICATED`. A missing or non-v7 ID
+returns `null` after authorization.
+
 Schema-level grouping does not replace application authorization.
 
 ## Ory browser flow

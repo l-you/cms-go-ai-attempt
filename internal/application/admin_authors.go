@@ -1,0 +1,73 @@
+package application
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/RevoTale/cms-go/internal/core/content"
+	"github.com/RevoTale/cms-go/internal/core/identifier"
+	"github.com/RevoTale/cms-go/internal/core/identity"
+	"github.com/RevoTale/cms-go/internal/core/locale"
+)
+
+// AuthorHead identifies a current immutable snapshot and its scope-local version.
+type AuthorHead struct {
+	RevisionID identifier.ID
+	Version    int64
+}
+
+// AdminAuthorTranslation pairs one stored translation with its optimistic edit head.
+type AdminAuthorTranslation struct {
+	Text content.AuthorTranslation
+	Head AuthorHead
+}
+
+// AdminAuthor provides shared edit fields and the optional exact translation.
+type AdminAuthor struct {
+	ID          identifier.ID
+	Profile     content.AuthorProfile
+	Retired     bool
+	Head        AuthorHead
+	Translation *AdminAuthorTranslation
+}
+
+// AdminAuthorStore reads both author scopes from the same database snapshot.
+type AdminAuthorStore interface {
+	FindAdminAuthor(ctx context.Context, authorID identifier.ID, code locale.Code) (AdminAuthor, bool, error)
+}
+
+// AdminAuthors owns editorial author reads and their authorization.
+type AdminAuthors struct{ store AdminAuthorStore }
+
+// NewAdminAuthors composes the protected author read use case.
+func NewAdminAuthors(store AdminAuthorStore) *AdminAuthors {
+	return &AdminAuthors{store: store}
+}
+
+// ByID reads an author only after verifying editorial revision access.
+func (service *AdminAuthors) ByID(
+	ctx context.Context, authorization Authorization, authorID identifier.ID, code locale.Code,
+) (AdminAuthor, bool, error) {
+	if authorization == nil {
+		return AdminAuthor{}, false, errAuthConfiguration
+	}
+
+	_, err := authorization.Require(ctx, identity.ReadDrafts)
+	if err != nil {
+		return AdminAuthor{}, false, fmt.Errorf("authorize author read: %w", err)
+	}
+
+	canonical, _ := locale.Parse(string(code))
+	if canonical == "" || !authorID.IsV7() {
+		var absent AdminAuthor
+
+		return absent, false, nil
+	}
+
+	author, found, err := service.store.FindAdminAuthor(ctx, authorID, canonical)
+	if err != nil {
+		return AdminAuthor{}, false, fmt.Errorf("find editorial author: %w", err)
+	}
+
+	return author, found, nil
+}

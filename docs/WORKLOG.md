@@ -3060,3 +3060,25 @@ migration validation passed.
 
 **Gate:** P04.03d1 verifies public reading. Admin reading, updates, restore, and final
 mixed-load acceptance remain open.
+
+## 2026-11-06 — Protected author edit detail
+
+**What:** Add the editorial `adminAuthor` lookup by author UUID and exact locale.
+It returns shared fields, retirement state and the current revision ID and version
+for each present scope. The PostgreSQL query uses one statement and the existing
+restricted column grants.
+
+**Why:** The admin editor needs coherent optimistic write preconditions and must
+distinguish an absent translation from an absent author. Retained and disabled
+data remains inspectable by editors. Versions use decimal strings at the wire
+boundary to preserve PostgreSQL bigint precision in the static admin.
+
+**Verification:** The real API rejected the query before it existed. The focused
+native test then exercised both roles, anonymous denial, exact-locale absence,
+disabled-locale inspection, and the retired head through Ory and the restricted
+PostgreSQL role. Full PostgreSQL and Ory race suites passed in 23.665s and 43.103s.
+Application and transport race tests, default-all Go lint, architecture checks,
+codegen drift and Atlas validation passed.
+
+**Gate:** P04.03d2 covers edit detail. Paginated browsing and history, mutations,
+the rendered editor and full mixed-load acceptance remain open.

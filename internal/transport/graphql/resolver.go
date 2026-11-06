@@ -12,6 +12,7 @@ import (
 
 type resolver struct {
 	authors        *application.PublicAuthors
+	adminAuthors   *application.AdminAuthors
 	locales        *application.Locales
 	provisioning   *application.Provisioning
 	authority      *application.AuthorityManagement
@@ -19,12 +20,13 @@ type resolver struct {
 }
 
 func (root *resolver) Query() generated.QueryResolver {
-	return &queryResolver{locales: root.locales, authors: root.authors}
+	return &queryResolver{locales: root.locales, authors: root.authors, adminAuthors: root.adminAuthors}
 }
 
 type queryResolver struct {
-	authors *application.PublicAuthors
-	locales *application.Locales
+	authors      *application.PublicAuthors
+	adminAuthors *application.AdminAuthors
+	locales      *application.Locales
 }
 
 func (query *queryResolver) PublicLocales(ctx context.Context) ([]model.LocaleDefinition, error) {

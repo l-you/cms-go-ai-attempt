@@ -37,6 +37,23 @@ type DirectiveRoot struct {
 }
 
 type ComplexityRoot struct {
+	AdminAuthor struct {
+		Avatar      func(childComplexity int) int
+		Head        func(childComplexity int) int
+		ID          func(childComplexity int) int
+		Retired     func(childComplexity int) int
+		Slug        func(childComplexity int) int
+		Translation func(childComplexity int) int
+		UserID      func(childComplexity int) int
+	}
+
+	AdminAuthorTranslation struct {
+		Bio    func(childComplexity int) int
+		Head   func(childComplexity int) int
+		Locale func(childComplexity int) int
+		Name   func(childComplexity int) int
+	}
+
 	AuthorCreated struct {
 		AuthorID         func(childComplexity int) int
 		GlobalRevisionID func(childComplexity int) int
@@ -49,6 +66,11 @@ type ComplexityRoot struct {
 
 	AuthorCreationRejected struct {
 		Code func(childComplexity int) int
+	}
+
+	AuthorHead struct {
+		RevisionID func(childComplexity int) int
+		Version    func(childComplexity int) int
 	}
 
 	AuthorityDenied struct {
@@ -102,6 +124,7 @@ type ComplexityRoot struct {
 	}
 
 	Query struct {
+		AdminAuthor        func(childComplexity int, selector model.AdminAuthorSelector) int
 		PublicAuthorBySlug func(childComplexity int, slug string, locale model.Locale) int
 		PublicLocales      func(childComplexity int) int
 		Viewer             func(childComplexity int) int
@@ -133,6 +156,7 @@ type MutationResolver interface {
 	ProvisionIdentity(ctx context.Context, input model.ProvisionIdentityInput) (model.ProvisionIdentityResult, error)
 }
 type QueryResolver interface {
+	AdminAuthor(ctx context.Context, selector model.AdminAuthorSelector) (*model.AdminAuthor, error)
 	PublicAuthorBySlug(ctx context.Context, slug string, locale model.Locale) (*model.PublicAuthor, error)
 	Viewer(ctx context.Context) (*model.Viewer, error)
 	PublicLocales(ctx context.Context) ([]model.LocaleDefinition, error)
@@ -155,6 +179,74 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 	ec := newExecutionContext(nil, e, nil)
 	_ = ec
 	switch typeName + "." + field {
+
+	case "AdminAuthor.avatar":
+		if e.ComplexityRoot.AdminAuthor.Avatar == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthor.Avatar(childComplexity), true
+	case "AdminAuthor.head":
+		if e.ComplexityRoot.AdminAuthor.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthor.Head(childComplexity), true
+	case "AdminAuthor.id":
+		if e.ComplexityRoot.AdminAuthor.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthor.ID(childComplexity), true
+	case "AdminAuthor.retired":
+		if e.ComplexityRoot.AdminAuthor.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthor.Retired(childComplexity), true
+	case "AdminAuthor.slug":
+		if e.ComplexityRoot.AdminAuthor.Slug == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthor.Slug(childComplexity), true
+	case "AdminAuthor.translation":
+		if e.ComplexityRoot.AdminAuthor.Translation == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthor.Translation(childComplexity), true
+	case "AdminAuthor.userId":
+		if e.ComplexityRoot.AdminAuthor.UserID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthor.UserID(childComplexity), true
+
+	case "AdminAuthorTranslation.bio":
+		if e.ComplexityRoot.AdminAuthorTranslation.Bio == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthorTranslation.Bio(childComplexity), true
+	case "AdminAuthorTranslation.head":
+		if e.ComplexityRoot.AdminAuthorTranslation.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthorTranslation.Head(childComplexity), true
+	case "AdminAuthorTranslation.locale":
+		if e.ComplexityRoot.AdminAuthorTranslation.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthorTranslation.Locale(childComplexity), true
+	case "AdminAuthorTranslation.name":
+		if e.ComplexityRoot.AdminAuthorTranslation.Name == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminAuthorTranslation.Name(childComplexity), true
 
 	case "AuthorCreated.authorId":
 		if e.ComplexityRoot.AuthorCreated.AuthorID == nil {
@@ -188,6 +280,19 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.AuthorCreationRejected.Code(childComplexity), true
+
+	case "AuthorHead.revisionId":
+		if e.ComplexityRoot.AuthorHead.RevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorHead.RevisionID(childComplexity), true
+	case "AuthorHead.version":
+		if e.ComplexityRoot.AuthorHead.Version == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorHead.Version(childComplexity), true
 
 	case "AuthorityDenied.code":
 		if e.ComplexityRoot.AuthorityDenied.Code == nil {
@@ -339,6 +444,18 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.PublicAuthorAvatar.ID(childComplexity), true
 
+	case "Query.adminAuthor":
+		if e.ComplexityRoot.Query.AdminAuthor == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminAuthor_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminAuthor(childComplexity, args["selector"].(model.AdminAuthorSelector)), true
+
 	case "Query.publicAuthorBySlug":
 		if e.ComplexityRoot.Query.PublicAuthorBySlug == nil {
 			break
@@ -405,6 +522,7 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	ec := newExecutionContext(opCtx, e, make(chan graphql.DeferredResult))
 	inputUnmarshalers := func() *graphql.InputUnmarshalerIndex {
 		return graphql.NewInputUnmarshalerIndex(
+			graphql.NewInputUnmarshaler("AdminAuthorSelector", ec.unmarshalInputAdminAuthorSelector),
 			graphql.NewInputUnmarshaler("ChangeUserRoleInput", ec.unmarshalInputChangeUserRoleInput),
 			graphql.NewInputUnmarshaler("CreateAuthorInput", ec.unmarshalInputCreateAuthorInput),
 			graphql.NewInputUnmarshaler("DisableUserInput", ec.unmarshalInputDisableUserInput),
@@ -527,7 +645,36 @@ type PublicAuthor {
   avatar: PublicAuthorAvatar
 }
 
+type AuthorHead {
+  revisionId: UUID!
+  """Canonical positive decimal version, encoded as text to preserve all PostgreSQL bigint values."""
+  version: String!
+}
+
+type AdminAuthorTranslation {
+  locale: Locale!
+  name: String!
+  bio: String
+  head: AuthorHead!
+}
+
+type AdminAuthor {
+  id: UUID!
+  slug: String!
+  userId: UUID!
+  avatar: PublicAuthorAvatar
+  retired: Boolean!
+  head: AuthorHead!
+  translation: AdminAuthorTranslation
+}
+
+input AdminAuthorSelector {
+  id: UUID!
+  locale: Locale!
+}
+
 type Query {
+  adminAuthor(selector: AdminAuthorSelector!): AdminAuthor
   publicAuthorBySlug(slug: String!, locale: Locale!): PublicAuthor
  viewer: Viewer
   publicLocales: [LocaleDefinition!]!
@@ -674,6 +821,50 @@ var parsedSchema = gqlparser.MustLoadSchema(sources...)
 // childFields_* functions provide shared child field context lookups.
 // Each function is generated once per unique object type, deduplicating the
 // switch statements that were previously inlined in every fieldContext_* function.
+
+func (ec *executionContext) childFields_AdminAuthor(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AdminAuthor_id(ctx, field)
+	case "slug":
+		return ec.fieldContext_AdminAuthor_slug(ctx, field)
+	case "userId":
+		return ec.fieldContext_AdminAuthor_userId(ctx, field)
+	case "avatar":
+		return ec.fieldContext_AdminAuthor_avatar(ctx, field)
+	case "retired":
+		return ec.fieldContext_AdminAuthor_retired(ctx, field)
+	case "head":
+		return ec.fieldContext_AdminAuthor_head(ctx, field)
+	case "translation":
+		return ec.fieldContext_AdminAuthor_translation(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminAuthor", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminAuthorTranslation(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "locale":
+		return ec.fieldContext_AdminAuthorTranslation_locale(ctx, field)
+	case "name":
+		return ec.fieldContext_AdminAuthorTranslation_name(ctx, field)
+	case "bio":
+		return ec.fieldContext_AdminAuthorTranslation_bio(ctx, field)
+	case "head":
+		return ec.fieldContext_AdminAuthorTranslation_head(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminAuthorTranslation", field.Name)
+}
+
+func (ec *executionContext) childFields_AuthorHead(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "revisionId":
+		return ec.fieldContext_AuthorHead_revisionId(ctx, field)
+	case "version":
+		return ec.fieldContext_AuthorHead_version(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AuthorHead", field.Name)
+}
 
 func (ec *executionContext) childFields_LocaleDefinition(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
@@ -909,6 +1100,20 @@ func (ec *executionContext) field_Query___type_args(ctx context.Context, rawArgs
 	return args, nil
 }
 
+func (ec *executionContext) field_Query_adminAuthor_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.AdminAuthorSelector, error) {
+			return ec.unmarshalNAdminAuthorSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminAuthorSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Query_publicAuthorBySlug_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -990,6 +1195,295 @@ func (ec *executionContext) field___Type_fields_args(ctx context.Context, rawArg
 // endregion ***************************** args.gotpl *****************************
 
 // region    **************************** field.gotpl *****************************
+
+func (ec *executionContext) _AdminAuthor_id(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthor_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthor_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminAuthor", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminAuthor_slug(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthor_slug(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Slug, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthor_slug(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminAuthor", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminAuthor_userId(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthor_userId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UserID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthor_userId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminAuthor", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminAuthor_avatar(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthor_avatar(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Avatar, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PublicAuthorAvatar) graphql.Marshaler {
+			return ec.marshalOPublicAuthorAvatar2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicAuthorAvatar(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthor_avatar(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminAuthor",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PublicAuthorAvatar(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminAuthor_retired(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthor_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthor_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminAuthor", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AdminAuthor_head(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthor_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AuthorHead) graphql.Marshaler {
+			return ec.marshalNAuthorHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthor_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminAuthor",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AuthorHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminAuthor_translation(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthor) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthor_translation(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Translation, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminAuthorTranslation) graphql.Marshaler {
+			return ec.marshalOAdminAuthorTranslation2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminAuthorTranslation(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthor_translation(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminAuthor",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminAuthorTranslation(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminAuthorTranslation_locale(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthorTranslation) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthorTranslation_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthorTranslation_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminAuthorTranslation", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _AdminAuthorTranslation_name(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthorTranslation) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthorTranslation_name(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Name, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthorTranslation_name(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminAuthorTranslation", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminAuthorTranslation_bio(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthorTranslation) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthorTranslation_bio(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Bio, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthorTranslation_bio(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminAuthorTranslation", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminAuthorTranslation_head(ctx context.Context, field graphql.CollectedField, obj *model.AdminAuthorTranslation) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminAuthorTranslation_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AuthorHead) graphql.Marshaler {
+			return ec.marshalNAuthorHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminAuthorTranslation_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminAuthorTranslation",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AuthorHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
 
 func (ec *executionContext) _AuthorCreated_authorId(ctx context.Context, field graphql.CollectedField, obj *model.AuthorCreated) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
@@ -1104,6 +1598,52 @@ func (ec *executionContext) _AuthorCreationRejected_code(ctx context.Context, fi
 }
 func (ec *executionContext) fieldContext_AuthorCreationRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("AuthorCreationRejected", field, false, false, "AuthorCreationRejectionCode")
+}
+
+func (ec *executionContext) _AuthorHead_revisionId(ctx context.Context, field graphql.CollectedField, obj *model.AuthorHead) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorHead_revisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorHead_revisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorHead", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AuthorHead_version(ctx context.Context, field graphql.CollectedField, obj *model.AuthorHead) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorHead_version(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Version, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorHead_version(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorHead", field, false, false, "String")
 }
 
 func (ec *executionContext) _AuthorityDenied_code(ctx context.Context, field graphql.CollectedField, obj *model.AuthorityDenied) (ret graphql.Marshaler) {
@@ -1657,6 +2197,50 @@ func (ec *executionContext) _PublicAuthorAvatar_id(ctx context.Context, field gr
 }
 func (ec *executionContext) fieldContext_PublicAuthorAvatar_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("PublicAuthorAvatar", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _Query_adminAuthor(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminAuthor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminAuthor(ctx, fc.Args["selector"].(model.AdminAuthorSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminAuthor) graphql.Marshaler {
+			return ec.marshalOAdminAuthor2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminAuthor(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminAuthor(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminAuthor(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminAuthor_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
 }
 
 func (ec *executionContext) _Query_publicAuthorBySlug(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
@@ -3017,6 +3601,55 @@ func (ec *executionContext) fieldContext___Type_isOneOf(_ context.Context, field
 
 // region    **************************** input.gotpl *****************************
 
+func (ec *executionContext) unmarshalInputAdminAuthorSelector(ctx context.Context, obj any) (model.AdminAuthorSelector, error) {
+	var it model.AdminAuthorSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"id", "locale"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "id":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAdminAuthorSelector unmarshals raw into the AdminAuthorSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAdminAuthorSelector(ctx context.Context, raw any) (model.AdminAuthorSelector, error) {
+	var out model.AdminAuthorSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AdminAuthorSelector", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputChangeUserRoleInput(ctx context.Context, obj any) (model.ChangeUserRoleInput, error) {
 	var it model.ChangeUserRoleInput
 	if obj == nil {
@@ -3434,6 +4067,117 @@ func (ec *executionContext) _ProvisionIdentityResult(ctx context.Context, sel as
 
 // region    **************************** object.gotpl ****************************
 
+var adminAuthorImplementors = []string{"AdminAuthor"}
+
+func (ec *executionContext) _AdminAuthor(ctx context.Context, sel ast.SelectionSet, obj *model.AdminAuthor) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminAuthorImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminAuthor")
+		case "id":
+			out.Values[i] = ec._AdminAuthor_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "slug":
+			out.Values[i] = ec._AdminAuthor_slug(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "userId":
+			out.Values[i] = ec._AdminAuthor_userId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "avatar":
+			out.Values[i] = ec._AdminAuthor_avatar(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._AdminAuthor_retired(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "head":
+			out.Values[i] = ec._AdminAuthor_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "translation":
+			out.Values[i] = ec._AdminAuthor_translation(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminAuthorTranslationImplementors = []string{"AdminAuthorTranslation"}
+
+func (ec *executionContext) _AdminAuthorTranslation(ctx context.Context, sel ast.SelectionSet, obj *model.AdminAuthorTranslation) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminAuthorTranslationImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminAuthorTranslation")
+		case "locale":
+			out.Values[i] = ec._AdminAuthorTranslation_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "name":
+			out.Values[i] = ec._AdminAuthorTranslation_name(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "bio":
+			out.Values[i] = ec._AdminAuthorTranslation_bio(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "head":
+			out.Values[i] = ec._AdminAuthorTranslation_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
 var authorCreatedImplementors = []string{"AuthorCreated", "CreateAuthorResult"}
 
 func (ec *executionContext) _AuthorCreated(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorCreated) graphql.Marshaler {
@@ -3523,6 +4267,44 @@ func (ec *executionContext) _AuthorCreationRejected(ctx context.Context, sel ast
 			out.Values[i] = graphql.MarshalString("AuthorCreationRejected")
 		case "code":
 			out.Values[i] = ec._AuthorCreationRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var authorHeadImplementors = []string{"AuthorHead"}
+
+func (ec *executionContext) _AuthorHead(ctx context.Context, sel ast.SelectionSet, obj *model.AuthorHead) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, authorHeadImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AuthorHead")
+		case "revisionId":
+			out.Values[i] = ec._AuthorHead_revisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "version":
+			out.Values[i] = ec._AuthorHead_version(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -3958,6 +4740,12 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 		switch field.Name {
 		case "__typename":
 			out.Values[i] = graphql.MarshalString("Query")
+		case "adminAuthor":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminAuthor(ctx, field)
+				})
 		case "publicAuthorBySlug":
 			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
 				true, false,
@@ -4478,6 +5266,11 @@ func (ec *executionContext) ___Type(ctx context.Context, sel ast.SelectionSet, o
 
 // region    ***************************** type.gotpl *****************************
 
+func (ec *executionContext) unmarshalNAdminAuthorSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminAuthorSelector(ctx context.Context, v any) (model.AdminAuthorSelector, error) {
+	res, err := ec.unmarshalInputAdminAuthorSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNAuthorCreationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorCreationInputField(ctx context.Context, v any) (model.AuthorCreationInputField, error) {
 	var res model.AuthorCreationInputField
 	err := res.UnmarshalGQL(v)
@@ -4496,6 +5289,14 @@ func (ec *executionContext) unmarshalNAuthorCreationRejectionCode2githubᚗcom�
 
 func (ec *executionContext) marshalNAuthorCreationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorCreationRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.AuthorCreationRejectionCode) graphql.Marshaler {
 	return v
+}
+
+func (ec *executionContext) marshalNAuthorHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorHead(ctx context.Context, sel ast.SelectionSet, v *model.AuthorHead) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "AuthorHead!")
+		return graphql.Null
+	}
+	return ec._AuthorHead(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNAuthorityDenialCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAuthorityDenialCode(ctx context.Context, v any) (model.AuthorityDenialCode, error) {
@@ -4814,6 +5615,20 @@ func (ec *executionContext) marshalN__TypeKind2string(ctx context.Context, sel a
 		graphql.AddInvalidNullFromMarshaler(ctx, "__TypeKind!")
 	}
 	return res
+}
+
+func (ec *executionContext) marshalOAdminAuthor2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminAuthor(ctx context.Context, sel ast.SelectionSet, v *model.AdminAuthor) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminAuthor(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminAuthorTranslation2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminAuthorTranslation(ctx context.Context, sel ast.SelectionSet, v *model.AdminAuthorTranslation) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminAuthorTranslation(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalOBoolean2bool(ctx context.Context, v any) (bool, error) {

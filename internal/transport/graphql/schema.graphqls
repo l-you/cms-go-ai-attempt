@@ -40,7 +40,36 @@ type PublicAuthor {
   avatar: PublicAuthorAvatar
 }
 
+type AuthorHead {
+  revisionId: UUID!
+  """Canonical positive decimal version, encoded as text to preserve all PostgreSQL bigint values."""
+  version: String!
+}
+
+type AdminAuthorTranslation {
+  locale: Locale!
+  name: String!
+  bio: String
+  head: AuthorHead!
+}
+
+type AdminAuthor {
+  id: UUID!
+  slug: String!
+  userId: UUID!
+  avatar: PublicAuthorAvatar
+  retired: Boolean!
+  head: AuthorHead!
+  translation: AdminAuthorTranslation
+}
+
+input AdminAuthorSelector {
+  id: UUID!
+  locale: Locale!
+}
+
 type Query {
+  adminAuthor(selector: AdminAuthorSelector!): AdminAuthor
   publicAuthorBySlug(slug: String!, locale: Locale!): PublicAuthor
  viewer: Viewer
   publicLocales: [LocaleDefinition!]!

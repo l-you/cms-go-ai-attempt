@@ -64,3 +64,13 @@ JOIN public.author_translations AS localized ON localized.author_id = author.id
 JOIN public.locales AS registry ON registry.code = localized.locale AND registry.enabled
 WHERE author.slug = sqlc.arg(slug)::text AND localized.locale = sqlc.arg(locale)::text
     AND author.deleted_at IS NULL;
+
+-- name: FindAdminAuthor :one
+SELECT author.slug, author.user_id, author.avatar_id, author.deleted_at,
+    author.row_version, author.current_revision_id,
+    localized.name, localized.bio, localized.row_version AS locale_version,
+    localized.current_revision_id AS locale_revision_id
+FROM public.authors AS author
+LEFT JOIN public.author_translations AS localized
+    ON localized.author_id = author.id AND localized.locale = sqlc.arg(locale)::text
+WHERE author.id = sqlc.arg(id)::uuid;
