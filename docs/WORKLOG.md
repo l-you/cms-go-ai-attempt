@@ -2883,3 +2883,27 @@ validation worker, localization, or retention behavior is evidenced by this sche
 
 [PostgreSQL generated columns](https://www.postgresql.org/docs/18/ddl-generated-columns.html)
 [Legacy move to R2](https://github.com/RevoTale/cms/commit/47e6da5aff217c4bcddfdce52514d18ac193c90c)
+
+## 2026-11-06 — Persist immutable author history
+
+**What:** Add author and author-locale heads with typed append-only snapshots. Use deferred
+composite references and commit-time value checks for each head write. Require a one-step version
+advance, a matching applied head for each snapshot and a same-scope source for restoration.
+Retain foreign keys to avatar media from both current rows and history.
+
+**Why:** Shared and localized edits must be immediately visible with a matching snapshot in
+the same transaction. Checking each head write also prevents a transaction from skipping a
+snapshot by advancing the same head twice before commit.
+
+**Verification:** The initial test failed with missing tables. Atlas replay and local upgrade
+from 20261106000300 passed. An owned empty database replayed all migrations and committed two
+authors sharing one CMS user with independent locale heads. Real PostgreSQL tests verify
+localized restore, foreign locale/author rejection, version order, snapshot immutability and
+historical avatar row retention. Existing truncate tests now use CASCADE to exercise their
+triggers after foreign keys were introduced. Full PostgreSQL `-race` passed in 20.556s.
+Default-all Go lint and sqlc/gqlgen/Atlas drift checks passed.
+
+**Gate:** P04.03b2 verified. Author use cases, command receipts, search, GraphQL/admin and
+S3 cleanup rechecks remain open.
+
+[PostgreSQL deferred constraints](https://www.postgresql.org/docs/18/sql-set-constraints.html)

@@ -149,6 +149,6 @@ func TestMetadataChangeSchemaRejectsTruncate(t *testing.T) {
 	t.Parallel()
 
 	transaction := localeTransaction(t)
-	_, err := transaction.Exec(t.Context(), "TRUNCATE public.metadata_changes")
+	_, err := transaction.Exec(t.Context(), "TRUNCATE public.metadata_changes CASCADE")
 	requireJobSQLState(t, err, "23514")
 }

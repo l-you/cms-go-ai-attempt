@@ -154,6 +154,14 @@ historical fields into a newly validated revision, never edits an old snapshot, 
 typed conflict when a slug/URL/tag identifier has been claimed or a target is no longer usable.
 Global and locale restores are explicit; restoring a post does not rewind linked authors/tags.
 
+Author heads use deferred composite foreign keys including entity ID, version and revision ID.
+Translation heads also include locale. Every head write must match the named snapshot's values
+at commit. Versions start at one and advance one at a time when the pointer changes. Snapshot
+inserts require that the same scope reaches the new version. Restore provenance must resolve to
+a snapshot for the same author and, for localized text, the exact locale. Author snapshot tables
+reject updates, deletes and truncation. Current and historical avatar IDs reference the media
+registry. Worker-side soft deletion and S3 cleanup must also check retained references.
+
 Metadata snapshots are retained permanently under the existing manual-revision policy. Referenced
 avatars and other media needed by retained metadata history remain protected. Media history covers
 editable text, not S3 bytes: restoring text cannot resurrect a deleted binary. Blob deletion still

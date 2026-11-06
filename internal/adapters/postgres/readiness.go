@@ -8,7 +8,7 @@ import (
 )
 
 // SchemaVersion is the latest required immutable Atlas migration; tests check it against filenames.
-const SchemaVersion = "20261106000300"
+const SchemaVersion = "20261106000400"
 
 // Readiness verifies expected revision and complete, error-free Atlas history.
 type Readiness struct {

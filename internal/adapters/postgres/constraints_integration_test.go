@@ -27,7 +27,7 @@ func TestLocalesConstraints(t *testing.T) {
 		{name: "wrong dictionary", sql: "UPDATE locales SET search_config = 'english' WHERE code = 'uk-UA'", code: "23514"},
 		{name: "disable default", sql: "UPDATE locales SET enabled = false WHERE is_default", code: "23514"},
 		{name: "two defaults", sql: "UPDATE locales SET is_default = true WHERE code = 'uk-UA'", code: "23505"},
-		{name: "truncate default", sql: "TRUNCATE locales", code: "23514"},
+		{name: "truncate default", sql: "TRUNCATE locales CASCADE", code: "23514"},
 		{name: "missing default", sql: "UPDATE locales SET is_default = false WHERE is_default", code: "23514"},
 		{name: "delete registry", sql: "DELETE FROM locales", code: "23514"},
 	}
