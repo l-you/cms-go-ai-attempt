@@ -3395,3 +3395,27 @@ and locale add/edit/restore passed (3.371 s).
 
 **Gate:** P04.03g2 still needs the restricted PostgreSQL adapter and atomic search and audit
 acceptance. P04.03g3 will mount and verify the shared GraphQL mutations.
+
+## 2026-11-06 — P04.03g2a enforce shared author acceptance
+
+**What:** Added operation 6 receipts, shared metadata scope 2 and redacted audit actions 8–10.
+Deferred PostgreSQL checks require the active actor, resulting shared snapshot, audit and every
+eligible locale's current search row. Unchanged receipts retain the live shared head without
+a new change or audit. The API readiness contract grants read access to the metadata scope for
+these invoker checks.
+
+**Why:** The shared and localized commands are independent. Their actor and client UUID can be
+identical, so the append-only ledger needs distinct scopes. The commit check keeps all derived
+search rows aligned with a global change or retirement.
+
+**Verification:** The initial PostgreSQL test failed because operation 6 was unknown. Acceptance
+now rejects missing audit and stale projection, accepts an unchanged receipt, and upgrades a
+populated database from 01000 to 01100 before reusing an existing localized command UUID. The
+full PostgreSQL race suite passed (21.452 s), the final focused suite passed (1.297 s), and the
+native author Ory regressions passed (3.613 s). Codegen drift, strict lint, source limits and
+architecture passed. Atlas replay and local apply passed. Atlas emitted two uniqueness warnings
+for new partial indexes. At index creation, metadata scope 2 has no rows because the new column
+defaults to scope 1, and audit operation 6 is still prohibited by the old constraint.
+
+**Gate:** P04.03g2b must connect the restricted PostgreSQL writer. P04.03g3 API mutations and
+their runtime probe remain open.

@@ -28,7 +28,7 @@ GRANT SELECT (version, applied, total, error)
     ON atlas_schema_revisions.atlas_schema_revisions TO :"api_role";
 
 -- Author creation inserts new heads, immutable snapshots and the initial search document.
-GRANT SELECT (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id)
+GRANT SELECT (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id, command_scope)
     ON public.metadata_changes TO :"api_role";
 GRANT INSERT (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id)
     ON public.metadata_changes TO :"api_role";

@@ -418,6 +418,24 @@ no metadata change, audit or projection refresh. At commit, the actor must be ac
 revision must still be the current head of the live author, and the command must have no
 matching write audit or newly created translation snapshot.
 
+### Shared author write acceptance
+
+Operation `6 WRITE_AUTHOR_SHARED` records the author and resulting shared snapshot. It has no
+locale result pointer. The command's metadata history uses scope `2 WRITE_AUTHOR_SHARED`, with
+one change per actor and command UUID. Earlier records remain in scope 1 and keep their prior
+uniqueness rule. An actor can use the same command UUID in the shared and translation operations
+without colliding in the metadata ledger.
+
+A changed receipt must point to the current shared revision and its matching command change.
+The audit is redacted and uses action `8 AUTHOR_SHARED_EDITED`, `9 AUTHOR_SHARED_RESTORED`
+or `10 AUTHOR_RETIRED`. A live author must have an exact search row for every enabled stored
+locale. Retired authors have no author search rows. Disabled or missing translations have no
+projection. The commit checks current shared and localized revision IDs and the projected text.
+
+A no-op edit receipt may keep the live shared head. It requires no shared change or write audit
+for that command. Replay resolves the immutable result, including its historical retirement
+state, independently of the current head.
+
 ## Audit
 
 `audit_events` is append-only and records actor, action code, target type/ID, command ID, request

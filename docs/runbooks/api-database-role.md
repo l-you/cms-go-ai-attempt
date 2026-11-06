@@ -16,7 +16,7 @@ job/receipt/audit writes while keeping worker transitions and retained history i
 | audit_events | SELECT; INSERT typed event columns including the author target, excluding creation-time override |
 | authors | SELECT identity, profile, revision state and timestamps needed by queries; INSERT initial head; UPDATE id for row locking |
 | author_translations | SELECT and INSERT profile text and revision head; UPDATE name/bio/origin/version/current revision |
-| author revisions and metadata changes | SELECT columns needed by acceptance checks; INSERT immutable snapshots and change |
+| author revisions and metadata changes | SELECT columns needed by acceptance checks, including metadata command scope; INSERT immutable snapshots and change |
 | search_documents | SELECT projection inputs; INSERT and UPDATE derived author fields; table-level DELETE for projection removal |
 | job_attempts | SELECT job_id/attempt_number/finished_at/outcome only |
 | Atlas history | SELECT version/applied/total/error |

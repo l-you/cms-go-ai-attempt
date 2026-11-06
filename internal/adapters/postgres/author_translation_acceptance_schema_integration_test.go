@@ -67,7 +67,15 @@ func createAuthorForTranslationAcceptance(
 ) (acceptanceDatabaseFixture, sqlgen.CreateAuthorWithInitialTranslationParams) {
 	t.Helper()
 
-	database := newAcceptanceDatabaseFixture(t)
+	return createAuthorForTranslationAcceptanceAt(t, acceptanceAllMigrations)
+}
+
+func createAuthorForTranslationAcceptanceAt(
+	t *testing.T, mode acceptanceMigrationMode,
+) (acceptanceDatabaseFixture, sqlgen.CreateAuthorWithInitialTranslationParams) {
+	t.Helper()
+
+	database := newAcceptanceDatabaseFixtureAt(t, mode)
 	_, err := database.connection.Exec(t.Context(), userFixtureSQL)
 	require.NoError(t, err)
 	initial := authorCreateSQLParams(t)
