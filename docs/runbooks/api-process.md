@@ -1,13 +1,15 @@
 # API process and early resource feasibility
 
-The current API mounts public locales/health, nullable CMS viewer and the bounded Ory browser
-gateway. Static administration, identity provisioning/import, content and worker features remain
-pending. Native protected endpoint/current-subset resource acceptance is locally verified; this is not a full CMS release.
+The API serves public locales and health, nullable CMS viewer, the bounded Ory browser gateway
+and OWNER identity provisioning. The private worker completes the Ory identity and CMS mapping.
+Static administration, credential import and content operations remain pending.
 
 Run `task build:api` inside the existing Dev Container. It builds `bin/cms-api` with Go 1.27.3,
 CGO disabled, trimmed paths and stripped debug/symbol tables. Supply the required `CMS_` settings
 from the configuration runbook. Database values stay in environment/mounted secrets, never CLI
-arguments. API startup verifies the expected Atlas revision before binding the listener.
+arguments. Supply a restricted API login created from db/roles/api.sql. The process checks
+Atlas revision and the effective API role before binding the listener. HTTP readiness uses
+the schema probe. See [API database role](api-database-role.md).
 
 HTTP has a 5-second body/header read budget, 30-second idle timeout, configured execution deadline
 plus 5-second write allowance and an 8 KiB configured header budget. SIGTERM/interrupt first marks
@@ -59,14 +61,16 @@ Why: establish storage/startup/cancellation and memory feasibility before expand
 ## Reproducible P02 load gate
 
 Run `task test:load:probe` in the existing cms-go Dev Container with its local DATABASE_URL.
-The command builds the production-flags API and runs a separate Go generator for exactly 10 seconds
-of warm-up plus a 60-second measurement window. There is no flag to reduce duration/rate/concurrency.
+The task builds the production-flags API, grants an ephemeral restricted API role in the local
+CMS fixture, and runs the Go generator for 10 seconds of warm-up and 60 seconds of measurement. There is no flag to reduce duration/rate/concurrency.
 Only postgres/127.0.0.1/::1 on port 5432 with database cms is accepted; query host overrides fail.
 Do not point this tool at production or use it to start containers.
 
 The generator owns a loopback-bound child, validates every mixed response, captures private runtime
 snapshots and reads only that child's Linux status. It stops/reaps the child after the run. JSON is
-written to docs/reports/p02-resource.json and printed even when the completed measurement fails.
+written to docs/reports/p03-api-provision-resource.json after measurement. Standalone
+`go run ./cmd/cms-load` takes an explicit restricted local CMS_API_DATABASE_URL and writes the
+same current report. Setup failures preserve recorded evidence.
 Unsuccessful responses, late completions, unavailable counters, startup/shutdown errors or peak
 above 16 MiB return failure. Ctrl-C cancels the generator and its child.
 
@@ -81,8 +85,10 @@ real HTTP, PostgreSQL and process memory run on actual time.
 
 ## Protected runtime composition
 
-Startup validates schema and constructs the public session verifier, local user reader and one
-gateway without contacting Ory. GraphQL uses that same gateway SessionRead quota. Anonymous viewer
+Startup checks schema and API role, then constructs the public session verifier, local user
+reader and gateway. GraphQL shares the gateway SessionRead quota. The JobSubmit bucket allows
+a burst of three and refills one token every six seconds per socket peer. Each authorized
+provision call consumes a token, including replays and conflicts, before opening its transaction. Anonymous viewer
 does not invoke auth ports; actual provider outage yields AUTH_UNAVAILABLE for private data while
 public selections and PG readiness still work. No Admin origin enters API configuration/wiring.
 
@@ -99,7 +105,7 @@ is complemented by actual successful native-provider protected reads and the sep
 ## Protected process resource probe
 
 Run task test:load:auth for the actual native Ory/restricted PostgreSQL/signed-cookie profile.
-It saves docs/reports/p03-protected-resource.json without overwriting P02. See the accompanying
-Markdown report for fixed mix, exact results and limits. The first current-subset run passes
-at 15.515625 MiB VmHWM, 7000 correct responses and maximum concurrency 20. Remaining headroom is
-496 KiB; remeasure as features enter the process. P03.06/P14 are separate mandatory reruns.
+The current run saves docs/reports/p03-protected-provision-resource.json. It passes at
+15.309 MiB VmHWM with 7,000 correct responses at concurrency 20. See the
+[provisioning resource report](../reports/p03-api-provision-resource.md). P03.06 and P14
+cover later API slices and the final workload.

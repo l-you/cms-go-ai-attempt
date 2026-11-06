@@ -3,7 +3,7 @@
 What: pinned Kratos configuration and a real native-process integration fixture.
 Why: verify the provider's own behavior and database authority before wiring CMS authentication.
 
-Run task ory:install, task ory:check and task test:integration:ory -- -race inside the existing
+Run task atlas:install and task ory:install, then task test:integration:ory -- -race inside the existing
 cms-go Dev Container. The fixture validates the local cms database target, copies/hash-verifies
 the exact executable into its owned directory, uses constant process arguments and bounded file
 roots, and creates only uniquely named temporary roles/database. Secrets are generated at runtime;

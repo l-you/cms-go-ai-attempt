@@ -5,6 +5,7 @@ package generated
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"math"
 	"strconv"
@@ -28,6 +29,7 @@ func NewExecutableSchema(cfg Config) graphql.ExecutableSchema {
 type Config = graphql.Config[ResolverRoot, DirectiveRoot, ComplexityRoot]
 
 type ResolverRoot interface {
+	Mutation() MutationResolver
 	Query() QueryResolver
 }
 
@@ -35,10 +37,30 @@ type DirectiveRoot struct {
 }
 
 type ComplexityRoot struct {
+	CommandConflict struct {
+		Code func(childComplexity int) int
+	}
+
 	LocaleDefinition struct {
 		Code        func(childComplexity int) int
 		DisplayName func(childComplexity int) int
 		IsDefault   func(childComplexity int) int
+	}
+
+	Mutation struct {
+		ProvisionIdentity func(childComplexity int, input model.ProvisionIdentityInput) int
+	}
+
+	ProvisionAccepted struct {
+		JobID func(childComplexity int) int
+	}
+
+	ProvisionDenied struct {
+		Code func(childComplexity int) int
+	}
+
+	ProvisionInvalidInput struct {
+		Field func(childComplexity int) int
 	}
 
 	Query struct {
@@ -56,6 +78,9 @@ type ComplexityRoot struct {
 
 // region    ************************** generated!.gotpl **************************
 
+type MutationResolver interface {
+	ProvisionIdentity(ctx context.Context, input model.ProvisionIdentityInput) (model.ProvisionIdentityResult, error)
+}
 type QueryResolver interface {
 	Viewer(ctx context.Context) (*model.Viewer, error)
 	PublicLocales(ctx context.Context) ([]model.LocaleDefinition, error)
@@ -79,6 +104,13 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 	_ = ec
 	switch typeName + "." + field {
 
+	case "CommandConflict.code":
+		if e.ComplexityRoot.CommandConflict.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.CommandConflict.Code(childComplexity), true
+
 	case "LocaleDefinition.code":
 		if e.ComplexityRoot.LocaleDefinition.Code == nil {
 			break
@@ -97,6 +129,39 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.LocaleDefinition.IsDefault(childComplexity), true
+
+	case "Mutation.provisionIdentity":
+		if e.ComplexityRoot.Mutation.ProvisionIdentity == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_provisionIdentity_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.ProvisionIdentity(childComplexity, args["input"].(model.ProvisionIdentityInput)), true
+
+	case "ProvisionAccepted.jobId":
+		if e.ComplexityRoot.ProvisionAccepted.JobID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ProvisionAccepted.JobID(childComplexity), true
+
+	case "ProvisionDenied.code":
+		if e.ComplexityRoot.ProvisionDenied.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ProvisionDenied.Code(childComplexity), true
+
+	case "ProvisionInvalidInput.field":
+		if e.ComplexityRoot.ProvisionInvalidInput.Field == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ProvisionInvalidInput.Field(childComplexity), true
 
 	case "Query.publicLocales":
 		if e.ComplexityRoot.Query.PublicLocales == nil {
@@ -132,7 +197,9 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	opCtx := graphql.GetOperationContext(ctx)
 	ec := newExecutionContext(opCtx, e, make(chan graphql.DeferredResult))
 	inputUnmarshalers := func() *graphql.InputUnmarshalerIndex {
-		return graphql.NewInputUnmarshalerIndex()
+		return graphql.NewInputUnmarshalerIndex(
+			graphql.NewInputUnmarshaler("ProvisionIdentityInput", ec.unmarshalInputProvisionIdentityInput),
+		)
 	}
 	first := true
 
@@ -166,6 +233,21 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 			}
 
 			return &response
+		}
+	case ast.Mutation:
+		return func(ctx context.Context) *graphql.Response {
+			if !first {
+				return nil
+			}
+			first = false
+			ctx = graphql.WithLazyInputUnmarshalerIndex(ctx, inputUnmarshalers)
+			data := ec._Mutation(ctx, opCtx.Operation.SelectionSet)
+			var buf bytes.Buffer
+			data.MarshalGQL(&buf)
+
+			return &graphql.Response{
+				Data: buf.Bytes(),
+			}
 		}
 
 	default:
@@ -225,6 +307,49 @@ type Viewer {
 type Query {
  viewer: Viewer
   publicLocales: [LocaleDefinition!]!
+}
+
+input ProvisionIdentityInput {
+  commandId: UUID!
+  email: String!
+  role: UserRole!
+}
+
+enum ProvisionInputField {
+  COMMAND_ID
+  EMAIL
+  ROLE
+}
+
+enum ProvisionDenialCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+}
+
+enum CommandConflictCode {
+  COMMAND_CONFLICT
+}
+
+type ProvisionAccepted {
+  jobId: UUID!
+}
+
+type ProvisionInvalidInput {
+  field: ProvisionInputField!
+}
+
+type ProvisionDenied {
+  code: ProvisionDenialCode!
+}
+
+type CommandConflict {
+  code: CommandConflictCode!
+}
+
+union ProvisionIdentityResult = ProvisionAccepted | ProvisionInvalidInput | ProvisionDenied | CommandConflict
+
+type Mutation {
+  provisionIdentity(input: ProvisionIdentityInput!): ProvisionIdentityResult!
 }
 `, BuiltIn: false},
 }
@@ -372,6 +497,20 @@ func (ec *executionContext) childFields___Type(ctx context.Context, field graphq
 
 // region    ***************************** args.gotpl *****************************
 
+func (ec *executionContext) field_Mutation_provisionIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.ProvisionIdentityInput, error) {
+			return ec.unmarshalNProvisionIdentityInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionIdentityInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Query___type_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -446,6 +585,29 @@ func (ec *executionContext) field___Type_fields_args(ctx context.Context, rawArg
 
 // region    **************************** field.gotpl *****************************
 
+func (ec *executionContext) _CommandConflict_code(ctx context.Context, field graphql.CollectedField, obj *model.CommandConflict) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_CommandConflict_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.CommandConflictCode) graphql.Marshaler {
+			return ec.marshalNCommandConflictCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCommandConflictCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_CommandConflict_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("CommandConflict", field, false, false, "CommandConflictCode")
+}
+
 func (ec *executionContext) _LocaleDefinition_code(ctx context.Context, field graphql.CollectedField, obj *model.LocaleDefinition) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -513,6 +675,119 @@ func (ec *executionContext) _LocaleDefinition_isDefault(ctx context.Context, fie
 }
 func (ec *executionContext) fieldContext_LocaleDefinition_isDefault(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("LocaleDefinition", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _Mutation_provisionIdentity(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_provisionIdentity(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().ProvisionIdentity(ctx, fc.Args["input"].(model.ProvisionIdentityInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ProvisionIdentityResult) graphql.Marshaler {
+			return ec.marshalNProvisionIdentityResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionIdentityResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_provisionIdentity(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type ProvisionIdentityResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_provisionIdentity_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ProvisionAccepted_jobId(ctx context.Context, field graphql.CollectedField, obj *model.ProvisionAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ProvisionAccepted_jobId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.JobID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ProvisionAccepted_jobId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ProvisionAccepted", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _ProvisionDenied_code(ctx context.Context, field graphql.CollectedField, obj *model.ProvisionDenied) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ProvisionDenied_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ProvisionDenialCode) graphql.Marshaler {
+			return ec.marshalNProvisionDenialCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionDenialCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ProvisionDenied_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ProvisionDenied", field, false, false, "ProvisionDenialCode")
+}
+
+func (ec *executionContext) _ProvisionInvalidInput_field(ctx context.Context, field graphql.CollectedField, obj *model.ProvisionInvalidInput) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ProvisionInvalidInput_field(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Field, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ProvisionInputField) graphql.Marshaler {
+			return ec.marshalNProvisionInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionInputField(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ProvisionInvalidInput_field(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ProvisionInvalidInput", field, false, false, "ProvisionInputField")
 }
 
 func (ec *executionContext) _Query_viewer(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
@@ -1760,13 +2035,143 @@ func (ec *executionContext) fieldContext___Type_isOneOf(_ context.Context, field
 
 // region    **************************** input.gotpl *****************************
 
+func (ec *executionContext) unmarshalInputProvisionIdentityInput(ctx context.Context, obj any) (model.ProvisionIdentityInput, error) {
+	var it model.ProvisionIdentityInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "email", "role"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "email":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("email"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Email = data
+		case "role":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("role"))
+			data, err := ec.unmarshalNUserRole2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUserRole(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Role = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalProvisionIdentityInput unmarshals raw into the ProvisionIdentityInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalProvisionIdentityInput(ctx context.Context, raw any) (model.ProvisionIdentityInput, error) {
+	var out model.ProvisionIdentityInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ProvisionIdentityInput", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
 
+func (ec *executionContext) _ProvisionIdentityResult(ctx context.Context, sel ast.SelectionSet, obj model.ProvisionIdentityResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.ProvisionInvalidInput:
+		return ec._ProvisionInvalidInput(ctx, sel, &obj)
+	case *model.ProvisionInvalidInput:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ProvisionInvalidInput(ctx, sel, obj)
+	case model.ProvisionDenied:
+		return ec._ProvisionDenied(ctx, sel, &obj)
+	case *model.ProvisionDenied:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ProvisionDenied(ctx, sel, obj)
+	case model.ProvisionAccepted:
+		return ec._ProvisionAccepted(ctx, sel, &obj)
+	case *model.ProvisionAccepted:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ProvisionAccepted(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of ProvisionIdentityResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
 // endregion ************************** interface.gotpl ***************************
 
 // region    **************************** object.gotpl ****************************
+
+var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult"}
+
+func (ec *executionContext) _CommandConflict(ctx context.Context, sel ast.SelectionSet, obj *model.CommandConflict) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, commandConflictImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("CommandConflict")
+		case "code":
+			out.Values[i] = ec._CommandConflict_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
 
 var localeDefinitionImplementors = []string{"LocaleDefinition"}
 
@@ -1791,6 +2196,148 @@ func (ec *executionContext) _LocaleDefinition(ctx context.Context, sel ast.Selec
 			}
 		case "isDefault":
 			out.Values[i] = ec._LocaleDefinition_isDefault(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mutationImplementors = []string{"Mutation"}
+
+func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mutationImplementors)
+	ctx = graphql.WithFieldContext(ctx, &graphql.FieldContext{
+		Object: "Mutation",
+	})
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		innerCtx := graphql.WithRootFieldContext(ctx, &graphql.RootFieldContext{
+			Object: field.Name,
+			Field:  field,
+		})
+
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("Mutation")
+		case "provisionIdentity":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_provisionIdentity(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var provisionAcceptedImplementors = []string{"ProvisionAccepted", "ProvisionIdentityResult"}
+
+func (ec *executionContext) _ProvisionAccepted(ctx context.Context, sel ast.SelectionSet, obj *model.ProvisionAccepted) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, provisionAcceptedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ProvisionAccepted")
+		case "jobId":
+			out.Values[i] = ec._ProvisionAccepted_jobId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var provisionDeniedImplementors = []string{"ProvisionDenied", "ProvisionIdentityResult"}
+
+func (ec *executionContext) _ProvisionDenied(ctx context.Context, sel ast.SelectionSet, obj *model.ProvisionDenied) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, provisionDeniedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ProvisionDenied")
+		case "code":
+			out.Values[i] = ec._ProvisionDenied_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var provisionInvalidInputImplementors = []string{"ProvisionInvalidInput", "ProvisionIdentityResult"}
+
+func (ec *executionContext) _ProvisionInvalidInput(ctx context.Context, sel ast.SelectionSet, obj *model.ProvisionInvalidInput) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, provisionInvalidInputImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ProvisionInvalidInput")
+		case "field":
+			out.Values[i] = ec._ProvisionInvalidInput_field(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -2287,6 +2834,16 @@ func (ec *executionContext) marshalNBoolean2bool(ctx context.Context, sel ast.Se
 	return res
 }
 
+func (ec *executionContext) unmarshalNCommandConflictCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCommandConflictCode(ctx context.Context, v any) (model.CommandConflictCode, error) {
+	var res model.CommandConflictCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNCommandConflictCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCommandConflictCode(ctx context.Context, sel ast.SelectionSet, v model.CommandConflictCode) graphql.Marshaler {
+	return v
+}
+
 func (ec *executionContext) unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx context.Context, v any) (model.Locale, error) {
 	var res model.Locale
 	err := res.UnmarshalGQL(v)
@@ -2315,6 +2872,39 @@ func (ec *executionContext) marshalNLocaleDefinition2ᚕgithubᚗcomᚋRevoTale�
 	}
 
 	return ret
+}
+
+func (ec *executionContext) unmarshalNProvisionDenialCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionDenialCode(ctx context.Context, v any) (model.ProvisionDenialCode, error) {
+	var res model.ProvisionDenialCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNProvisionDenialCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionDenialCode(ctx context.Context, sel ast.SelectionSet, v model.ProvisionDenialCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNProvisionIdentityInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionIdentityInput(ctx context.Context, v any) (model.ProvisionIdentityInput, error) {
+	res, err := ec.unmarshalInputProvisionIdentityInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNProvisionIdentityResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionIdentityResult(ctx context.Context, sel ast.SelectionSet, v model.ProvisionIdentityResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "ProvisionIdentityResult!")
+		return graphql.Null
+	}
+	return ec._ProvisionIdentityResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNProvisionInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionInputField(ctx context.Context, v any) (model.ProvisionInputField, error) {
+	var res model.ProvisionInputField
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNProvisionInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionInputField(ctx context.Context, sel ast.SelectionSet, v model.ProvisionInputField) graphql.Marshaler {
+	return v
 }
 
 func (ec *executionContext) unmarshalNString2string(ctx context.Context, v any) (string, error) {

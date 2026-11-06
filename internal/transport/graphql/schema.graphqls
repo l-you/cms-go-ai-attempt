@@ -31,3 +31,46 @@ type Query {
  viewer: Viewer
   publicLocales: [LocaleDefinition!]!
 }
+
+input ProvisionIdentityInput {
+  commandId: UUID!
+  email: String!
+  role: UserRole!
+}
+
+enum ProvisionInputField {
+  COMMAND_ID
+  EMAIL
+  ROLE
+}
+
+enum ProvisionDenialCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+}
+
+enum CommandConflictCode {
+  COMMAND_CONFLICT
+}
+
+type ProvisionAccepted {
+  jobId: UUID!
+}
+
+type ProvisionInvalidInput {
+  field: ProvisionInputField!
+}
+
+type ProvisionDenied {
+  code: ProvisionDenialCode!
+}
+
+type CommandConflict {
+  code: CommandConflictCode!
+}
+
+union ProvisionIdentityResult = ProvisionAccepted | ProvisionInvalidInput | ProvisionDenied | CommandConflict
+
+type Mutation {
+  provisionIdentity(input: ProvisionIdentityInput!): ProvisionIdentityResult!
+}

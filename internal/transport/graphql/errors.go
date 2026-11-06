@@ -9,6 +9,7 @@ import (
 
 	gql "github.com/99designs/gqlgen/graphql"
 	"github.com/99designs/gqlgen/graphql/errcode"
+	"github.com/vektah/gqlparser/v2/ast"
 	"github.com/vektah/gqlparser/v2/gqlerror"
 
 	"github.com/RevoTale/cms-go/internal/transport/requestmeta"
@@ -26,7 +27,7 @@ func requestID(ctx context.Context) string {
 
 func presentError(logger *slog.Logger) gql.ErrorPresenterFunc {
 	return func(ctx context.Context, err error) *gqlerror.Error {
-		code := safeErrorCode(err)
+		code := safeErrorCode(ctx, err)
 		if code == codeInternal {
 			logger.ErrorContext(ctx, "graphql.internal_error", "request_id", requestID(ctx))
 		}
@@ -39,7 +40,7 @@ func presentError(logger *slog.Logger) gql.ErrorPresenterFunc {
 	}
 }
 
-func safeErrorCode(err error) string {
+func safeErrorCode(ctx context.Context, err error) string {
 	operationCode := operationErrorCode(err)
 	if operationCode != "" {
 		return operationCode
@@ -48,6 +49,10 @@ func safeErrorCode(err error) string {
 	graphError, ok := errors.AsType[*gqlerror.Error](err)
 	if !ok {
 		return codeInternal
+	}
+
+	if provisionCoercionError(ctx, graphError) {
+		return codeBadRequest
 	}
 
 	code, _ := graphError.Extensions["code"].(string)
@@ -109,5 +114,24 @@ func (handler *Handler) reject(writer http.ResponseWriter, request *http.Request
 	if err != nil {
 		handler.options.Logger.DebugContext(request.Context(), "graphql.response_write_failed", "request_id",
 			requestID(request.Context()))
+	}
+}
+
+func provisionCoercionError(ctx context.Context, failure *gqlerror.Error) bool {
+	field := gql.GetFieldContext(ctx)
+	if field == nil || field.Object != "Mutation" || field.Field.Name != "provisionIdentity" || field.Args != nil {
+		return false
+	}
+
+	path := failure.Path
+	if len(path) != 3 || path[0] != ast.PathName(field.Field.Alias) || path[1] != ast.PathName("input") {
+		return false
+	}
+
+	switch path[2] {
+	case ast.PathName("commandId"), ast.PathName("email"), ast.PathName("role"):
+		return true
+	default:
+		return false
 	}
 }

@@ -36,7 +36,7 @@ func TestProvisionStoreCommitTransportLossRecoversSameKey(t *testing.T) {
 
 			role := newAPIRoleFixture(t)
 			pool, trace := newCommitFaultPool(ctx, t, role, test.mode)
-			fixture := commitProvisionFixture(ctx, t, role, pool)
+			fixture := restrictedProvisionFixture(ctx, t, role, pool)
 
 			var backend int32
 
@@ -121,7 +121,7 @@ func TestCommitFaultPassThroughConfirmsRealCommit(t *testing.T) {
 
 	role := newAPIRoleFixture(t)
 	pool, trace := newCommitFaultPool(ctx, t, role, passCommit)
-	fixture := commitProvisionFixture(ctx, t, role, pool)
+	fixture := restrictedProvisionFixture(ctx, t, role, pool)
 	request := provisionStoreRequest(t, acceptanceCommandID, "new@example.test", identity.Owner)
 	receipt, err := fixture.service.Provision(ctx, fixture.scope(ctx, t), request)
 	require.NoError(t, err)

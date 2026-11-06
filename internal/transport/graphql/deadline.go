@@ -10,7 +10,13 @@ import (
 func operationDeadline(options Options) gql.OperationMiddleware {
 	return func(ctx context.Context, next gql.OperationHandler) gql.ResponseHandler {
 		deadline := options.Limits.ReadTimeout
-		if gql.GetOperationContext(ctx).Operation.Operation == ast.Mutation {
+
+		operation := gql.GetOperationContext(ctx)
+		if operation.Operation.Operation == ast.Mutation {
+			if !allowsMutationOrigin(ctx, operation, options.AllowedOrigins) {
+				return originRefusal(ctx)
+			}
+
 			deadline = options.Limits.WriteTimeout
 		}
 

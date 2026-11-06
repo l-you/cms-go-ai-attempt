@@ -12,8 +12,8 @@ Ory, PostgreSQL and the load generator run outside API process memory accounting
 Inside the already-running cms-go Dev Container, run `task test:load:auth`. It checks the pinned
 Ory executable, builds the API with CGO disabled, trimmed paths and stripped symbols, then runs
 the resource-tagged native fixture. The fixture creates only owned local identities/mappings/
-roles/database, supplies the cookie in its HTTP client and saves this separate report even when
-acceptance fails. No production data or session value is persisted in the report.
+roles/database and supplies the cookie in its HTTP client. The current task writes
+p03-protected-provision-resource.json. This report records the earlier run. No production data or session value is persisted in the report.
 
 The workload is fixed: 10-second warm-up plus 60 seconds, waves of 20 every 200 ms (100 req/s).
 Each group of four requests contains one live health, one ready health, one complete public

@@ -2486,3 +2486,54 @@ The 2026-11-06 focused rerun passed in 1.489s. Read-only review found no actiona
 
 **Gate.** P03.04b local acceptance is verified. P03.04c covers executable authority and
 GraphQL mutation wiring plus native worker completion.
+
+## 2026-11-06 — P03.04c1 provision GraphQL transport
+
+**What.** Add the typed provisionIdentity mutation and committed job receipt. Check the exact
+Origin of the selected mutation before authentication. Browser mutations require an allowlisted
+Origin. Native bearer requests can omit it. Any supplied Origin must match an allowlist member
+exactly. Job acceptance remains in the application and the PostgreSQL transaction.
+
+**Why.** A typed union lets clients handle invalid input, denial and conflict. The origin check
+blocks cross-origin command attempts before session lookup. Operation selection preserves public
+reads in documents that contain an unselected mutation.
+
+**Evidence.** The first targeted test failed to compile before mutation options were added.
+GraphQL origin tests verify duplicate, foreign, absent cookie Origin and exact matching behavior.
+The restricted-role HTTP handler integration verifies commit, normalized replay, changed-body
+conflict and invalid mailbox. Review reproduced malformed UUIDs returning INTERNAL_ERROR and generating an internal log.
+Classifying the pinned gqlgen input coercion path returns redacted BAD_REQUEST before session
+lookup. Foundation, focused PostgreSQL race (1.230s) and generation drift pass. Q-008 records the two interface signatures required by generated gqlgen code.
+
+**Gate.** Working tree checkpoint. Executable provisioning, startup authority, job quota and
+native Ory/worker completion are P03.04c2.
+
+## 2026-11-06 — P03.04c2 executable provisioning and job quota
+
+**What.** Connect the typed mutation to the pgx provisioning service. The API checks Atlas
+revision and effective restricted privileges before listen. The readiness endpoint uses the
+schema probe. Add an independent job bucket with a burst of three and six-second refill
+interval, keyed by the actual socket peer. Authorization runs before the debit and the
+transaction follows the debit. A replay or conflict consumes the same token as a new command.
+
+**Why.** Enforce the API SQL boundary at startup and bound queued work without exhausting
+the session quota. The native test uses separate API and worker roles and an owned migrated
+CMS database so immutable receipts and audits can be verified and the database cleaned up.
+
+**Evidence.** A real Kratos OWNER logs in, receives a durable job ID through cms-api,
+replays it, gets a typed conflict for changed input and a rate-limit refusal on request
+four. The independent SQL query sees one job and audit before cms-worker starts. The
+worker commits one successful attempt and creates the Ory identity and active CMS mapping.
+The process refuses the migration owner before bind. Foundation, drift, PostgreSQL race
+(19.912s) and native Ory race (32.643s) pass. The public process probe passes 7,000 requests
+at concurrency 20, 99.998 req/s during measurement and VmHWM 15,994,880 bytes. The native
+protected read probe also passes 7,000 correct responses at concurrency 20 and VmHWM
+16,052,224 bytes. Both retain their 16 MiB gate.
+
+**Review.** The standalone load command now requires CMS_API_DATABASE_URL and writes a
+current report. Setup failures preserve report history. Task checks the pinned Atlas binary
+before native provisioning fixtures. The Woodpecker public probe runs with the existing
+ephemeral restricted API fixture. The remote pipeline remains unverified.
+
+**Gate.** P03.04c verified locally. Proceed with P03.04d synchronous local disablement,
+role changes and atomic last-OWNER protection.

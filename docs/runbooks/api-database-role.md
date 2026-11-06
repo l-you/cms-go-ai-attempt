@@ -50,11 +50,11 @@ unexpected sequence privileges, executable user SECURITY DEFINER functions and d
 function signatures. A table/column disappearing cannot silently shrink the expected matrix.
 It performs no role creation, grants, migrations or provider calls.
 
-This probe and template are locally verified. Current internal/api.Run still uses schema-only
-readiness: P03.04c must wire the new probe before exposing the command mutation, update runtime
-fixtures, and verify actual refusal/startup and native worker completion. Standalone role tests
-do not claim that executable gate is already active. Real commit-acknowledgment-loss recovery
-is verified locally. See [transport-loss tests](provision-acceptance.md#commit-transport-loss).
+internal/api.Run calls this probe before listening. Runtime HTTP readiness checks the Atlas
+revision. The process test verifies refusal with the migration owner login and successful
+startup with a restricted login. The native test runs the API and worker under separate
+restricted logins and verifies committed provisioning through Ory. Real commit acknowledgment
+loss is verified locally. See [transport-loss tests](provision-acceptance.md#commit-transport-loss).
 
 ## Prepared operator application
 

@@ -14,7 +14,7 @@ const (
 
 type ratePeer struct {
 	seen    time.Time
-	buckets [FlowRead]rateBucket
+	buckets [JobSubmit]rateBucket
 }
 
 // RateLimiter owns bounded process-local peer quotas. It never trusts forwarded IP headers.
@@ -35,7 +35,7 @@ func (limiter *RateLimiter) Allow(address netip.Addr, class RouteClass, now time
 		return false
 	}
 
-	if class < FlowInit || class > FlowRead {
+	if class < FlowInit || class > JobSubmit {
 		return false
 	}
 

@@ -73,6 +73,10 @@ linters:
         text: '^Query returns interface'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/provision_resolver\.go$'
+        text: '^(Mutation|ProvisionIdentity) returns interface'
+        linters:
+          - ireturn
       - path: '^internal/adapters/ory/(session_fixture_integration_test|session_protocol_integration_test|gateway_fixture_integration_test)\.go$'
         linters:
           - tagliatelle

@@ -39,7 +39,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 ## Next action
 
 1. Private identity worker authority, executable, SIGTERM/SIGKILL/restart and separate identity-work resource report are verified locally. See [worker resource report](reports/p03-worker-resource.md).
-2. P03.04a1 canonical provision request/fingerprint is verified. a2 application-owned fresh OWNER/transaction policy is verified through port fixtures. b1 strict idempotency/audit schema and real complete/failed commits are verified. b2a UUIDv7 and b2b real pgx/sqlc transaction/lock/replay/conflict/rollback acceptance are verified; b2c restricted API grants/standalone authority probe are verified; b2d real commit-acknowledgment-loss recovery is verified. Next is P03.04c API startup-probe and mutation wiring. Continue owner-controlled provisioning and synchronous local disablement with durable private follow-up; retain deactivation reconciliation, bootstrap/invitation and actual authorization matrix.
+2. P03.04a1 canonical provision request/fingerprint is verified. a2 application-owned fresh OWNER/transaction policy is verified through port fixtures. b1 strict idempotency/audit schema and real complete/failed commits are verified. b2a UUIDv7 and b2b real pgx/sqlc transaction/lock/replay/conflict/rollback acceptance are verified; b2c restricted API grants/standalone authority probe are verified; b2d real commit-acknowledgment-loss recovery is verified. P03.04c is verified through native Ory login, API/worker executables, restricted SQL roles, exact origin, replay and job quota. Next is P03.04d synchronous local disablement and role changes with last-OWNER protection. Deactivation reconciliation and bootstrap/invitation remain pending.
 3. P03.05 legacy password import/login/rehash proof, then P03.06 long-SQL cancellation and protected API resource gate.
 4. Keep admin/content/media/search/AI/import and final P14 mixed acceptance intact. Existing worker figures cover identity only, not future media/AI work.
 
@@ -52,9 +52,10 @@ Short standard-runtime probes exceeded 16 MiB. One API scheduler processor + GC 
 15136/15032/15044 KiB in three five-second paced runs. The historical P02 public-subset complete-duration measurement passed: VmHWM 15220736 bytes, no failures across 7000 requests,
 maximum concurrency 20. Final-mix acceptance remains unverified. See docs/reports/p02-resource.md
 and the API process runbook for every kept/rejected experiment.
-The native protected-subset run now passes at VmHWM 16269312 bytes (15.515625 MiB), zero errors
-over 7000 requests, maximum concurrency 20. Headroom is 496 KiB; final CMS acceptance remains
-unverified. See docs/reports/p03-protected-resource.md and its raw JSON.
+After provisioning wiring, the public and native protected read subsets pass at VmHWM
+15,994,880 and 16,052,224 bytes respectively. Each completed 7,000 correct requests with
+maximum concurrency 20. See docs/reports/p03-api-provision-resource.md. Full CMS acceptance
+remains pending.
 
 Approval evidence: after the specification summary, the owner replied "так" and confirmed
 continuation with "ьак". No implementation or production cutover approval is inferred from this.

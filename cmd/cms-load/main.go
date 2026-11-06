@@ -19,6 +19,8 @@ const probeDeadline = 90 * time.Second
 const outputFailureExit = 2
 const reportPermissions = 0o600
 
+var errProbeDatabase = errors.New("CMS_API_DATABASE_URL requires an explicit restricted local API login")
+
 func main() {
 	err := run()
 	if err != nil {
@@ -38,7 +40,15 @@ func run() error {
 	ctx, cancel := context.WithTimeout(parent, probeDeadline)
 	defer cancel()
 
-	report, runErr := load.RunProbe(ctx, os.Getenv("DATABASE_URL"))
+	database := os.Getenv("CMS_API_DATABASE_URL")
+	if database == "" {
+		return errProbeDatabase
+	}
+
+	report, runErr := load.RunProbe(ctx, database)
+	if runErr != nil && report.StartedUTC.IsZero() {
+		return fmt.Errorf("initialize resource probe: %w", runErr)
+	}
 
 	writeErr := writeReport(report)
 
@@ -72,7 +82,7 @@ func saveReport(encoded []byte) error {
 		return fmt.Errorf("open report root: %w", err)
 	}
 
-	writeErr := root.WriteFile("p02-resource.json", encoded, reportPermissions)
+	writeErr := root.WriteFile("p03-api-provision-resource.json", encoded, reportPermissions)
 
 	closeErr := root.Close()
 	if writeErr != nil || closeErr != nil {

@@ -1,4 +1,4 @@
-// Command cms-api starts the current read-only API with strict configuration and bounded shutdown.
+// Command cms-api starts the CMS API with strict configuration and bounded shutdown.
 package main
 
 import (

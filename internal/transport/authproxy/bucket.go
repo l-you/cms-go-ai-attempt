@@ -59,7 +59,7 @@ func rateBudget(class RouteClass) (bucketPolicy, bool) {
 		return bucketPolicy{burst: flowInitBurst, interval: tenPerMinuteInterval}, true
 	case LoginSubmit, LogoutSubmit:
 		return bucketPolicy{burst: credentialBurst, interval: thirtyPerMinuteInterval}, true
-	case AccountSubmit, RecoverySubmit:
+	case AccountSubmit, RecoverySubmit, JobSubmit:
 		return bucketPolicy{burst: recoveryBurst, interval: tenPerMinuteInterval}, true
 	case SessionRead, FlowRead:
 		return bucketPolicy{burst: readBurst, interval: twoHundredPerSecondInterval}, true

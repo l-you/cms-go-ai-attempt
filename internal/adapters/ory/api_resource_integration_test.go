@@ -54,7 +54,8 @@ func TestAPIProtectedResourceProbe(t *testing.T) {
 	}, &client)
 	encoded, err := json.MarshalIndent(report, "", "  ")
 	require.NoError(t, err)
-	require.NoError(t, os.WriteFile("docs/reports/p03-protected-resource.json", append(encoded, '\n'), fixturePermissions))
+	require.NoError(t, os.WriteFile("docs/reports/p03-protected-provision-resource.json",
+		append(encoded, '\n'), fixturePermissions))
 	assert.NoError(t, runErr)
 	assert.True(t, report.Passed)
 	assert.Equal(t, 1000, report.Warmup.Successful)

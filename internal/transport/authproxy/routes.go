@@ -21,6 +21,8 @@ const (
 	SessionRead RouteClass = 6
 	// FlowRead reads a browser flow, public error or the single configured identity schema.
 	FlowRead RouteClass = 7
+	// JobSubmit meters authenticated local commands that enqueue work.
+	JobSubmit RouteClass = 8
 )
 
 // Classify accepts exact public gateway paths/methods; unknown or noncanonical input fails closed.
@@ -36,6 +38,8 @@ func Classify(method, path string) (RouteClass, bool) {
 		allowed = method == http.MethodPost
 	case AccountSubmit, RecoverySubmit:
 		allowed = method == http.MethodGet || method == http.MethodPost
+	case JobSubmit:
+		return 0, false
 	default:
 		return 0, false
 	}

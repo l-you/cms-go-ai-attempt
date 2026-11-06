@@ -16,7 +16,7 @@ func operationErrorCode(err error) string {
 		return "REQUEST_CANCELED"
 	case errors.Is(err, application.ErrAuthenticationUnavailable):
 		return "AUTH_UNAVAILABLE"
-	case errors.Is(err, authentication.ErrSessionQuota):
+	case errors.Is(err, authentication.ErrSessionQuota), errors.Is(err, errJobQuota):
 		return "RATE_LIMITED"
 	case errors.Is(err, application.ErrUnauthenticated):
 		return "UNAUTHENTICATED"

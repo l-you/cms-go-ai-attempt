@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"net/netip"
 
 	"github.com/RevoTale/cms-go/internal/application"
 	"github.com/RevoTale/cms-go/internal/core/identity"
@@ -14,8 +15,10 @@ type authenticationInputKey struct{}
 type operationAuthorizationKey struct{}
 
 type operationAuthorization struct {
-	scope   *authentication.Scope
-	failure error
+	scope     *authentication.Scope
+	failure   error
+	peer      netip.Addr
+	jobBudget JobBudget
 }
 
 func captureAuthentication(request *http.Request) *http.Request {
@@ -29,7 +32,9 @@ func bindOperationAuthentication(ctx context.Context, options Options) context.C
 	input, _ := ctx.Value(authenticationInputKey{}).(authentication.Input)
 	scope, err := authentication.NewScope(ctx, options.Auth, input, options.SessionBudget)
 
-	return context.WithValue(ctx, operationAuthorizationKey{}, &operationAuthorization{scope: scope, failure: err})
+	return context.WithValue(ctx, operationAuthorizationKey{}, &operationAuthorization{
+		scope: scope, failure: err, peer: input.Peer, jobBudget: options.JobBudget,
+	})
 }
 
 func currentAuthorization(ctx context.Context) *operationAuthorization {

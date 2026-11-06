@@ -308,7 +308,8 @@ session checks and local authority reads remain authentication work. Durable acc
 lock the actor inside its local transaction and enforce active OWNER authority there as well;
 a request-scoped principal snapshot cannot authorize writes after a concurrent local revocation.
 Idempotency/job/audit writes commit together. Local SQL and restricted-grant acceptance are verified; real transport
-commit-ack recovery is verified locally. Executable startup and mutation wiring remain P03.04c.
+commit-ack recovery is verified locally. The API verifies the restricted login before opening
+its listener and exposes the typed provisionIdentity mutation.
 
 
 The application Provisioning use case requires a bounded operation and ManageUsers before its
@@ -322,9 +323,13 @@ Expected forbidden/unauthenticated/validation/conflict errors remain stable data
 private cause chains stay available internally through errors.Is/As without diagnostic exposure.
 This policy and the local pgx/sqlc transaction/lock/replay/conflict/rollback are verified with real
 PostgreSQL. Restricted API grants and standalone authority-probe acceptance are verified. Real transport
-commit-acknowledgment-loss recovery is verified in P03.04b2d. Executable startup-probe and
-GraphQL/private-worker command wiring remain P03.04c. SQL fixtures supply verified
-session facts and do not replace native Ory session acceptance.
+commit-acknowledgment-loss recovery is verified in P03.04b2d. P03.04c verifies restricted API
+startup, native Ory OWNER login, a typed GraphQL receipt and private worker completion. The
+selected mutation checks exact Origin before session lookup. Browser commands require an
+allowlisted Origin. A valid unambiguous bearer credential may omit it. A supplied Origin
+must match exactly for either credential form. The job quota charges each authorized command
+at most once before its transaction. It is per socket peer with a burst of three and a refill
+of one token every six seconds. The session quota is independent.
 
 
 ### Last active owner

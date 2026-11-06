@@ -6,6 +6,7 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"slices"
 
 	"github.com/99designs/gqlgen/graphql/handler"
 	"github.com/99designs/gqlgen/graphql/handler/extension"
@@ -20,11 +21,14 @@ import (
 
 // Options contains explicit composition-root budgets and diagnostic policy.
 type Options struct {
-	Auth          *application.Auth
-	SessionBudget authentication.SessionBudget
-	Limits        config.Limits
-	Introspection bool
-	Logger        *slog.Logger
+	Auth           *application.Auth
+	Provisioning   *application.Provisioning
+	AllowedOrigins []string
+	JobBudget      JobBudget
+	SessionBudget  authentication.SessionBudget
+	Limits         config.Limits
+	Introspection  bool
+	Logger         *slog.Logger
 }
 
 // Handler bounds requests before they reach gqlgen or application code.
@@ -40,13 +44,17 @@ func (optionsError) Error() string { return "invalid GraphQL handler configurati
 // NewHandler composes bounded POST transport without enabling multipart, GET or batching.
 func NewHandler(locales *application.Locales, options Options) (*Handler, error) {
 	if locales == nil || options.Logger == nil || !validLimits(options.Limits) ||
-		(options.Auth == nil) != (options.SessionBudget == nil) {
+		(options.Auth == nil) != (options.SessionBudget == nil) ||
+		(options.Provisioning == nil) != (options.JobBudget == nil) ||
+		(options.Provisioning != nil && (options.Auth == nil || len(options.AllowedOrigins) == 0)) {
 		return nil, optionsError{}
 	}
 
+	options.AllowedOrigins = slices.Clone(options.AllowedOrigins)
+
 	var configuration generated.Config
 
-	configuration.Resolvers = &resolver{locales: locales}
+	configuration.Resolvers = &resolver{locales: locales, provisioning: options.Provisioning}
 	configuration.Complexity.Query.PublicLocales = localeComplexity
 	server := handler.New(generated.NewExecutableSchema(configuration))
 	server.AddTransport(transport.POST{ResponseHeaders: nil, UseGrapQLResponseJsonByDefault: true})

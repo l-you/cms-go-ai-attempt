@@ -30,6 +30,7 @@ func TestAPIProcess(t *testing.T) {
 	root, err := filepath.Abs("../../..")
 	require.NoError(t, err)
 	directory := buildAPI(t, root)
+	role := newAPIRoleFixture(t)
 
 	var listen net.ListenConfig
 
@@ -45,7 +46,7 @@ func TestAPIProcess(t *testing.T) {
 	command := exec.CommandContext(processContext, "./cms-api")
 	command.WaitDelay = time.Second
 	command.Dir = directory
-	command.Env = apiEnvironment(os.Getenv("CMS_TEST_DATABASE_URL"), address)
+	command.Env = apiEnvironment(role.address, address)
 
 	logs := apiLogs{mutex: sync.Mutex{}, data: nil, memory: make(chan struct{}, 1)}
 
@@ -92,7 +93,7 @@ func TestAPIProcess(t *testing.T) {
 
 	require.NoError(t, command.Process.Signal(syscall.SIGTERM))
 	require.NoError(t, command.Wait())
-	assert.NotContains(t, logs.String(), os.Getenv("CMS_TEST_DATABASE_URL"))
+	assert.NotContains(t, logs.String(), role.address)
 	assert.Contains(t, logs.String(), "api.listening")
 	assert.NotContains(t, logs.String(), authToken)
 	assertMemorySnapshot(t, logs.String())
@@ -216,4 +217,35 @@ func apiCredentialRequest(parent context.Context, url, body, token string) (int,
 	}
 
 	return response.StatusCode, string(data), nil
+}
+
+func TestAPIRefusesPrivilegedDatabaseRole(t *testing.T) {
+	t.Parallel()
+
+	root, err := filepath.Abs("../../..")
+	require.NoError(t, err)
+	directory := buildAPI(t, root)
+	database := newAcceptanceDatabaseFixture(t)
+
+	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
+	defer cancel()
+
+	command := exec.CommandContext(ctx, "./cms-api")
+	command.WaitDelay = time.Second
+	command.Dir = directory
+
+	var listen net.ListenConfig
+
+	reservation, err := listen.Listen(ctx, "tcp", "127.0.0.1:0")
+	require.NoError(t, err)
+
+	address := reservation.Addr().String()
+	require.NoError(t, reservation.Close())
+
+	command.Env = apiEnvironment(database.address, address)
+	output, err := command.CombinedOutput()
+	require.Error(t, err)
+	assert.Contains(t, string(output), "database API role is not ready")
+	assert.NotContains(t, string(output), "api.listening")
+	assert.NotContains(t, string(output), database.address)
 }

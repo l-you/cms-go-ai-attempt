@@ -59,7 +59,7 @@ func createFixtureDatabase(t *testing.T) fixtureDatabase {
 
 	_, err = admin.Exec(t.Context(), "REVOKE ALL ON DATABASE "+pgx.Identifier{databaseName}.Sanitize()+" FROM PUBLIC")
 	require.NoError(t, err)
-	grantFixtureReadAccess(t, admin, apiRole)
+	grantFixtureAPIAccess(t, admin, apiRole)
 
 	return fixtureDatabase{
 		admin: admin, oryURL: fixtureDatabaseURL(t, address, databaseName, oryRole, oryPassword),
@@ -112,24 +112,26 @@ func cleanupContext(t *testing.T) (context.Context, context.CancelFunc) {
 	return context.WithTimeout(context.WithoutCancel(t.Context()), fixtureCleanupTimeout)
 }
 
-func grantFixtureReadAccess(t *testing.T, admin *pgx.Conn, role string) {
+func grantFixtureAPIAccess(t *testing.T, admin *pgx.Conn, role string) {
 	t.Helper()
+
+	template, err := os.ReadFile("../../../db/roles/api.sql")
+	require.NoError(t, err)
+	require.Contains(t, string(template), `:"api_role"`)
+
+	statement := strings.ReplaceAll(string(template), `:"api_role"`, pgx.Identifier{role}.Sanitize())
 
 	unlock := fixtureCatalogLock(t.Context(), t, admin)
 	defer unlock()
 
-	_, err := admin.Exec(t.Context(), "GRANT USAGE ON SCHEMA atlas_schema_revisions TO "+
-		pgx.Identifier{role}.Sanitize())
-	require.NoError(t, err)
-	_, err = admin.Exec(t.Context(), "GRANT SELECT ON atlas_schema_revisions.atlas_schema_revisions TO "+
-		pgx.Identifier{role}.Sanitize())
+	transaction, err := admin.Begin(t.Context())
 	require.NoError(t, err)
 
-	_, err = admin.Exec(t.Context(), "GRANT USAGE ON SCHEMA public TO "+pgx.Identifier{role}.Sanitize())
+	defer rollbackWorkerGrant(t, transaction)
+
+	_, err = transaction.Exec(t.Context(), statement)
 	require.NoError(t, err)
-	_, err = admin.Exec(t.Context(), "GRANT SELECT ON public.locales, public.cms_users TO "+
-		pgx.Identifier{role}.Sanitize())
-	require.NoError(t, err)
+	require.NoError(t, transaction.Commit(t.Context()))
 }
 
 func fixtureCatalogLock(parent context.Context, t *testing.T, admin *pgx.Conn) func() {

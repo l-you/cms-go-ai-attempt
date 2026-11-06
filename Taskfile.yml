@@ -24,13 +24,15 @@ tasks:
       - bin/kratos version
 
   test:load:probe:
-    desc: Measure the real local read-only API for 10 s warm-up plus 60 s at 100 req/s.
+    desc: Measure the real local API with a public read workload for 10 s warm-up plus 60 s at 100 req/s.
     preconditions:
       - sh: test "$(go env GOOS)" = linux
         msg: The memory gate requires Linux process counters inside the existing Dev Container.
+    env:
+      CMS_TEST_DATABASE_URL: '{{.DATABASE_URL}}'
     cmds:
       - task: build:api
-      - go run ./cmd/cms-load
+      - go test -tags=integration,resource -count=1 -timeout=4m -run '^TestAPIPublicResourceProbe$' ./internal/adapters/ory
 
   test:load:auth:
     desc: Measure actual native protected API reads for 10 s warm-up plus 60 s at 100 req/s.
@@ -122,8 +124,10 @@ tasks:
     env:
       CMS_TEST_DATABASE_URL: '{{.DATABASE_URL}}'
     cmds:
+      - task: atlas:check
       - task: ory:check
       - task: build:worker
+      - task: build:api
       - go test -parallel=2 -tags=integration -count=1 {{.CLI_ARGS}} ./internal/adapters/ory
 
   ci:check:
@@ -232,7 +236,7 @@ tasks:
       - go build -trimpath -ldflags='-s -w' -o bin/cms-worker ./cmd/cms-worker
 
   build:api:
-    desc: Build the current read-only API probe with production linking flags; admin is pending.
+    desc: Build the current API with production linking flags; admin is pending.
     env:
       CGO_ENABLED: '0'
     cmds:

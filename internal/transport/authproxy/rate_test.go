@@ -125,6 +125,7 @@ func TestRateLimiterEveryDeclaredBudget(t *testing.T) {
 		{name: "logout", class: authproxy.LogoutSubmit, burst: 5, interval: 2 * time.Second},
 		{name: "session", class: authproxy.SessionRead, burst: 20, interval: 5 * time.Millisecond},
 		{name: "flow read", class: authproxy.FlowRead, burst: 20, interval: 5 * time.Millisecond},
+		{name: "job submission", class: authproxy.JobSubmit, burst: 3, interval: 6 * time.Second},
 	}
 
 	for _, test := range tests {

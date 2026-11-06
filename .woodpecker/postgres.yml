@@ -51,7 +51,6 @@ steps:
       - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/postgres/...
       - go test -tags=integration -race -count=1 ./internal/adapters/postgres
       - CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
-      - go run ./cmd/cms-load
 
   - name: ory-private-configuration
     image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
@@ -69,3 +68,4 @@ steps:
       - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/ory/...
       - CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o bin/cms-worker ./cmd/cms-worker
       - go test -parallel=2 -tags=integration -race -count=1 ./internal/adapters/ory
+      - go test -tags=integration,resource -count=1 -timeout=4m -run '^TestAPIPublicResourceProbe$' ./internal/adapters/ory

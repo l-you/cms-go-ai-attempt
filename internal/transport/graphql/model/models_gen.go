@@ -11,15 +11,102 @@ import (
 	"github.com/google/uuid"
 )
 
+type ProvisionIdentityResult interface {
+	IsProvisionIdentityResult()
+}
+
+type CommandConflict struct {
+	Code CommandConflictCode `json:"code"`
+}
+
+func (CommandConflict) IsProvisionIdentityResult() {}
+
 type LocaleDefinition struct {
 	Code        Locale `json:"code"`
 	DisplayName string `json:"displayName"`
 	IsDefault   bool   `json:"isDefault"`
 }
 
+type ProvisionAccepted struct {
+	JobID uuid.UUID `json:"jobId"`
+}
+
+func (ProvisionAccepted) IsProvisionIdentityResult() {}
+
+type ProvisionDenied struct {
+	Code ProvisionDenialCode `json:"code"`
+}
+
+func (ProvisionDenied) IsProvisionIdentityResult() {}
+
+type ProvisionIdentityInput struct {
+	CommandID uuid.UUID `json:"commandId"`
+	Email     string    `json:"email"`
+	Role      UserRole  `json:"role"`
+}
+
+type ProvisionInvalidInput struct {
+	Field ProvisionInputField `json:"field"`
+}
+
+func (ProvisionInvalidInput) IsProvisionIdentityResult() {}
+
 type Viewer struct {
 	ID   uuid.UUID `json:"id"`
 	Role UserRole  `json:"role"`
+}
+
+type CommandConflictCode string
+
+const (
+	CommandConflictCodeCommandConflict CommandConflictCode = "COMMAND_CONFLICT"
+)
+
+var AllCommandConflictCode = []CommandConflictCode{
+	CommandConflictCodeCommandConflict,
+}
+
+func (e CommandConflictCode) IsValid() bool {
+	switch e {
+	case CommandConflictCodeCommandConflict:
+		return true
+	}
+	return false
+}
+
+func (e CommandConflictCode) String() string {
+	return string(e)
+}
+
+func (e *CommandConflictCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = CommandConflictCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid CommandConflictCode", str)
+	}
+	return nil
+}
+
+func (e CommandConflictCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *CommandConflictCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e CommandConflictCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
 }
 
 type Locale string
@@ -84,6 +171,118 @@ func (e *Locale) UnmarshalJSON(b []byte) error {
 }
 
 func (e Locale) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type ProvisionDenialCode string
+
+const (
+	ProvisionDenialCodeUnauthenticated ProvisionDenialCode = "UNAUTHENTICATED"
+	ProvisionDenialCodeForbidden       ProvisionDenialCode = "FORBIDDEN"
+)
+
+var AllProvisionDenialCode = []ProvisionDenialCode{
+	ProvisionDenialCodeUnauthenticated,
+	ProvisionDenialCodeForbidden,
+}
+
+func (e ProvisionDenialCode) IsValid() bool {
+	switch e {
+	case ProvisionDenialCodeUnauthenticated, ProvisionDenialCodeForbidden:
+		return true
+	}
+	return false
+}
+
+func (e ProvisionDenialCode) String() string {
+	return string(e)
+}
+
+func (e *ProvisionDenialCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = ProvisionDenialCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid ProvisionDenialCode", str)
+	}
+	return nil
+}
+
+func (e ProvisionDenialCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *ProvisionDenialCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e ProvisionDenialCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type ProvisionInputField string
+
+const (
+	ProvisionInputFieldCommandID ProvisionInputField = "COMMAND_ID"
+	ProvisionInputFieldEmail     ProvisionInputField = "EMAIL"
+	ProvisionInputFieldRole      ProvisionInputField = "ROLE"
+)
+
+var AllProvisionInputField = []ProvisionInputField{
+	ProvisionInputFieldCommandID,
+	ProvisionInputFieldEmail,
+	ProvisionInputFieldRole,
+}
+
+func (e ProvisionInputField) IsValid() bool {
+	switch e {
+	case ProvisionInputFieldCommandID, ProvisionInputFieldEmail, ProvisionInputFieldRole:
+		return true
+	}
+	return false
+}
+
+func (e ProvisionInputField) String() string {
+	return string(e)
+}
+
+func (e *ProvisionInputField) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = ProvisionInputField(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid ProvisionInputField", str)
+	}
+	return nil
+}
+
+func (e ProvisionInputField) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *ProvisionInputField) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e ProvisionInputField) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

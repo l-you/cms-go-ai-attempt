@@ -230,3 +230,13 @@ internal/adapters/ory/admin/wire.go.
 
 This isolated documentation decision authorizes only those external wire names. Other current
 lint findings must be fixed without exceptions; private worker/provisioning acceptance stays pending.
+
+Q-008: golangci `ireturn` for the generated mutation root and provision union signatures.
+
+- Evidence. gqlgen requires `Mutation() generated.MutationResolver` and
+  `ProvisionIdentity(context.Context, model.ProvisionIdentityInput) (model.ProvisionIdentityResult, error)`.
+  Default-all lint reports both signatures. The generated union admits the four declared types.
+- Scope. Only `internal/transport/graphql/provision_resolver.go` diagnostics beginning
+  `Mutation returns interface` or `ProvisionIdentity returns interface`.
+- Authority. The owner's default-all policy allows documented, demonstrably harmful applicability changes.
+- Owner. Project maintainer. Expiry 2026-11-27.

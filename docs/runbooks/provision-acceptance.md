@@ -3,7 +3,8 @@
 What: the idempotency/audit schema binds an accepted owner provision body to one immutable job.
 Why: replay must identify the same accepted work, without a partial receipt or audit-free command.
 Schema version:20261103000200. Local pgx/sqlc adapter and restricted API login acceptance are verified,
-including real commit acknowledgment loss. Startup-probe and GraphQL wiring remain P03.04c.
+including real commit acknowledgment loss. The API requires its authority probe before
+listening and exposes the typed provisionIdentity mutation.
 See [API database role](api-database-role.md) for exact grants and the standalone probe boundary.
 
 ## Typed records
@@ -89,9 +90,9 @@ retry successfully. Sessions here use fixture verified facts, not a fake Postgre
 
 Only unique violation23505 from jobs_active_semantic maps to expected ErrCommandConflict; no
 receipt from another command is returned for semantic collision. Other SQL failures remain
-redacted infrastructure errors with private causes preserved. The API mutation is not wired yet.
+redacted infrastructure errors with private causes preserved.
 A commit error can mean the server committed: never compensate with another command ID or claim
-rollback. Restricted grant evidence is recorded in the API role runbook. Executable authority-probe and mutation wiring remain required.
+rollback. Restricted grant evidence is recorded in the API role runbook.
 
 ## Commit transport loss
 
@@ -111,3 +112,12 @@ Both cuts verify the owned backend exits. The post-commit cut withholds CommandC
 ReadyForQuery from pgx. PostgreSQL wire behavior follows the
 [message formats](https://www.postgresql.org/docs/18/protocol-message-formats.html) and
 [simple-query flow](https://www.postgresql.org/docs/18/protocol-flow.html#PROTOCOL-FLOW-SIMPLE-QUERY).
+
+## Native acceptance
+
+Run `task test:integration:ory -- -race -run '^TestProvisionNativeAPIAndWorkerProcesses$'`.
+The test uses the pinned Ory binary, an owned Atlas-migrated CMS database and the production
+API and worker binaries with separate roles. The OWNER logs in to Ory, accepts and replays
+one job, receives a conflict for changed input, and hits the separate job quota on request
+four. Independent SQL verifies one queued job and audit before the worker starts. The
+worker completes one attempt and creates the Ory identity and active EDITOR mapping.

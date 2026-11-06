@@ -23,14 +23,18 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 	}
 	defer pool.Close()
 
-	readiness := postgres.NewReadiness(pool)
-
-	err = verifyStartup(ctx, readiness)
+	err = verifyStartup(ctx, postgres.NewAPIReadiness(pool))
 	if err != nil {
 		return err
 	}
 
+	readiness := postgres.NewReadiness(pool)
 	locales := application.NewLocales(postgres.NewLocaleReader(pool))
+
+	provisioning, err := application.NewProvisioning(postgres.NewProvisionStore(pool))
+	if err != nil {
+		return fmt.Errorf("compose identity provisioning: %w", err)
+	}
 
 	resources, err := composeAuthentication(configuration.Authentication, postgres.NewUserReader(pool))
 	if err != nil {
@@ -39,7 +43,7 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 
 	defer resources.close()
 
-	server, err := composeServer(configuration, locales, readiness, resources, logger)
+	server, err := composeServer(configuration, locales, provisioning, readiness, resources, logger)
 	if err != nil {
 		return err
 	}
@@ -78,7 +82,8 @@ func verifyStartup(ctx context.Context, readiness application.Readiness) error {
 }
 
 func composeServer(
-	configuration config.Config, locales *application.Locales, readiness application.Readiness,
+	configuration config.Config, locales *application.Locales, provisioning *application.Provisioning,
+	readiness application.Readiness,
 	resources *authenticationResources, logger *slog.Logger,
 ) (*transport.Server, error) {
 	const (
@@ -89,7 +94,9 @@ func composeServer(
 
 	endpoint, err := graphql.NewHandler(locales, graphql.Options{
 		Auth: resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
-		Limits: configuration.Limits, Introspection: configuration.Environment != config.Production, Logger: logger,
+		Provisioning: provisioning, AllowedOrigins: configuration.AllowedOrigins,
+		JobBudget: resources.gateway.AllowJobSubmission,
+		Limits:    configuration.Limits, Introspection: configuration.Environment != config.Production, Logger: logger,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("compose GraphQL: %w", err)

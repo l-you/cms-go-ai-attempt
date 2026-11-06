@@ -72,7 +72,7 @@ func newCommitFaultPool(
 	return pool, trace
 }
 
-func commitProvisionFixture(
+func restrictedProvisionFixture(
 	ctx context.Context, t *testing.T, role apiRoleFixture, pool *pgxpool.Pool,
 ) provisionStoreFixture {
 	t.Helper()
