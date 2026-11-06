@@ -2907,3 +2907,24 @@ Default-all Go lint and sqlc/gqlgen/Atlas drift checks passed.
 S3 cleanup rechecks remain open.
 
 [PostgreSQL deferred constraints](https://www.postgresql.org/docs/18/sql-set-constraints.html)
+
+## 2026-11-06 — Write author creation and locale history through sqlc
+
+**What:** Add generated pgx statements for creating an author with one initial locale, editing
+an existing locale at an expected version, and restoring that locale from a recorded change.
+Restore copies name and nullable biography directly from the matching historical snapshot.
+Each statement attaches the head and its snapshot to one metadata change.
+
+**Why:** A failed locale insert must roll back the whole author creation. A competing locale
+writer must recheck the expected version after obtaining the row lock. Copying source data
+in the restore statement prevents supplied edit values from overriding the historical text.
+
+**Verification:** Targeted integration tests failed before the generated methods existed.
+Real PostgreSQL verified creation, rollback for unknown locale, command uniqueness, nullable
+biography, exact-locale restoration and no history for a stale write. A two-connection test
+observed the competing writer blocked in PostgreSQL before the winner committed, then verified
+rejection of the stale update. Full PostgreSQL race suite passed in 21.085s. Default-all Go lint
+and sqlc/gqlgen/Atlas drift checks passed.
+
+**Gate:** P04.03b3 verified. Author authorization, no-op policy, durable response replay, audit,
+search projection, global updates and GraphQL/admin wiring remain open.

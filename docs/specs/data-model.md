@@ -162,6 +162,14 @@ a snapshot for the same author and, for localized text, the exact locale. Author
 reject updates, deletes and truncation. Current and historical avatar IDs reference the media
 registry. Worker-side soft deletion and S3 cleanup must also check retained references.
 
+Author creation inserts the shared head and one explicit initial locale, with both initial
+snapshots linked to one metadata change. The localized write compares the expected scope
+version at UPDATE. Restore selects name and nullable biography from the exact author and
+locale snapshot recorded for the source change. A stale version leaves no metadata change
+or revision. The application must hold the owning author lock for shared ordering and
+couple accepted writes to the receipt, audit and search projection before publishing them
+through the API.
+
 Metadata snapshots are retained permanently under the existing manual-revision policy. Referenced
 avatars and other media needed by retained metadata history remain protected. Media history covers
 editable text, not S3 bytes: restoring text cannot resurrect a deleted binary. Blob deletion still

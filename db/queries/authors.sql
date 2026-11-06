@@ -1,0 +1,58 @@
+-- name: CreateAuthorWithInitialTranslation :one
+WITH accepted_change AS (
+    INSERT INTO public.metadata_changes (id, actor_id, subject_kind, action, origin, command_id)
+    VALUES (sqlc.arg(change_id)::uuid, sqlc.arg(actor_id)::uuid, 1, 1, 1, sqlc.arg(command_id)::uuid)
+    RETURNING id, origin
+), shared_head AS (
+    INSERT INTO public.authors (id, slug, user_id, avatar_id, row_version, current_revision_id)
+    VALUES (sqlc.arg(author_id)::uuid, sqlc.arg(slug)::text, sqlc.arg(user_id)::uuid,
+        sqlc.narg(avatar_id)::uuid, 1, sqlc.arg(global_revision_id)::uuid)
+    RETURNING id, slug, user_id, avatar_id, row_version, current_revision_id
+), shared_revision AS (
+    INSERT INTO public.author_revisions (id, author_id, row_version, change_id, slug, user_id, avatar_id)
+    SELECT head.current_revision_id, head.id, head.row_version, change.id, head.slug, head.user_id, head.avatar_id
+    FROM shared_head AS head CROSS JOIN accepted_change AS change
+    RETURNING id
+), locale_head AS (
+    INSERT INTO public.author_translations (author_id, locale, name, bio, origin, row_version, current_revision_id)
+    SELECT head.id, sqlc.arg(locale)::text, sqlc.arg(name)::text, sqlc.narg(bio)::text,
+        change.origin, 1, sqlc.arg(locale_revision_id)::uuid
+    FROM shared_head AS head CROSS JOIN accepted_change AS change
+    RETURNING author_id, locale, name, bio, row_version, current_revision_id
+), locale_revision AS (
+    INSERT INTO public.author_translation_revisions (id, author_id, locale, row_version, change_id, name, bio)
+    SELECT head.current_revision_id, head.author_id, head.locale, head.row_version, change.id, head.name, head.bio
+    FROM locale_head AS head CROSS JOIN accepted_change AS change
+    RETURNING id
+)
+SELECT head.id AS author_id, shared.id AS global_revision_id, localized.id AS locale_revision_id
+FROM shared_head AS head CROSS JOIN shared_revision AS shared CROSS JOIN locale_revision AS localized;
+
+-- name: SaveAuthorTranslationRevision :one
+WITH selected_fields AS (
+    SELECT sqlc.arg(name)::text AS name, sqlc.narg(bio)::text AS bio
+    WHERE sqlc.narg(source_change_id)::uuid IS NULL
+    UNION ALL
+    SELECT name, bio FROM public.author_translation_revisions
+    WHERE author_id = sqlc.arg(author_id)::uuid AND locale = sqlc.arg(locale)::text
+        AND change_id = sqlc.narg(source_change_id)::uuid
+), locale_head AS (
+    UPDATE public.author_translations AS head
+    SET name = selected.name, bio = selected.bio, origin = 1,
+        row_version = head.row_version + 1, current_revision_id = sqlc.arg(revision_id)::uuid
+    FROM selected_fields AS selected
+    WHERE head.author_id = sqlc.arg(author_id)::uuid AND head.locale = sqlc.arg(locale)::text
+        AND head.row_version = sqlc.arg(expected_version)::bigint
+    RETURNING head.author_id, head.locale, head.name, head.bio, head.row_version, head.current_revision_id
+), accepted_change AS (
+    INSERT INTO public.metadata_changes (id, actor_id, subject_kind, action, origin, command_id, restored_from_change_id)
+    SELECT sqlc.arg(change_id)::uuid, sqlc.arg(actor_id)::uuid, 1,
+        CASE WHEN sqlc.narg(source_change_id)::uuid IS NULL THEN 2 ELSE 3 END,
+        1, sqlc.arg(command_id)::uuid, sqlc.narg(source_change_id)::uuid
+    FROM locale_head
+    RETURNING id
+)
+INSERT INTO public.author_translation_revisions (id, author_id, locale, row_version, change_id, name, bio)
+SELECT head.current_revision_id, head.author_id, head.locale, head.row_version, change.id, head.name, head.bio
+FROM locale_head AS head CROSS JOIN accepted_change AS change
+RETURNING id AS revision_id, row_version;
