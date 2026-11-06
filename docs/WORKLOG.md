@@ -2783,3 +2783,20 @@ failed before the conclusive-observation change and now passes. Full Ory race pa
 
 **Gate:** P04.02b3 verified. Static forms, TanStack Query wiring, cross-flow UI coordination,
 real browser acceptance and SMTP delivery are still open.
+
+## 2026-11-06 — Deliver the recovery code over local SMTP
+
+**What:** Enable the pinned Kratos background courier only for the standalone API recovery
+fixture. Keep the queue and CSRF assertions. Accept the synthetic message over loopback SMTP,
+check the envelope, and redeem the code from its bounded, decoded plain-text MIME part.
+
+**Why:** Reading the courier row proves enqueueing. Receiving and redeeming the message proves
+the provider's delivery path and password enrollment together without external mail.
+
+**Verification:** Before enabling the courier the test timed out waiting for the SMTP connection.
+Three targeted runs passed in 5.182s. Strict Go lint reported zero findings and the full Ory
+integration suite with `-race` passed in 37.125s. The old session cookie still yields a null
+viewer after logout.
+
+**Gate:** P04.02a1 verified inside the existing Dev Container. Real browser cookie enforcement,
+rendered admin forms and production SMTP configuration remain open.

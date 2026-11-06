@@ -202,3 +202,14 @@ or an already absent session. The static UI must coordinate logout with login an
 and connect the reset callback to the query cache.
 
 [Kratos v26.2.0 logout protocol](https://github.com/ory/kratos/blob/v26.2.0/selfservice/flow/logout/handler.go)
+
+
+### Recovery email verification
+
+The isolated acceptance flow enables the pinned Kratos courier and sends a synthetic
+recovery email to a receiver on an ephemeral loopback port. It checks the SMTP envelope
+and redeems the code from the decoded plain-text part. The local check exercises delivery
+without contacting an external recipient or provider. Production SMTP configuration and
+real-browser acceptance have separate verification gates.
+
+[Kratos v26.2.0 SMTP courier](https://github.com/ory/kratos/blob/v26.2.0/courier/smtp_channel.go)

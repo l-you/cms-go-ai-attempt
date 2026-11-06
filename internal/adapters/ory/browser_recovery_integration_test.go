@@ -26,7 +26,9 @@ var recoveryDigits = regexp.MustCompile(`\b[0-9]{6}\b`)
 func TestProvisionedIdentityBrowserRecoveryThroughAPI(t *testing.T) {
 	t.Parallel()
 
-	fixture, endpoint, account, localID := provisionRecoveryIdentity(t)
+	listener := listenRecoverySMTP(t)
+	native := startOryFixtureProcess(t, "", listener.Addr().String())
+	fixture, endpoint, account, localID := provisionRecoveryIdentity(t, native)
 	connection := legacyCredentialDatabase(t, fixture)
 	assertStoredPasswordCount(t, connection, account.id, 0)
 
@@ -34,15 +36,7 @@ func TestProvisionedIdentityBrowserRecoveryThroughAPI(t *testing.T) {
 	browser.publicURL = endpoint + "/auth"
 	challenge := sendBrowserRecovery(t, &browser, connection, account.email)
 
-	var body string
-
-	err := connection.QueryRow(t.Context(),
-		"SELECT body FROM courier_messages WHERE recipient = $1 ORDER BY created_at DESC LIMIT 1",
-		account.email).Scan(&body)
-	require.NoError(t, err)
-
-	code := recoveryDigits.FindString(body)
-	require.NotEmpty(t, code, "Kratos must queue a recovery code for the synthetic recipient")
+	code := receiveRecoveryCode(t, listener, account.email)
 
 	settings, cookies := redeemBrowserRecovery(t, &browser, challenge, code)
 	setBrowserRecoveryPassword(t, &browser, settings, account.password, cookies)

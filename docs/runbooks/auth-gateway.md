@@ -93,5 +93,5 @@ session/logout values in the exercised scenarios.
 
 Joint actual Ory/PostgreSQL suites pass five race repetitions; full foundation, codegen drift,
 strict lint/source/import and build checks pass. No fixture mapping, role or database remains.
-This verifies gateway HTTP protocol compatibility. SMTP delivery/code/password recovery, real
-browser enforcement/UI, API runtime mounting and protected/final memory acceptance remain separate.
+The Ory runbook records separate standalone API recovery, password enrollment and loopback SMTP
+evidence. Rendered UI, real browser enforcement and final mixed-load memory remain separate checks.

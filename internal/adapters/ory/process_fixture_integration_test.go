@@ -44,6 +44,12 @@ func startOryFixture(t *testing.T) *oryFixture {
 func startOryFixtureWithSchema(t *testing.T, additionalSchema string, settings ...string) *oryFixture {
 	t.Helper()
 
+	return startOryFixtureProcess(t, additionalSchema, "", settings...)
+}
+
+func startOryFixtureProcess(t *testing.T, additionalSchema, smtpAddress string, settings ...string) *oryFixture {
+	t.Helper()
+
 	root, err := filepath.Abs("../../..")
 	require.NoError(t, err)
 	directory := t.TempDir()
@@ -62,8 +68,13 @@ func startOryFixtureWithSchema(t *testing.T, additionalSchema string, settings .
 	processContext, cancelProcess := context.WithTimeout(context.WithoutCancel(t.Context()), fixtureProcessDeadline)
 	t.Cleanup(cancelProcess)
 
-	command := exec.CommandContext(processContext, "./kratos",
-		"serve", "--sqa-opt-out", "--config", "kratos.json")
+	arguments := []string{"serve", "--sqa-opt-out", "--config", "kratos.json"}
+	if smtpAddress != "" {
+		arguments = append(arguments, "--watch-courier")
+		environment = append(environment, "COURIER_SMTP_CONNECTION_URI=smtp://"+smtpAddress+"/?disable_starttls=true")
+	}
+
+	command := exec.CommandContext(processContext, "./kratos", arguments...)
 	command.Dir, command.Env = directory, environment
 
 	var logs fixtureLogs

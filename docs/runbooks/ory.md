@@ -18,9 +18,9 @@ one owned synthetic CMS mapping for restricted cross-connection reads, then remo
 
 Each fixture runs Ory's upstream migrations separately from Atlas CMS migrations. Migration has
 a 30-second deadline, startup 15 seconds, the owned server 2 minutes and graceful cleanup 5 seconds.
-The server uses no --dev shortcut. CLI/environment opt-out disables provider telemetry. The SMTP
-fixture address is deliberately closed loopback and no courier is started; sending mail and
-browser recovery/verification remain unverified.
+The server uses no --dev shortcut. CLI/environment opt-out disables provider telemetry. Fixtures
+default to a closed loopback SMTP address and leave the courier off. The recovery delivery case
+alone enables the courier against its own loopback receiver.
 
 ## Runtime configuration
 
@@ -28,8 +28,9 @@ deploy/ory/kratos.json defaults both listeners to loopback, disables registratio
 uses secure Lax cookies, explicit password/code settings, bcrypt cost 12, redacted JSON logs and a
 strict email-only identity schema. Roles are never identity traits. DSN, cookie and 32-byte cipher
 secrets must be injected at runtime. Deployment must replace example public/UI/SMTP URLs and bind
-only the intended private service interfaces. SMTP credentials, TLS/private-network deployment and
-production secrets remain separate operator-controlled configuration.
+only the intended private service interfaces. Run the courier alongside the single Kratos instance
+with `serve --watch-courier`. SMTP credentials, TLS/private-network deployment and production secrets
+remain operator-controlled configuration.
 
 Public and private provider endpoint behavior is verified with native v26.2.0 on Linux arm64:
 private identity listing works, missing session returns 401 and disabled registration returns 400
@@ -194,11 +195,12 @@ verify the browser forms, CSRF, same-origin continuations and invitation deliver
 `task test:integration:ory -- -race -run '^TestProvisionedIdentityBrowserRecoveryThroughAPI$'`
 exercises the standalone CMS API with pinned Kratos and the actual worker. A missing CSRF cookie
 returns 403 and leaves zero messages for the synthetic recipient. A valid submit queues one
-message. The fixture reads the code from its isolated Kratos courier database. It validates
-the exact provider form actions, the same-origin settings redirect and the scoped session
-cookie before setting the password. Fresh browser-protocol login through `/auth` yields the
+message. The native courier sends it to an ephemeral loopback SMTP receiver. The fixture checks
+the envelope, decodes the plain-text MIME part and redeems the delivered code. It validates the
+exact provider form actions, the same-origin settings redirect and the scoped session cookie
+before setting the password. Fresh browser-protocol login through `/auth` yields the
 mapped EDITOR in GraphQL. The fixture checks that recovery codes, CSRF values, cookies and the
 synthetic password do not enter captured Kratos logs.
 
-This is HTTP protocol evidence using explicit cookies and an owned queue. SMTP delivery and
-the static admin UI remain separate P04 acceptance checks.
+This verifies HTTP protocol and loopback SMTP delivery using explicit cookies and an owned queue.
+The rendered admin UI, browser cookie enforcement and production SMTP remain separate checks.

@@ -112,7 +112,8 @@ public HTTPS routing, proxy-origin policy or rendered admin behavior. Those chec
 
 The actual bounded /auth gateway now passes native browser login/CSRF, signed-cookie session and
 logout/cookie-deletion checks, plus settings/recovery/verification flow retrieval. See the gateway
-runbook. API runtime/GraphQL mounting is verified. SMTP/code/password/real-browser acceptance remains pending.
+runbook. API runtime/GraphQL mounting, loopback SMTP delivery and recovery password enrollment
+are verified. Rendered UI and real browser acceptance remain pending.
 
 ## Native protected API mapping evidence
 

@@ -26,7 +26,8 @@ import (
 func TestProvisionedIdentityNativeRecovery(t *testing.T) {
 	t.Parallel()
 
-	fixture, endpoint, account, localID := provisionRecoveryIdentity(t, "FEATURE_FLAGS_USE_CONTINUE_WITH_TRANSITIONS=true")
+	native := startOryFixtureWithSchema(t, "", "FEATURE_FLAGS_USE_CONTINUE_WITH_TRANSITIONS=true")
+	fixture, endpoint, account, localID := provisionRecoveryIdentity(t, native)
 	connection := legacyCredentialDatabase(t, fixture)
 	assertStoredPasswordCount(t, connection, account.id, 0)
 	require.Equal(t, http.StatusBadRequest, fixture.passwordLoginReply(t, account).status)
@@ -64,10 +65,9 @@ func TestProvisionedIdentityNativeRecovery(t *testing.T) {
 	}
 }
 
-func provisionRecoveryIdentity(t *testing.T, settings ...string) (*oryFixture, string, fixtureAccount, string) {
+func provisionRecoveryIdentity(t *testing.T, native *oryFixture) (*oryFixture, string, fixtureAccount, string) {
 	t.Helper()
 
-	native := startOryFixtureWithSchema(t, "", settings...)
 	owner := native.createPasswordIdentity(t)
 	authenticated := native.loginNative(t, owner)
 	fixture, workerURL := isolateProvisionCMS(t, native)
