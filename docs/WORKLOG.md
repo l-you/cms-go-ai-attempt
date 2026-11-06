@@ -2800,3 +2800,23 @@ viewer after logout.
 
 **Gate:** P04.02a1 verified inside the existing Dev Container. Real browser cookie enforcement,
 rendered admin forms and production SMTP configuration remain open.
+
+## 2026-11-06 — Produce the static admin integrity and CSP manifest
+
+**What:** Add a build-time TypeScript producer for explicit routes and assets. Hash original
+file bytes and hash only executable inline HTML script text as parsed by parse5. Validate listed
+script sources, deterministic ordering, and the current Go manifest limits before returning data.
+
+**Why:** The Go static server needs both file integrity and precise CSP hashes. Browser HTML
+parsing normalizes script text independently of the bytes used to identify a release file.
+parse5 8.0.1 is pinned as an age-eligible development dependency with no API runtime import.
+
+**Verification:** Strict Biome, TypeScript and physical source checks passed. All 70 TypeScript
+tests passed, including 21 manifest cases covering malformed inputs, HTML parser behavior,
+external scripts, deterministic output, and runtime bounds. The frozen install and high-severity
+pnpm audit passed. Go transport admin tests passed separately against the existing fixture.
+
+**Gate:** P04.01b2a verified with synthetic export fixtures. Filesystem build binding, exported
+404, Next navigation payloads, and actual browser/CSP acceptance remain P04.01b2b and P04.01c.
+
+[parse5 HTML parser](https://parse5.js.org/)

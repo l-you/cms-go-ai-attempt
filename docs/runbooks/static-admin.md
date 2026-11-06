@@ -40,6 +40,11 @@ to GraphQL, health or Ory.
 an owned fixture bundle. It proves delivery and refusal to start with an incomplete bundle.
 Transport tests cover routing, ETags, CSP, corruption and invalid bundle entries.
 
-Use the actual Next output to complete the build manifest producer and verify browser
-hydration, exported 404 behavior, and client navigation payload URLs. Then measure the
+The build-time TypeScript producer accepts explicit routes, assets and a bounded file reader.
+It emits deterministic compact JSON data. It uses parse5 to hash script text after browser-style
+HTML parsing, including newline normalization. Only listed local JavaScript assets can appear in
+executable script `src` attributes. `task test:admin` verifies this with synthetic HTML.
+
+Bind the producer to the actual Next filesystem export. Verify browser hydration, exported 404
+behavior, and client navigation payload URLs. Then measure the
 protected workload with the actual bundle mounted. See [P04 tasks](../tasks/p04.md).
