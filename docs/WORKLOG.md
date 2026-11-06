@@ -2947,3 +2947,25 @@ tests passed with `-race`. Default-all Go lint and the architecture check passed
 
 **Gate:** P04.03c1 verified at the Go application boundary. The PostgreSQL adapter still
 needs durable receipts, audit and search projection, followed by GraphQL integration.
+
+## 2026-11-06 — Persist author creation receipts and audit
+
+**What:** Extend the shared command and audit ledgers with typed author creation results.
+Add sqlc claim, lookup, completion and audit writes. Require the same actor and command
+on the two initial snapshots and their metadata change. Require one redacted audit event
+and update the API's exact Atlas readiness version.
+
+**Why:** An author creation retry must return the original accepted identifiers even if a
+later edit has advanced a head. A receipt or audit row cannot be committed independently
+of the initial snapshots it describes.
+
+**Verification:** The pre-migration test rejected operation 4. Atlas replay and upgrade from
+20261106000400 succeeded. Atlas warned about two unique indexes. The receipt index extends
+the existing primary key, and the audit partial index only indexes the previously disallowed
+operation 4. Fresh databases exercised the generated writes and stable receipt replay after
+a locale edit. Missing audit, wrong source scope or command, an inactive actor and an unfinished
+claim rolled back. Full PostgreSQL race tests passed in 21.372s, native Ory provision and
+authority race tests in 2.875s. Default-all Go lint and codegen drift checks passed.
+
+**Gate:** P04.03c2 verified. The concrete author-create adapter still needs transactional search
+projection and restricted-role grants before GraphQL exposure.

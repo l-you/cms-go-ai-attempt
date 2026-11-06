@@ -13,7 +13,7 @@ func TestProvisionAcceptanceSchemaRejectsInvalidKeyFields(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct{ name, change, code string }{
-		{"unknown operation", "operation_code = 4", "23514"},
+		{"unknown operation", "operation_code = 32767", "23514"},
 		{"nil command", "command_id = '00000000-0000-0000-0000-000000000000'::uuid", "23514"},
 		{"short hash", "request_hash = decode('00', 'hex')", "23514"},
 		{"missing hash", "request_hash = NULL", "23502"},
@@ -52,7 +52,7 @@ func TestProvisionAcceptanceSchemaAuditIsStrictAndAppendOnly(t *testing.T) {
 
 	for _, test := range []struct{ name, change, code string }{
 		{"wrong UUID version", "id = gen_random_uuid()", "23514"},
-		{"unknown operation", "operation_code = 4", "23514"},
+		{"unknown operation", "operation_code = 32767", "23514"},
 		{"unknown action", "action_code = 4", "23514"},
 		{"unknown target", "target_type = 3", "23514"},
 		{"empty request", "request_id = ''", "23514"},

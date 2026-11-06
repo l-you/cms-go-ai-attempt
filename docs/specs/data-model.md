@@ -375,6 +375,16 @@ Content bodies are encrypted or omitted according to the approved retention poli
 external ID, attempt metadata, and published time. A unique
 `(provider, global_revision_id, translation_revision_id)` prevents duplicate publication.
 
+### Author creation acceptance
+
+Operation `4 CREATE_AUTHOR` stores the author ID and both initial revision IDs in the
+common idempotency ledger. The deferred acceptance check requires both snapshots to belong
+to the same author and the same human creation change, with the receipt's actor and command.
+It also requires an active CMS actor and exactly one matching `4 AUTHOR_CREATED` audit event
+with target type `3 AUTHOR` and empty metadata. The completed result remains immutable and
+continues to identify the initial snapshots after later edits. The application computes
+the canonical request hash and compares it before replay.
+
 ## Audit
 
 `audit_events` is append-only and records actor, action code, target type/ID, command ID, request
