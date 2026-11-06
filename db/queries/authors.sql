@@ -36,6 +36,13 @@ WITH selected_fields AS (
     SELECT name, bio FROM public.author_translation_revisions
     WHERE author_id = sqlc.arg(author_id)::uuid AND locale = sqlc.arg(locale)::text
         AND change_id = sqlc.narg(source_change_id)::uuid
+), unchanged_head AS (
+    SELECT head.current_revision_id AS revision_id, head.row_version
+    FROM public.author_translations AS head CROSS JOIN selected_fields AS selected
+    WHERE head.author_id = sqlc.arg(author_id)::uuid AND head.locale = sqlc.arg(locale)::text
+        AND head.row_version = sqlc.arg(expected_version)::bigint AND head.row_version > 0
+        AND sqlc.narg(source_change_id)::uuid IS NULL
+        AND head.name = selected.name AND head.bio IS NOT DISTINCT FROM selected.bio
 ), updated_head AS (
     UPDATE public.author_translations AS head
     SET name = selected.name, bio = selected.bio, origin = 1,
@@ -43,6 +50,7 @@ WITH selected_fields AS (
     FROM selected_fields AS selected
     WHERE head.author_id = sqlc.arg(author_id)::uuid AND head.locale = sqlc.arg(locale)::text
         AND head.row_version = sqlc.arg(expected_version)::bigint AND head.row_version > 0
+        AND NOT EXISTS (SELECT 1 FROM unchanged_head)
     RETURNING head.author_id, head.locale, head.name, head.bio, head.row_version, head.current_revision_id
 ), added_head AS (
     INSERT INTO public.author_translations (author_id, locale, name, bio, origin, row_version, current_revision_id)
@@ -63,11 +71,15 @@ WITH selected_fields AS (
         1, sqlc.arg(command_id)::uuid, sqlc.narg(source_change_id)::uuid
     FROM locale_head
     RETURNING id
+), saved_revision AS (
+    INSERT INTO public.author_translation_revisions (id, author_id, locale, row_version, change_id, name, bio)
+    SELECT head.current_revision_id, head.author_id, head.locale, head.row_version, change.id, head.name, head.bio
+    FROM locale_head AS head CROSS JOIN accepted_change AS change
+    RETURNING id AS revision_id, row_version
 )
-INSERT INTO public.author_translation_revisions (id, author_id, locale, row_version, change_id, name, bio)
-SELECT head.current_revision_id, head.author_id, head.locale, head.row_version, change.id, head.name, head.bio
-FROM locale_head AS head CROSS JOIN accepted_change AS change
-RETURNING id AS revision_id, row_version;
+SELECT revision_id, row_version, false::boolean AS unchanged FROM saved_revision
+UNION ALL
+SELECT revision_id, row_version, true::boolean AS unchanged FROM unchanged_head;
 
 -- name: FindPublicAuthor :one
 SELECT author.id, author.slug, author.avatar_id, localized.name, localized.bio

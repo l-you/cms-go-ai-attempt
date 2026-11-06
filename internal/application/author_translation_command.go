@@ -31,7 +31,7 @@ type AuthorTranslationStaleError struct{ Current AuthorHead }
 func (failure AuthorTranslationStaleError) Error() string { return ErrAuthorTranslationStale.Error() }
 func (failure AuthorTranslationStaleError) Unwrap() error { return ErrAuthorTranslationStale }
 
-// AuthorTranslationReceipt identifies the accepted scope and the new immutable snapshot.
+// AuthorTranslationReceipt identifies the accepted scope and its resulting immutable snapshot.
 type AuthorTranslationReceipt struct {
 	AuthorID identifier.ID
 	Locale   locale.Code
@@ -41,9 +41,15 @@ type AuthorTranslationReceipt struct {
 func (receipt AuthorTranslationReceipt) matches(command content.AuthorTranslationCommand) bool {
 	target := command.Target()
 
-	return receipt.AuthorID == target.AuthorID && receipt.Locale == target.Locale &&
-		receipt.Head.RevisionID.IsV7() && receipt.Head.RevisionID != target.ExpectedRevisionID &&
-		receipt.Head.RevisionID != command.SourceRevisionID() &&
+	if receipt.AuthorID != target.AuthorID || receipt.Locale != target.Locale || !receipt.Head.RevisionID.IsV7() {
+		return false
+	}
+
+	if receipt.Head.RevisionID == target.ExpectedRevisionID {
+		return command.Action() == content.AuthorTranslationEdit && receipt.Head.Version == target.ExpectedVersion
+	}
+
+	return receipt.Head.RevisionID != command.SourceRevisionID() &&
 		receipt.Head.Version > 0 && receipt.Head.Version-1 == target.ExpectedVersion
 }
 
@@ -55,7 +61,7 @@ type AuthorTranslationTransaction interface {
 	) (AuthorTranslationReceipt, [32]byte, bool, error)
 	// LockAuthorTranslation locks the live author before checking its exact locale. An absent author is an error.
 	LockAuthorTranslation(ctx context.Context, authorID identifier.ID, code locale.Code) (AuthorHead, bool, error)
-	// AcceptAuthorTranslation writes the validated snapshot, receipt, audit and search projection atomically.
+	// AcceptAuthorTranslation records the receipt and atomically writes snapshot, audit and search when changed.
 	AcceptAuthorTranslation(
 		ctx context.Context, actor identifier.ID, audit AuditContext,
 		command content.AuthorTranslationCommand, fingerprint [32]byte,

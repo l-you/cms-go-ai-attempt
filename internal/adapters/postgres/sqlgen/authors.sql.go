@@ -483,20 +483,28 @@ WITH selected_fields AS (
     SELECT name, bio FROM public.author_translation_revisions
     WHERE author_id = $4::uuid AND locale = $5::text
         AND change_id = $3::uuid
+), unchanged_head AS (
+    SELECT head.current_revision_id AS revision_id, head.row_version
+    FROM public.author_translations AS head CROSS JOIN selected_fields AS selected
+    WHERE head.author_id = $4::uuid AND head.locale = $5::text
+        AND head.row_version = $6::bigint AND head.row_version > 0
+        AND $3::uuid IS NULL
+        AND head.name = selected.name AND head.bio IS NOT DISTINCT FROM selected.bio
 ), updated_head AS (
     UPDATE public.author_translations AS head
     SET name = selected.name, bio = selected.bio, origin = 1,
-        row_version = head.row_version + 1, current_revision_id = $6::uuid
+        row_version = head.row_version + 1, current_revision_id = $7::uuid
     FROM selected_fields AS selected
     WHERE head.author_id = $4::uuid AND head.locale = $5::text
-        AND head.row_version = $7::bigint AND head.row_version > 0
+        AND head.row_version = $6::bigint AND head.row_version > 0
+        AND NOT EXISTS (SELECT 1 FROM unchanged_head)
     RETURNING head.author_id, head.locale, head.name, head.bio, head.row_version, head.current_revision_id
 ), added_head AS (
     INSERT INTO public.author_translations (author_id, locale, name, bio, origin, row_version, current_revision_id)
-    SELECT author.id, $5::text, selected.name, selected.bio, 1, 1, $6::uuid
+    SELECT author.id, $5::text, selected.name, selected.bio, 1, 1, $7::uuid
     FROM selected_fields AS selected CROSS JOIN public.authors AS author
     WHERE author.id = $4::uuid AND author.deleted_at IS NULL
-        AND $7::bigint = 0 AND $3::uuid IS NULL
+        AND $6::bigint = 0 AND $3::uuid IS NULL
     ON CONFLICT (author_id, locale) DO NOTHING
     RETURNING author_id, locale, name, bio, row_version, current_revision_id
 ), locale_head AS (
@@ -510,11 +518,15 @@ WITH selected_fields AS (
         1, $10::uuid, $3::uuid
     FROM locale_head
     RETURNING id
+), saved_revision AS (
+    INSERT INTO public.author_translation_revisions (id, author_id, locale, row_version, change_id, name, bio)
+    SELECT head.current_revision_id, head.author_id, head.locale, head.row_version, change.id, head.name, head.bio
+    FROM locale_head AS head CROSS JOIN accepted_change AS change
+    RETURNING id AS revision_id, row_version
 )
-INSERT INTO public.author_translation_revisions (id, author_id, locale, row_version, change_id, name, bio)
-SELECT head.current_revision_id, head.author_id, head.locale, head.row_version, change.id, head.name, head.bio
-FROM locale_head AS head CROSS JOIN accepted_change AS change
-RETURNING id AS revision_id, row_version
+SELECT revision_id, row_version, false::boolean AS unchanged FROM saved_revision
+UNION ALL
+SELECT revision_id, row_version, true::boolean AS unchanged FROM unchanged_head
 `
 
 type SaveAuthorTranslationRevisionParams struct {
@@ -523,8 +535,8 @@ type SaveAuthorTranslationRevisionParams struct {
 	SourceChangeID  pgtype.UUID
 	AuthorID        pgtype.UUID
 	Locale          string
-	RevisionID      pgtype.UUID
 	ExpectedVersion int64
+	RevisionID      pgtype.UUID
 	ChangeID        pgtype.UUID
 	ActorID         pgtype.UUID
 	CommandID       pgtype.UUID
@@ -533,6 +545,7 @@ type SaveAuthorTranslationRevisionParams struct {
 type SaveAuthorTranslationRevisionRow struct {
 	RevisionID pgtype.UUID
 	RowVersion int64
+	Unchanged  bool
 }
 
 func (q *Queries) SaveAuthorTranslationRevision(ctx context.Context, arg SaveAuthorTranslationRevisionParams) (SaveAuthorTranslationRevisionRow, error) {
@@ -542,13 +555,13 @@ func (q *Queries) SaveAuthorTranslationRevision(ctx context.Context, arg SaveAut
 		arg.SourceChangeID,
 		arg.AuthorID,
 		arg.Locale,
-		arg.RevisionID,
 		arg.ExpectedVersion,
+		arg.RevisionID,
 		arg.ChangeID,
 		arg.ActorID,
 		arg.CommandID,
 	)
 	var i SaveAuthorTranslationRevisionRow
-	err := row.Scan(&i.RevisionID, &i.RowVersion)
+	err := row.Scan(&i.RevisionID, &i.RowVersion, &i.Unchanged)
 	return i, err
 }

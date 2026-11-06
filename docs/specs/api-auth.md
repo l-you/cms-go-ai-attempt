@@ -105,7 +105,9 @@ locale and expected head. The expected version uses a canonical positive decimal
 `addAuthorTranslation` takes a command UUID, author UUID, exact locale, name and optional
 biography. The exact locale must have no head. The first accepted version is `"1"`.
 Success returns `AuthorTranslationAccepted` with the author ID, locale and new head.
-A stale head returns `AuthorTranslationStale` with the current UUID and version.
+A stale head returns `AuthorTranslationStale` with the current UUID and version. An edit with
+identical name and nullable biography at the expected head returns that head as
+`AuthorTranslationAccepted`. The command keeps its receipt for replay after later edits.
 Missing translation or source, authorization, invalid fields and changed replays have
 typed outcomes. Malformed scalar inputs use redacted `BAD_REQUEST`. All three operations
 use the same exact-origin rule, session budget and local write deadline as author creation.

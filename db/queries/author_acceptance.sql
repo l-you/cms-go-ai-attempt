@@ -45,3 +45,10 @@ SET command_state = 2, completed_at = clock_timestamp(), result_author_id = sqlc
     result_author_locale_revision_id = sqlc.arg(revision_id)::uuid
 WHERE actor_id = sqlc.arg(actor_id)::uuid AND operation_code = 5
     AND command_id = sqlc.arg(command_id)::uuid AND command_state = 1;
+
+-- name: CompleteUnchangedAuthorTranslation :execrows
+UPDATE public.idempotency_keys
+SET command_state = 2, completed_at = clock_timestamp(), result_author_id = sqlc.arg(author_id)::uuid,
+    result_author_locale_revision_id = sqlc.arg(revision_id)::uuid, author_translation_unchanged = true
+WHERE actor_id = sqlc.arg(actor_id)::uuid AND operation_code = 5
+    AND command_id = sqlc.arg(command_id)::uuid AND command_state = 1;

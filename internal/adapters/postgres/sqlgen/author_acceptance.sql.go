@@ -102,6 +102,34 @@ func (q *Queries) CompleteAuthorTranslation(ctx context.Context, arg CompleteAut
 	return result.RowsAffected(), nil
 }
 
+const completeUnchangedAuthorTranslation = `-- name: CompleteUnchangedAuthorTranslation :execrows
+UPDATE public.idempotency_keys
+SET command_state = 2, completed_at = clock_timestamp(), result_author_id = $1::uuid,
+    result_author_locale_revision_id = $2::uuid, author_translation_unchanged = true
+WHERE actor_id = $3::uuid AND operation_code = 5
+    AND command_id = $4::uuid AND command_state = 1
+`
+
+type CompleteUnchangedAuthorTranslationParams struct {
+	AuthorID   pgtype.UUID
+	RevisionID pgtype.UUID
+	ActorID    pgtype.UUID
+	CommandID  pgtype.UUID
+}
+
+func (q *Queries) CompleteUnchangedAuthorTranslation(ctx context.Context, arg CompleteUnchangedAuthorTranslationParams) (int64, error) {
+	result, err := q.db.Exec(ctx, completeUnchangedAuthorTranslation,
+		arg.AuthorID,
+		arg.RevisionID,
+		arg.ActorID,
+		arg.CommandID,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const insertAuthorCreationAudit = `-- name: InsertAuthorCreationAudit :exec
 INSERT INTO public.audit_events
     (id, actor_id, operation_code, action_code, target_type, target_author_id, command_id, request_id, metadata)

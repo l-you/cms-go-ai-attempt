@@ -19,7 +19,7 @@ GRANT INSERT (id, job_kind, semantic_key, payload, created_by)
 GRANT INSERT (actor_id, operation_code, command_id, request_hash)
     ON public.idempotency_keys TO :"api_role";
 GRANT UPDATE (command_state, result_job_id, result_user_id, completed_at,
-    result_author_id, result_author_global_revision_id, result_author_locale_revision_id)
+    result_author_id, result_author_global_revision_id, result_author_locale_revision_id, author_translation_unchanged)
     ON public.idempotency_keys TO :"api_role";
 GRANT INSERT (
     id, actor_id, operation_code, action_code, target_type, target_id, target_user_id, target_author_id, command_id, request_id, metadata

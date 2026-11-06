@@ -20,7 +20,7 @@ WITH role AS MATERIALIZED (
     UNION ALL SELECT 'public.jobs'::text, 'INSERT'::text, ARRAY['id', 'job_kind', 'semantic_key', 'payload', 'created_by']
     UNION ALL SELECT 'public.idempotency_keys'::text, 'SELECT'::text, NULL::text[]
     UNION ALL SELECT 'public.idempotency_keys'::text, 'INSERT'::text, ARRAY['actor_id', 'operation_code', 'command_id', 'request_hash']
-    UNION ALL SELECT 'public.idempotency_keys'::text, 'UPDATE'::text, ARRAY['command_state', 'result_job_id', 'result_user_id', 'completed_at', 'result_author_id', 'result_author_global_revision_id', 'result_author_locale_revision_id']
+    UNION ALL SELECT 'public.idempotency_keys'::text, 'UPDATE'::text, ARRAY['command_state', 'result_job_id', 'result_user_id', 'completed_at', 'result_author_id', 'result_author_global_revision_id', 'result_author_locale_revision_id', 'author_translation_unchanged']
     UNION ALL SELECT 'public.audit_events'::text, 'SELECT'::text, NULL::text[]
     UNION ALL SELECT 'public.audit_events'::text, 'INSERT'::text, ARRAY['id', 'actor_id', 'operation_code', 'action_code', 'target_type', 'target_id', 'target_user_id', 'target_author_id', 'command_id', 'request_id', 'metadata']
     UNION ALL SELECT 'public.metadata_changes'::text, 'SELECT'::text, ARRAY['id', 'actor_id', 'subject_kind', 'action', 'origin', 'command_id', 'restored_from_change_id']

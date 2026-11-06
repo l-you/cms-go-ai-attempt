@@ -411,6 +411,13 @@ revision 1 and records a human update to the existing author in the metadata led
 current shared and localized revision IDs and the accepted text. A disabled locale must have
 no search document for the author. Deferred checks reject a partial command.
 
+An edit that matches the expected head compares the name and nullable biography in PostgreSQL.
+An absent biography differs from an empty one. If both fields match, the immutable command
+receipt is marked unchanged and points to the already-current localized revision. It creates
+no metadata change, audit or projection refresh. At commit, the actor must be active, the
+revision must still be the current head of the live author, and the command must have no
+matching write audit or newly created translation snapshot.
+
 ## Audit
 
 `audit_events` is append-only and records actor, action code, target type/ID, command ID, request

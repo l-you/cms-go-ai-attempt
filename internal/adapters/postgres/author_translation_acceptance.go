@@ -63,7 +63,7 @@ func (transaction *authorTranslationTransaction) AcceptAuthorTranslation(
 		return application.AuthorTranslationReceipt{}, err
 	}
 
-	err = transaction.completeAuthorTranslation(ctx, parameters, sqlgen.InsertAuthorTranslationAuditParams{
+	err = transaction.completeAuthorTranslation(ctx, parameters, row, sqlgen.InsertAuthorTranslationAuditParams{
 		AuditID: auditID, ActorID: parameters.ActorID, ActionCode: action, AuthorID: parameters.AuthorID,
 		CommandID: parameters.CommandID, RequestID: audit.RequestID,
 	})
@@ -74,6 +74,25 @@ func (transaction *authorTranslationTransaction) AcceptAuthorTranslation(
 	target := command.Target()
 
 	return application.AuthorTranslationReceipt{AuthorID: target.AuthorID, Locale: target.Locale, Head: head}, nil
+}
+
+func (transaction *authorTranslationTransaction) completeUnchangedAuthorTranslation(
+	ctx context.Context, parameters sqlgen.SaveAuthorTranslationRevisionParams, revision pgtype.UUID,
+) error {
+	input := sqlgen.CompleteUnchangedAuthorTranslationParams{
+		ActorID: parameters.ActorID, CommandID: parameters.CommandID, AuthorID: parameters.AuthorID, RevisionID: revision,
+	}
+
+	updated, err := transaction.queries.CompleteUnchangedAuthorTranslation(ctx, input)
+	if err != nil {
+		return fmt.Errorf("complete unchanged author translation: %w", connectionError{cause: err})
+	}
+
+	if updated != 1 {
+		return errAuthorTranslationStore
+	}
+
+	return nil
 }
 
 func (transaction *authorTranslationTransaction) restoreSourceChange(
@@ -97,8 +116,12 @@ func (transaction *authorTranslationTransaction) restoreSourceChange(
 
 func (transaction *authorTranslationTransaction) completeAuthorTranslation(
 	ctx context.Context, parameters sqlgen.SaveAuthorTranslationRevisionParams,
-	audit sqlgen.InsertAuthorTranslationAuditParams,
+	row sqlgen.SaveAuthorTranslationRevisionRow, audit sqlgen.InsertAuthorTranslationAuditParams,
 ) error {
+	if row.Unchanged {
+		return transaction.completeUnchangedAuthorTranslation(ctx, parameters, row.RevisionID)
+	}
+
 	_, err := transaction.queries.RefreshAuthorSearchDocument(ctx, sqlgen.RefreshAuthorSearchDocumentParams{
 		AuthorID: parameters.AuthorID, Locale: parameters.Locale,
 	})

@@ -3351,3 +3351,25 @@ bytes (15.40 MiB), including the warm-up observation. Raw data is in
 
 **Gate:** P04.03f1b is verified. Next is P04.03f2 to close the existing no-op edit requirement.
 The final P14 mixed workload remains open.
+
+## 2026-11-06 — P04.03f2 keep the head on an unchanged locale edit
+
+**What:** PostgreSQL compares the requested name and nullable biography while the author is
+locked. An identical edit completes its immutable receipt against the current head without
+writing history, audit or search. The API returns that same receipt on exact retry. The Atlas
+migration preserves previous write receipts, and the restricted role may update only the new
+receipt flag within the existing exact grant matrix.
+
+**Why:** An unchanged form save should preserve the editor's revision and optimistic version.
+Keeping the receipt reserves the command ID and makes a delayed retry independent of later edits.
+
+**Verification:** The regression first reproduced a new revision and audit for identical fields.
+The full PostgreSQL race suite then passed (21.937 s), and the focused test also verified that a
+new snapshot cannot be passed off as unchanged. The full Ory race suite passed (41.728 s),
+including the same GraphQL response before and after a later restore. Atlas replay and local
+apply, codegen drift, strict Go lint, architecture, source limits and Go race tests passed.
+The final focused native rerun passed (2.150 s). The protected-read subset passed (70.767 s)
+with 7,000 successes, target 100 req/s, concurrency 20 and a maximum independent VmHWM of
+15,949,824 bytes (15.21 MiB). See `docs/reports/p04-author-translation-noop-protected-resource.json`.
+
+**Gate:** P04.03g shared author writes are next. P14 full mixed load is still open.

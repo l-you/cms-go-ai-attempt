@@ -12,7 +12,7 @@ job/receipt/audit writes while keeping worker transitions and retained history i
 | locales | SELECT code/enabled/default/display/order/search configuration |
 | cms_users | SELECT id/external id/email/role/active; UPDATE active/role/updated_at only |
 | jobs | SELECT complete envelope; INSERT id/kind/semantic key/payload/creator |
-| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results and completion |
+| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results, unchanged author-translation flag and completion |
 | audit_events | SELECT; INSERT typed event columns including the author target, excluding creation-time override |
 | authors | SELECT identity, profile, revision state and timestamps needed by queries; INSERT initial head; UPDATE id for row locking |
 | author_translations | SELECT and INSERT profile text and revision head; UPDATE name/bio/origin/version/current revision |

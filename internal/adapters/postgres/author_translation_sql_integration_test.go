@@ -101,6 +101,6 @@ func authorTranslationSQLParams(
 		AuthorID: initial.AuthorID, Locale: initial.Locale, ExpectedVersion: expected,
 		ActorID: initial.ActorID, CommandID: newAuthorSQLID(t),
 		ChangeID: newAuthorSQLID(t), SourceChangeID: absentSource,
-		RevisionID: newAuthorSQLID(t), Name: initial.Name, Bio: initial.Bio,
+		RevisionID: newAuthorSQLID(t), Name: "Updated author name", Bio: initial.Bio,
 	}
 }

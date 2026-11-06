@@ -60,6 +60,9 @@ func TestAuthorTranslationNativeGraphQL(t *testing.T) {
 	newTarget := nativeTranslationTarget{
 		authorID: created.AuthorID, revisionID: accepted.Head.RevisionID, version: accepted.Head.Version,
 	}
+	unchanged := nativeAuthorTranslationEdit(newTarget, authorCreateClientID, "Edited")
+	assert.JSONEq(t, string(edited.body), string(browser.reply(t, unchanged).body))
+
 	differentAction := nativeAuthorTranslationRestore(newTarget, translationEditCommandID, created.LocaleRevisionID)
 	assert.Contains(t, string(bearer.reply(t, differentAction).body), `"conflictCode":"COMMAND_CONFLICT"`)
 
@@ -70,6 +73,7 @@ func TestAuthorTranslationNativeGraphQL(t *testing.T) {
 	restored := readNativeTranslationReceipt(t, bearer.reply(t, restore), "restoreAuthorTranslation")
 	assert.Equal(t, "3", restored.Head.Version)
 	assert.JSONEq(t, string(edited.body), string(bearer.reply(t, edit).body))
+	assert.JSONEq(t, string(edited.body), string(bearer.reply(t, unchanged).body))
 
 	assertNativeTranslationStorage(t, fixture, restored)
 	assert.False(t, logs.contains(nativeSession.token))
@@ -165,6 +169,6 @@ func assertNativeTranslationStorage(t *testing.T, fixture *oryFixture, receipt n
 		receipt.AuthorID, receipt.Head.RevisionID).Scan(&title, &writes, &audit)
 	require.NoError(t, err)
 	assert.Equal(t, "Original", title)
-	assert.Equal(t, 2, writes)
+	assert.Equal(t, 3, writes)
 	assert.Equal(t, 2, audit)
 }
