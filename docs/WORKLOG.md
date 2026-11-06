@@ -2609,3 +2609,22 @@ interface lint scope and found no Origin, auth or quota bypass.
 
 **Gate:** P03.04d4 verified locally. Legacy password conversion/login/rehash, first-owner import,
 invitation and full product acceptance remain open.
+
+## 2026-11-06 — Payload credential conversion
+
+**What:** Added a bounded private importer value and a committed synthetic Node crypto vector.
+Validate 64 ASCII hex salt characters and 1,024 hex hash characters. Preserve the exact ASCII
+salt in the fixed PHC envelope and decode the hash bytes before encoding them. Redact formatting
+and reject malformed input without credential data in errors.
+
+**Why:** Payload hashes with the hex salt text itself. Decoding that salt before framing the
+PHC value would silently break legacy login. Fixed parameters also prevent arbitrary credential
+formats from reaching the private Ory import boundary.
+
+**Verification:** The new test initially failed because the converter did not exist. Go race
+tests pass for the independent synthetic vector, redaction and malformed inputs.
+Foundation checks pass. The source parameters were verified against
+[Payload 3.82.1](https://github.com/payloadcms/payload/blob/v3.82.1/packages/payload/src/auth/strategies/local/generatePasswordSaltHash.ts)
+and the [Ory PHC documentation](https://www.ory.com/docs/kratos/manage-identities/import-user-accounts-identities#hashed-passwords).
+
+**Gate:** P03.05a verified. Native import, login and persisted rehash remain P03.05b.
