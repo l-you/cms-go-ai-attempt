@@ -44,7 +44,11 @@ sqlc-only projection of the fields used, never an application migration or a rep
 Expected version must match the latest migration filename; all revisions must be fully applied and
 have no nonempty error. Atlas 1.3.0 stores successful error as an empty string, and NULL is also
 accepted. Real tests terminate only their own newly created session to prove loss fails closed;
-all revision-corruption fixtures roll back without changing committed Atlas history.
+all revision-corruption fixtures roll back without changing committed Atlas history. Pair the
+database migration with a binary compiled for its exact Atlas version because the earlier
+binary refuses the new version. For migration 20261106000200, the PostgreSQL integration suite
+also creates an owned empty database, applies all Atlas files, and commits a synthetic metadata
+import change and restore. Rejection cases use rolled-back transactions.
 
 ## Woodpecker connection
 

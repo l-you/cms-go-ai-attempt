@@ -2838,3 +2838,25 @@ passed. Legacy source and commit `4797e0c` were inspected at the pinned gitlink.
 
 **Gate:** P04.03a verified. Storage uniqueness and foreign keys, transactional revisions,
 restore, search projection, API and browser acceptance remain open.
+
+## 2026-11-06 — Add the append-only metadata change ledger
+
+**What:** Add typed metadata command rows with actor and command identity, closed subject/action
+codes, human or initial-import origin, and a prior restore source. Scope duplicate commands by
+actor, subject and action. Require a same-kind predecessor and reject update, delete and truncate.
+Advance the binary's exact Atlas readiness version.
+
+**Why:** ADR-0008 requires a stable command anchor shared by typed snapshots. A foreign key alone
+allows two new rows in one insert to form a restore cycle. A before-insert check requires the
+source to exist first, while the composite foreign key protects its retained ownership.
+
+**Verification:** The pre-migration acceptance case failed with SQLSTATE 42P01. Atlas lint/replay
+and upgrade from 20261106000100 passed. A separate owned empty database replayed all Atlas files
+and committed an import plus restore. The first full database run exposed the unchanged readiness
+version. With the version aligned, full PostgreSQL and Ory integration suites with `-race`
+passed in 20.613s and 38.149s. Go lint and sqlc/gqlgen/Atlas drift checks passed.
+
+**Gate:** P04.03b1 verified locally. Exact entity and locale restore ownership, typed author
+snapshots, idempotency/audit/search transaction wiring, and AI call provenance remain open.
+
+[PostgreSQL trigger behavior](https://www.postgresql.org/docs/18/trigger-definition.html)

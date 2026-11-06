@@ -37,6 +37,7 @@ Values are stable once released:
 | `job_error_class` | `1 LEASE_EXPIRED`, `2 KNOWN_FAILURE`, `3 UNCERTAIN_EFFECT`, `4 RETRYABLE_NO_EFFECT`; future classes require migration |
 | `translation_subject` | `1 POST`, `2 AUTHOR`, `3 TAG`, `4 MEDIA` |
 | `search_subject` | `1 POST`, `2 AUTHOR`, `3 TAG` |
+| `metadata_subject` | `1 AUTHOR`, `2 TAG`, `3 EXTERNAL_LINK`, `4 MEDIA` |
 | `metadata_action` | `1 CREATE`, `2 UPDATE`, `3 RESTORE`, `4 DELETE` |
 | `upload_state` | `1 CREATED`, `2 UPLOADED`, `3 FINALIZED`, `4 EXPIRED`, `5 REJECTED` |
 | `social_provider` | `1 X` |
@@ -125,8 +126,14 @@ metadata makes it immediately current. Post history continues to use independent
 publication pointers.
 
 `metadata_changes` groups one accepted command with actor, command ID, action, origin, optional AI
-call ID, restored-from change ID, and timestamp. Typed snapshot tables mirror only their owning
-editable fields, with real column types and foreign keys:
+call ID, restored-from change ID, and timestamp. The ledger scopes the command key to the
+actor, subject kind, and action. A restore references an already recorded change of the
+same subject kind. Typed snapshots also enforce the exact entity and locale. Statement
+triggers reject updates, deletes, and truncation of the ledger.
+
+The first ledger migration admits human changes and initial import changes. The AI
+origin becomes writable with the typed AI call reference. Typed snapshot tables mirror
+only their owning editable fields, with real column types and foreign keys:
 
 - `author_revisions`: slug, user reference, avatar reference, deletion state;
 - `author_translation_revisions`: locale, name, bio;
