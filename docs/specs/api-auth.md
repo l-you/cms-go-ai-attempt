@@ -87,8 +87,8 @@ author. Its first accepted version is 1.
 The SHA-256 fingerprint starts with `cms.author.translation/v1` and a zero byte, followed
 by the action byte (1 edit, 2 restore, 3 add), raw author and expected revision UUIDs, Go signed
 varint version, and length-prefixed locale. Add encodes a zero UUID and version 0. Add and edit
-append the length-prefixed name, a
-biography presence byte and the length-prefixed biography when present. Restore appends
+append the length-prefixed name, a biography presence byte and the length-prefixed biography
+when present. Restore appends
 the raw source revision UUID. Text lengths use unsigned varint byte counts. The separate
 client command UUID scopes the receipt and is excluded from the hash.
 
@@ -102,10 +102,12 @@ only after commit succeeds.
 
 `editAuthorTranslation` and `restoreAuthorTranslation` both accept the target author,
 locale and expected head. The expected version uses a canonical positive decimal string.
+`addAuthorTranslation` takes a command UUID, author UUID, exact locale, name and optional
+biography. The exact locale must have no head. The first accepted version is `"1"`.
 Success returns `AuthorTranslationAccepted` with the author ID, locale and new head.
 A stale head returns `AuthorTranslationStale` with the current UUID and version.
 Missing translation or source, authorization, invalid fields and changed replays have
-typed outcomes. Malformed scalar inputs use redacted `BAD_REQUEST`. Both operations
+typed outcomes. Malformed scalar inputs use redacted `BAD_REQUEST`. All three operations
 use the same exact-origin rule, session budget and local write deadline as author creation.
 
 Expected failures are data, not generic GraphQL errors:

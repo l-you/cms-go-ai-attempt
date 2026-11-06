@@ -130,13 +130,30 @@ func mutationInputCoercionError(ctx context.Context, failure *gqlerror.Error) bo
 	}
 
 	name := field.Field.Name
-	if name == "editAuthorTranslation" || name == "restoreAuthorTranslation" {
+	switch name {
+	case "addAuthorTranslation":
+		return addTranslationInputPath(path[2:])
+	case "editAuthorTranslation", "restoreAuthorTranslation":
 		return translationInputPath(name, path[2:])
 	}
 
 	input, _ := path[2].(ast.PathName)
 
 	return len(path) == 3 && slices.Contains(ownerCommandInputFields(name), input)
+}
+
+func addTranslationInputPath(path ast.Path) bool {
+	if len(path) != 1 {
+		return false
+	}
+
+	switch path[0] {
+	case ast.PathName("commandId"), ast.PathName("authorId"), ast.PathName("locale"),
+		ast.PathName("name"), ast.PathName("bio"):
+		return true
+	default:
+		return false
+	}
 }
 
 func translationInputPath(name string, path ast.Path) bool {

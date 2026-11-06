@@ -279,6 +279,14 @@ input AuthorTranslationTarget {
   expectedVersion: String!
 }
 
+input AddAuthorTranslationInput {
+  commandId: UUID!
+  authorId: UUID!
+  locale: Locale!
+  name: String!
+  bio: String
+}
+
 input EditAuthorTranslationInput {
   commandId: UUID!
   target: AuthorTranslationTarget!
@@ -332,6 +340,7 @@ union AuthorTranslationResult = AuthorTranslationAccepted | AuthorTranslationInv
   | AuthorTranslationRejected | AuthorTranslationStale | CommandConflict
 
 type Mutation {
+  addAuthorTranslation(input: AddAuthorTranslationInput!): AuthorTranslationResult!
   editAuthorTranslation(input: EditAuthorTranslationInput!): AuthorTranslationResult!
   restoreAuthorTranslation(input: RestoreAuthorTranslationInput!): AuthorTranslationResult!
   createAuthor(input: CreateAuthorInput!): CreateAuthorResult!

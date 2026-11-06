@@ -3329,3 +3329,25 @@ OWNER removals was also rerun successfully after the owner reconfirmed the exist
 
 **Gate:** P04.03f1b still needs the GraphQL mutation, native Ory verification and a memory
 probe of the resulting API build.
+
+## 2026-11-06 — P04.03f1b add an author locale through GraphQL
+
+**What:** Mounted `addAuthorTranslation` with an explicit locale and no expected head input.
+Reused the translation outcome union, authorization, exact-origin policy and redacted scalar
+errors. Split the remaining author writes into no-op, shared core, PostgreSQL and API tasks.
+
+**Why:** The static admin needs a first-save operation distinct from editing an existing
+revision. An occupied locale returns its current head, and a client can retry an accepted
+command after a later edit without overwriting that edit.
+
+**Verification:** The new native test first failed on the absent GraphQL field. The full Ory
+race suite then passed (42.261 s). The final focused rerun passed (2.382 s) with real Ory cookie
+and native sessions, origin rejection, public readback, stale and command conflicts, redacted
+malformed input, and replay after editing. Strict lint, architecture, source limits, codegen
+drift and Go race tests passed. The protected-read probe passed (70.969 s) with 7,000 correct
+responses at target 100 req/s and concurrency 20. Maximum independent VmHWM was 16,150,528
+bytes (15.40 MiB), including the warm-up observation. Raw data is in
+`docs/reports/p04-author-translation-add-protected-resource.json`.
+
+**Gate:** P04.03f1b is verified. Next is P04.03f2 to close the existing no-op edit requirement.
+The final P14 mixed workload remains open.

@@ -32,6 +32,14 @@ type ProvisionIdentityResult interface {
 	IsProvisionIdentityResult()
 }
 
+type AddAuthorTranslationInput struct {
+	CommandID uuid.UUID `json:"commandId"`
+	AuthorID  uuid.UUID `json:"authorId"`
+	Locale    Locale    `json:"locale"`
+	Name      string    `json:"name"`
+	Bio       *string   `json:"bio,omitempty"`
+}
+
 type AdminAuthor struct {
 	ID          uuid.UUID               `json:"id"`
 	Slug        string                  `json:"slug"`

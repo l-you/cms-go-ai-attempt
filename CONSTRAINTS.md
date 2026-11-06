@@ -285,9 +285,8 @@ Q-013 covers golangci `ireturn` for the generated `CreateAuthorResult` union sig
 
 Q-014 covers golangci `ireturn` for the generated `AuthorTranslationResult` union.
 
-- Evidence. gqlgen requires the edit and restore resolver methods to return its generated
-  union interface. A shared private mapper returns that same interface so both operations
-  use the same closed outcome mapping.
-- Scope. Only those three diagnostics in `internal/transport/graphql/author_translation_resolver.go`.
+- Evidence. gqlgen requires the add, edit and restore resolvers to return its generated union
+  interface. Their shared private mapper returns the same interface for the closed outcomes.
+- Scope. Only those four diagnostics in `internal/transport/graphql/author_translation_resolver.go`.
 - Authority. The owner's strict default-all policy permits documented framework requirements.
 - Owner. Project maintainer. Expiry: 2027-02-04.

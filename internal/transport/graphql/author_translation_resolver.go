@@ -9,8 +9,20 @@ import (
 	"github.com/RevoTale/cms-go/internal/application"
 	"github.com/RevoTale/cms-go/internal/core/content"
 	"github.com/RevoTale/cms-go/internal/core/identifier"
+	"github.com/RevoTale/cms-go/internal/core/locale"
 	"github.com/RevoTale/cms-go/internal/transport/graphql/model"
 )
+
+func (mutation *mutationResolver) AddAuthorTranslation(
+	ctx context.Context, input model.AddAuthorTranslationInput,
+) (model.AuthorTranslationResult, error) {
+	command, invalid := parseAuthorTranslationAdd(input)
+	if invalid != "" {
+		return &model.AuthorTranslationInvalidInput{Field: invalid}, nil
+	}
+
+	return mutation.applyAuthorTranslation(ctx, command)
+}
 
 func (mutation *mutationResolver) EditAuthorTranslation(
 	ctx context.Context, input model.EditAuthorTranslationInput,
@@ -34,6 +46,37 @@ func (mutation *mutationResolver) RestoreAuthorTranslation(
 	return mutation.applyAuthorTranslation(ctx, command)
 }
 
+func parseAuthorTranslationAdd(input model.AddAuthorTranslationInput) (
+	content.AuthorTranslationCommand, model.AuthorTranslationInputField,
+) {
+	commandID, err := identifier.FromBytes(input.CommandID)
+	if err != nil {
+		return content.AuthorTranslationCommand{}, model.AuthorTranslationInputFieldCommandID
+	}
+
+	authorID, err := identifier.FromBytes(input.AuthorID)
+	if err != nil || !authorID.IsV7() {
+		return content.AuthorTranslationCommand{}, model.AuthorTranslationInputFieldAuthorID
+	}
+
+	code := coreLocale(input.Locale)
+	if code == "" {
+		return content.AuthorTranslationCommand{}, model.AuthorTranslationInputFieldLocale
+	}
+
+	text, invalid := parseAuthorTranslationText(code, input.Name, input.Bio)
+	if invalid != "" {
+		return content.AuthorTranslationCommand{}, invalid
+	}
+
+	command, err := content.NewAuthorTranslationAdd(commandID, authorID, text)
+	if err != nil {
+		return content.AuthorTranslationCommand{}, model.AuthorTranslationInputFieldName
+	}
+
+	return command, ""
+}
+
 func parseAuthorTranslationEdit(input model.EditAuthorTranslationInput) (
 	content.AuthorTranslationCommand, model.AuthorTranslationInputField,
 ) {
@@ -47,13 +90,9 @@ func parseAuthorTranslationEdit(input model.EditAuthorTranslationInput) (
 		return content.AuthorTranslationCommand{}, invalid
 	}
 
-	text, err := content.NewAuthorTranslation(target.Locale, input.Name, input.Bio)
-	if errors.Is(err, content.ErrAuthorBiography) {
-		return content.AuthorTranslationCommand{}, model.AuthorTranslationInputFieldBio
-	}
-
-	if err != nil {
-		return content.AuthorTranslationCommand{}, model.AuthorTranslationInputFieldName
+	text, invalid := parseAuthorTranslationText(target.Locale, input.Name, input.Bio)
+	if invalid != "" {
+		return content.AuthorTranslationCommand{}, invalid
 	}
 
 	command, err := content.NewAuthorTranslationEdit(commandID, target, text)
@@ -62,6 +101,21 @@ func parseAuthorTranslationEdit(input model.EditAuthorTranslationInput) (
 	}
 
 	return command, ""
+}
+
+func parseAuthorTranslationText(code locale.Code, name string, bio *string) (
+	content.AuthorTranslation, model.AuthorTranslationInputField,
+) {
+	text, err := content.NewAuthorTranslation(code, name, bio)
+	if errors.Is(err, content.ErrAuthorBiography) {
+		return content.AuthorTranslation{}, model.AuthorTranslationInputFieldBio
+	}
+
+	if err != nil {
+		return content.AuthorTranslation{}, model.AuthorTranslationInputFieldName
+	}
+
+	return text, ""
 }
 
 func parseAuthorTranslationRestore(input model.RestoreAuthorTranslationInput) (
