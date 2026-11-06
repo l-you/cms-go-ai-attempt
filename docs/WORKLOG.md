@@ -3462,3 +3462,24 @@ independent VmHWM was 16,523,264 bytes (15.76 MiB). The raw report is
 **Gate:** P04.03 still needs the browser editor and P06 needs its canonical-reference guard.
 The full mixed load remains open in P14. P04.04a tag values can proceed independently while
 the static shell dependency gate remains in effect.
+
+## 2026-11-06 — P04.04a/b validate tags and keep scoped history
+
+**What:** Added case-preserving Go tag identifiers and exact-locale titles. PostgreSQL now has
+shared and localized tag heads, typed immutable revisions and deferred head checks. A restore
+must copy fields from the same tag and the exact shared or localized scope. The version guard
+is shared with author tables without changing its rules.
+
+**Why:** Legacy commits `eea514d` and `e76418c` establish ASCII word identifiers and global
+uniqueness. The history contract also requires localized title edits and restores without
+rewinding another locale or rewriting an earlier snapshot.
+
+**Verification:** Red tests failed on missing Go values and tables. Go and focused PostgreSQL
+race tests then passed. SQL coverage includes case variants, duplicate keys, blank titles,
+unknown locales, skipped versions, immutable snapshots and wrong-scope or altered restore
+fields. The full PostgreSQL race suite passed (23.848 s), the final tag suite passed (1.296 s),
+and the native Ory author regression passed on the new schema (2.633 s). Atlas replay and
+local apply, codegen drift, strict lint, source limits and architecture passed.
+
+**Gate:** P04.04c1 tag search projection is next. Restricted tag writes, GraphQL and the
+browser editor remain open.

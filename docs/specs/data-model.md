@@ -114,7 +114,9 @@ and [global author fields decision](https://github.com/RevoTale/cms/commit/4797e
 
 `tags` stores stable ID, globally unique ASCII identifier matching `[A-Za-z0-9_]+`, and
 timestamps. `tag_translations` stores `(tag_id, locale)`, required display title, monotonic row
-version, origin, and optional AI call ID.
+version, origin, and optional AI call ID. The identifier preserves case and is unique under
+PostgreSQL `C` collation. Titles preserve valid text and reject empty or Unicode-whitespace-only
+values. Go also rejects invalid UTF-8 and NUL before sending text to PostgreSQL.
 
 Translation tables have primary or unique keys on `(entity_id, locale)`.
 
@@ -163,6 +165,11 @@ reject updates, deletes and truncation. Current and historical avatar IDs refere
 registry. Composite keys require a live media row for both current and historical avatars, so
 PostgreSQL rejects a concurrent or later soft deletion while either reference exists. Worker-side
 S3 cleanup must also recheck retained references before deleting bytes.
+
+Tag heads use the same monotonic version rule as authors and deferred foreign keys to matching
+immutable snapshots. Localized foreign keys include the exact locale. A restore must identify
+a prior change of the same tag and scope. The database checks that the new revision copies
+the source identifier and retirement state or the source localized title.
 
 Author creation inserts the shared head and one explicit initial locale, with both initial
 snapshots linked to one metadata change. The localized write compares the expected scope

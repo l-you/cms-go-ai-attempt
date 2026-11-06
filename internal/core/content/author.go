@@ -72,14 +72,14 @@ func NewAuthorTranslation(code locale.Code, name string, bio *string) (AuthorTra
 		return AuthorTranslation{}, fmt.Errorf("author locale: %w", err)
 	}
 
-	if !validAuthorText(name) || strings.TrimSpace(name) == "" || utf8.RuneCountInString(name) > authorNameMaxScalars {
+	if !validPostgresText(name) || strings.TrimSpace(name) == "" || utf8.RuneCountInString(name) > authorNameMaxScalars {
 		return AuthorTranslation{}, errAuthorName
 	}
 
 	translation := AuthorTranslation{code: code, name: name, bio: "", hasBio: bio != nil}
 
 	if bio != nil {
-		if !validAuthorText(*bio) {
+		if !validPostgresText(*bio) {
 			return AuthorTranslation{}, ErrAuthorBiography
 		}
 
@@ -100,7 +100,7 @@ func (translation AuthorTranslation) Bio() (string, bool) { return translation.b
 
 // NormalizeAuthorSlug applies the legacy slug format shared by author creation and lookup.
 func NormalizeAuthorSlug(value string) (string, error) {
-	if !validAuthorText(value) {
+	if !validPostgresText(value) {
 		return "", errAuthorSlug
 	}
 
@@ -110,10 +110,6 @@ func NormalizeAuthorSlug(value string) (string, error) {
 	}
 
 	return normalized, nil
-}
-
-func validAuthorText(text string) bool {
-	return utf8.ValidString(text) && !strings.ContainsRune(text, 0)
 }
 
 func authorSlugCharacter(character rune) rune {
