@@ -50,3 +50,23 @@ UNION ALL
 SELECT * FROM localized
 ORDER BY row_version DESC, id DESC
 LIMIT sqlc.arg(page_size)::integer;
+
+-- name: FindSharedTagRevision :one
+SELECT revision.id, revision.row_version, revision.created_at, change.action,
+    revision.identifier, revision.deleted_at,
+    source.id AS source_id, source.row_version AS source_version
+FROM public.tag_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+LEFT JOIN public.tag_revisions AS source ON source.tag_id = revision.tag_id
+    AND source.change_id = change.restored_from_change_id
+WHERE revision.tag_id = sqlc.arg(tag_id)::uuid AND revision.id = sqlc.arg(revision_id)::uuid;
+
+-- name: FindLocalizedTagRevision :one
+SELECT revision.id, revision.row_version, revision.created_at, change.action,
+    revision.title, source.id AS source_id, source.row_version AS source_version
+FROM public.tag_translation_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+LEFT JOIN public.tag_translation_revisions AS source ON source.tag_id = revision.tag_id
+    AND source.change_id = change.restored_from_change_id AND source.locale = revision.locale
+WHERE revision.tag_id = sqlc.arg(tag_id)::uuid AND revision.id = sqlc.arg(revision_id)::uuid
+    AND revision.locale = sqlc.arg(locale)::text;

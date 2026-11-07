@@ -26,6 +26,7 @@ type AdminTag struct {
 
 // AdminTagStore loads both tag scopes from a single database snapshot.
 type AdminTagStore interface {
+	FindTagRevision(ctx context.Context, scope TagHistoryScope, revisionID identifier.ID) (TagRevision, bool, error)
 	ListTagHistory(ctx context.Context, scope TagHistoryScope, before MetadataHead, limit int32) ([]TagHistoryEntry, error)
 	FindAdminTag(ctx context.Context, tagID identifier.ID, code locale.Code) (AdminTag, bool, error)
 	ListAdminTags(ctx context.Context, code locale.Code, after identifier.ID, limit int32) ([]AdminTagListEntry, error)

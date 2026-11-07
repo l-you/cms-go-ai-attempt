@@ -27,14 +27,12 @@ func (query *queryResolver) AdminTagHistory(
 	}
 
 	for _, entry := range page.Entries {
-		action, err := wireMetadataAction(entry.Action)
+		wireEntry, err := wireTagHistoryEntry(entry)
 		if err != nil {
 			return nil, err
 		}
 
-		result.Entries = append(result.Entries, model.TagHistoryEntry{
-			Head: wireTagHead(entry.Head), Action: action, CreatedAt: entry.CreatedAt,
-		})
+		result.Entries = append(result.Entries, wireEntry)
 	}
 
 	return result, nil
@@ -53,4 +51,13 @@ func coreTagHistoryScope(input model.TagHistoryScope) application.TagHistoryScop
 
 func tagHistoryComplexity(child int, _ model.TagHistoryScope, first int, _ *string) int {
 	return tagPageComplexity(child, first)
+}
+
+func wireTagHistoryEntry(entry application.TagHistoryEntry) (model.TagHistoryEntry, error) {
+	action, err := wireMetadataAction(entry.Action)
+	if err != nil {
+		return model.TagHistoryEntry{}, err
+	}
+
+	return model.TagHistoryEntry{Head: wireTagHead(entry.Head), Action: action, CreatedAt: entry.CreatedAt}, nil
 }

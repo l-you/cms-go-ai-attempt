@@ -3856,3 +3856,37 @@ coupling their result to the author DTO or copying the decoder.
 
 **Verification:** Existing native author snapshot regression and strict Go lint pass.
 **Gate:** No tag snapshot endpoint is added by this refactor; P04.04e2c2b remains open.
+
+## 2026-11-07 — P04.04e2c2b expose immutable tag snapshots
+
+**What:** Added protected adminTagRevision with an exact tag/shared-or-locale selector,
+immutable summary and fields, and a same-scope restore source head. Shared snapshots
+preserve identifier/retirement; translations preserve exact locale/title. Existing
+revision tables and restricted SELECT grants suffice; schema and role scripts are unchanged.
+
+**Why:** Editors need to compare old values and identify what a restore copied without
+reading a mutable current head. The existing metadata decoder validates the restored
+head as an earlier revision. Separate sqlc statements retain nonnullable identifier/title
+types; a union candidate inferred incorrect nullability and was discarded before acceptance.
+
+**Verification:** The native test first failed on the missing GraphQL field. A further
+RED test reproduced malformed scope/revision UUIDs as INTERNAL_ERROR before the exact
+coercion-path fix. Real API/Ory/restricted PostgreSQL tests verify initial/shared/localized
+snapshots, title and identifier edits, retained DELETE snapshots, shared and locale
+restore provenance, foreign entity/scope/revision absence, disabled locale access,
+OWNER/EDITOR access and anonymous/inactive refusal. Old snapshots remain unchanged
+after later edits, retirement and restore. The initial disabled-locale fixture attempted
+to disable the default locale and was correctly rejected by the database; the test now
+uses nondefault uk-UA, preserving the locale invariant.
+
+Generation and Atlas checksum drift, strict lint, source limits, architecture, all Go race
+tests, PostgreSQL integration race (24.644 s) and the full native Ory race suite (50.309 s)
+pass. The production protected-read probe passed (71.099 s): 7,000 correct responses,
+zero failures, target 100 req/s, concurrency 20 and maximum independent VmHWM
+16,510,976 bytes (15.75 MiB). Evidence is docs/reports/p04-tag-revision-protected-resource.json.
+The historical P03 report was restored unchanged.
+
+**Gate:** Metadata editor/browser integration, canonical reverse links, external links
+and full P14 mixed-workload acceptance remain open. This resource probe covers only
+health/readiness/publicLocales/viewer with snapshots mounted. No production access,
+role application, write enablement, deploy, container lifecycle action or push occurred.

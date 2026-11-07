@@ -267,7 +267,7 @@ revision UUIDs and lossless positive decimal versions. Retired tags and disabled
 remain inspectable. Missing translations return null without fallback. Missing/non-v7 tag
 IDs return null after authorization; malformed scalar UUIDs return redacted BAD_REQUEST.
 An inactive local mapping invalidates authentication, matching the existing Auth contract.
-Tag history is verified below; immutable snapshot inspection remains pending.
+Tag history and immutable snapshot inspection follow the exact-scope contracts below.
 
 `adminTags(locale, first: 20, after)` uses the same editorial permission. The page
 contains stable IDs, shared identifiers, retirement state and nullable exact-locale titles.
@@ -291,6 +291,17 @@ The history continuation is strict unpadded base64url over five pipe-separated f
 150 encoded bytes and rejects foreign subjects, tags, locales and noncanonical versions or
 encodings. Author history retains its existing format field `1` and wire bytes. Shared
 metadata read types and page mechanics preserve the concrete author and tag interfaces.
+
+`adminTagRevision(selector: { scope, revisionId })` requires the same editorial permission
+before reading a snapshot. It returns an immutable summary plus either shared identifier and
+retirement state or one exact locale/title. A restore also returns its same-scope source
+revision UUID and version. Source lookup is bound to the selected tag and, for translations,
+the exact locale. It never follows the live head or falls back to another locale.
+
+Missing, non-v7 and cross-tag/scope revision IDs return null after authorization. Malformed
+UUID scalars return redacted BAD_REQUEST. Retired tags and stored disabled locales remain
+inspectable. Existing immutable rows and SELECT grants suffice; no schema or role change
+is needed. The editor can compare two historical snapshots or compare one with adminTag.
 
 `adminAuthor(selector: { id, locale })` requires `ReadDrafts` for OWNER and EDITOR. It reads shared fields
 and one exact stored locale in a single snapshot. Each scope returns the current revision UUID

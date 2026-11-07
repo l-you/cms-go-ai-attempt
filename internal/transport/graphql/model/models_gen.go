@@ -122,6 +122,13 @@ type AdminTagListPage struct {
 	HasNextPage bool                `json:"hasNextPage"`
 }
 
+type AdminTagRevision struct {
+	Summary      *TagHistoryEntry        `json:"summary"`
+	RestoredFrom *TagHead                `json:"restoredFrom,omitempty"`
+	Shared       *TagSharedSnapshot      `json:"shared,omitempty"`
+	Translation  *TagTranslationSnapshot `json:"translation,omitempty"`
+}
+
 type AdminTagSelector struct {
 	ID     uuid.UUID `json:"id"`
 	Locale Locale    `json:"locale"`
@@ -481,11 +488,26 @@ type TagHistoryScope struct {
 	Locale *Locale `json:"locale,omitempty"`
 }
 
+type TagRevisionSelector struct {
+	Scope      *TagHistoryScope `json:"scope"`
+	RevisionID uuid.UUID        `json:"revisionId"`
+}
+
+type TagSharedSnapshot struct {
+	Identifier string `json:"identifier"`
+	Retired    bool   `json:"retired"`
+}
+
 type TagSharedTarget struct {
 	TagID              uuid.UUID `json:"tagId"`
 	ExpectedRevisionID uuid.UUID `json:"expectedRevisionId"`
 	// Canonical positive decimal row version.
 	ExpectedVersion string `json:"expectedVersion"`
+}
+
+type TagTranslationSnapshot struct {
+	Locale Locale `json:"locale"`
+	Title  string `json:"title"`
 }
 
 type TagTranslationTarget struct {

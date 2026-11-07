@@ -50,6 +50,48 @@ func (q *Queries) FindAdminTag(ctx context.Context, arg FindAdminTagParams) (Fin
 	return i, err
 }
 
+const findLocalizedTagRevision = `-- name: FindLocalizedTagRevision :one
+SELECT revision.id, revision.row_version, revision.created_at, change.action,
+    revision.title, source.id AS source_id, source.row_version AS source_version
+FROM public.tag_translation_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+LEFT JOIN public.tag_translation_revisions AS source ON source.tag_id = revision.tag_id
+    AND source.change_id = change.restored_from_change_id AND source.locale = revision.locale
+WHERE revision.tag_id = $1::uuid AND revision.id = $2::uuid
+    AND revision.locale = $3::text
+`
+
+type FindLocalizedTagRevisionParams struct {
+	TagID      pgtype.UUID
+	RevisionID pgtype.UUID
+	Locale     string
+}
+
+type FindLocalizedTagRevisionRow struct {
+	ID            pgtype.UUID
+	RowVersion    int64
+	CreatedAt     pgtype.Timestamptz
+	Action        int16
+	Title         string
+	SourceID      pgtype.UUID
+	SourceVersion pgtype.Int8
+}
+
+func (q *Queries) FindLocalizedTagRevision(ctx context.Context, arg FindLocalizedTagRevisionParams) (FindLocalizedTagRevisionRow, error) {
+	row := q.db.QueryRow(ctx, findLocalizedTagRevision, arg.TagID, arg.RevisionID, arg.Locale)
+	var i FindLocalizedTagRevisionRow
+	err := row.Scan(
+		&i.ID,
+		&i.RowVersion,
+		&i.CreatedAt,
+		&i.Action,
+		&i.Title,
+		&i.SourceID,
+		&i.SourceVersion,
+	)
+	return i, err
+}
+
 const findPublicTag = `-- name: FindPublicTag :one
 SELECT tag.id, tag.identifier, localized.title
 FROM public.tags AS tag
@@ -74,6 +116,49 @@ func (q *Queries) FindPublicTag(ctx context.Context, arg FindPublicTagParams) (F
 	row := q.db.QueryRow(ctx, findPublicTag, arg.Identifier, arg.Locale)
 	var i FindPublicTagRow
 	err := row.Scan(&i.ID, &i.Identifier, &i.Title)
+	return i, err
+}
+
+const findSharedTagRevision = `-- name: FindSharedTagRevision :one
+SELECT revision.id, revision.row_version, revision.created_at, change.action,
+    revision.identifier, revision.deleted_at,
+    source.id AS source_id, source.row_version AS source_version
+FROM public.tag_revisions AS revision
+JOIN public.metadata_changes AS change ON change.id = revision.change_id
+LEFT JOIN public.tag_revisions AS source ON source.tag_id = revision.tag_id
+    AND source.change_id = change.restored_from_change_id
+WHERE revision.tag_id = $1::uuid AND revision.id = $2::uuid
+`
+
+type FindSharedTagRevisionParams struct {
+	TagID      pgtype.UUID
+	RevisionID pgtype.UUID
+}
+
+type FindSharedTagRevisionRow struct {
+	ID            pgtype.UUID
+	RowVersion    int64
+	CreatedAt     pgtype.Timestamptz
+	Action        int16
+	Identifier    string
+	DeletedAt     pgtype.Timestamptz
+	SourceID      pgtype.UUID
+	SourceVersion pgtype.Int8
+}
+
+func (q *Queries) FindSharedTagRevision(ctx context.Context, arg FindSharedTagRevisionParams) (FindSharedTagRevisionRow, error) {
+	row := q.db.QueryRow(ctx, findSharedTagRevision, arg.TagID, arg.RevisionID)
+	var i FindSharedTagRevisionRow
+	err := row.Scan(
+		&i.ID,
+		&i.RowVersion,
+		&i.CreatedAt,
+		&i.Action,
+		&i.Identifier,
+		&i.DeletedAt,
+		&i.SourceID,
+		&i.SourceVersion,
+	)
 	return i, err
 }
 

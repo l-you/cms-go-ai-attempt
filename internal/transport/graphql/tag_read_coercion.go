@@ -8,6 +8,8 @@ func tagReadInputPath(name string, path ast.Path) bool {
 	switch name {
 	case "adminTag":
 		container = "selector"
+	case "adminTagRevision":
+		return tagRevisionInputPath(path)
 	case "adminTagHistory":
 		container = "scope"
 	default:
@@ -19,4 +21,25 @@ func tagReadInputPath(name string, path ast.Path) bool {
 	}
 
 	return path[1] == ast.PathName("id") || path[1] == ast.PathName("locale")
+}
+
+func tagRevisionInputPath(path ast.Path) bool {
+	const (
+		selectorLeafDepth  = 2
+		selectorScopeDepth = 3
+	)
+
+	if len(path) < 2 || path[0] != ast.PathName("selector") {
+		return false
+	}
+
+	switch len(path) {
+	case selectorLeafDepth:
+		return path[1] == ast.PathName("revisionId")
+	case selectorScopeDepth:
+		return path[1] == ast.PathName("scope") &&
+			(path[2] == ast.PathName("id") || path[2] == ast.PathName("locale"))
+	default:
+		return false
+	}
 }

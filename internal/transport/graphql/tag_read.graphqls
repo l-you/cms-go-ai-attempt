@@ -70,3 +70,29 @@ type TagHistoryPage {
 extend type Query {
   adminTagHistory(scope: TagHistoryScope!, first: Int! = 20, after: String): TagHistoryPage
 }
+
+input TagRevisionSelector {
+  scope: TagHistoryScope!
+  revisionId: UUID!
+}
+
+type TagSharedSnapshot {
+  identifier: String!
+  retired: Boolean!
+}
+
+type TagTranslationSnapshot {
+  locale: Locale!
+  title: String!
+}
+
+type AdminTagRevision {
+  summary: TagHistoryEntry!
+  restoredFrom: TagHead
+  shared: TagSharedSnapshot
+  translation: TagTranslationSnapshot
+}
+
+extend type Query {
+  adminTagRevision(selector: TagRevisionSelector!): AdminTagRevision
+}
