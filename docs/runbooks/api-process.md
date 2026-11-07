@@ -24,10 +24,13 @@ GC percentage and Go soft limit. It does not force GC, expose a URL, dump heap/s
 substitute runtime counters for kernel RSS. pprof remains disabled. Observer registration is
 complete before listening, and shutdown unregisters the signal and joins the observer goroutine.
 
-API-only runtime defaults are one Go scheduler processor and GC percentage 25. Explicit standard
-`GOMAXPROCS`/`GOGC` overrides remain supported, but must pass the unchanged process memory gate.
-These defaults do not change host resources or worker settings. No soft memory limit is used as
-proof of RSS compliance.
+API-only runtime defaults are one Go scheduler processor, GC percentage 25 and a 9.5 MiB
+runtime-managed memory target. Explicit standard `GOMAXPROCS`, `GOGC` and `GOMEMLIMIT`
+overrides remain supported, but must pass the unchanged process memory gate. These defaults
+do not change host resources or worker settings. The soft target is not proof of RSS compliance;
+only actual kernel measurements count. See [ADR-0010](../adr/0010-api-runtime-memory-headroom.md)
+and [all experiments](../reports/p04-tag-history-resource.md). Earlier measurements below
+used their recorded runtime policy and remain historical evidence.
 
 `task build:api` and Woodpecker build the static API with
 `nopgxregisterdefaulttypes,nethttpomithttp2`. Typed PostgreSQL queries use server-described

@@ -15,6 +15,7 @@ direction; implementation and runtime verification are tracked separately in
 | [0007](0007-migration-and-cutover.md) | Read-only legacy extraction and one controlled cutover |
 | [0008](0008-metadata-history-and-search-consistency.md) | Typed metadata history and search consistency |
 | [0009](0009-retained-attempt-retry.md) | Retained failed attempts and durable bounded no-effect retry |
+| [0010](0010-api-runtime-memory-headroom.md) | API-only runtime memory target with an unchanged kernel gate |
 
 Keep the numbering stable. Supersede decisions with a new linked record rather than deleting or
 rewriting the original rationale. New implementation details use the owning specification; add

@@ -3783,3 +3783,29 @@ current evidence is docs/reports/p04-tag-index-protected-resource.json.
 reverse links remain open. The resource probe covers health/locales/viewer with this index
 mounted; it does not establish the final P14 content/write/media/AI mix. No schema/grant
 change, production action or push was performed.
+
+## 2026-11-07 — Bound API runtime memory with measured headroom
+
+**What:** Added an API-only 9.5 MiB Go runtime memory target when GOMEMLIMIT is unset,
+retaining one processor, GOGC 25 and explicit standard environment overrides. ADR-0010
+records the policy, collector cost, rollback and separation from the unchanged kernel gate.
+The experiment record retains every failed and passing raw resource report.
+
+**Why:** The pending tag-history build passed functional checks but exceeded the 16 MiB
+kernel VmHWM ceiling at 17,010,688 bytes. GOGC 20 and 10 still failed, with nearly unchanged
+GC counts. Go pacing source and runtime counters identified the memory-limit regime as
+a separate control. A 9 MiB target passed with excessive collector work relative to 9.5 MiB.
+
+**Verification:** Two fresh-process runs with the retained policy completed 7,000 correct
+requests each at target 100 req/s, concurrency 20, 10 s warmup plus 60 s measurement.
+Maximum independent VmHWM was 16,375,808 / 16,404,480 bytes (15.62 / 15.64 MiB),
+p99 was 18.534 / 24.982 ms and GC counts were 1,663 / 2,263. Baseline p99 was
+13.953 ms with 189 cycles; the increased collector cost is explicit. Full strict lint,
+source limits, architecture, Go race, PostgreSQL integration race and native Ory race
+regressions passed with this policy and pending history changes; native Ory took 47.459 s.
+Generation and Atlas checksum drift checks passed.
+
+**Gate:** These measurements include the pending tag-history schema and use the existing
+health/readiness/publicLocales/viewer subset. They do not prove the final P14 content,
+write, media and AI mix. No threshold, request mix, concurrency or duration was reduced.
+Production deployment and full-product resource acceptance remain open. No push occurred.

@@ -1,0 +1,41 @@
+# ADR-0010: API runtime memory headroom
+
+Status: Implementation decision under the unchanged owner-approved 16 MiB API VmHWM
+requirement and autonomous implementation gates. Production deployment remains separate.
+
+## What
+
+Keep one API scheduler processor and GOGC 25 as defaults. Add a 9.5 MiB runtime-managed
+memory target (9,961,472 bytes), only when GOMEMLIMIT is unset. Explicit GOMAXPROCS, GOGC
+and GOMEMLIMIT settings retain their standard precedence. Workers and external services
+are unchanged.
+
+The runtime target is soft and excludes some process memory. Only measured kernel VmHWM
+against the unchanged 16,777,216-byte ceiling establishes resource acceptance.
+[Go memory limit API](https://pkg.go.dev/runtime/debug#SetMemoryLimit) and
+[GC guide](https://go.dev/doc/gc-guide#Memory_limit) explain this distinction.
+
+## Why
+
+Tag history passed functional acceptance but the production API peaked at 17,010,688 bytes
+on the existing protected-read subset. Reducing GOGC to 20 and 10 left GC counts nearly
+unchanged and still failed. Installed Go 1.27.3 pacing applies a minimum sweep distance
+outside the memory-limit regime. A runtime target provides another collection/scavenging
+control without changing requests, data, concurrency or the kernel pass condition.
+
+A 9 MiB candidate passed but used 6,057 GC cycles and p99 27.139 ms. The chosen 9.5 MiB
+setting passed two fresh-process runs at 16,375,808 and 16,404,480 bytes. Each completed
+7,000 correct responses at target 100 req/s and concurrency 20. GC counts were 1,663/2,263
+and p99 18.534/24.982 ms. This trades additional collector work for RSS headroom, with
+less pressure than the 9 MiB candidate. No latency threshold was invented or relaxed.
+
+## Compatibility, rollback and limits
+
+There is no database schema or content change. Existing explicit runtime overrides remain
+effective and must pass the same actual-process gate. A different kernel, architecture or
+feature mix requires fresh measurements. This does not establish P14 mixed-workload acceptance.
+
+Rollback restores the prior runtime policy and requires remeasurement; this tag-history build
+failed under the previous no-soft-target default. Do not hide that failure by restoring a green
+historical report. Every kept/rejected attempt remains in
+[the experiment record](../reports/p04-tag-history-resource.md).
