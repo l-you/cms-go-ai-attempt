@@ -259,3 +259,16 @@ MF101 advisories remain visible and are justified in the data model/worklog. No 
 write grants or GraphQL field changed. Next: c2b sqlc creation queries and c2c restricted
 transaction/replay/concurrency acceptance; mounted mutation/resource and browser follow.
 The prior native password-settings timeout/EOF and final P14 mix remain open.
+
+
+P04.05c2b verifies generated sqlc link-create claim/read/create/audit/complete queries
+against real PostgreSQL. Core fingerprint bytes, a 96,020-byte target, exact Unicode/
+whitespace title and initial heads round-trip unchanged. Pending receipts stay absent,
+actor/command reads are isolated and completion occurs once. Invalid locale/title/URI,
+duplicate target/claim and missing-audit commit leave no new partial bundle.
+
+Strict lint/format/source/architecture, Go race and generation/checksum drift pass.
+Full PostgreSQL/Ory race suites pass at 25.615/50.858 s. Schema remains 20261108000100;
+no API write grant, transport field or resource claim changed. Next: c2c restricted
+actor-locked application store, replay/conflict and actual rollback/contention evidence.
+The full rewrite, editor/browser and P14 load/recovery gates remain open.

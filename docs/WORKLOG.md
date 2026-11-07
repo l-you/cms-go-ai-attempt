@@ -4225,3 +4225,33 @@ checksums. c2b native sqlc query binding, c2c restricted transactions/grants, c3
 editor/defaults and full P14 resource/recovery acceptance remain open. The earlier
 native recovery timeout/EOF remains unresolved. No production apply/access, API write
 grant expansion, container lifecycle action, new memory claim or push occurred.
+
+
+## 2026-11-08 — P04.05c2b generate and verify external-link creation queries
+
+**What:** Added sqlc-authored operation-9 claim/receipt/create/audit/completion queries and
+regenerated their pgx types. One creation CTE writes a shared head/snapshot and one
+required locale head/snapshot under a single human CREATE change. Added real SQL tests
+for core fingerprint binding, a 96,020-byte URI, exact Unicode/whitespace title, pending
+receipt exclusion, actor/command isolation, one-time completion and failure rollback.
+
+**Why:** Application ports need a parameterized typed persistence path before restricted
+store composition. A claim must not appear completed early or escape an invalid creation.
+Long-target uniqueness must survive the actual generated insert rather than only a raw
+schema fixture. Invalid SQL fixtures deliberately bypass core construction to verify
+PostgreSQL rejects an unregistered locale, non-HTTPS/noncanonical target and blank title.
+
+**Verification:** RED: focused native tests failed compilation on absent sqlc methods/
+parameter types. Generated queries now commit/read exact IDs and core fingerprint bytes.
+Completion returns one row then zero. Duplicate claim and target fail 23505; the target
+error identifies external_links_target_url_key. Invalid locale fails 23503; invalid
+URI/title and missing-audit commit fail 23514. Failed transactions leave no new root,
+snapshot, metadata change, receipt or audit; an existing accepted bundle remains intact.
+Strict default-all lint, format/source limits, architecture, full Go race and sqlc/gqlgen/
+Atlas checksum drift pass. Full PostgreSQL/Ory integration race passes at 25.615/50.858 s.
+
+**Gate:** c2b schema-owner query binding is verified. c2c must wire the application store
+and explicitly prove restricted write privileges, actor locking, stable replay/conflict,
+contention and failed-commit behavior. GraphQL, editor/defaults, new mutation resources
+and final P14 remain open. The older native recovery timeout/EOF is still unresolved.
+No migration, API grant expansion, production state, container lifecycle or push changed.

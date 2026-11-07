@@ -399,7 +399,16 @@ Audit action 18 / target type 5 references the same accepted link through a defe
 composite foreign key. One audit per actor/operation/command is permitted; it must fall
 inside the receipt acceptance interval and have empty metadata. Raw targets or extra
 subject fields cannot enter this audit. Request-hash storage remains exactly 32 bytes;
-core fingerprint construction is verified; native query binding remains c2b.
+core construction and schema-owner sqlc round-trip binding are verified.
+
+The sqlc creation CTE writes the shared head/snapshot and one required localized
+head/snapshot under the same change. Claim/read/complete queries use operation 9 and
+exact actor/command scope; pending claims are absent from completed reads. Completion
+affects one pending row once, then zero rows. Native query tests round-trip the core
+fingerprint, a 96,020-byte target, exact Unicode/whitespace title and initial revision IDs.
+Invalid registry/title/target and duplicate URL writes roll back their new claims and
+all partial history; missing audit fails commit. Restricted transaction/grants and
+GraphQL are still pending.
 
 Schema-owner PostgreSQL tests verify complete commits, malformed/foreign/incomplete
 refusal and rollback of every content/history/receipt/audit row. Populated upgrade
