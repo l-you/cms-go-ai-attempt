@@ -346,7 +346,24 @@ lock registry and full C-collated target equality. SHA-256 routes lock ownership
 Changed targets lock old/new buckets in sorted order. A real bucket tuple update fences
 fixed snapshots; volatile Read Committed checks see committed targets after waiting.
 See [ADR-0011](../adr/0011-exact-long-url-uniqueness.md) for native acceptance, contention,
-isolation and rollback. Localized title history and restricted API writes remain pending.
+isolation and rollback.
+
+Localized external-link heads and immutable title snapshots now bind registered locale,
+entity, sequential version and current revision ID. Title bytes are preserved; disabling a
+registered locale retains its existing history. Deferred checks bind title and origin to
+the metadata change and require restores to copy an earlier snapshot from the same
+entity and locale. Shared URI heads and other locales remain independent.
+
+A create change may group shared and multiple locale snapshots. Therefore a source
+change ID alone is not the selected revision identity: the application must resolve the
+requested revision ID in its exact entity/locale before using that change as provenance.
+A change containing only a shared snapshot cannot restore a localized title.
+
+Atlas head/SchemaVersion is 20261107000400. Upgrade preserves existing shared rows and
+then accepts localized snapshots. Previous binaries expecting 20261107000300 refuse
+readiness against this version; deploy a matching forward-fixed build. Additive tables
+are not permission to drop retained history or rewrite Atlas checksums. Restricted
+commands/grants, receipt acceptance and GraphQL remain pending.
 
 ## Media
 

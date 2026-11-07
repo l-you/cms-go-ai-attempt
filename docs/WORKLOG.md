@@ -4068,3 +4068,33 @@ are retained explicitly in docs/reports/p04-external-link-shared-verification.md
 **Gate:** P04.05b2 shared/uniqueness acceptance is now verified. P04.05b3 localized history,
 restricted application/API, defaults, editor/browser and final resource acceptance remain
 open. No auth limits, security policy, grants, production state or push changed.
+
+
+## 2026-11-07 — P04.05b3 persist localized external-link history
+
+**What:** Added registered-locale title heads, immutable snapshots, explicit origin,
+sequential versions and deferred exact snapshot checks. Restore copies a prior snapshot
+from the same entity/locale into a new revision. Added native refusal, retained Unicode/
+whitespace, disabled-locale retention, independent-head, future-source and populated
+upgrade tests. Atlas head and API SchemaVersion are 20261107000400.
+
+**Why:** Shared URI history cannot represent independent localized titles. Ownership and
+field checks must survive direct SQL; a correct new version/pointer must still fail when
+title or origin disagrees. Initial CREATE changes can group several scopes, so later
+application restore must resolve the selected revision in its exact scope before using
+its change provenance. A shared-only change cannot restore a locale.
+
+**Verification:** Initial RED failed with missing external_link_translations (42P01).
+Focused native acceptance passes, including exact rollback of mismatched fields with
+valid new version/revision IDs. Atlas replay reports no diagnostics; local apply and
+sqlc/gqlgen/checksum drift pass. Strict Go lint, gofmt/goimports drift, physical source
+limits, architecture and Go race pass. Final full PostgreSQL integration race passes
+(23.072 s); full native Ory race passes (54.625 s). The earlier password-settings timeout/
+EOF remains documented in the shared-link verification report and P14, with no claimed
+root cause or changed security policy/budget.
+
+**Gate:** P04.05b3 SQL localized storage is verified; P04.05c restricted commands, receipts,
+API, defaults and editor/browser remain open. The previous binary's exact schema check
+will reject this version; rollback requires a matching forward-fixed build, not deleting
+history or editing Atlas revisions. No production access/apply, API grant expansion,
+container lifecycle action, resource acceptance claim or push occurred.

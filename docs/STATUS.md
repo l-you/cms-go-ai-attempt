@@ -204,3 +204,16 @@ item, with the failing and passing runs preserved in
 [the shared-link verification report](reports/p04-external-link-shared-verification.md).
 P04.05b2 is verified for shared SQL storage/uniqueness only. Next is b3 exact localized
 title history, then restricted commands/API. The overall rewrite and full P14 mix remain open.
+
+
+P04.05b3 verifies exact registered-locale title heads and immutable snapshots. Deferred
+checks reject mismatched title/origin, foreign entity/locale, shared-only and future-version
+restore sources. Restore adds a new revision without rewinding the shared URI or another
+locale. Upgrade from the shared-link schema preserves retained rows. Atlas
+head/SchemaVersion is 20261107000400.
+
+Atlas replay/local apply/drift, strict lint/format, source/architecture and Go race pass.
+Final PostgreSQL integration race: 23.072 s; full native Ory race: 54.625 s. The earlier
+password-settings timeout/EOF remains an unresolved P14 issue. No API grants or resource
+claim were added. Next: P04.05c typed commands, receipts/restricted transactions and
+GraphQL, followed by editor/defaults gates. Full rewrite and P14 acceptance remain open.
