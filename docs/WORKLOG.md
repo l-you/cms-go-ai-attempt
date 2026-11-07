@@ -4125,3 +4125,34 @@ retained raw JSON for binary fingerprint, percentiles and exact scope.
 is committed separately. External-link restricted commands/API, browser acceptance and
 full P14 load remain open. The older native password-settings timeout/EOF remains
 unresolved; no security policy, resource limit, request budget or production state changed.
+
+
+## 2026-11-08 — P04.05c1a bind external-link create input and fingerprint
+
+**What:** Added the immutable ExternalLinkCreation value from a command UUID, canonical
+HTTPS target and required exact-locale title. Added golden SHA-256 and canonical retry/
+exact-value/zero-component tests. Shared only tag/link validation and length-framed
+fingerprint mechanics in an unexported generic component; concrete getters and command
+types remain separate. Tag fingerprint bytes remain unchanged.
+
+**Why:** The pinned legacy collection and de4c375 history require a global unique target
+plus localized required title. Stable idempotency must bind accepted normalized content
+without conflating command IDs or rewriting exact display text. Default-all lint found
+duplicated typed command mechanics; common validation/framing removes that duplication
+without suppressions or arbitrary changes to the lint threshold. Invalid core create
+values now use one private metadata-title error; application/GraphQL error contracts
+remain unchanged.
+
+**Verification:** RED: focused compilation failed on the absent create type/constructor.
+GREEN: golden digest, command-ID independence, canonical target equivalence, exact locale/
+title/query/fragment distinctions and all zero-component refusals pass. Existing tag
+golden digest and real accepted create/replay behavior pass. Strict lint/format/source/
+architecture, full Go race and codegen/checksum drift pass. Core content coverage is
+96.3%. Full native PostgreSQL/Ory race regressions pass at 23.404/47.769 s. The same
+verified working tree's protected-read resource probe passes with 7,000 correct responses
+and maximum recorded VmHWM 16,121,856 bytes; raw evidence and scope are retained in the
+GraphQL cancellation report. That independent regression fix is a separate commit.
+
+**Gate:** P04.05c1a core command is verified. Fresh application authority/replay/commit
+policy is c1b; strict receipts, audit, restricted SQL transactions and GraphQL remain
+pending. No new runtime API field/grant, schema change, production write or push occurred.

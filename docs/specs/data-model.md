@@ -365,6 +365,21 @@ readiness against this version; deploy a matching forward-fixed build. Additive 
 are not permission to drop retained history or rewrite Atlas checksums. Restricted
 commands/grants, receipt acceptance and GraphQL remain pending.
 
+### External-link create command
+
+ExternalLinkCreation accepts a constructed canonical target, a required exact-locale
+title and a valid command UUID. Zero-value components are rejected. Its SHA-256 input
+is the literal cms.external-link.create/v1 followed by NUL, then the target URI, locale
+and exact title, each framed by its UTF-8 byte length as an unsigned varint. The
+separately scoped command ID is excluded. Equivalent canonical target spellings bind
+the same content; title whitespace/case, locale, query and fragment remain significant.
+
+Tag and link create values share only an unexported typed component for validation,
+command-ID access and this framing. Their exported concrete types and domain prefixes
+remain distinct; the existing cms.tag.create/v1 fingerprint encoding is unchanged.
+This is a core value, not acceptance or a GraphQL mutation. Fresh authority, replay/
+commit policy, restricted persistence and the final API boundary follow separately.
+
 ## Media
 
 `media_uploads` stores upload ID, owner, state, expected byte length, declared MIME, temporary

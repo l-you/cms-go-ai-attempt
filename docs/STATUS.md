@@ -4,7 +4,8 @@ Last updated: 2026-11-08
 
 ## Current gate
 
-Stage 5: implementation, P01 foundation and P02 resource feasibility verified locally; P03 identity/session and gateway work in progress.
+Stage 5: implementation. P01 foundation and P02 resource feasibility are verified locally;
+P03 identity/session and P04 metadata/admin work remain in progress.
 
 - Capability map: approved.
 - Specifications and constraints: approved on 2026-10-28; baseline `d22b1fe`.
@@ -14,7 +15,7 @@ Stage 5: implementation, P01 foundation and P02 resource feasibility verified lo
 - Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
 - Application code: Unicode post kind, strict API configuration, persisted locale registry and copied typed identity job inputs.
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
-- Schema: Atlas through20261103000200 locale/CMS mappings and strict identity jobs/attempts pass real PostgreSQL. Claim/reclaim, lease/dispatch/result fences, retry and quarantine are verified; see [job persistence](runbooks/job-persistence.md).
+- Schema: Atlas through 20261107000400 verifies locale/CMS mappings, identity jobs, author/tag acceptance and shared/localized external-link history against real PostgreSQL. Claim/reclaim, lease/dispatch/result fences, retry and quarantine are verified; see [job persistence](runbooks/job-persistence.md).
 - Identity worker: native Ory/SQL outcomes and bounded fair polling are verified. Restricted-role native workflows, explicit private configuration and read-only startup authority checks and the private executable/SIGTERM lifecycle are verified; actual kill/restart is verified; identity-worker resources are measured separately at VmHWM16453632 bytes; future job kinds remain unmeasured. See [worker execution](runbooks/worker-execution.md) and [worker role](runbooks/worker-database-role.md).
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: public/protected API process passes startup/query/refusal/SIGTERM and full-duration current-subset load.
@@ -224,3 +225,12 @@ RED/GREEN, 100 focused race repeats, full Go/PostgreSQL/Ory regressions and drif
 pass; see [the cancellation report](reports/p02-graphql-cancellation.md). The verified
 working tree's protected-read probe passes at maximum VmHWM 16,121,856 bytes with 7,000
 correct responses. This adds no final P14 acceptance or external-link API claim.
+
+P04.05c1a verifies the typed external-link create value and domain-separated, length-framed
+fingerprint. Canonical target equivalence and exact title/locale/query/fragment identity
+are covered; unconstructed values fail. Tag commands reuse the same internal typed
+component with unchanged golden fingerprint bytes. Core content coverage is 96.3%.
+Full Go race, strict lint/format/source/architecture, drift and native regressions pass.
+The current protected-read probe remains 16,121,856 bytes maximum recorded VmHWM;
+it does not include external-link mutations. Next: P04.05c1b fresh editorial authority,
+replay and commit/error policy, then real restricted transactions and GraphQL.
