@@ -166,3 +166,17 @@ Module checksums verify; govulncheck v1.9.0 reports no vulnerabilities. The depe
 pinned to golang.org/x/net v0.62.0 with no other root module version changes.
 The SDK remains outside core/application and is not mounted in the API composition yet.
 Next is P04.05b: PostgreSQL target uniqueness and typed immutable history.
+
+P04.05b1 verifies the PostgreSQL https_target domain in migration 20261107000200.
+Go/IDNA normal forms pass, direct noncanonical assignments fail, all 256 percent octets
+are checked in path/query/fragment and a 96,020-byte URI round-trips without truncation.
+Owning columns require NOT NULL; the scalar itself permits null. The prior-schema
+upgrade preserves accepted metadata. SchemaVersion matches the new exact Atlas head.
+
+Atlas replay/local apply/drift, strict lint, source/architecture, Go race, PostgreSQL
+integration race (23.190 s) and native Ory race (58.489 s) pass. Role grants and content
+are unchanged. An older binary still fails exact-version readiness after this additive
+migration; use a matching build and do not rewrite Atlas rows as a rollback shortcut.
+Next: P04.05b2 exact uniqueness for long targets under real concurrent writes, then
+typed shared/localized history and the restricted API. Scalar acceptance does not close
+P04.05, and it adds no new full-mix resource or browser acceptance claim.

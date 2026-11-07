@@ -3973,3 +3973,42 @@ versions and application/core import policy remain unchanged.
 
 **Gate:** PostgreSQL domain implementation is still in progress separately. No API route,
 resource acceptance, production action or push is added by this correction.
+
+## 2026-11-07 — P04.05b1 enforce canonical HTTPS targets in PostgreSQL
+
+**What:** Added the C-collated https_target text domain and pure immutable syntax
+predicates in Atlas migration 20261107000200. Direct SQL must use canonical HTTPS
+authority, ports, escaped components and dot-free path segments. The domain admits null;
+owning target columns must declare NOT NULL. It adds no URL length cap or truncated key.
+
+SchemaVersion advances to the exact new Atlas version for API/worker readiness.
+The migration creates only a domain/functions: existing content and role grants are
+unchanged. Earlier migration checksums are untouched.
+
+**Why:** Application-only normalization would let direct SQL store alternate URI forms
+before URL uniqueness and immutable snapshots are added. A reusable scalar contract
+keeps current/history values consistent without placing IDNA libraries in PostgreSQL.
+Column NOT NULL follows PostgreSQL domain guidance and prevents null assignment bypasses.
+Component validation uses bounded regex passes rather than repeatedly copying suffixes
+for every percent escape.
+
+**Verification:** RED: native tests failed because the domain did not exist.
+Actual Go/IDNA normal forms now round-trip through PostgreSQL; raw noncanonical/malformed
+forms fail with 23514. Tests cover stored INSERT/UPDATE and column-null refusal, all 256
+percent octets in path/query/fragment, delimiters, DNS/IP/port rules and a 96,020-byte
+target. Upgrade from the previous schema preserves an existing accepted author row.
+The same parity test exposed the separately committed IDNA root-dot regression.
+
+Atlas replay reports no diagnostics; local apply and generation/checksum drift pass.
+The initial full regression correctly rejected the old compiled schema version; the
+exact readiness requirement is preserved with SchemaVersion updated. Strict lint,
+source limits, architecture, all Go race tests, PostgreSQL integration race (23.190 s)
+and full native Ory race (58.489 s) pass. Existing migration helpers were reused for
+the upgrade fixture; the attempted unnecessary helper/mode refactor was discarded.
+
+**Gate:** This verifies the scalar only. Exact long-target uniqueness/concurrency,
+typed current/shared/localized snapshots, restricted transactions/API, defaults and
+editor/browser acceptance remain open. Old binaries fail readiness against the new
+schema; rollback/forward-fix must match the exact Atlas version, never edit revision
+rows to force health. No production apply, grant expansion, API write enablement,
+new resource-acceptance claim, container lifecycle action or push occurred.

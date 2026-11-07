@@ -274,7 +274,8 @@ The application input boundary maps Unicode DNS names through an injected IDNA h
 a core rejection of an unconverted Unicode host is not an editor restriction. The idnahost
 adapter pins golang.org/x/net v0.62.0 and uses nontransitional UTS 46 lookup with Bidi
 and label/context validation. Core checks label and total DNS wire lengths after mapping;
-the SDK VerifyDNSLength option rejects the retained terminal root dot under Unicode 17. Errors discard partially mapped output. SDK
+the SDK VerifyDNSLength option rejects the retained terminal root dot under Unicode 17.
+Errors discard partially mapped output. SDK
 types and imports remain outside both core and application. It maps case/NFC/width variants
 and Unicode/A-label equivalents while keeping ß distinct from ss. IP literals bypass DNS
 mapping and retain core validation. Only the raw authority is replaced, preserving raw
@@ -308,6 +309,29 @@ and [collection relationship change](https://github.com/RevoTale/cms/commit/de4c
 preserve HTTPS targets and localized required titles. Legacy used exact target uniqueness;
 normalization is the accepted CMS-META-003 refinement. Required localized titles preserve
 valid nonblank text exactly, with locale registry constraints added in persistence.
+
+The PostgreSQL `public.https_target` domain applies the canonical syntax predicate with
+C collation. Future current and revision target columns use this domain with explicit
+column NOT NULL. The domain itself admits null, following
+[PostgreSQL domain guidance](https://www.postgresql.org/docs/18/sql-createdomain.html).
+Pure immutable functions validate canonical scheme/authority, DNS/IP/port form, escaped
+components and absence of dot segments. This avoids accepting alternate spellings through
+direct SQL while keeping Unicode/IDNA semantics in the application boundary.
+
+P04.05b1 verifies casts, actual INSERT/UPDATE assignments, all 256 percent octets in each
+of path/query/fragment, preserved delimiters and a 96,020-byte target against the actual
+Go/IDNA normalizer. It also verifies upgrade from 20261107000100 with existing metadata
+unchanged. No URL table, uniqueness mechanism or metadata-history acceptance is implied
+by this scalar alone. URL uniqueness and typed snapshots remain P04.05b2 and later.
+
+This additive migration creates only the domain and its predicates. It neither rewrites
+existing content nor adds API write grants. API and worker binaries still require the exact
+Atlas schema version. An older binary
+expecting 20261107000100 fails readiness after this migration; use a matching forward-fixed
+build rather than editing Atlas revision rows. Dropping domain objects is a separate
+dependency-aware schema action. Once columns depend on the domain, changing a predicate requires a versioned domain-constraint drop/re-add
+and validation of retained values, as PostgreSQL documents. Do not edit historical
+migration checksums or replace immutable predicate behavior without revalidation.
 
 ## Media
 
