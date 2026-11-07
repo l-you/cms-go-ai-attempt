@@ -154,8 +154,8 @@ do not substitute latest-author-only behavior. No new API route or resource acce
 was added by the core slice.
 
 P04.05a2 verifies Unicode DNS input through the application mapper port and the real
-IDNA adapter. Nontransitional UTS 46 lookup mapping includes label, DNS-length, context
-and Bidi validation. Unicode, decomposed text, width variants and matching punycode share
+IDNA adapter. Nontransitional UTS 46 lookup mapping includes label, context and Bidi
+validation; the core checks DNS wire lengths after mapping and retains the terminal root dot. Unicode, decomposed text, width variants and matching punycode share
 one target; ß remains distinct from ss. IPv4/IPv6 retain core normalization and scoped
 IPv6 remains refused. Only the authority is replaced, so raw invalid suffixes are still
 rejected and an explicit empty query/fragment survives.

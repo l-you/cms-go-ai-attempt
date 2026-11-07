@@ -272,8 +272,9 @@ deletion state. `external_link_translations` stores required localized title.
 The standard-library core URI constructor accepts HTTPS with an ASCII DNS/IP host.
 The application input boundary maps Unicode DNS names through an injected IDNA host mapper;
 a core rejection of an unconverted Unicode host is not an editor restriction. The idnahost
-adapter pins golang.org/x/net v0.62.0 and uses nontransitional UTS 46 lookup with Bidi,
-label/context and DNS-length validation. Errors discard partially mapped output. SDK
+adapter pins golang.org/x/net v0.62.0 and uses nontransitional UTS 46 lookup with Bidi
+and label/context validation. Core checks label and total DNS wire lengths after mapping;
+the SDK VerifyDNSLength option rejects the retained terminal root dot under Unicode 17. Errors discard partially mapped output. SDK
 types and imports remain outside both core and application. It maps case/NFC/width variants
 and Unicode/A-label equivalents while keeping ß distinct from ss. IP literals bypass DNS
 mapping and retain core validation. Only the raw authority is replaced, preserving raw

@@ -3954,3 +3954,22 @@ go mod verify passes; go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./... repo
 **Gate:** P04.05b persistence, restricted transactions/API, defaults and editor/browser
 acceptance remain open. This boundary is not yet mounted in API composition and adds
 no new resource-acceptance claim. No production or container lifecycle action or push occurred.
+
+## 2026-11-07 — Preserve the explicit DNS root through IDNA mapping
+
+**What:** Keep SDK Unicode/label/context/Bidi validation and apply DNS wire-length
+bounds in the existing core validator after mapping. The adapter no longer enables
+the SDK VerifyDNSLength flag, whose Unicode 17 behavior rejects a terminal root dot.
+
+**Why:** The PostgreSQL domain parity test exposed that the IDNA boundary rejected
+example.com. despite the explicit target contract preserving trailing DNS dots.
+Removing the dot would merge a distinct URI; weakening actual DNS bounds would be wrong.
+
+**Verification:** New application RED tests reproduced ASCII and ideographic terminal
+root-dot rejection. Both now map to the retained ASCII root dot. Additional 64-byte-label
+and over-253-byte-domain cases still fail through the complete application/core path.
+Strict lint, source limits, architecture and the full Go race suite pass. Dependency
+versions and application/core import policy remain unchanged.
+
+**Gate:** PostgreSQL domain implementation is still in progress separately. No API route,
+resource acceptance, production action or push is added by this correction.

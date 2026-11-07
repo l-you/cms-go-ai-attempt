@@ -1,6 +1,7 @@
 package application_test
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -21,6 +22,8 @@ func TestExternalLinkIRINormalizationUnifiesUnicodeAndASCIIHosts(t *testing.T) {
 		{iriTestPunycode, iriTestPunycode},
 		{"https://faß.de/", "https://xn--fa-hia.de/"},
 		{"https://fass.de/", "https://fass.de/"},
+		{"https://example.com./", "https://example.com./"},
+		{"https://bücher.example。/", "https://xn--bcher-kva.example./"},
 		{"https://ＦＯＯ。ＥＸＡＭＰＬＥ/", "https://foo.example/"},
 		{"https://BÜCHER.example:8443/a?b=2&a=1#Part", "https://xn--bcher-kva.example:8443/a?b=2&a=1#Part"},
 		{"https://bücher.example/#", "https://xn--bcher-kva.example/#"},
@@ -55,7 +58,9 @@ func TestExternalLinkIRINormalizationRejectsInvalidInputWithoutEcho(t *testing.T
 		"https://bücher.example/?x=%zz", "https://bücher.example:65536/",
 		"https://xn--/", "https://xn--a.example/", "https://a\u200db.example/",
 		"https://אa.example/", "https://。example.com/", "https://foo_bar.example/",
-		"https://[fe80::1%25eth0]/", "https://bücher..example/",
+		"https://[fe80::1%25eth0]/",
+		"https://" + strings.Repeat("a", 64) + ".example/",
+		"https://" + strings.Repeat("a.", 127) + "a/", "https://bücher..example/",
 	} {
 		t.Run(raw, func(t *testing.T) {
 			t.Parallel()
