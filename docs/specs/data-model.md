@@ -377,8 +377,15 @@ the same content; title whitespace/case, locale, query and fragment remain signi
 Tag and link create values share only an unexported typed component for validation,
 command-ID access and this framing. Their exported concrete types and domain prefixes
 remain distinct; the existing cms.tag.create/v1 fingerprint encoding is unchanged.
-This is a core value, not acceptance or a GraphQL mutation. Fresh authority, replay/
-commit policy, restricted persistence and the final API boundary follow separately.
+The application creation service now requires editorial authorization, then rechecks
+the active exact actor under the transaction lock before reading an actor/command-scoped
+receipt. Identical fingerprints replay the original initial-head receipt; changed content
+conflicts. A failed commit, canceled context or malformed receipt returns no receipt.
+Infrastructure diagnostics are redacted; canonical target conflicts retain a typed error.
+
+Application port fixtures verify this policy. They do not prove native SQL acceptance,
+restricted privileges, concurrent uniqueness or the GraphQL boundary; those remain next.
+The service uses the existing editorial flow and wires it once during composition.
 
 ## Media
 

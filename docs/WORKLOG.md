@@ -4156,3 +4156,33 @@ GraphQL cancellation report. That independent regression fix is a separate commi
 **Gate:** P04.05c1a core command is verified. Fresh application authority/replay/commit
 policy is c1b; strict receipts, audit, restricted SQL transactions and GraphQL remain
 pending. No new runtime API field/grant, schema change, production write or push occurred.
+
+
+## 2026-11-08 — P04.05c1b authorize external-link creation and stable replay
+
+**What:** Added a narrow transaction-owning external-link create port, typed initial-head
+receipt and application service. Reused the editorial flow, wired once at construction.
+Added explicit URI-taken/invalid/unavailable errors and policy fixtures for OWNER/EDITOR,
+anonymous/inactive/missing/wrong actors before replay, fingerprint conflict, each storage
+failure, failed commit, malformed receipt, canceled/unbounded context and invalid service/
+command values. Completed receipts are withheld whenever acceptance fails.
+
+**Why:** A session observation cannot replace locked current authority, and a previously
+accepted command cannot bypass later disablement. Identical retries must return the
+original receipt; new URI conflicts remain typed while private infrastructure details
+never enter printable application errors. Port fixtures isolate these application
+decisions; they cannot establish PostgreSQL rollback or runtime database privileges.
+
+**Verification:** RED: the focused suite failed to compile on absent service/receipt/port
+types. Focused race fixtures now pass. Strict default-all lint, format/source limits,
+architecture, full Go race and sqlc/gqlgen/Atlas checksum drift pass. All four new service
+functions have 100% statement coverage. The whole application package reports 75.4%;
+the final repository coverage gate remains open. No native integration or memory result
+is claimed for the unmounted link service. The existing API composition is unchanged.
+
+**Gate:** P04.05c1b application policy is verified. c2a adds operation 9 CREATE_EXTERNAL_LINK,
+audit action 18 and target type 5 with typed receipt fields/deferred acceptance while
+preserving operation 1–8 rows on upgrade. c2b generates native query paths and c2c proves
+restricted transaction/replay/concurrency/rollback. GraphQL, editor/browser, defaults,
+full P14 mix and the prior native password-settings issue remain open. No production
+state, grants, container lifecycle, push or approved quality constraint changed.

@@ -234,3 +234,13 @@ Full Go race, strict lint/format/source/architecture, drift and native regressio
 The current protected-read probe remains 16,121,856 bytes maximum recorded VmHWM;
 it does not include external-link mutations. Next: P04.05c1b fresh editorial authority,
 replay and commit/error policy, then real restricted transactions and GraphQL.
+
+
+P04.05c1b verifies external-link create application policy through transaction-port
+fixtures: fresh OWNER/EDITOR authority before replay, canonical fingerprint conflicts,
+committed-receipt validation, failed commit/cancellation withholding and error redaction.
+Strict lint/format/source/architecture, full Go race and codegen/checksum drift pass.
+The new service has 100% statement coverage; the application package reports 75.4%,
+so this is not final coverage acceptance. No API composition, SQL grant or schema changed.
+Next: c2a typed PostgreSQL receipts/audit and populated upgrade, c2b sqlc, c2c restricted
+transaction acceptance; native Ory/GraphQL and the new resource workload follow in c3.
