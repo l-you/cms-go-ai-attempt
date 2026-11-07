@@ -20,7 +20,7 @@ GRANT INSERT (actor_id, operation_code, command_id, request_hash)
     ON public.idempotency_keys TO :"api_role";
 GRANT UPDATE (command_state, result_job_id, result_user_id, completed_at,
     result_author_id, result_author_global_revision_id, result_author_locale_revision_id, author_translation_unchanged, author_shared_unchanged,
-    result_tag_id, result_tag_global_revision_id, result_tag_locale_revision_id)
+    result_tag_id, result_tag_global_revision_id, result_tag_locale_revision_id, tag_write_unchanged)
     ON public.idempotency_keys TO :"api_role";
 GRANT INSERT (
     id, actor_id, operation_code, action_code, target_type, target_id, target_user_id, target_author_id, target_tag_id, command_id, request_id, metadata
@@ -57,10 +57,12 @@ GRANT INSERT (id, author_id, locale, row_version, change_id, name, bio)
     ON public.author_translation_revisions TO :"api_role";
 GRANT SELECT (id, identifier, row_version, current_revision_id, updated_at, deleted_at) ON public.tags TO :"api_role";
 GRANT INSERT (id, identifier, row_version, current_revision_id) ON public.tags TO :"api_role";
+GRANT UPDATE (identifier, row_version, current_revision_id, updated_at, deleted_at) ON public.tags TO :"api_role";
 GRANT SELECT (id, tag_id, row_version, change_id, identifier, deleted_at) ON public.tag_revisions TO :"api_role";
-GRANT INSERT (id, tag_id, row_version, change_id, identifier) ON public.tag_revisions TO :"api_role";
+GRANT INSERT (id, tag_id, row_version, change_id, identifier, deleted_at) ON public.tag_revisions TO :"api_role";
 GRANT SELECT (tag_id, locale, title, row_version, current_revision_id) ON public.tag_translations TO :"api_role";
 GRANT INSERT (tag_id, locale, title, origin, row_version, current_revision_id) ON public.tag_translations TO :"api_role";
+GRANT UPDATE (title, origin, row_version, current_revision_id) ON public.tag_translations TO :"api_role";
 GRANT SELECT (id, tag_id, locale, row_version, change_id, title, created_at)
     ON public.tag_translation_revisions TO :"api_role";
 GRANT INSERT (id, tag_id, locale, row_version, change_id, title) ON public.tag_translation_revisions TO :"api_role";

@@ -64,13 +64,17 @@ continuation with "ьак". No implementation or production cutover approval is 
 The owner explicitly authorized passing the plan and task gates without further confirmations.
 Production deployment/access/write enablement and Docker lifecycle remain separately controlled.
 
-### P04.04d2a tag-write schema checkpoint
+### P04.04d2 tag-write persistence checkpoint
 
 PostgreSQL commit acceptance now covers shared/localized tag writes, restores, locale
 addition, retirement and unchanged receipts. The populated upgrade preserves existing
-author/tag creation receipts. P04.04d2b still needs the restricted SQL writer; the API
+author/tag creation receipts. The restricted SQL writer is verified below; the API
 continues to expose tag creation only. Full browser and P14 mixed-load gates remain open.
 
 P04.04d2b1 verifies generated shared/localized tag write queries against real PostgreSQL,
 including exact restore scope, unchanged heads, locale addition and retirement/reactivation.
-P04.04d2b2 must connect these queries to the restricted transaction and command receipts.
+
+P04.04d2b2 verifies the restricted tag command transaction with exact replay, fresh actor
+authority, scoped snapshots, unchanged receipts, audit/search effects, observed root-lock
+waiting and deferred commit rollback. Tag-write API mounting and canonical reverse-link
+retirement conflicts remain open; the latter requires the P06 post relation schema.

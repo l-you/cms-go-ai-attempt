@@ -87,6 +87,7 @@ changes, production access/deploy/write enablement, and Docker lifecycle retain 
 - Do not create, start, rebuild, replace, or remove containers/images without explicit permission.
 - Use Taskfile commands once they exist. Until then, report unavailable checks precisely.
 - Generated files are regenerated and drift-checked, never manually edited.
+- Finish generation before lint/build/test: gqlgen temporarily replaces generated packages.
 - Use TDD for behavior changes and real PostgreSQL/S3/Ory integration evidence at boundaries.
 - Use `task test:integration:ory` for native Ory acceptance: its two-case scheduling cap matches
   Woodpecker and bounds shared-fixture acquisition. Combined native packages use `-p=1 -parallel=2`.

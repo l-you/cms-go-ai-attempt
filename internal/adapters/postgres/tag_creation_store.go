@@ -98,7 +98,7 @@ func (transaction *tagCreationTransaction) AcceptTagCreation(
 
 	created, err := transaction.queries.CreateTagWithInitialTranslation(ctx, parameters)
 	if err != nil {
-		return application.TagCreationReceipt{}, tagCreationInsertError(err)
+		return application.TagCreationReceipt{}, tagPersistenceError(err)
 	}
 
 	err = transaction.completeTagCreation(ctx, parameters, created, auditID, audit.RequestID)
@@ -171,11 +171,11 @@ func tagCreationParameters(
 	return parameters, auditID, nil
 }
 
-func tagCreationInsertError(cause error) error {
+func tagPersistenceError(cause error) error {
 	databaseError, found := errors.AsType[*pgconn.PgError](cause)
 	if found && databaseError.ConstraintName == "tags_identifier_key" {
 		return errors.Join(application.ErrTagIdentifierTaken, connectionError{cause: cause})
 	}
 
-	return fmt.Errorf("insert tag creation: %w", connectionError{cause: cause})
+	return fmt.Errorf("persist tag: %w", connectionError{cause: cause})
 }

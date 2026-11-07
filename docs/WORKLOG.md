@@ -3622,3 +3622,38 @@ passed (21.754 s). Generated drift, strict lint, source limits and architecture 
 **Gate:** These queries are not API wiring or a complete command transaction. P04.04d2b2
 still needs actor/tag locks, receipt replay, restricted grants and committed audit/search
 acceptance. Canonical reverse-link retirement conflicts remain dependent on P06.
+
+## 2026-11-07 — P04.04d2b2 commit scoped tag commands on the restricted role
+
+**What:** Added the pgx/sqlc transaction adapter for shared and localized tag commands.
+It locks the current actor, replays the scoped immutable receipt before reading newer heads,
+locks the tag root across both scopes, resolves exact restore sources and commits the
+snapshot, affected search rows, redacted audit and receipt together. Unchanged edits only
+persist their stable receipt. Creation and writes share the identifier-conflict mapper.
+
+Expanded exact column grants and the read-only authority probe for tag head updates,
+retirement snapshots and the unchanged flag. The role runbook records upgrade ordering.
+AGENTS.md now requires generation to finish before lint/build/test.
+
+**Why:** Every editor command needs a confirmed commit with matching history and search.
+Current authority must apply to retries as well. Limited column grants preserve append-only
+history and prevent unrelated writes; startup refuses stale or excess privileges.
+
+**Verification:** The initial test failed on the absent store; after wiring, the restricted
+write failed until its exact column grants were added. Real PostgreSQL cases verify
+EDITOR and OWNER writes, shared/localized no-op receipts, exact replay after later edits,
+changed-payload conflict, stale heads, missing scopes, foreign restore-source refusal,
+identifier collision, locale addition, retirement/reactivation and current-authority refusal.
+A live pg_stat_activity/pg_blocking_pids observation verifies waiting on the owning tag lock.
+A disabled-locale edit removes its prior projection. An injected deferred commit failure
+returns a redacted error and no receipt, and leaves heads, search, changes and audit intact.
+
+Focused race tests passed (1.431 s); the full PostgreSQL race suite passed (22.080 s).
+The full native Ory race suite passed (42.081 s). Codegen drift, strict lint, source limits,
+architecture and all Go race tests passed. One lint invocation overlapped gqlgen replacement
+and observed its temporarily absent package; the sequential rerun passed. Fixture refactoring
+and SQL dollar quoting errors were corrected before the final checks; no gate was weakened.
+
+**Gate:** Tag-write mutations, tag reads/history, browser/editor acceptance and the full P14
+mixed resource workload remain open. Reverse-link retirement conflicts require P06 canonical
+post relations. No production role/schema change, deploy, data access or push was performed.

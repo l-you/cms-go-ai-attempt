@@ -12,14 +12,14 @@ job/receipt/audit writes while keeping worker transitions and retained history i
 | locales | SELECT code/enabled/default/display/order/search configuration |
 | cms_users | SELECT id/external id/email/role/active; UPDATE active/role/updated_at only |
 | jobs | SELECT complete envelope; INSERT id/kind/semantic key/payload/creator |
-| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results, unchanged author receipt flags, tag results and completion |
+| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results, unchanged author/tag receipt flags, tag results and completion |
 | audit_events | SELECT; INSERT typed event columns including author and tag targets, excluding creation-time override |
 | authors | SELECT identity, profile, revision state and timestamps needed by queries; INSERT initial head; UPDATE shared profile fields, revision pointers and timestamps |
 | author_translations | SELECT and INSERT profile text and revision head; UPDATE name/bio/origin/version/current revision |
 | author revisions and metadata changes | SELECT columns needed by acceptance checks, including metadata command scope; INSERT immutable snapshots and change |
-| tags and tag revisions | SELECT fields needed by acceptance and search; INSERT initial heads and immutable snapshots |
-| tag_translations and revisions | SELECT exact-locale title and revision fields; INSERT initial localized head and snapshot |
-| search_documents | SELECT projection inputs; INSERT and UPDATE derived author fields; table-level DELETE for projection removal |
+| tags and tag revisions | SELECT fields needed by acceptance and search; INSERT heads and immutable snapshots including retirement; UPDATE shared identifier/head/timestamps |
+| tag_translations and revisions | SELECT exact-locale title and revision fields; INSERT localized heads and snapshots; UPDATE title/origin/version/current revision |
+| search_documents | SELECT projection inputs; INSERT and UPDATE derived author/tag fields; table-level DELETE for projection removal |
 | job_attempts | SELECT job_id/attempt_number/finished_at/outcome only |
 | Atlas history | SELECT version/applied/total/error |
 | Schemas | USAGE public and atlas_schema_revisions |
@@ -118,3 +118,17 @@ Fixtures validate the explicit local base database, create their login before th
 Atlas-migrated database, and apply the exact template inside a transaction. Cleanup closes owned
 connections, drops that database (and its object grants), then drops only its ephemeral login.
 It does not disable immutable history or use DROP OWNED in a shared database.
+
+### Scoped tag writer
+
+Tag commands lock the actor before receipt lookup, then the owning tag with
+`FOR NO KEY UPDATE` before reading a shared or exact-locale head. A changed save writes
+its scoped snapshot, refreshes affected search rows, inserts one redacted audit and completes
+the receipt in the same transaction. No-op edits only complete the unchanged receipt.
+Deferred commit failure returns no success and rolls back every effect.
+
+The role requires UPDATE on tag identifier/head/timestamps, localized title/origin/head
+and the tag unchanged-receipt flag; snapshot INSERT includes the retirement marker.
+Existing installations must reapply the role script after the corresponding schema migration
+before starting this API version. The exact read-only startup probe rejects missing or
+extra privileges. Production role/schema changes retain their separate approval boundary.

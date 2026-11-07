@@ -478,7 +478,9 @@ projection. A localized write cannot reactivate a retired tag.
 
 An unchanged edit receipt retains the current live scope head and has no matching change
 or audit. Earlier creation receipts receive `tag_write_unchanged = false` during upgrade.
-These database checks are verified; the restricted tag-write adapter and API remain pending.
+These database checks and the restricted transaction adapter are verified. The adapter
+locks the actor and tag root, replays immutable receipts before current-head lookup, and
+commits the scoped snapshot, search and audit together. The tag-write API remains pending.
 
 ## Audit
 
