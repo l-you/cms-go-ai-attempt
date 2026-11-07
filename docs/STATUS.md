@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-11-07
+Last updated: 2026-11-08
 
 ## Current gate
 
@@ -217,3 +217,10 @@ Final PostgreSQL integration race: 23.072 s; full native Ory race: 54.625 s. The
 password-settings timeout/EOF remains an unresolved P14 issue. No API grants or resource
 claim were added. Next: P04.05c typed commands, receipts/restricted transactions and
 GraphQL, followed by editor/defaults gates. Full rewrite and P14 acceptance remain open.
+
+GraphQL cancellation before dispatch now returns the existing stable timeout/cancellation
+error instead of a nil envelope. Completed data survives a later cancellation. Deterministic
+RED/GREEN, 100 focused race repeats, full Go/PostgreSQL/Ory regressions and drift checks
+pass; see [the cancellation report](reports/p02-graphql-cancellation.md). The verified
+working tree's protected-read probe passes at maximum VmHWM 16,121,856 bytes with 7,000
+correct responses. This adds no final P14 acceptance or external-link API claim.

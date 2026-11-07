@@ -5,6 +5,7 @@ import (
 
 	gql "github.com/99designs/gqlgen/graphql"
 	"github.com/vektah/gqlparser/v2/ast"
+	"github.com/vektah/gqlparser/v2/gqlerror"
 )
 
 func operationDeadline(options Options) gql.OperationMiddleware {
@@ -26,7 +27,18 @@ func operationDeadline(options Options) gql.OperationMiddleware {
 
 			bounded = bindOperationAuthentication(bounded, options)
 
-			return next(bounded)(bounded)
+			response := next(bounded)(bounded)
+
+			err := bounded.Err()
+			if response == nil && err != nil {
+				var refusal gql.Response
+
+				refusal.Errors = gqlerror.List{presentError(options.Logger)(bounded, err)}
+
+				return &refusal
+			}
+
+			return response
 		}
 	}
 }

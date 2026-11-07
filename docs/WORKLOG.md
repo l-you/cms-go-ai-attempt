@@ -4098,3 +4098,30 @@ API, defaults and editor/browser remain open. The previous binary's exact schema
 will reject this version; rollback requires a matching forward-fixed build, not deleting
 history or editing Atlas revisions. No production access/apply, API grant expansion,
 container lifecycle action, resource acceptance claim or push occurred.
+
+
+## 2026-11-08 — return stable GraphQL errors before canceled dispatch
+
+**What:** Fixed nil GraphQL responses when context cancellation reaches gqlgen before
+dispatch. Return the existing redacted timeout/cancellation code and trusted request ID.
+Keep non-nil completed responses intact. Replaced the timing-sensitive waiting-store
+unit clock with synctest without changing its one-millisecond deadline or assertions.
+
+**Why:** The P04.05c1a race run exposed zero store calls and no error envelope. The
+unchanged focused case passed 100 repetitions; deterministic pre-expired/canceled
+requests then reproduced the missing envelope. Pinned executor source returns nil
+at that boundary. A finished response must survive later cancellation, avoiding a
+false ambiguous result for work that has already completed.
+
+**Verification:** Both deterministic cases failed RED before the fix. Waiting-store,
+pre-dispatch and completed-data boundaries pass 100 race-enabled repeats. Strict lint/
+format/source limits, architecture, Go race and codegen drift pass. Full PostgreSQL/Ory
+race regressions pass at 23.404/47.769 s. The current verified working tree also passes
+the fixed protected-read load: 7,000 correct responses, maximum recorded VmHWM
+16,121,856 bytes, target 100 req/s and concurrency 20. See the cancellation report and
+retained raw JSON for binary fingerprint, percentiles and exact scope.
+
+**Gate:** Cancellation behavior is verified. The shared typed tag/link command component
+is committed separately. External-link restricted commands/API, browser acceptance and
+full P14 load remain open. The older native password-settings timeout/EOF remains
+unresolved; no security policy, resource limit, request budget or production state changed.

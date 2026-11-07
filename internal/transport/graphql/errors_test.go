@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/stretchr/testify/assert"
@@ -36,12 +37,14 @@ func TestGraphQLErrorRedaction(t *testing.T) {
 func TestGraphQLReadDeadline(t *testing.T) {
 	t.Parallel()
 
-	options := testOptions(t)
-	options.Limits.ReadTimeout = time.Millisecond
-	handler, calls := testHandler(t, options, behaviorWait)
-	response := serveGraphQL(t, handler, `{"query":"{ publicLocales { code } }"}`)
-	assert.EqualValues(t, 1, calls.Load())
-	assertClientError(t, response, "REQUEST_TIMEOUT")
+	synctest.Test(t, func(t *testing.T) {
+		options := testOptions(t)
+		options.Limits.ReadTimeout = time.Millisecond
+		handler, calls := testHandler(t, options, behaviorWait)
+		response := serveGraphQL(t, handler, `{"query":"{ publicLocales { code } }"}`)
+		assert.EqualValues(t, 1, calls.Load())
+		assertClientError(t, response, "REQUEST_TIMEOUT")
+	})
 }
 
 func TestGraphQLUnsupportedMethod(t *testing.T) {
