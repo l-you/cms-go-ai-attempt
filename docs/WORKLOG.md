@@ -3574,3 +3574,30 @@ creation regressions passed (1.464 s), and native author/tag GraphQL creation pa
 **Gate:** P04.04d2 still needs PostgreSQL acceptance and the restricted write adapter. The
 new tag-write service is not mounted in the API. Public/admin reads, tag write mutations,
 browser acceptance and the full P14 mixed workload remain open.
+
+## 2026-11-07 — P04.04d2a enforce tag-write commit acceptance
+
+**What:** Added operation 8, metadata scope 3 and closed audit actions 12–17 for scoped
+tag writes. Deferred commit checks bind the current revision, active actor, matching change,
+redacted audit and exact affected search projections. Unchanged receipts retain a live head
+without a matching change or audit. The local readiness version follows the new migration.
+
+**Why:** A partial save must not leave tag history, receipts and search describing different
+states. Separate shared/locale result pointers preserve independent versions and stable replay.
+
+**Verification:** Initial acceptance tests rejected the absent operation. Fifteen real
+PostgreSQL cases now cover shared/localized edits and restores, locale addition, retirement,
+missing audit, stale/retired projections, invalid unchanged audit, valid unchanged heads,
+disabled locale and a populated upgrade preserving prior author/tag creation receipts.
+Focused race tests passed (1.685 s); the full PostgreSQL race suite passed (22.639 s).
+Atlas replay/local apply, sqlc/gqlgen drift, strict lint, source limits, architecture and all
+Go race tests passed. Native author/tag creation through GraphQL/Ory passed (2.476 s).
+An initial native test filter matched no tests; the corrected exact names above executed both.
+
+Atlas reports two uniqueness warnings. Existing metadata scope constraints prohibit scope 3,
+and the previous audit shape prohibits operation 8, so both partial indexes start empty.
+The disabled-locale fixture initially tried disabling the default locale, correctly rejected
+by the existing constraint; it now uses nondefault Ukrainian without relaxing that rule.
+
+**Gate:** P04.04d2b still needs the restricted tag-write adapter and transaction acceptance.
+No new tag write mutation is mounted. Browser/admin and full P14 workload remain open.

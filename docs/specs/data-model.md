@@ -462,6 +462,24 @@ An exact retry returns the original IDs from the immutable command result. A cha
 identifier, locale or title under the same actor and command UUID is a command conflict.
 Identifier uniqueness is checked inside the transaction.
 
+### Tag write acceptance
+
+Operation `8 WRITE_TAG` returns a stable tag ID and exactly one immutable shared or
+locale revision. Its change uses scope `3 WRITE_TAG`, unique per actor and command UUID.
+Shared writes advance the shared head; localized writes advance only the selected locale.
+Adding a locale starts at version 1. Restores copy the exact owner/scope snapshot.
+
+Commit requires an active editorial actor, the matching current revision/change and one
+redacted audit: `12 TAG_IDENTIFIER_EDITED`, `13 TAG_SHARED_RESTORED`,
+`14 TAG_RETIRED`, `15 TAG_LOCALE_ADDED`, `16 TAG_TITLE_EDITED` or
+`17 TAG_TITLE_RESTORED`. Search must reference the current revisions and exact text
+for every affected enabled locale. Retired tags and disabled locales have no affected
+projection. A localized write cannot reactivate a retired tag.
+
+An unchanged edit receipt retains the current live scope head and has no matching change
+or audit. Earlier creation receipts receive `tag_write_unchanged = false` during upgrade.
+These database checks are verified; the restricted tag-write adapter and API remain pending.
+
 ## Audit
 
 `audit_events` is append-only and records actor, action code, target type/ID, command ID, request

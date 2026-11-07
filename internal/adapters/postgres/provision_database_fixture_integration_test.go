@@ -37,6 +37,7 @@ const (
 	acceptanceBeforeAuthorShared
 	acceptanceBeforeTagSearch
 	acceptanceBeforeTagCreation
+	acceptanceBeforeTagWrite
 	acceptanceNextMigration
 )
 
@@ -128,6 +129,9 @@ func acceptanceMigrationCommand(ctx context.Context, mode acceptanceMigrationMod
 	case acceptanceBeforeTagCreation:
 		return exec.CommandContext(ctx, "./bin/atlas-community",
 			"migrate", "apply", "--env", "local", "--tx-mode", "file", "23")
+	case acceptanceBeforeTagWrite:
+		return exec.CommandContext(ctx, "./bin/atlas-community",
+			"migrate", "apply", "--env", "local", "--tx-mode", "file", "24")
 	case acceptanceNextMigration:
 		return exec.CommandContext(ctx, "./bin/atlas-community",
 			"migrate", "apply", "--env", "local", "--tx-mode", "file", "1")
