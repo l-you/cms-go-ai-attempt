@@ -3844,3 +3844,15 @@ ADR-0010 and docs/reports/p04-tag-history-resource.md; final two runs stayed wit
 **Gate:** Exact immutable tag snapshot inspection is P04.04e2c2b and remains open,
 alongside editor/browser integration, reverse links and full P14 workload acceptance.
 No production role application, data access, write enablement, deployment or push occurred.
+
+## 2026-11-07 — Share metadata restore-header decoding
+
+**What:** Extracted immutable summary and restore-source validation from the author
+snapshot adapter into a private metadata revision header. Author fields and wire output
+remain unchanged; a restore still requires a valid earlier same-scope source head.
+
+**Why:** Tag snapshot reads require the same typed provenance validation without
+coupling their result to the author DTO or copying the decoder.
+
+**Verification:** Existing native author snapshot regression and strict Go lint pass.
+**Gate:** No tag snapshot endpoint is added by this refactor; P04.04e2c2b remains open.

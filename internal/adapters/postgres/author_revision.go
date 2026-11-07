@@ -97,27 +97,12 @@ func authorRevisionHeader(
 	revisionID pgtype.UUID, version int64, createdAt pgtype.Timestamptz, action int16,
 	sourceID pgtype.UUID, sourceVersion pgtype.Int8,
 ) (application.AuthorRevision, error) {
-	entry, err := metadataHistoryEntry(revisionID, version, createdAt, action)
+	header, err := readMetadataRevisionHeader(revisionID, version, createdAt, action, sourceID, sourceVersion)
 	if err != nil {
 		return application.AuthorRevision{}, err
 	}
 
-	result := application.AuthorRevision{Summary: entry, RestoredFrom: nil, Shared: nil, Translation: nil}
-
-	if entry.Action != application.MetadataRestore {
-		return result, nil
-	}
-
-	if !sourceVersion.Valid || sourceVersion.Int64 >= version {
-		return application.AuthorRevision{}, errAdminAuthorRow
-	}
-
-	source, err := authorReadHead(sourceID, sourceVersion.Int64)
-	if err != nil {
-		return application.AuthorRevision{}, err
-	}
-
-	result.RestoredFrom = &source
-
-	return result, nil
+	return application.AuthorRevision{
+		Summary: header.summary, RestoredFrom: header.restoredFrom, Shared: nil, Translation: nil,
+	}, nil
 }
