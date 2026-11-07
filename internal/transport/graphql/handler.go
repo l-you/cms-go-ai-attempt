@@ -30,6 +30,7 @@ type Options struct {
 	AuthorTranslation *application.AuthorTranslationService
 	AuthorShared      *application.AuthorSharedService
 	TagCreation       *application.TagCreationService
+	TagWrites         *application.TagWriteService
 	AllowedOrigins    []string
 	JobBudget         JobBudget
 	SessionBudget     authentication.SessionBudget
@@ -61,7 +62,8 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 	configuration.Resolvers = &resolver{
 		locales: locales, provisioning: options.Provisioning, authority: options.Authority,
 		authorCreation: options.AuthorCreation, authors: options.PublicAuthors, adminAuthors: options.AdminAuthors,
-		authorTranslation: options.AuthorTranslation, authorShared: options.AuthorShared, tagCreation: options.TagCreation,
+		authorTranslation: options.AuthorTranslation, authorShared: options.AuthorShared,
+		tagCreation: options.TagCreation, tagWrites: options.TagWrites,
 	}
 	configuration.Complexity.Query.PublicLocales = localeComplexity
 	configuration.Complexity.Query.AdminAuthorHistory = authorHistoryComplexity
@@ -128,13 +130,18 @@ func validAuthenticationOptions(options Options) bool {
 		return false
 	}
 
-	hasMutations := hasOwnerCommands || options.AuthorCreation != nil || options.AuthorTranslation != nil
+	hasMutations := hasOwnerCommands || hasEditorialMutations(options)
 
 	if options.AdminAuthors != nil && options.Auth == nil {
 		return false
 	}
 
 	return !hasMutations || (options.Auth != nil && len(options.AllowedOrigins) > 0)
+}
+
+func hasEditorialMutations(options Options) bool {
+	return options.AuthorCreation != nil || options.AuthorTranslation != nil || options.AuthorShared != nil ||
+		options.TagCreation != nil || options.TagWrites != nil
 }
 
 func validLimits(limits config.Limits) bool {

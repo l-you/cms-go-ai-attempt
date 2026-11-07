@@ -134,6 +134,9 @@ func mutationInputCoercionError(ctx context.Context, failure *gqlerror.Error) bo
 
 func knownMutationInputPath(name string, path ast.Path) bool {
 	switch name {
+	case tagIdentifierMutation, tagTitleMutation, tagLocaleMutation, tagSharedRestoreMutation,
+		tagTranslationRestoreMutation, tagRetireMutation:
+		return tagWriteInputPath(name, path)
 	case "addAuthorTranslation":
 		return addTranslationInputPath(path)
 	case "editAuthorTranslation", "restoreAuthorTranslation":

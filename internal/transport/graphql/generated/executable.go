@@ -176,16 +176,22 @@ type ComplexityRoot struct {
 
 	Mutation struct {
 		AddAuthorTranslation     func(childComplexity int, input model.AddAuthorTranslationInput) int
+		AddTagLocale             func(childComplexity int, input model.AddTagLocaleInput) int
 		ChangeUserRole           func(childComplexity int, input model.ChangeUserRoleInput) int
 		CreateAuthor             func(childComplexity int, input model.CreateAuthorInput) int
 		CreateTag                func(childComplexity int, input model.CreateTagInput) int
 		DisableUser              func(childComplexity int, input model.DisableUserInput) int
 		EditAuthorShared         func(childComplexity int, input model.EditAuthorSharedInput) int
 		EditAuthorTranslation    func(childComplexity int, input model.EditAuthorTranslationInput) int
+		EditTagIdentifier        func(childComplexity int, input model.EditTagIdentifierInput) int
+		EditTagTitle             func(childComplexity int, input model.EditTagTitleInput) int
 		ProvisionIdentity        func(childComplexity int, input model.ProvisionIdentityInput) int
 		RestoreAuthorShared      func(childComplexity int, input model.RestoreAuthorSharedInput) int
 		RestoreAuthorTranslation func(childComplexity int, input model.RestoreAuthorTranslationInput) int
+		RestoreTagShared         func(childComplexity int, input model.RestoreTagSharedInput) int
+		RestoreTagTranslation    func(childComplexity int, input model.RestoreTagTranslationInput) int
 		RetireAuthor             func(childComplexity int, input model.RetireAuthorInput) int
+		RetireTag                func(childComplexity int, input model.RetireTagInput) int
 	}
 
 	ProvisionAccepted struct {
@@ -237,6 +243,31 @@ type ComplexityRoot struct {
 		Code func(childComplexity int) int
 	}
 
+	TagHead struct {
+		RevisionID func(childComplexity int) int
+		Version    func(childComplexity int) int
+	}
+
+	TagWriteAccepted struct {
+		Head    func(childComplexity int) int
+		Locale  func(childComplexity int) int
+		Retired func(childComplexity int) int
+		TagID   func(childComplexity int) int
+	}
+
+	TagWriteInvalidInput struct {
+		Field func(childComplexity int) int
+	}
+
+	TagWriteRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	TagWriteStale struct {
+		Current func(childComplexity int) int
+		Retired func(childComplexity int) int
+	}
+
 	UserDisabled struct {
 		JobID  func(childComplexity int) int
 		UserID func(childComplexity int) int
@@ -268,6 +299,12 @@ type MutationResolver interface {
 	DisableUser(ctx context.Context, input model.DisableUserInput) (model.DisableUserResult, error)
 	ChangeUserRole(ctx context.Context, input model.ChangeUserRoleInput) (model.ChangeUserRoleResult, error)
 	ProvisionIdentity(ctx context.Context, input model.ProvisionIdentityInput) (model.ProvisionIdentityResult, error)
+	EditTagIdentifier(ctx context.Context, input model.EditTagIdentifierInput) (model.TagWriteResult, error)
+	EditTagTitle(ctx context.Context, input model.EditTagTitleInput) (model.TagWriteResult, error)
+	AddTagLocale(ctx context.Context, input model.AddTagLocaleInput) (model.TagWriteResult, error)
+	RestoreTagShared(ctx context.Context, input model.RestoreTagSharedInput) (model.TagWriteResult, error)
+	RestoreTagTranslation(ctx context.Context, input model.RestoreTagTranslationInput) (model.TagWriteResult, error)
+	RetireTag(ctx context.Context, input model.RetireTagInput) (model.TagWriteResult, error)
 }
 type QueryResolver interface {
 	AdminAuthors(ctx context.Context, locale model.Locale, first int, after *string) (*model.AdminAuthorListPage, error)
@@ -699,6 +736,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.AddAuthorTranslation(childComplexity, args["input"].(model.AddAuthorTranslationInput)), true
+	case "Mutation.addTagLocale":
+		if e.ComplexityRoot.Mutation.AddTagLocale == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_addTagLocale_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.AddTagLocale(childComplexity, args["input"].(model.AddTagLocaleInput)), true
 	case "Mutation.changeUserRole":
 		if e.ComplexityRoot.Mutation.ChangeUserRole == nil {
 			break
@@ -765,6 +813,28 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.EditAuthorTranslation(childComplexity, args["input"].(model.EditAuthorTranslationInput)), true
+	case "Mutation.editTagIdentifier":
+		if e.ComplexityRoot.Mutation.EditTagIdentifier == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_editTagIdentifier_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.EditTagIdentifier(childComplexity, args["input"].(model.EditTagIdentifierInput)), true
+	case "Mutation.editTagTitle":
+		if e.ComplexityRoot.Mutation.EditTagTitle == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_editTagTitle_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.EditTagTitle(childComplexity, args["input"].(model.EditTagTitleInput)), true
 	case "Mutation.provisionIdentity":
 		if e.ComplexityRoot.Mutation.ProvisionIdentity == nil {
 			break
@@ -798,6 +868,28 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.RestoreAuthorTranslation(childComplexity, args["input"].(model.RestoreAuthorTranslationInput)), true
+	case "Mutation.restoreTagShared":
+		if e.ComplexityRoot.Mutation.RestoreTagShared == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_restoreTagShared_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RestoreTagShared(childComplexity, args["input"].(model.RestoreTagSharedInput)), true
+	case "Mutation.restoreTagTranslation":
+		if e.ComplexityRoot.Mutation.RestoreTagTranslation == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_restoreTagTranslation_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RestoreTagTranslation(childComplexity, args["input"].(model.RestoreTagTranslationInput)), true
 	case "Mutation.retireAuthor":
 		if e.ComplexityRoot.Mutation.RetireAuthor == nil {
 			break
@@ -809,6 +901,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.RetireAuthor(childComplexity, args["input"].(model.RetireAuthorInput)), true
+	case "Mutation.retireTag":
+		if e.ComplexityRoot.Mutation.RetireTag == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_retireTag_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RetireTag(childComplexity, args["input"].(model.RetireTagInput)), true
 
 	case "ProvisionAccepted.jobId":
 		if e.ComplexityRoot.ProvisionAccepted.JobID == nil {
@@ -977,6 +1080,71 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.TagCreationRejected.Code(childComplexity), true
 
+	case "TagHead.revisionId":
+		if e.ComplexityRoot.TagHead.RevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagHead.RevisionID(childComplexity), true
+	case "TagHead.version":
+		if e.ComplexityRoot.TagHead.Version == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagHead.Version(childComplexity), true
+
+	case "TagWriteAccepted.head":
+		if e.ComplexityRoot.TagWriteAccepted.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagWriteAccepted.Head(childComplexity), true
+	case "TagWriteAccepted.locale":
+		if e.ComplexityRoot.TagWriteAccepted.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagWriteAccepted.Locale(childComplexity), true
+	case "TagWriteAccepted.retired":
+		if e.ComplexityRoot.TagWriteAccepted.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagWriteAccepted.Retired(childComplexity), true
+	case "TagWriteAccepted.tagId":
+		if e.ComplexityRoot.TagWriteAccepted.TagID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagWriteAccepted.TagID(childComplexity), true
+
+	case "TagWriteInvalidInput.field":
+		if e.ComplexityRoot.TagWriteInvalidInput.Field == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagWriteInvalidInput.Field(childComplexity), true
+
+	case "TagWriteRejected.code":
+		if e.ComplexityRoot.TagWriteRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagWriteRejected.Code(childComplexity), true
+
+	case "TagWriteStale.current":
+		if e.ComplexityRoot.TagWriteStale.Current == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagWriteStale.Current(childComplexity), true
+	case "TagWriteStale.retired":
+		if e.ComplexityRoot.TagWriteStale.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagWriteStale.Retired(childComplexity), true
+
 	case "UserDisabled.jobId":
 		if e.ComplexityRoot.UserDisabled.JobID == nil {
 			break
@@ -1020,6 +1188,7 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	inputUnmarshalers := func() *graphql.InputUnmarshalerIndex {
 		return graphql.NewInputUnmarshalerIndex(
 			graphql.NewInputUnmarshaler("AddAuthorTranslationInput", ec.unmarshalInputAddAuthorTranslationInput),
+			graphql.NewInputUnmarshaler("AddTagLocaleInput", ec.unmarshalInputAddTagLocaleInput),
 			graphql.NewInputUnmarshaler("AdminAuthorSelector", ec.unmarshalInputAdminAuthorSelector),
 			graphql.NewInputUnmarshaler("AuthorHistoryScope", ec.unmarshalInputAuthorHistoryScope),
 			graphql.NewInputUnmarshaler("AuthorRevisionSelector", ec.unmarshalInputAuthorRevisionSelector),
@@ -1031,10 +1200,17 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 			graphql.NewInputUnmarshaler("DisableUserInput", ec.unmarshalInputDisableUserInput),
 			graphql.NewInputUnmarshaler("EditAuthorSharedInput", ec.unmarshalInputEditAuthorSharedInput),
 			graphql.NewInputUnmarshaler("EditAuthorTranslationInput", ec.unmarshalInputEditAuthorTranslationInput),
+			graphql.NewInputUnmarshaler("EditTagIdentifierInput", ec.unmarshalInputEditTagIdentifierInput),
+			graphql.NewInputUnmarshaler("EditTagTitleInput", ec.unmarshalInputEditTagTitleInput),
 			graphql.NewInputUnmarshaler("ProvisionIdentityInput", ec.unmarshalInputProvisionIdentityInput),
 			graphql.NewInputUnmarshaler("RestoreAuthorSharedInput", ec.unmarshalInputRestoreAuthorSharedInput),
 			graphql.NewInputUnmarshaler("RestoreAuthorTranslationInput", ec.unmarshalInputRestoreAuthorTranslationInput),
+			graphql.NewInputUnmarshaler("RestoreTagSharedInput", ec.unmarshalInputRestoreTagSharedInput),
+			graphql.NewInputUnmarshaler("RestoreTagTranslationInput", ec.unmarshalInputRestoreTagTranslationInput),
 			graphql.NewInputUnmarshaler("RetireAuthorInput", ec.unmarshalInputRetireAuthorInput),
+			graphql.NewInputUnmarshaler("RetireTagInput", ec.unmarshalInputRetireTagInput),
+			graphql.NewInputUnmarshaler("TagSharedTarget", ec.unmarshalInputTagSharedTarget),
+			graphql.NewInputUnmarshaler("TagTranslationTarget", ec.unmarshalInputTagTranslationTarget),
 		)
 	}
 	first := true
@@ -1571,6 +1747,115 @@ type Mutation {
   provisionIdentity(input: ProvisionIdentityInput!): ProvisionIdentityResult!
 }
 `, BuiltIn: false},
+	{Name: "../tag_write.graphqls", Input: `input TagSharedTarget {
+  tagId: UUID!
+  expectedRevisionId: UUID!
+  """Canonical positive decimal row version."""
+  expectedVersion: String!
+}
+
+input TagTranslationTarget {
+  tagId: UUID!
+  locale: Locale!
+  expectedRevisionId: UUID!
+  """Canonical positive decimal row version."""
+  expectedVersion: String!
+}
+
+input EditTagIdentifierInput {
+  commandId: UUID!
+  target: TagSharedTarget!
+  identifier: String!
+}
+
+input EditTagTitleInput {
+  commandId: UUID!
+  target: TagTranslationTarget!
+  title: String!
+}
+
+input AddTagLocaleInput {
+  commandId: UUID!
+  tagId: UUID!
+  locale: Locale!
+  title: String!
+}
+
+input RestoreTagSharedInput {
+  commandId: UUID!
+  target: TagSharedTarget!
+  sourceRevisionId: UUID!
+}
+
+input RestoreTagTranslationInput {
+  commandId: UUID!
+  target: TagTranslationTarget!
+  sourceRevisionId: UUID!
+}
+
+input RetireTagInput {
+  commandId: UUID!
+  target: TagSharedTarget!
+}
+
+type TagHead {
+  revisionId: UUID!
+  version: String!
+}
+
+enum TagWriteInputField {
+  COMMAND_ID
+  TAG_ID
+  LOCALE
+  EXPECTED_REVISION_ID
+  EXPECTED_VERSION
+  SOURCE_REVISION_ID
+  IDENTIFIER
+  TITLE
+}
+
+enum TagWriteRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_NOT_FOUND
+  SOURCE_NOT_FOUND
+  TAG_RETIRED
+  IDENTIFIER_TAKEN
+}
+
+type TagWriteAccepted {
+  tagId: UUID!
+  """Null selects shared metadata; otherwise the exact written locale."""
+  locale: Locale
+  head: TagHead!
+  retired: Boolean!
+}
+
+type TagWriteInvalidInput {
+  field: TagWriteInputField!
+}
+
+type TagWriteRejected {
+  code: TagWriteRejectionCode!
+}
+
+type TagWriteStale {
+  current: TagHead!
+  retired: Boolean!
+}
+
+union TagWriteResult = TagWriteAccepted | TagWriteInvalidInput | TagWriteRejected
+  | TagWriteStale | CommandConflict
+
+extend type Mutation {
+  editTagIdentifier(input: EditTagIdentifierInput!): TagWriteResult!
+  editTagTitle(input: EditTagTitleInput!): TagWriteResult!
+  addTagLocale(input: AddTagLocaleInput!): TagWriteResult!
+  restoreTagShared(input: RestoreTagSharedInput!): TagWriteResult!
+  restoreTagTranslation(input: RestoreTagTranslationInput!): TagWriteResult!
+  retireTag(input: RetireTagInput!): TagWriteResult!
+}
+`, BuiltIn: false},
 }
 var parsedSchema = gqlparser.MustLoadSchema(sources...)
 
@@ -1750,6 +2035,16 @@ func (ec *executionContext) childFields_PublicAuthorAvatar(ctx context.Context, 
 	return nil, fmt.Errorf("no field named %q was found under type PublicAuthorAvatar", field.Name)
 }
 
+func (ec *executionContext) childFields_TagHead(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "revisionId":
+		return ec.fieldContext_TagHead_revisionId(ctx, field)
+	case "version":
+		return ec.fieldContext_TagHead_version(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type TagHead", field.Name)
+}
+
 func (ec *executionContext) childFields_Viewer(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
 	case "id":
@@ -1890,6 +2185,20 @@ func (ec *executionContext) field_Mutation_addAuthorTranslation_args(ctx context
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_addTagLocale_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.AddTagLocaleInput, error) {
+			return ec.unmarshalNAddTagLocaleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAddTagLocaleInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_changeUserRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -1974,6 +2283,34 @@ func (ec *executionContext) field_Mutation_editAuthorTranslation_args(ctx contex
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_editTagIdentifier_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.EditTagIdentifierInput, error) {
+			return ec.unmarshalNEditTagIdentifierInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditTagIdentifierInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_editTagTitle_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.EditTagTitleInput, error) {
+			return ec.unmarshalNEditTagTitleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditTagTitleInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_provisionIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -2016,12 +2353,54 @@ func (ec *executionContext) field_Mutation_restoreAuthorTranslation_args(ctx con
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_restoreTagShared_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.RestoreTagSharedInput, error) {
+			return ec.unmarshalNRestoreTagSharedInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreTagSharedInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_restoreTagTranslation_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.RestoreTagTranslationInput, error) {
+			return ec.unmarshalNRestoreTagTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreTagTranslationInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_retireAuthor_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.RetireAuthorInput, error) {
 			return ec.unmarshalNRetireAuthorInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRetireAuthorInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_retireTag_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.RetireTagInput, error) {
+			return ec.unmarshalNRetireTagInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRetireTagInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -4245,6 +4624,270 @@ func (ec *executionContext) fieldContext_Mutation_provisionIdentity(ctx context.
 	return fc, nil
 }
 
+func (ec *executionContext) _Mutation_editTagIdentifier(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_editTagIdentifier(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EditTagIdentifier(ctx, fc.Args["input"].(model.EditTagIdentifierInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.TagWriteResult) graphql.Marshaler {
+			return ec.marshalNTagWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_editTagIdentifier(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type TagWriteResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_editTagIdentifier_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_editTagTitle(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_editTagTitle(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EditTagTitle(ctx, fc.Args["input"].(model.EditTagTitleInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.TagWriteResult) graphql.Marshaler {
+			return ec.marshalNTagWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_editTagTitle(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type TagWriteResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_editTagTitle_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_addTagLocale(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_addTagLocale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AddTagLocale(ctx, fc.Args["input"].(model.AddTagLocaleInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.TagWriteResult) graphql.Marshaler {
+			return ec.marshalNTagWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_addTagLocale(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type TagWriteResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_addTagLocale_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_restoreTagShared(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_restoreTagShared(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RestoreTagShared(ctx, fc.Args["input"].(model.RestoreTagSharedInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.TagWriteResult) graphql.Marshaler {
+			return ec.marshalNTagWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_restoreTagShared(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type TagWriteResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_restoreTagShared_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_restoreTagTranslation(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_restoreTagTranslation(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RestoreTagTranslation(ctx, fc.Args["input"].(model.RestoreTagTranslationInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.TagWriteResult) graphql.Marshaler {
+			return ec.marshalNTagWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_restoreTagTranslation(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type TagWriteResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_restoreTagTranslation_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_retireTag(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_retireTag(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RetireTag(ctx, fc.Args["input"].(model.RetireTagInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.TagWriteResult) graphql.Marshaler {
+			return ec.marshalNTagWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_retireTag(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type TagWriteResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_retireTag_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
 func (ec *executionContext) _ProvisionAccepted_jobId(ctx context.Context, field graphql.CollectedField, obj *model.ProvisionAccepted) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -4957,6 +5600,254 @@ func (ec *executionContext) _TagCreationRejected_code(ctx context.Context, field
 }
 func (ec *executionContext) fieldContext_TagCreationRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("TagCreationRejected", field, false, false, "TagCreationRejectionCode")
+}
+
+func (ec *executionContext) _TagHead_revisionId(ctx context.Context, field graphql.CollectedField, obj *model.TagHead) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagHead_revisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagHead_revisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagHead", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _TagHead_version(ctx context.Context, field graphql.CollectedField, obj *model.TagHead) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagHead_version(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Version, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagHead_version(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagHead", field, false, false, "String")
+}
+
+func (ec *executionContext) _TagWriteAccepted_tagId(ctx context.Context, field graphql.CollectedField, obj *model.TagWriteAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagWriteAccepted_tagId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TagID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagWriteAccepted_tagId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagWriteAccepted", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _TagWriteAccepted_locale(ctx context.Context, field graphql.CollectedField, obj *model.TagWriteAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagWriteAccepted_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.Locale) graphql.Marshaler {
+			return ec.marshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_TagWriteAccepted_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagWriteAccepted", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _TagWriteAccepted_head(ctx context.Context, field graphql.CollectedField, obj *model.TagWriteAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagWriteAccepted_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.TagHead) graphql.Marshaler {
+			return ec.marshalNTagHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagWriteAccepted_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "TagWriteAccepted",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_TagHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _TagWriteAccepted_retired(ctx context.Context, field graphql.CollectedField, obj *model.TagWriteAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagWriteAccepted_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagWriteAccepted_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagWriteAccepted", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _TagWriteInvalidInput_field(ctx context.Context, field graphql.CollectedField, obj *model.TagWriteInvalidInput) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagWriteInvalidInput_field(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Field, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.TagWriteInputField) graphql.Marshaler {
+			return ec.marshalNTagWriteInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteInputField(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagWriteInvalidInput_field(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagWriteInvalidInput", field, false, false, "TagWriteInputField")
+}
+
+func (ec *executionContext) _TagWriteRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.TagWriteRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagWriteRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.TagWriteRejectionCode) graphql.Marshaler {
+			return ec.marshalNTagWriteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagWriteRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagWriteRejected", field, false, false, "TagWriteRejectionCode")
+}
+
+func (ec *executionContext) _TagWriteStale_current(ctx context.Context, field graphql.CollectedField, obj *model.TagWriteStale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagWriteStale_current(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Current, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.TagHead) graphql.Marshaler {
+			return ec.marshalNTagHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagWriteStale_current(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "TagWriteStale",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_TagHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _TagWriteStale_retired(ctx context.Context, field graphql.CollectedField, obj *model.TagWriteStale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagWriteStale_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagWriteStale_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagWriteStale", field, false, false, "Boolean")
 }
 
 func (ec *executionContext) _UserDisabled_userId(ctx context.Context, field graphql.CollectedField, obj *model.UserDisabled) (ret graphql.Marshaler) {
@@ -6203,6 +7094,69 @@ func UnmarshalAddAuthorTranslationInput(ctx context.Context, raw any) (model.Add
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputAddTagLocaleInput(ctx context.Context, obj any) (model.AddTagLocaleInput, error) {
+	var it model.AddTagLocaleInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "tagId", "locale", "title"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "tagId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("tagId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TagID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "title":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("title"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Title = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAddTagLocaleInput unmarshals raw into the AddTagLocaleInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAddTagLocaleInput(ctx context.Context, raw any) (model.AddTagLocaleInput, error) {
+	var out model.AddTagLocaleInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AddTagLocaleInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputAdminAuthorSelector(ctx context.Context, obj any) (model.AdminAuthorSelector, error) {
 	var it model.AdminAuthorSelector
 	if obj == nil {
@@ -6854,6 +7808,118 @@ func UnmarshalEditAuthorTranslationInput(ctx context.Context, raw any) (model.Ed
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputEditTagIdentifierInput(ctx context.Context, obj any) (model.EditTagIdentifierInput, error) {
+	var it model.EditTagIdentifierInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "identifier"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNTagSharedTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagSharedTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "identifier":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("identifier"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Identifier = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalEditTagIdentifierInput unmarshals raw into the EditTagIdentifierInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalEditTagIdentifierInput(ctx context.Context, raw any) (model.EditTagIdentifierInput, error) {
+	var out model.EditTagIdentifierInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "EditTagIdentifierInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputEditTagTitleInput(ctx context.Context, obj any) (model.EditTagTitleInput, error) {
+	var it model.EditTagTitleInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "title"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNTagTranslationTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagTranslationTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "title":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("title"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Title = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalEditTagTitleInput unmarshals raw into the EditTagTitleInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalEditTagTitleInput(ctx context.Context, raw any) (model.EditTagTitleInput, error) {
+	var out model.EditTagTitleInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "EditTagTitleInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputProvisionIdentityInput(ctx context.Context, obj any) (model.ProvisionIdentityInput, error) {
 	var it model.ProvisionIdentityInput
 	if obj == nil {
@@ -7022,6 +8088,118 @@ func UnmarshalRestoreAuthorTranslationInput(ctx context.Context, raw any) (model
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputRestoreTagSharedInput(ctx context.Context, obj any) (model.RestoreTagSharedInput, error) {
+	var it model.RestoreTagSharedInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "sourceRevisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNTagSharedTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagSharedTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "sourceRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SourceRevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRestoreTagSharedInput unmarshals raw into the RestoreTagSharedInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRestoreTagSharedInput(ctx context.Context, raw any) (model.RestoreTagSharedInput, error) {
+	var out model.RestoreTagSharedInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RestoreTagSharedInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputRestoreTagTranslationInput(ctx context.Context, obj any) (model.RestoreTagTranslationInput, error) {
+	var it model.RestoreTagTranslationInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "sourceRevisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNTagTranslationTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagTranslationTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "sourceRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SourceRevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRestoreTagTranslationInput unmarshals raw into the RestoreTagTranslationInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRestoreTagTranslationInput(ctx context.Context, raw any) (model.RestoreTagTranslationInput, error) {
+	var out model.RestoreTagTranslationInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RestoreTagTranslationInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputRetireAuthorInput(ctx context.Context, obj any) (model.RetireAuthorInput, error) {
 	var it model.RetireAuthorInput
 	if obj == nil {
@@ -7068,6 +8246,174 @@ func (ec *executionContext) unmarshalInputRetireAuthorInput(ctx context.Context,
 func UnmarshalRetireAuthorInput(ctx context.Context, raw any) (model.RetireAuthorInput, error) {
 	var out model.RetireAuthorInput
 	err := graphql.UnmarshalNamedInputFromContext(ctx, "RetireAuthorInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputRetireTagInput(ctx context.Context, obj any) (model.RetireTagInput, error) {
+	var it model.RetireTagInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNTagSharedTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagSharedTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRetireTagInput unmarshals raw into the RetireTagInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRetireTagInput(ctx context.Context, raw any) (model.RetireTagInput, error) {
+	var out model.RetireTagInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RetireTagInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputTagSharedTarget(ctx context.Context, obj any) (model.TagSharedTarget, error) {
+	var it model.TagSharedTarget
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"tagId", "expectedRevisionId", "expectedVersion"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "tagId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("tagId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TagID = data
+		case "expectedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedRevisionID = data
+		case "expectedVersion":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedVersion"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedVersion = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalTagSharedTarget unmarshals raw into the TagSharedTarget input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalTagSharedTarget(ctx context.Context, raw any) (model.TagSharedTarget, error) {
+	var out model.TagSharedTarget
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "TagSharedTarget", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputTagTranslationTarget(ctx context.Context, obj any) (model.TagTranslationTarget, error) {
+	var it model.TagTranslationTarget
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"tagId", "locale", "expectedRevisionId", "expectedVersion"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "tagId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("tagId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TagID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "expectedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedRevisionID = data
+		case "expectedVersion":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedVersion"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedVersion = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalTagTranslationTarget unmarshals raw into the TagTranslationTarget input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalTagTranslationTarget(ctx context.Context, raw any) (model.TagTranslationTarget, error) {
+	var out model.TagTranslationTarget
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "TagTranslationTarget", raw, &out)
 	return out, err
 }
 
@@ -7372,6 +8718,54 @@ func (ec *executionContext) _ProvisionIdentityResult(ctx context.Context, sel as
 			return typedObj
 		} else {
 			panic(fmt.Errorf("unexpected type %T; non-generated variants of ProvisionIdentityResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _TagWriteResult(ctx context.Context, sel ast.SelectionSet, obj model.TagWriteResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.TagWriteStale:
+		return ec._TagWriteStale(ctx, sel, &obj)
+	case *model.TagWriteStale:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._TagWriteStale(ctx, sel, obj)
+	case model.TagWriteRejected:
+		return ec._TagWriteRejected(ctx, sel, &obj)
+	case *model.TagWriteRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._TagWriteRejected(ctx, sel, obj)
+	case model.TagWriteInvalidInput:
+		return ec._TagWriteInvalidInput(ctx, sel, &obj)
+	case *model.TagWriteInvalidInput:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._TagWriteInvalidInput(ctx, sel, obj)
+	case model.TagWriteAccepted:
+		return ec._TagWriteAccepted(ctx, sel, &obj)
+	case *model.TagWriteAccepted:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._TagWriteAccepted(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of TagWriteResult must implement graphql.Marshaler", obj))
 		}
 	}
 }
@@ -8309,7 +9703,7 @@ func (ec *executionContext) _AuthorityInvalidInput(ctx context.Context, sel ast.
 	return out
 }
 
-var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult", "CreateAuthorResult", "AuthorTranslationResult", "AuthorSharedResult", "CreateTagResult"}
+var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult", "CreateAuthorResult", "AuthorTranslationResult", "AuthorSharedResult", "CreateTagResult", "TagWriteResult"}
 
 func (ec *executionContext) _CommandConflict(ctx context.Context, sel ast.SelectionSet, obj *model.CommandConflict) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, commandConflictImplementors)
@@ -8477,6 +9871,48 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		case "provisionIdentity":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_provisionIdentity(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "editTagIdentifier":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_editTagIdentifier(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "editTagTitle":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_editTagTitle(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "addTagLocale":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_addTagLocale(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "restoreTagShared":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_restoreTagShared(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "restoreTagTranslation":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_restoreTagTranslation(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retireTag":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_retireTag(ctx, field)
 			})
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
@@ -8869,6 +10305,196 @@ func (ec *executionContext) _TagCreationRejected(ctx context.Context, sel ast.Se
 			out.Values[i] = graphql.MarshalString("TagCreationRejected")
 		case "code":
 			out.Values[i] = ec._TagCreationRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var tagHeadImplementors = []string{"TagHead"}
+
+func (ec *executionContext) _TagHead(ctx context.Context, sel ast.SelectionSet, obj *model.TagHead) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, tagHeadImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("TagHead")
+		case "revisionId":
+			out.Values[i] = ec._TagHead_revisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "version":
+			out.Values[i] = ec._TagHead_version(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var tagWriteAcceptedImplementors = []string{"TagWriteAccepted", "TagWriteResult"}
+
+func (ec *executionContext) _TagWriteAccepted(ctx context.Context, sel ast.SelectionSet, obj *model.TagWriteAccepted) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, tagWriteAcceptedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("TagWriteAccepted")
+		case "tagId":
+			out.Values[i] = ec._TagWriteAccepted_tagId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._TagWriteAccepted_locale(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "head":
+			out.Values[i] = ec._TagWriteAccepted_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._TagWriteAccepted_retired(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var tagWriteInvalidInputImplementors = []string{"TagWriteInvalidInput", "TagWriteResult"}
+
+func (ec *executionContext) _TagWriteInvalidInput(ctx context.Context, sel ast.SelectionSet, obj *model.TagWriteInvalidInput) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, tagWriteInvalidInputImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("TagWriteInvalidInput")
+		case "field":
+			out.Values[i] = ec._TagWriteInvalidInput_field(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var tagWriteRejectedImplementors = []string{"TagWriteRejected", "TagWriteResult"}
+
+func (ec *executionContext) _TagWriteRejected(ctx context.Context, sel ast.SelectionSet, obj *model.TagWriteRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, tagWriteRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("TagWriteRejected")
+		case "code":
+			out.Values[i] = ec._TagWriteRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var tagWriteStaleImplementors = []string{"TagWriteStale", "TagWriteResult"}
+
+func (ec *executionContext) _TagWriteStale(ctx context.Context, sel ast.SelectionSet, obj *model.TagWriteStale) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, tagWriteStaleImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("TagWriteStale")
+		case "current":
+			out.Values[i] = ec._TagWriteStale_current(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._TagWriteStale_retired(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -9365,6 +10991,11 @@ func (ec *executionContext) unmarshalNAddAuthorTranslationInput2githubᚗcomᚋR
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) unmarshalNAddTagLocaleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAddTagLocaleInput(ctx context.Context, v any) (model.AddTagLocaleInput, error) {
+	res, err := ec.unmarshalInputAddTagLocaleInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) marshalNAdminAuthorListEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminAuthorListEntry(ctx context.Context, sel ast.SelectionSet, v model.AdminAuthorListEntry) graphql.Marshaler {
 	return ec._AdminAuthorListEntry(ctx, sel, &v)
 }
@@ -9633,6 +11264,16 @@ func (ec *executionContext) unmarshalNEditAuthorTranslationInput2githubᚗcomᚋ
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) unmarshalNEditTagIdentifierInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditTagIdentifierInput(ctx context.Context, v any) (model.EditTagIdentifierInput, error) {
+	res, err := ec.unmarshalInputEditTagIdentifierInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNEditTagTitleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditTagTitleInput(ctx context.Context, v any) (model.EditTagTitleInput, error) {
+	res, err := ec.unmarshalInputEditTagTitleInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNInt2int(ctx context.Context, v any) (int, error) {
 	res, err := graphql.UnmarshalInt(v)
 	return res, graphql.ErrorOnPath(ctx, err)
@@ -9730,8 +11371,23 @@ func (ec *executionContext) unmarshalNRestoreAuthorTranslationInput2githubᚗcom
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) unmarshalNRestoreTagSharedInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreTagSharedInput(ctx context.Context, v any) (model.RestoreTagSharedInput, error) {
+	res, err := ec.unmarshalInputRestoreTagSharedInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNRestoreTagTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreTagTranslationInput(ctx context.Context, v any) (model.RestoreTagTranslationInput, error) {
+	res, err := ec.unmarshalInputRestoreTagTranslationInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNRetireAuthorInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRetireAuthorInput(ctx context.Context, v any) (model.RetireAuthorInput, error) {
 	res, err := ec.unmarshalInputRetireAuthorInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNRetireTagInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRetireTagInput(ctx context.Context, v any) (model.RetireTagInput, error) {
+	res, err := ec.unmarshalInputRetireTagInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
@@ -9767,6 +11423,52 @@ func (ec *executionContext) unmarshalNTagCreationRejectionCode2githubᚗcomᚋRe
 
 func (ec *executionContext) marshalNTagCreationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagCreationRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.TagCreationRejectionCode) graphql.Marshaler {
 	return v
+}
+
+func (ec *executionContext) marshalNTagHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHead(ctx context.Context, sel ast.SelectionSet, v *model.TagHead) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "TagHead!")
+		return graphql.Null
+	}
+	return ec._TagHead(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNTagSharedTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagSharedTarget(ctx context.Context, v any) (*model.TagSharedTarget, error) {
+	res, err := ec.unmarshalInputTagSharedTarget(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNTagTranslationTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagTranslationTarget(ctx context.Context, v any) (*model.TagTranslationTarget, error) {
+	res, err := ec.unmarshalInputTagTranslationTarget(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNTagWriteInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteInputField(ctx context.Context, v any) (model.TagWriteInputField, error) {
+	var res model.TagWriteInputField
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNTagWriteInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteInputField(ctx context.Context, sel ast.SelectionSet, v model.TagWriteInputField) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNTagWriteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteRejectionCode(ctx context.Context, v any) (model.TagWriteRejectionCode, error) {
+	var res model.TagWriteRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNTagWriteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.TagWriteRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) marshalNTagWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagWriteResult(ctx context.Context, sel ast.SelectionSet, v model.TagWriteResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "TagWriteResult!")
+		return graphql.Null
+	}
+	return ec._TagWriteResult(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNTime2timeᚐTime(ctx context.Context, v any) (time.Time, error) {

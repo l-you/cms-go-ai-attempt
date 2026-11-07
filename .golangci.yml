@@ -93,6 +93,18 @@ linters:
         text: '^CreateTag returns interface'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/tag_shared_resolver\.go$'
+        text: '^(EditTagIdentifier|RestoreTagShared|RetireTag) returns interface'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/tag_translation_resolver\.go$'
+        text: '^(EditTagTitle|AddTagLocale|RestoreTagTranslation) returns interface'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/tag_write_result\.go$'
+        text: '^applyTagWrite returns interface'
+        linters:
+          - ireturn
       - path: '^internal/transport/graphql/author_creation_resolver\.go$'
         text: '^CreateAuthor returns interface'
         linters:

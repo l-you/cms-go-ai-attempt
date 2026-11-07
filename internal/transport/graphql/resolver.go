@@ -20,6 +20,7 @@ type resolver struct {
 	authorTranslation *application.AuthorTranslationService
 	authorShared      *application.AuthorSharedService
 	tagCreation       *application.TagCreationService
+	tagWrites         *application.TagWriteService
 }
 
 func (root *resolver) Query() generated.QueryResolver {

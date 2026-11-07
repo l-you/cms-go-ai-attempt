@@ -144,6 +144,20 @@ after commit succeeds. A new tag write locks the owning tag before inspecting it
 head. An unchanged edit may return that head. Restore against a retired tag is permitted
 only in shared scope, so restoring localized text cannot reactivate a tag.
 
+`editTagIdentifier`, `restoreTagShared` and `retireTag` take a shared target.
+`editTagTitle` and `restoreTagTranslation` take an exact-locale target. Both targets
+require the tag UUIDv7, expected immutable revision UUIDv7 and canonical positive decimal
+version. `addTagLocale` instead takes the tag UUIDv7, explicit locale and title. Every
+mutation requires a separately scoped client command UUID. These six mutations are mounted
+in the standalone API and use the existing session, exact-origin and write admission rules.
+
+`TagWriteResult` is a closed union of an accepted scoped head, typed invalid field, typed
+rejection, current-head conflict or command conflict. Accepted locale is null for shared
+metadata and the exact enum locale otherwise. Versions use the same lossless decimal format
+as author heads. Repeating a no-op retains its immutable head and receipt. Malformed literal
+or variable scalars return redacted `BAD_REQUEST`; infrastructure details never enter
+results. Public/admin tag queries and editor/browser integration remain pending.
+
 Shared author writes use a separate actor/operation/command receipt scope. The command binds the
 author UUID and the expected shared revision UUID and positive version. Edit carries the canonical
 slug, required linked user UUID and optional avatar UUID. Restore selects one shared snapshot of

@@ -305,3 +305,14 @@ Q-016 covers golangci `ireturn` for the generated `CreateTagResult` union.
 - Scope. Only `CreateTag returns interface` in `internal/transport/graphql/tag_creation_resolver.go`.
 - Authority. The owner's strict default-all policy permits documented framework requirements.
 - Owner. Project maintainer. Expiry: 2027-02-04.
+
+Q-017 covers golangci `ireturn` for the generated `TagWriteResult` union.
+
+- Evidence. Default-all lint reports the six required resolver signatures and their shared
+  private mapper. gqlgen's MutationResolver requires the schema-derived union interface.
+- Scope. Only EditTagIdentifier, RestoreTagShared and RetireTag in
+  `internal/transport/graphql/tag_shared_resolver.go`; EditTagTitle, AddTagLocale and
+  RestoreTagTranslation in `internal/transport/graphql/tag_translation_resolver.go`;
+  and applyTagWrite in `internal/transport/graphql/tag_write_result.go`.
+- Authority. The owner's strict default-all policy permits documented framework requirements.
+- Owner. Project maintainer. Expiry: 2027-02-04.

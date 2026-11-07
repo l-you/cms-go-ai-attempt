@@ -58,13 +58,13 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 		return err
 	}
 
-	tagCreation, err := application.NewTagCreationService(postgres.NewTagCreationStore(pool))
+	tagMutations, err := composeTagMutations(postgres.NewTagCreationStore(pool), postgres.NewTagWriteStore(pool))
 	if err != nil {
-		return fmt.Errorf("compose tag creation: %w", err)
+		return err
 	}
 
 	mutations := localMutationServices{
-		provisioning: provisioning, authority: authority, authors: authorMutations, tagCreation: tagCreation,
+		provisioning: provisioning, authority: authority, authors: authorMutations, tags: tagMutations,
 	}
 
 	resources, err := composeAuthentication(configuration.Authentication, postgres.NewUserReader(pool))
@@ -126,7 +126,7 @@ type localMutationServices struct {
 	provisioning *application.Provisioning
 	authority    *application.AuthorityManagement
 	authors      localAuthorMutations
-	tagCreation  *application.TagCreationService
+	tags         localTagMutations
 }
 
 type localAuthorMutations struct {
@@ -174,7 +174,7 @@ func composeServer(
 		Auth: resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
 		Provisioning: mutations.provisioning, Authority: mutations.authority, AuthorCreation: mutations.authors.creation,
 		AuthorTranslation: mutations.authors.translation, AuthorShared: mutations.authors.shared,
-		TagCreation:    mutations.tagCreation,
+		TagCreation: mutations.tags.creation, TagWrites: mutations.tags.writes,
 		AllowedOrigins: configuration.AllowedOrigins,
 		JobBudget:      resources.gateway.AllowJobSubmission,
 		Limits:         configuration.Limits, Introspection: configuration.Environment != config.Production,

@@ -1,0 +1,108 @@
+input TagSharedTarget {
+  tagId: UUID!
+  expectedRevisionId: UUID!
+  """Canonical positive decimal row version."""
+  expectedVersion: String!
+}
+
+input TagTranslationTarget {
+  tagId: UUID!
+  locale: Locale!
+  expectedRevisionId: UUID!
+  """Canonical positive decimal row version."""
+  expectedVersion: String!
+}
+
+input EditTagIdentifierInput {
+  commandId: UUID!
+  target: TagSharedTarget!
+  identifier: String!
+}
+
+input EditTagTitleInput {
+  commandId: UUID!
+  target: TagTranslationTarget!
+  title: String!
+}
+
+input AddTagLocaleInput {
+  commandId: UUID!
+  tagId: UUID!
+  locale: Locale!
+  title: String!
+}
+
+input RestoreTagSharedInput {
+  commandId: UUID!
+  target: TagSharedTarget!
+  sourceRevisionId: UUID!
+}
+
+input RestoreTagTranslationInput {
+  commandId: UUID!
+  target: TagTranslationTarget!
+  sourceRevisionId: UUID!
+}
+
+input RetireTagInput {
+  commandId: UUID!
+  target: TagSharedTarget!
+}
+
+type TagHead {
+  revisionId: UUID!
+  version: String!
+}
+
+enum TagWriteInputField {
+  COMMAND_ID
+  TAG_ID
+  LOCALE
+  EXPECTED_REVISION_ID
+  EXPECTED_VERSION
+  SOURCE_REVISION_ID
+  IDENTIFIER
+  TITLE
+}
+
+enum TagWriteRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_NOT_FOUND
+  SOURCE_NOT_FOUND
+  TAG_RETIRED
+  IDENTIFIER_TAKEN
+}
+
+type TagWriteAccepted {
+  tagId: UUID!
+  """Null selects shared metadata; otherwise the exact written locale."""
+  locale: Locale
+  head: TagHead!
+  retired: Boolean!
+}
+
+type TagWriteInvalidInput {
+  field: TagWriteInputField!
+}
+
+type TagWriteRejected {
+  code: TagWriteRejectionCode!
+}
+
+type TagWriteStale {
+  current: TagHead!
+  retired: Boolean!
+}
+
+union TagWriteResult = TagWriteAccepted | TagWriteInvalidInput | TagWriteRejected
+  | TagWriteStale | CommandConflict
+
+extend type Mutation {
+  editTagIdentifier(input: EditTagIdentifierInput!): TagWriteResult!
+  editTagTitle(input: EditTagTitleInput!): TagWriteResult!
+  addTagLocale(input: AddTagLocaleInput!): TagWriteResult!
+  restoreTagShared(input: RestoreTagSharedInput!): TagWriteResult!
+  restoreTagTranslation(input: RestoreTagTranslationInput!): TagWriteResult!
+  retireTag(input: RetireTagInput!): TagWriteResult!
+}

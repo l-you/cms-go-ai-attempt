@@ -40,12 +40,23 @@ type ProvisionIdentityResult interface {
 	IsProvisionIdentityResult()
 }
 
+type TagWriteResult interface {
+	IsTagWriteResult()
+}
+
 type AddAuthorTranslationInput struct {
 	CommandID uuid.UUID `json:"commandId"`
 	AuthorID  uuid.UUID `json:"authorId"`
 	Locale    Locale    `json:"locale"`
 	Name      string    `json:"name"`
 	Bio       *string   `json:"bio,omitempty"`
+}
+
+type AddTagLocaleInput struct {
+	CommandID uuid.UUID `json:"commandId"`
+	TagID     uuid.UUID `json:"tagId"`
+	Locale    Locale    `json:"locale"`
+	Title     string    `json:"title"`
 }
 
 type AdminAuthor struct {
@@ -260,6 +271,8 @@ func (CommandConflict) IsAuthorSharedResult() {}
 
 func (CommandConflict) IsCreateTagResult() {}
 
+func (CommandConflict) IsTagWriteResult() {}
+
 type CreateAuthorInput struct {
 	CommandID uuid.UUID  `json:"commandId"`
 	UserID    uuid.UUID  `json:"userId"`
@@ -295,6 +308,18 @@ type EditAuthorTranslationInput struct {
 	Target    *AuthorTranslationTarget `json:"target"`
 	Name      string                   `json:"name"`
 	Bio       *string                  `json:"bio,omitempty"`
+}
+
+type EditTagIdentifierInput struct {
+	CommandID  uuid.UUID        `json:"commandId"`
+	Target     *TagSharedTarget `json:"target"`
+	Identifier string           `json:"identifier"`
+}
+
+type EditTagTitleInput struct {
+	CommandID uuid.UUID             `json:"commandId"`
+	Target    *TagTranslationTarget `json:"target"`
+	Title     string                `json:"title"`
 }
 
 type LocaleDefinition struct {
@@ -352,9 +377,26 @@ type RestoreAuthorTranslationInput struct {
 	SourceRevisionID uuid.UUID                `json:"sourceRevisionId"`
 }
 
+type RestoreTagSharedInput struct {
+	CommandID        uuid.UUID        `json:"commandId"`
+	Target           *TagSharedTarget `json:"target"`
+	SourceRevisionID uuid.UUID        `json:"sourceRevisionId"`
+}
+
+type RestoreTagTranslationInput struct {
+	CommandID        uuid.UUID             `json:"commandId"`
+	Target           *TagTranslationTarget `json:"target"`
+	SourceRevisionID uuid.UUID             `json:"sourceRevisionId"`
+}
+
 type RetireAuthorInput struct {
 	CommandID uuid.UUID           `json:"commandId"`
 	Target    *AuthorSharedTarget `json:"target"`
+}
+
+type RetireTagInput struct {
+	CommandID uuid.UUID        `json:"commandId"`
+	Target    *TagSharedTarget `json:"target"`
 }
 
 type TagCreated struct {
@@ -376,6 +418,55 @@ type TagCreationRejected struct {
 }
 
 func (TagCreationRejected) IsCreateTagResult() {}
+
+type TagHead struct {
+	RevisionID uuid.UUID `json:"revisionId"`
+	Version    string    `json:"version"`
+}
+
+type TagSharedTarget struct {
+	TagID              uuid.UUID `json:"tagId"`
+	ExpectedRevisionID uuid.UUID `json:"expectedRevisionId"`
+	// Canonical positive decimal row version.
+	ExpectedVersion string `json:"expectedVersion"`
+}
+
+type TagTranslationTarget struct {
+	TagID              uuid.UUID `json:"tagId"`
+	Locale             Locale    `json:"locale"`
+	ExpectedRevisionID uuid.UUID `json:"expectedRevisionId"`
+	// Canonical positive decimal row version.
+	ExpectedVersion string `json:"expectedVersion"`
+}
+
+type TagWriteAccepted struct {
+	TagID uuid.UUID `json:"tagId"`
+	// Null selects shared metadata; otherwise the exact written locale.
+	Locale  *Locale  `json:"locale,omitempty"`
+	Head    *TagHead `json:"head"`
+	Retired bool     `json:"retired"`
+}
+
+func (TagWriteAccepted) IsTagWriteResult() {}
+
+type TagWriteInvalidInput struct {
+	Field TagWriteInputField `json:"field"`
+}
+
+func (TagWriteInvalidInput) IsTagWriteResult() {}
+
+type TagWriteRejected struct {
+	Code TagWriteRejectionCode `json:"code"`
+}
+
+func (TagWriteRejected) IsTagWriteResult() {}
+
+type TagWriteStale struct {
+	Current *TagHead `json:"current"`
+	Retired bool     `json:"retired"`
+}
+
+func (TagWriteStale) IsTagWriteResult() {}
 
 type UserDisabled struct {
 	UserID uuid.UUID `json:"userId"`
@@ -1299,6 +1390,136 @@ func (e *TagCreationRejectionCode) UnmarshalJSON(b []byte) error {
 }
 
 func (e TagCreationRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type TagWriteInputField string
+
+const (
+	TagWriteInputFieldCommandID          TagWriteInputField = "COMMAND_ID"
+	TagWriteInputFieldTagID              TagWriteInputField = "TAG_ID"
+	TagWriteInputFieldLocale             TagWriteInputField = "LOCALE"
+	TagWriteInputFieldExpectedRevisionID TagWriteInputField = "EXPECTED_REVISION_ID"
+	TagWriteInputFieldExpectedVersion    TagWriteInputField = "EXPECTED_VERSION"
+	TagWriteInputFieldSourceRevisionID   TagWriteInputField = "SOURCE_REVISION_ID"
+	TagWriteInputFieldIdentifier         TagWriteInputField = "IDENTIFIER"
+	TagWriteInputFieldTitle              TagWriteInputField = "TITLE"
+)
+
+var AllTagWriteInputField = []TagWriteInputField{
+	TagWriteInputFieldCommandID,
+	TagWriteInputFieldTagID,
+	TagWriteInputFieldLocale,
+	TagWriteInputFieldExpectedRevisionID,
+	TagWriteInputFieldExpectedVersion,
+	TagWriteInputFieldSourceRevisionID,
+	TagWriteInputFieldIdentifier,
+	TagWriteInputFieldTitle,
+}
+
+func (e TagWriteInputField) IsValid() bool {
+	switch e {
+	case TagWriteInputFieldCommandID, TagWriteInputFieldTagID, TagWriteInputFieldLocale, TagWriteInputFieldExpectedRevisionID, TagWriteInputFieldExpectedVersion, TagWriteInputFieldSourceRevisionID, TagWriteInputFieldIdentifier, TagWriteInputFieldTitle:
+		return true
+	}
+	return false
+}
+
+func (e TagWriteInputField) String() string {
+	return string(e)
+}
+
+func (e *TagWriteInputField) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = TagWriteInputField(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid TagWriteInputField", str)
+	}
+	return nil
+}
+
+func (e TagWriteInputField) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *TagWriteInputField) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e TagWriteInputField) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type TagWriteRejectionCode string
+
+const (
+	TagWriteRejectionCodeUnauthenticated TagWriteRejectionCode = "UNAUTHENTICATED"
+	TagWriteRejectionCodeForbidden       TagWriteRejectionCode = "FORBIDDEN"
+	TagWriteRejectionCodeScopeNotFound   TagWriteRejectionCode = "SCOPE_NOT_FOUND"
+	TagWriteRejectionCodeSourceNotFound  TagWriteRejectionCode = "SOURCE_NOT_FOUND"
+	TagWriteRejectionCodeTagRetired      TagWriteRejectionCode = "TAG_RETIRED"
+	TagWriteRejectionCodeIdentifierTaken TagWriteRejectionCode = "IDENTIFIER_TAKEN"
+)
+
+var AllTagWriteRejectionCode = []TagWriteRejectionCode{
+	TagWriteRejectionCodeUnauthenticated,
+	TagWriteRejectionCodeForbidden,
+	TagWriteRejectionCodeScopeNotFound,
+	TagWriteRejectionCodeSourceNotFound,
+	TagWriteRejectionCodeTagRetired,
+	TagWriteRejectionCodeIdentifierTaken,
+}
+
+func (e TagWriteRejectionCode) IsValid() bool {
+	switch e {
+	case TagWriteRejectionCodeUnauthenticated, TagWriteRejectionCodeForbidden, TagWriteRejectionCodeScopeNotFound, TagWriteRejectionCodeSourceNotFound, TagWriteRejectionCodeTagRetired, TagWriteRejectionCodeIdentifierTaken:
+		return true
+	}
+	return false
+}
+
+func (e TagWriteRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *TagWriteRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = TagWriteRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid TagWriteRejectionCode", str)
+	}
+	return nil
+}
+
+func (e TagWriteRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *TagWriteRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e TagWriteRejectionCode) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

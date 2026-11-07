@@ -3657,3 +3657,40 @@ and SQL dollar quoting errors were corrected before the final checks; no gate wa
 **Gate:** Tag-write mutations, tag reads/history, browser/editor acceptance and the full P14
 mixed resource workload remain open. Reverse-link retirement conflicts require P06 canonical
 post relations. No production role/schema change, deploy, data access or push was performed.
+
+## 2026-11-07 — P04.04e1 expose scoped tag writes in GraphQL
+
+**What:** Mounted editTagIdentifier, editTagTitle, addTagLocale, restoreTagShared,
+restoreTagTranslation and retireTag. Shared and localized targets are distinct schema types.
+The closed result union reports an accepted scope/head, invalid field, typed rejection,
+stale current head or command conflict. The resolver maps to the existing application service.
+
+Added exact input-coercion paths so malformed UUIDs return redacted BAD_REQUEST.
+Handler configuration now requires authentication for every editorial service, including
+previously omitted shared-author and tag-creation options. Q-017 records the seven framework
+union-return diagnostics with exact paths and method names.
+
+**Why:** The static tag editor needs explicit scope selection and stable retry/conflict
+results. GraphQL must preserve the transaction policy and reject incomplete auth composition
+before serving requests.
+
+**Verification:** The native test first failed on the absent mutation. Additional red tests
+caught malformed tag scalar errors classified as INTERNAL_ERROR and partial editorial
+configuration accepted without auth. The corrected implementation passes real cookie/bearer
+creation and writes through native Ory, the standalone API and restricted PostgreSQL.
+Cases cover all six mutations, both restore scopes, locale addition, shared no-op receipts,
+replay after later writes, changed-command conflict across actions, stale heads, invalid
+identifier/title/version, foreign Origin, anonymous calls, wrong-scope restore and retired
+write refusal. SQL assertions verify both exact localized search projections after restore.
+
+The full native Ory race suite passed (44.589 s). Codegen drift, strict lint, source limits,
+architecture and all Go race tests passed. The production API protected-read probe passed
+(70.796 s): 1,000 warmup plus 6,000 measured correct responses, target 100 req/s, concurrency
+20, zero failures, maximum independent VmHWM 16,404,480 bytes (15.64 MiB). The original
+historical report was restored; current raw evidence is in
+docs/reports/p04-tag-writes-protected-resource.json.
+
+**Gate:** Public/admin tag reads/history, static tag editor/browser journeys and canonical
+post-reference retirement conflicts remain open. The resource result covers the existing
+protected-read subset with these mutations mounted; full P14 mixed acceptance remains open.
+No production access/write/deploy or push was performed.
