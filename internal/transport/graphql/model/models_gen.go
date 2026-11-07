@@ -28,6 +28,10 @@ type CreateAuthorResult interface {
 	IsCreateAuthorResult()
 }
 
+type CreateTagResult interface {
+	IsCreateTagResult()
+}
+
 type DisableUserResult interface {
 	IsDisableUserResult()
 }
@@ -254,6 +258,8 @@ func (CommandConflict) IsAuthorTranslationResult() {}
 
 func (CommandConflict) IsAuthorSharedResult() {}
 
+func (CommandConflict) IsCreateTagResult() {}
+
 type CreateAuthorInput struct {
 	CommandID uuid.UUID  `json:"commandId"`
 	UserID    uuid.UUID  `json:"userId"`
@@ -262,6 +268,13 @@ type CreateAuthorInput struct {
 	Locale    Locale     `json:"locale"`
 	Name      string     `json:"name"`
 	Bio       *string    `json:"bio,omitempty"`
+}
+
+type CreateTagInput struct {
+	CommandID  uuid.UUID `json:"commandId"`
+	Identifier string    `json:"identifier"`
+	Locale     Locale    `json:"locale"`
+	Title      string    `json:"title"`
 }
 
 type DisableUserInput struct {
@@ -343,6 +356,26 @@ type RetireAuthorInput struct {
 	CommandID uuid.UUID           `json:"commandId"`
 	Target    *AuthorSharedTarget `json:"target"`
 }
+
+type TagCreated struct {
+	TagID            uuid.UUID `json:"tagId"`
+	GlobalRevisionID uuid.UUID `json:"globalRevisionId"`
+	LocaleRevisionID uuid.UUID `json:"localeRevisionId"`
+}
+
+func (TagCreated) IsCreateTagResult() {}
+
+type TagCreationInvalidInput struct {
+	Field TagCreationInputField `json:"field"`
+}
+
+func (TagCreationInvalidInput) IsCreateTagResult() {}
+
+type TagCreationRejected struct {
+	Code TagCreationRejectionCode `json:"code"`
+}
+
+func (TagCreationRejected) IsCreateTagResult() {}
 
 type UserDisabled struct {
 	UserID uuid.UUID `json:"userId"`
@@ -1150,6 +1183,122 @@ func (e *ProvisionInputField) UnmarshalJSON(b []byte) error {
 }
 
 func (e ProvisionInputField) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type TagCreationInputField string
+
+const (
+	TagCreationInputFieldCommandID  TagCreationInputField = "COMMAND_ID"
+	TagCreationInputFieldIdentifier TagCreationInputField = "IDENTIFIER"
+	TagCreationInputFieldLocale     TagCreationInputField = "LOCALE"
+	TagCreationInputFieldTitle      TagCreationInputField = "TITLE"
+)
+
+var AllTagCreationInputField = []TagCreationInputField{
+	TagCreationInputFieldCommandID,
+	TagCreationInputFieldIdentifier,
+	TagCreationInputFieldLocale,
+	TagCreationInputFieldTitle,
+}
+
+func (e TagCreationInputField) IsValid() bool {
+	switch e {
+	case TagCreationInputFieldCommandID, TagCreationInputFieldIdentifier, TagCreationInputFieldLocale, TagCreationInputFieldTitle:
+		return true
+	}
+	return false
+}
+
+func (e TagCreationInputField) String() string {
+	return string(e)
+}
+
+func (e *TagCreationInputField) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = TagCreationInputField(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid TagCreationInputField", str)
+	}
+	return nil
+}
+
+func (e TagCreationInputField) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *TagCreationInputField) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e TagCreationInputField) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type TagCreationRejectionCode string
+
+const (
+	TagCreationRejectionCodeUnauthenticated TagCreationRejectionCode = "UNAUTHENTICATED"
+	TagCreationRejectionCodeForbidden       TagCreationRejectionCode = "FORBIDDEN"
+	TagCreationRejectionCodeIdentifierTaken TagCreationRejectionCode = "IDENTIFIER_TAKEN"
+)
+
+var AllTagCreationRejectionCode = []TagCreationRejectionCode{
+	TagCreationRejectionCodeUnauthenticated,
+	TagCreationRejectionCodeForbidden,
+	TagCreationRejectionCodeIdentifierTaken,
+}
+
+func (e TagCreationRejectionCode) IsValid() bool {
+	switch e {
+	case TagCreationRejectionCodeUnauthenticated, TagCreationRejectionCodeForbidden, TagCreationRejectionCodeIdentifierTaken:
+		return true
+	}
+	return false
+}
+
+func (e TagCreationRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *TagCreationRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = TagCreationRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid TagCreationRejectionCode", str)
+	}
+	return nil
+}
+
+func (e TagCreationRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *TagCreationRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e TagCreationRejectionCode) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

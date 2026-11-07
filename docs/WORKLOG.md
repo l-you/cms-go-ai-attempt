@@ -3530,3 +3530,24 @@ while its partial index is created because the previous command shape forbids th
 
 **Gate:** Tag GraphQL creation and tag edit/restore/retirement remain open. The current API
 has no tag mutation mounted. The full mixed resource gate remains open in P14.
+
+## 2026-11-07 — P04.04c3 expose tag creation in GraphQL
+
+**What:** Mounted `createTag` with typed field errors, identifier conflicts and stable
+revision receipts. The resolver maps input to the validated command and uses the existing
+session, origin and local write budgets. Q-016 records the exact generated union signature
+required by gqlgen.
+
+**Why:** Tag creation needs a usable API entry point so the static editor can save one
+explicit locale and safely retry the command.
+
+**Verification:** The native test first failed on the absent GraphQL field. The full Ory
+race suite then passed (41.465 s), with cookie creation, bearer replay, anonymous and foreign
+origin rejection, typed identifier conflict, field validation and redacted malformed UUIDs.
+Codegen drift, strict lint, architecture, source limits and Go race tests passed. The
+protected-read subset passed (70.938 s) with 7,000 successes at target 100 req/s and
+concurrency 20. The maximum independent VmHWM was 16,166,912 bytes (15.42 MiB). Raw evidence
+is in `docs/reports/p04-tag-creation-protected-resource.json`.
+
+**Gate:** Tag writes, public/admin reads and browser acceptance remain open. The full mixed
+load remains in P14.

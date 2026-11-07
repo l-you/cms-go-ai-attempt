@@ -118,6 +118,12 @@ case-preserved identifier, exact locale and title. Each field is UTF-8 with an u
 byte-length prefix. The client command UUID scopes the receipt separately. A repeated command
 returns the initial tag and revision IDs after checking the locked actor's current authority.
 
+`createTag` accepts a command UUID, identifier, exact locale and title. It returns `TagCreated`
+with the tag and initial shared/localized revision IDs. Unknown fields are rejected by the
+schema. Invalid content returns a typed field, and an occupied identifier or authorization
+failure returns a typed rejection. Malformed scalars use redacted `BAD_REQUEST`. The mutation
+uses the same session, exact-origin and local write budgets as author creation.
+
 Shared author writes use a separate actor/operation/command receipt scope. The command binds the
 author UUID and the expected shared revision UUID and positive version. Edit carries the canonical
 slug, required linked user UUID and optional avatar UUID. Restore selects one shared snapshot of

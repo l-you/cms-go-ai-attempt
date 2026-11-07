@@ -29,6 +29,7 @@ type Options struct {
 	AuthorCreation    *application.AuthorCreationService
 	AuthorTranslation *application.AuthorTranslationService
 	AuthorShared      *application.AuthorSharedService
+	TagCreation       *application.TagCreationService
 	AllowedOrigins    []string
 	JobBudget         JobBudget
 	SessionBudget     authentication.SessionBudget
@@ -60,7 +61,7 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 	configuration.Resolvers = &resolver{
 		locales: locales, provisioning: options.Provisioning, authority: options.Authority,
 		authorCreation: options.AuthorCreation, authors: options.PublicAuthors, adminAuthors: options.AdminAuthors,
-		authorTranslation: options.AuthorTranslation, authorShared: options.AuthorShared,
+		authorTranslation: options.AuthorTranslation, authorShared: options.AuthorShared, tagCreation: options.TagCreation,
 	}
 	configuration.Complexity.Query.PublicLocales = localeComplexity
 	configuration.Complexity.Query.AdminAuthorHistory = authorHistoryComplexity

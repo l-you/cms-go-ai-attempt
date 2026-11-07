@@ -224,6 +224,8 @@ func ownerCommandInputFields(name string) []ast.PathName {
 		return []ast.PathName{commandID, "userId"}
 	case "changeUserRole":
 		return []ast.PathName{commandID, "userId", "role"}
+	case "createTag":
+		return []ast.PathName{commandID, "identifier", "locale", "title"}
 	default:
 		return nil
 	}

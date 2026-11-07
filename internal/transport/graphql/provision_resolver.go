@@ -15,7 +15,7 @@ import (
 func (root *resolver) Mutation() generated.MutationResolver {
 	return &mutationResolver{
 		provisioning: root.provisioning, authority: root.authority, authorCreation: root.authorCreation,
-		authorTranslation: root.authorTranslation, authorShared: root.authorShared,
+		authorTranslation: root.authorTranslation, authorShared: root.authorShared, tagCreation: root.tagCreation,
 	}
 }
 
@@ -25,6 +25,7 @@ type mutationResolver struct {
 	authorCreation    *application.AuthorCreationService
 	authorTranslation *application.AuthorTranslationService
 	authorShared      *application.AuthorSharedService
+	tagCreation       *application.TagCreationService
 }
 
 func (mutation *mutationResolver) ProvisionIdentity(

@@ -408,7 +408,44 @@ type AuthorSharedStale {
 union AuthorSharedResult = AuthorSharedAccepted | AuthorSharedInvalidInput
   | AuthorSharedRejected | AuthorSharedStale | CommandConflict
 
+input CreateTagInput {
+  commandId: UUID!
+  identifier: String!
+  locale: Locale!
+  title: String!
+}
+
+enum TagCreationInputField {
+  COMMAND_ID
+  IDENTIFIER
+  LOCALE
+  TITLE
+}
+
+enum TagCreationRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  IDENTIFIER_TAKEN
+}
+
+type TagCreated {
+  tagId: UUID!
+  globalRevisionId: UUID!
+  localeRevisionId: UUID!
+}
+
+type TagCreationInvalidInput {
+  field: TagCreationInputField!
+}
+
+type TagCreationRejected {
+  code: TagCreationRejectionCode!
+}
+
+union CreateTagResult = TagCreated | TagCreationInvalidInput | TagCreationRejected | CommandConflict
+
 type Mutation {
+  createTag(input: CreateTagInput!): CreateTagResult!
   editAuthorShared(input: EditAuthorSharedInput!): AuthorSharedResult!
   restoreAuthorShared(input: RestoreAuthorSharedInput!): AuthorSharedResult!
   retireAuthor(input: RetireAuthorInput!): AuthorSharedResult!

@@ -89,6 +89,10 @@ linters:
         text: '^(EditAuthorShared|RestoreAuthorShared|RetireAuthor|applyAuthorShared) returns interface'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/tag_creation_resolver\.go$'
+        text: '^CreateTag returns interface'
+        linters:
+          - ireturn
       - path: '^internal/transport/graphql/author_creation_resolver\.go$'
         text: '^CreateAuthor returns interface'
         linters:

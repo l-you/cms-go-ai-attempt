@@ -298,3 +298,10 @@ Q-015 covers golangci `ireturn` for the generated `AuthorSharedResult` union.
 - Scope. Only those four diagnostics in `internal/transport/graphql/author_shared_resolver.go`.
 - Authority. The owner's strict default-all policy permits documented framework requirements.
 - Owner. Project maintainer. Expiry: 2027-02-04.
+
+Q-016 covers golangci `ireturn` for the generated `CreateTagResult` union.
+
+- Evidence. gqlgen requires the tag-create resolver to return the generated union interface.
+- Scope. Only `CreateTag returns interface` in `internal/transport/graphql/tag_creation_resolver.go`.
+- Authority. The owner's strict default-all policy permits documented framework requirements.
+- Owner. Project maintainer. Expiry: 2027-02-04.
