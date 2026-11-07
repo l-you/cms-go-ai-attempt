@@ -12,11 +12,13 @@ job/receipt/audit writes while keeping worker transitions and retained history i
 | locales | SELECT code/enabled/default/display/order/search configuration |
 | cms_users | SELECT id/external id/email/role/active; UPDATE active/role/updated_at only |
 | jobs | SELECT complete envelope; INSERT id/kind/semantic key/payload/creator |
-| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results, unchanged author receipt flags and completion |
-| audit_events | SELECT; INSERT typed event columns including the author target, excluding creation-time override |
+| idempotency_keys | SELECT; INSERT actor/operation/command/hash; UPDATE state, typed results, unchanged author receipt flags, tag results and completion |
+| audit_events | SELECT; INSERT typed event columns including author and tag targets, excluding creation-time override |
 | authors | SELECT identity, profile, revision state and timestamps needed by queries; INSERT initial head; UPDATE shared profile fields, revision pointers and timestamps |
 | author_translations | SELECT and INSERT profile text and revision head; UPDATE name/bio/origin/version/current revision |
 | author revisions and metadata changes | SELECT columns needed by acceptance checks, including metadata command scope; INSERT immutable snapshots and change |
+| tags and tag revisions | SELECT fields needed by acceptance and search; INSERT initial heads and immutable snapshots |
+| tag_translations and revisions | SELECT exact-locale title and revision fields; INSERT initial localized head and snapshot |
 | search_documents | SELECT projection inputs; INSERT and UPDATE derived author fields; table-level DELETE for projection removal |
 | job_attempts | SELECT job_id/attempt_number/finished_at/outcome only |
 | Atlas history | SELECT version/applied/total/error |

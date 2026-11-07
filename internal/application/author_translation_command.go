@@ -93,7 +93,7 @@ func (service *AuthorTranslationService) Apply(
 		return AuthorTranslationReceipt{}, authorTranslationFailure(errAuthorTranslationStore)
 	}
 
-	principal, fingerprint, err := prepareAuthorCommand(
+	principal, fingerprint, err := prepareEditorialCommand(
 		ctx, authorization, command.Fingerprint, ErrInvalidAuthorTranslation,
 	)
 	if err != nil {
@@ -124,7 +124,7 @@ func acceptAuthorTranslation(
 	ctx context.Context, transaction AuthorTranslationTransaction, principal Principal,
 	command content.AuthorTranslationCommand, fingerprint [32]byte,
 ) (AuthorTranslationReceipt, error) {
-	actor, err := lockAuthorCommandActor(ctx, transaction, principal.ID())
+	actor, err := lockEditorialActor(ctx, transaction, principal.ID())
 	if err != nil {
 		return AuthorTranslationReceipt{}, err
 	}

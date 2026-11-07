@@ -3,7 +3,6 @@ package application
 import (
 	"context"
 	"errors"
-	"fmt"
 
 	"github.com/RevoTale/cms-go/internal/core/content"
 	"github.com/RevoTale/cms-go/internal/core/identifier"
@@ -70,141 +69,20 @@ func (service *AuthorCreationService) Create(
 		return AuthorCreationReceipt{}, authorCreationFailure(errAuthorCreationStore)
 	}
 
-	principal, fingerprint, err := prepareAuthorCommand(ctx, authorization, request.Fingerprint, ErrInvalidAuthorCreation)
-	if err != nil {
-		return AuthorCreationReceipt{}, authorCreationFailure(err)
+	flow := editorialCreationFlow[content.AuthorCreation, AuthorCreationReceipt, AuthorCreationTransaction]{
+		transact: service.store.TransactAuthorCreation,
+		find:     AuthorCreationTransaction.FindAuthorCreation,
+		accept:   AuthorCreationTransaction.AcceptAuthorCreation,
 	}
 
 	var receipt AuthorCreationReceipt
 
-	err = service.store.TransactAuthorCreation(ctx, func(transaction AuthorCreationTransaction) error {
-		var creationError error
-
-		receipt, creationError = acceptAuthorCreation(ctx, transaction, principal, request, fingerprint)
-
-		return creationError
-	})
+	err := flow.create(ctx, authorization, request, ErrInvalidAuthorCreation, &receipt)
 	if err != nil {
 		return AuthorCreationReceipt{}, authorCreationFailure(err)
 	}
 
-	if !receipt.valid() {
-		return AuthorCreationReceipt{}, authorCreationFailure(errAuthorCreationStore)
-	}
-
 	return receipt, nil
-}
-
-func acceptAuthorCreation(
-	ctx context.Context, transaction AuthorCreationTransaction, principal Principal,
-	request content.AuthorCreation, fingerprint [32]byte,
-) (AuthorCreationReceipt, error) {
-	actor, err := lockAuthorCommandActor(ctx, transaction, principal.ID())
-	if err != nil {
-		return AuthorCreationReceipt{}, err
-	}
-
-	receipt, acceptedHash, replay, err := transaction.FindAuthorCreation(ctx, actor, request.CommandID())
-	if err != nil {
-		return AuthorCreationReceipt{}, fmt.Errorf("read author creation receipt: %w", err)
-	}
-
-	if replay {
-		if acceptedHash != fingerprint {
-			return AuthorCreationReceipt{}, ErrCommandConflict
-		}
-	} else {
-		receipt, err = transaction.AcceptAuthorCreation(ctx, actor,
-			AuditContext{RequestID: principal.RequestID()}, request, fingerprint)
-		if err != nil {
-			return AuthorCreationReceipt{}, fmt.Errorf("accept author creation: %w", err)
-		}
-	}
-
-	err = localCommandContext(ctx)
-	if err != nil {
-		return AuthorCreationReceipt{}, err
-	}
-
-	if !receipt.valid() {
-		return AuthorCreationReceipt{}, errAuthorCreationStore
-	}
-
-	return receipt, nil
-}
-
-type authorCommandActorLocker interface {
-	LockActor(ctx context.Context, actor identifier.ID) (identity.User, bool, error)
-}
-
-var errAuthorCommandConfiguration = errors.New("invalid author command authorization or actor locker")
-
-func lockAuthorCommandActor(
-	ctx context.Context, locker authorCommandActorLocker, expected identifier.ID,
-) (identifier.ID, error) {
-	if locker == nil {
-		return identifier.ID{}, errAuthorCommandConfiguration
-	}
-
-	err := localCommandContext(ctx)
-	if err != nil {
-		return identifier.ID{}, err
-	}
-
-	actor, found, err := locker.LockActor(ctx, expected)
-	if err != nil {
-		return identifier.ID{}, fmt.Errorf("lock editorial command actor: %w", err)
-	}
-
-	err = localCommandContext(ctx)
-	if err != nil {
-		return identifier.ID{}, err
-	}
-
-	if !found || actor.ID() != expected || !actor.Active() || !actor.Role().Allows(identity.EditContent) {
-		return identifier.ID{}, ErrForbidden
-	}
-
-	return actor.ID(), nil
-}
-
-func prepareAuthorCommand(
-	ctx context.Context, authorization Authorization, fingerprint func() ([32]byte, error), invalid error,
-) (Principal, [32]byte, error) {
-	err := localCommandContext(ctx)
-	if err != nil {
-		return Principal{}, [32]byte{}, err
-	}
-
-	digest, err := fingerprint()
-	if err != nil {
-		return Principal{}, [32]byte{}, invalid
-	}
-
-	principal, err := authorCommandPrincipal(ctx, authorization)
-
-	return principal, digest, err
-}
-
-func authorCommandPrincipal(ctx context.Context, authorization Authorization) (Principal, error) {
-	if authorization == nil {
-		return Principal{}, errAuthorCommandConfiguration
-	}
-
-	principal, err := authorization.Require(ctx, identity.EditContent)
-	if err != nil {
-		return Principal{}, fmt.Errorf("authorize editorial command: %w", err)
-	}
-
-	if !principal.Role().Allows(identity.EditContent) {
-		return Principal{}, ErrForbidden
-	}
-
-	if !principal.ID().IsV7() || principal.RequestID() == "" || len(principal.RequestID()) > maximumAuditRequestIDBytes {
-		return Principal{}, errAuthorCommandConfiguration
-	}
-
-	return principal, nil
 }
 
 func authorCreationFailure(cause error) error {

@@ -449,6 +449,19 @@ A no-op edit receipt may keep the live shared head. It requires no shared change
 for that command. Replay resolves the immutable result, including its historical retirement
 state, independently of the current head.
 
+### Tag creation acceptance
+
+Operation `7 CREATE_TAG` returns the stable tag ID and both immutable initial revision IDs.
+The shared tag and one explicitly selected locale start at version 1 and reference the same
+human CREATE change. The acceptance check requires a current active editorial actor and
+redacted audit action `11 TAG_CREATED` with target type `4 TAG`. For an enabled locale,
+the exact initial search projection commits with the receipt. A disabled locale has no
+projection. Partial commands roll back.
+
+An exact retry returns the original IDs from the immutable command result. A changed
+identifier, locale or title under the same actor and command UUID is a command conflict.
+Identifier uniqueness is checked inside the transaction.
+
 ## Audit
 
 `audit_events` is append-only and records actor, action code, target type/ID, command ID, request

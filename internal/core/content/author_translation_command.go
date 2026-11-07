@@ -122,7 +122,7 @@ func (command AuthorTranslationCommand) Fingerprint() ([sha256.Size]byte, error)
 	body = append(body, author[:]...)
 	body = append(body, revision[:]...)
 	body = binary.AppendVarint(body, command.target.ExpectedVersion)
-	body = appendAuthorText(body, string(command.target.Locale))
+	body = appendFingerprintText(body, string(command.target.Locale))
 
 	if command.action == AuthorTranslationRestore {
 		source := command.sourceRevisionID.Bytes()

@@ -112,6 +112,12 @@ Missing translation or source, authorization, invalid fields and changed replays
 typed outcomes. Malformed scalar inputs use redacted `BAD_REQUEST`. All three operations
 use the same exact-origin rule, session budget and local write deadline as author creation.
 
+Tag creation follows the same editorial authority and confirmed-commit policy as author
+creation. Its fingerprint is SHA-256 over `cms.tag.create/v1` and a zero byte, followed by the
+case-preserved identifier, exact locale and title. Each field is UTF-8 with an unsigned varint
+byte-length prefix. The client command UUID scopes the receipt separately. A repeated command
+returns the initial tag and revision IDs after checking the locked actor's current authority.
+
 Shared author writes use a separate actor/operation/command receipt scope. The command binds the
 author UUID and the expected shared revision UUID and positive version. Edit carries the canonical
 slug, required linked user UUID and optional avatar UUID. Restore selects one shared snapshot of

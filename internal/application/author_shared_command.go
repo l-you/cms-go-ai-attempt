@@ -77,7 +77,7 @@ func matchesSharedAuthorHead(
 
 // AuthorSharedTransaction holds the actor and author locks until commit.
 type AuthorSharedTransaction interface {
-	authorCommandActorLocker
+	editorialActorLocker
 	FindAuthorSharedReceipt(
 		ctx context.Context, actor, commandID identifier.ID,
 	) (AuthorSharedReceipt, [32]byte, bool, error)
@@ -115,7 +115,7 @@ func (service *AuthorSharedService) Apply(
 		return AuthorSharedReceipt{}, authorSharedFailure(errAuthorSharedStore)
 	}
 
-	principal, fingerprint, err := prepareAuthorCommand(
+	principal, fingerprint, err := prepareEditorialCommand(
 		ctx, authorization, command.Fingerprint, ErrInvalidAuthorSharedCommand,
 	)
 	if err != nil {
@@ -146,7 +146,7 @@ func acceptAuthorShared(
 	ctx context.Context, transaction AuthorSharedTransaction, principal Principal,
 	command content.AuthorSharedCommand, fingerprint [32]byte,
 ) (AuthorSharedReceipt, error) {
-	actor, err := lockAuthorCommandActor(ctx, transaction, principal.ID())
+	actor, err := lockEditorialActor(ctx, transaction, principal.ID())
 	if err != nil {
 		return AuthorSharedReceipt{}, err
 	}

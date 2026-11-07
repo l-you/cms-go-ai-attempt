@@ -80,21 +80,9 @@ func (transaction *authorCreationTransaction) FindAuthorCreation(
 }
 
 func authorCreationReceipt(author, shared, localized pgtype.UUID) (application.AuthorCreationReceipt, error) {
-	var receipt application.AuthorCreationReceipt
+	ids, err := decodeEditorialCreationIDs(author, shared, localized)
 
-	values := [3]pgtype.UUID{author, shared, localized}
-	for index, target := range []*identifier.ID{&receipt.AuthorID, &receipt.GlobalRevisionID, &receipt.LocaleRevisionID} {
-		value := values[index]
-
-		id, err := identifier.FromBytes(value.Bytes)
-		if err != nil || !value.Valid || !id.IsV7() {
-			return application.AuthorCreationReceipt{}, errAuthorCreationStore
-		}
-
-		*target = id
-	}
-
-	return receipt, nil
+	return application.AuthorCreationReceipt{AuthorID: ids[0], GlobalRevisionID: ids[1], LocaleRevisionID: ids[2]}, err
 }
 
 func authorSQLUUID(id identifier.ID) pgtype.UUID {

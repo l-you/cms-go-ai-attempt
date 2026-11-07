@@ -2,7 +2,6 @@ package content
 
 import (
 	"crypto/sha256"
-	"encoding/binary"
 	"errors"
 
 	"github.com/RevoTale/cms-go/internal/core/identifier"
@@ -45,7 +44,7 @@ func (request AuthorCreation) Fingerprint() ([sha256.Size]byte, error) {
 	}
 
 	body := appendAuthorProfile([]byte("cms.author.create/v1\x00"), request.profile)
-	body = appendAuthorText(body, string(request.translation.code))
+	body = appendFingerprintText(body, string(request.translation.code))
 	body = appendAuthorTranslationText(body, request.translation)
 
 	return sha256.Sum256(body), nil
@@ -62,20 +61,16 @@ func appendAuthorProfile(body []byte, profile AuthorProfile) []byte {
 	body = append(body, user[:]...)
 	body = append(body, avatar[:]...)
 
-	return appendAuthorText(body, profile.slug)
+	return appendFingerprintText(body, profile.slug)
 }
 
 func appendAuthorTranslationText(body []byte, text AuthorTranslation) []byte {
-	body = appendAuthorText(body, text.name)
+	body = appendFingerprintText(body, text.name)
 	bio, present := text.Bio()
 
 	if present {
-		return appendAuthorText(append(body, 1), bio)
+		return appendFingerprintText(append(body, 1), bio)
 	}
 
 	return append(body, 0)
-}
-
-func appendAuthorText(body []byte, value string) []byte {
-	return append(binary.AppendUvarint(body, uint64(len(value))), value...)
 }

@@ -3504,3 +3504,29 @@ and source limits passed.
 
 **Gate:** P04.04c2 must connect tag creation to this projection through the restricted writer.
 Public search queries and the full mixed runtime probe remain open.
+
+## 2026-11-07 — P04.04c2 create tags atomically
+
+**What:** Added a typed tag-create command and fingerprint, application authorization and
+replay, and a restricted pgx/sqlc writer. Operation 7 commits the tag, one initial locale,
+both immutable snapshots, action-11 audit, receipt and eligible search projection. Existing
+author creation shares the same editorial authority and transaction orchestration.
+
+**Why:** The first tag save needs a stable result under retries and concurrent uniqueness
+checks. The command preserves identifier case and binds its exact locale and title.
+Incomplete effects must never be reported as accepted.
+
+**Verification:** The new store test first failed on the absent service and adapter. Strict
+lint, source limits, architecture, codegen drift and Go race tests passed. The full PostgreSQL
+race suite passed (21.132 s) and the full native Ory race suite passed (43.732 s). Focused
+restricted-role tests verify OWNER/EDITOR acceptance, exact replay, changed-payload conflict,
+identifier uniqueness and refusal after actor disablement. SQL tests reject missing audit
+or search and accept a disabled locale without a projection. The populated-ledger upgrade
+from 01300 to 01400 preserves author receipts before accepting a tag creation.
+
+Atlas replay and local apply passed. Atlas reported two uniqueness warnings. The new
+idempotency index extends an existing unique primary key, and audit operation 7 has no rows
+while its partial index is created because the previous command shape forbids that operation.
+
+**Gate:** Tag GraphQL creation and tag edit/restore/retirement remain open. The current API
+has no tag mutation mounted. The full mixed resource gate remains open in P14.
