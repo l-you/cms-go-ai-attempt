@@ -180,3 +180,15 @@ migration; use a matching build and do not rewrite Atlas rows as a rollback shor
 Next: P04.05b2 exact uniqueness for long targets under real concurrent writes, then
 typed shared/localized history and the restricted API. Scalar acceptance does not close
 P04.05, and it adds no new full-mix resource or browser acceptance claim.
+
+P04.05b2 base schema persists shared external-link heads and immutable snapshots. Exact
+long-target equality uses a native HASH lookup and fixed tuple-lock buckets, with full
+text comparison and no digest uniqueness shortcut. Native base tests verify retired
+reservations, immutable heads, 20-writer single-winner commits, all three isolation levels
+and preservation of prior metadata on upgrade. Atlas head/SchemaVersion is 20261107000300.
+
+Replay/local apply/drift, lint/format, source/architecture, Go race and PostgreSQL integration
+race pass. Native Ory passed its repeat after an initial password-settings timeout/EOF;
+the unreproduced cause remains an explicit P14 verification issue. Auth limits are unchanged.
+P04.05b2a adversarial restore/released-target acceptance follows before b2 closes; b3
+localized titles and restricted API/editor work remain open. This adds no API resource claim.

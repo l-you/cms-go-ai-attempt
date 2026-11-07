@@ -333,6 +333,21 @@ dependency-aware schema action. Once columns depend on the domain, changing a pr
 and validation of retained values, as PostgreSQL documents. Do not edit historical
 migration checksums or replace immutable predicate behavior without revalidation.
 
+
+The current shared external-link schema uses the https_target domain in both
+external_links and external_link_revisions. Deferred composite head ownership and field
+checks require matching immutable snapshots, monotonic versions and exact same-entity
+prior restore sources. A URL claimed by another current row makes a restore fail. Retired
+rows retain their current URL reservation; historical URLs remain stored without becoming
+globally unique history keys.
+
+Exact current-target uniqueness uses a native HASH lookup index plus a fixed 256-row
+lock registry and full C-collated target equality. SHA-256 routes lock ownership only.
+Changed targets lock old/new buckets in sorted order. A real bucket tuple update fences
+fixed snapshots; volatile Read Committed checks see committed targets after waiting.
+See [ADR-0011](../adr/0011-exact-long-url-uniqueness.md) for native acceptance, contention,
+isolation and rollback. Localized title history and restricted API writes remain pending.
+
 ## Media
 
 `media_uploads` stores upload ID, owner, state, expected byte length, declared MIME, temporary

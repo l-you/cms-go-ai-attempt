@@ -4012,3 +4012,36 @@ editor/browser acceptance remain open. Old binaries fail readiness against the n
 schema; rollback/forward-fix must match the exact Atlas version, never edit revision
 rows to force health. No production apply, grant expansion, API write enablement,
 new resource-acceptance claim, container lifecycle action or push occurred.
+
+## 2026-11-07 — P04.05b2 persist shared links with exact long-target uniqueness
+
+**What:** Added external_links and typed append-only shared snapshots using https_target,
+deferred composite heads and monotonic versions. A native nonunique HASH index supplies
+long-text equality lookup. A fixed 256-row registry serializes URL changes; old/new buckets
+are locked in order with real no-op tuple updates before a full C-collated target check.
+The hash selects contention only and never defines target identity. ADR-0011 records why.
+
+**Why:** URL identity cannot silently inherit a B-tree entry-size cap or reject different
+targets because their digests collide. Shared heads need immutable fields from their first
+persisted use. Volatile checks refresh Read Committed visibility after a wait; fixed
+snapshots encounter the changed bucket tuple and require a complete serialization retry.
+
+**Verification:** RED: native tests failed on the missing external_links table. Basic
+native acceptance now covers 96,020-byte targets, exact duplicate refusal, retained retired
+reservations, same-statement duplicates, immutable/matching heads and the fixed registry.
+Observed backend lock waits cover duplicate/distinct same-bucket inserts and competing
+updates under Read Committed, Repeatable Read and Serializable. Twenty concurrent inserts
+leave exactly one head, snapshot and metadata change. Prior-schema upgrade preserves
+existing accepted metadata.
+
+Atlas replay/local apply/drift, strict lint/format, source/architecture, Go race and full
+PostgreSQL integration race pass (latest working-tree suite 22.875 s). Full native Ory
+passes on repeat (50.182 s). The first native Ory run failed two password-settings cases
+with timeout/EOF (95.769 s); their focused repeat passed (2.936 s). No auth policy,
+concurrency cap, request deadline or assertion was changed. The cause remains unproven
+and stays open for the P14 audit rather than being hidden by the later green result.
+
+**Gate:** Base schema/uniqueness acceptance is committed here. P04.05b2a separately records
+adversarial restore and released-URL snapshot tests before closing b2. Localized title
+history is b3. Restricted API grants/commands, defaults, editor/browser and full resource
+mix remain open. No production apply, grant expansion, write enablement or push occurred.
