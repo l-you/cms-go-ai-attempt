@@ -31,35 +31,18 @@ type AdminAuthorListPage struct {
 func (service *AdminAuthors) List(
 	ctx context.Context, authorization Authorization, code locale.Code, first int, after *string,
 ) (AdminAuthorListPage, error) {
-	err := requireAuthorRead(ctx, authorization)
-	if err != nil {
-		return AdminAuthorListPage{}, err
-	}
-
-	canonical, _ := locale.Parse(string(code))
-	if canonical == "" || first < 1 || first > MaxAuthorPageSize {
+	page, err := readMetadataIndex(ctx, authorization, metadataIndexRequest{
+		kind: authorMetadataIndex, code: code, first: first, maximum: MaxAuthorPageSize, after: after,
+	}, service.store.ListAdminAuthors)
+	if errors.Is(err, errInvalidMetadataIndexPage) {
 		return AdminAuthorListPage{}, ErrInvalidAuthorListPage
 	}
 
-	afterID, valid := decodeMetadataIndexCursor(authorMetadataIndex, canonical, after)
-	if !valid {
-		return AdminAuthorListPage{}, ErrInvalidAuthorListPage
-	}
-
-	entries, err := service.store.ListAdminAuthors(ctx, canonical, afterID, int32(first)+1)
 	if err != nil {
 		return AdminAuthorListPage{}, fmt.Errorf("list editorial authors: %w", err)
 	}
 
-	page := AdminAuthorListPage{Entries: entries, EndCursor: nil, HasNextPage: len(entries) > first}
-	if page.HasNextPage {
-		page.Entries = entries[:first]
-	}
-
-	if len(page.Entries) != 0 {
-		cursor := encodeMetadataIndexCursor(authorMetadataIndex, canonical, page.Entries[len(page.Entries)-1].ID)
-		page.EndCursor = &cursor
-	}
-
-	return page, nil
+	return AdminAuthorListPage{Entries: page.entries, EndCursor: page.cursor, HasNextPage: page.more}, nil
 }
+
+func (entry AdminAuthorListEntry) metadataIndexID() identifier.ID { return entry.ID }

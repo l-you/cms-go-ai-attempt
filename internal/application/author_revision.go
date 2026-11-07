@@ -26,7 +26,7 @@ type AuthorRevision struct {
 func (service *AdminAuthors) Revision(
 	ctx context.Context, authorization Authorization, scope AuthorHistoryScope, revisionID identifier.ID,
 ) (AuthorRevision, bool, error) {
-	err := requireAuthorRead(ctx, authorization)
+	err := requireEditorialRead(ctx, authorization)
 	if err != nil {
 		return AuthorRevision{}, false, err
 	}

@@ -71,6 +71,7 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 	configuration.Complexity.Query.PublicLocales = localeComplexity
 	configuration.Complexity.Query.AdminAuthorHistory = authorHistoryComplexity
 	configuration.Complexity.Query.AdminAuthors = authorListComplexity
+	configuration.Complexity.Query.AdminTags = tagListComplexity
 	server := handler.New(generated.NewExecutableSchema(configuration))
 	server.AddTransport(transport.POST{ResponseHeaders: nil, UseGrapQLResponseJsonByDefault: true})
 	server.SetParserTokenLimit(parserTokenBudget)

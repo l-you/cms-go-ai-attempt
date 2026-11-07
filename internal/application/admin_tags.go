@@ -6,7 +6,6 @@ import (
 
 	"github.com/RevoTale/cms-go/internal/core/content"
 	"github.com/RevoTale/cms-go/internal/core/identifier"
-	"github.com/RevoTale/cms-go/internal/core/identity"
 	"github.com/RevoTale/cms-go/internal/core/locale"
 )
 
@@ -28,6 +27,7 @@ type AdminTag struct {
 // AdminTagStore loads both tag scopes from a single database snapshot.
 type AdminTagStore interface {
 	FindAdminTag(ctx context.Context, tagID identifier.ID, code locale.Code) (AdminTag, bool, error)
+	ListAdminTags(ctx context.Context, code locale.Code, after identifier.ID, limit int32) ([]AdminTagListEntry, error)
 }
 
 // AdminTags owns protected editorial tag reads.
@@ -40,13 +40,9 @@ func NewAdminTags(store AdminTagStore) *AdminTags { return &AdminTags{store: sto
 func (service *AdminTags) ByID(
 	ctx context.Context, authorization Authorization, tagID identifier.ID, code locale.Code,
 ) (AdminTag, bool, error) {
-	if authorization == nil {
-		return AdminTag{}, false, errAuthConfiguration
-	}
-
-	_, err := authorization.Require(ctx, identity.ReadDrafts)
+	err := requireEditorialRead(ctx, authorization)
 	if err != nil {
-		return AdminTag{}, false, fmt.Errorf("authorize tag read: %w", err)
+		return AdminTag{}, false, err
 	}
 
 	canonical, _ := locale.Parse(string(code))

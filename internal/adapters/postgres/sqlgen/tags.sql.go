@@ -76,3 +76,51 @@ func (q *Queries) FindPublicTag(ctx context.Context, arg FindPublicTagParams) (F
 	err := row.Scan(&i.ID, &i.Identifier, &i.Title)
 	return i, err
 }
+
+const listAdminTags = `-- name: ListAdminTags :many
+SELECT tag.id, tag.identifier, tag.deleted_at, localized.title
+FROM public.tags AS tag
+LEFT JOIN public.tag_translations AS localized
+    ON localized.tag_id = tag.id AND localized.locale = $1::text
+WHERE tag.id > COALESCE($2::uuid, '00000000-0000-0000-0000-000000000000'::uuid)
+ORDER BY tag.id
+LIMIT $3::integer
+`
+
+type ListAdminTagsParams struct {
+	Locale   string
+	AfterID  pgtype.UUID
+	PageSize int32
+}
+
+type ListAdminTagsRow struct {
+	ID         pgtype.UUID
+	Identifier string
+	DeletedAt  pgtype.Timestamptz
+	Title      pgtype.Text
+}
+
+func (q *Queries) ListAdminTags(ctx context.Context, arg ListAdminTagsParams) ([]ListAdminTagsRow, error) {
+	rows, err := q.db.Query(ctx, listAdminTags, arg.Locale, arg.AfterID, arg.PageSize)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListAdminTagsRow{}
+	for rows.Next() {
+		var i ListAdminTagsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Identifier,
+			&i.DeletedAt,
+			&i.Title,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}

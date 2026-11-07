@@ -57,7 +57,7 @@ type AuthorHistoryPage struct {
 func (service *AdminAuthors) History(
 	ctx context.Context, authorization Authorization, scope AuthorHistoryScope, first int, after *string,
 ) (AuthorHistoryPage, error) {
-	err := requireAuthorRead(ctx, authorization)
+	err := requireEditorialRead(ctx, authorization)
 	if err != nil {
 		return AuthorHistoryPage{}, err
 	}

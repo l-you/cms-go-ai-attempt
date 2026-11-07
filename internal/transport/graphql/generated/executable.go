@@ -83,6 +83,19 @@ type ComplexityRoot struct {
 		Translation func(childComplexity int) int
 	}
 
+	AdminTagListEntry struct {
+		ID         func(childComplexity int) int
+		Identifier func(childComplexity int) int
+		Retired    func(childComplexity int) int
+		Title      func(childComplexity int) int
+	}
+
+	AdminTagListPage struct {
+		EndCursor   func(childComplexity int) int
+		Entries     func(childComplexity int) int
+		HasNextPage func(childComplexity int) int
+	}
+
 	AdminTagTranslation struct {
 		Head   func(childComplexity int) int
 		Locale func(childComplexity int) int
@@ -246,6 +259,7 @@ type ComplexityRoot struct {
 		AdminAuthorRevision   func(childComplexity int, selector model.AuthorRevisionSelector) int
 		AdminAuthors          func(childComplexity int, locale model.Locale, first int, after *string) int
 		AdminTag              func(childComplexity int, selector model.AdminTagSelector) int
+		AdminTags             func(childComplexity int, locale model.Locale, first int, after *string) int
 		PublicAuthorBySlug    func(childComplexity int, slug string, locale model.Locale) int
 		PublicLocales         func(childComplexity int) int
 		PublicTagByIdentifier func(childComplexity int, identifier string, locale model.Locale) int
@@ -339,6 +353,7 @@ type QueryResolver interface {
 	PublicLocales(ctx context.Context) ([]model.LocaleDefinition, error)
 	PublicTagByIdentifier(ctx context.Context, identifier string, locale model.Locale) (*model.PublicTag, error)
 	AdminTag(ctx context.Context, selector model.AdminTagSelector) (*model.AdminTag, error)
+	AdminTags(ctx context.Context, locale model.Locale, first int, after *string) (*model.AdminTagListPage, error)
 }
 
 // endregion ************************** generated!.gotpl **************************
@@ -526,6 +541,50 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.AdminTag.Translation(childComplexity), true
+
+	case "AdminTagListEntry.id":
+		if e.ComplexityRoot.AdminTagListEntry.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminTagListEntry.ID(childComplexity), true
+	case "AdminTagListEntry.identifier":
+		if e.ComplexityRoot.AdminTagListEntry.Identifier == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminTagListEntry.Identifier(childComplexity), true
+	case "AdminTagListEntry.retired":
+		if e.ComplexityRoot.AdminTagListEntry.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminTagListEntry.Retired(childComplexity), true
+	case "AdminTagListEntry.title":
+		if e.ComplexityRoot.AdminTagListEntry.Title == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminTagListEntry.Title(childComplexity), true
+
+	case "AdminTagListPage.endCursor":
+		if e.ComplexityRoot.AdminTagListPage.EndCursor == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminTagListPage.EndCursor(childComplexity), true
+	case "AdminTagListPage.entries":
+		if e.ComplexityRoot.AdminTagListPage.Entries == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminTagListPage.Entries(childComplexity), true
+	case "AdminTagListPage.hasNextPage":
+		if e.ComplexityRoot.AdminTagListPage.HasNextPage == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminTagListPage.HasNextPage(childComplexity), true
 
 	case "AdminTagTranslation.head":
 		if e.ComplexityRoot.AdminTagTranslation.Head == nil {
@@ -1133,6 +1192,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.AdminTag(childComplexity, args["selector"].(model.AdminTagSelector)), true
+	case "Query.adminTags":
+		if e.ComplexityRoot.Query.AdminTags == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminTags_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminTags(childComplexity, args["locale"].(model.Locale), args["first"].(int), args["after"].(*string)), true
 
 	case "Query.publicAuthorBySlug":
 		if e.ComplexityRoot.Query.PublicAuthorBySlug == nil {
@@ -1903,6 +1973,23 @@ type AdminTag {
 extend type Query {
   adminTag(selector: AdminTagSelector!): AdminTag
 }
+
+type AdminTagListEntry {
+  id: UUID!
+  identifier: String!
+  title: String
+  retired: Boolean!
+}
+
+type AdminTagListPage {
+  entries: [AdminTagListEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+extend type Query {
+  adminTags(locale: Locale!, first: Int! = 20, after: String): AdminTagListPage
+}
 `, BuiltIn: false},
 	{Name: "../tag_write.graphqls", Input: `input TagSharedTarget {
   tagId: UUID!
@@ -2108,6 +2195,32 @@ func (ec *executionContext) childFields_AdminTag(ctx context.Context, field grap
 		return ec.fieldContext_AdminTag_translation(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type AdminTag", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminTagListEntry(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AdminTagListEntry_id(ctx, field)
+	case "identifier":
+		return ec.fieldContext_AdminTagListEntry_identifier(ctx, field)
+	case "title":
+		return ec.fieldContext_AdminTagListEntry_title(ctx, field)
+	case "retired":
+		return ec.fieldContext_AdminTagListEntry_retired(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminTagListEntry", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminTagListPage(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "entries":
+		return ec.fieldContext_AdminTagListPage_entries(ctx, field)
+	case "endCursor":
+		return ec.fieldContext_AdminTagListPage_endCursor(ctx, field)
+	case "hasNextPage":
+		return ec.fieldContext_AdminTagListPage_hasNextPage(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminTagListPage", field.Name)
 }
 
 func (ec *executionContext) childFields_AdminTagTranslation(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -2721,6 +2834,36 @@ func (ec *executionContext) field_Query_adminTag_args(ctx context.Context, rawAr
 		return nil, err
 	}
 	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminTags_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "locale",
+		func(ctx context.Context, v any) (model.Locale, error) {
+			return ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["locale"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "first",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNInt2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["first"] = arg1
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "after",
+		func(ctx context.Context, v any) (*string, error) {
+			return ec.unmarshalOString2ᚖstring(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["after"] = arg2
 	return args, nil
 }
 
@@ -3546,6 +3689,176 @@ func (ec *executionContext) fieldContext_AdminTag_translation(_ context.Context,
 		},
 	}
 	return fc, nil
+}
+
+func (ec *executionContext) _AdminTagListEntry_id(ctx context.Context, field graphql.CollectedField, obj *model.AdminTagListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminTagListEntry_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminTagListEntry_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminTagListEntry", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminTagListEntry_identifier(ctx context.Context, field graphql.CollectedField, obj *model.AdminTagListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminTagListEntry_identifier(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Identifier, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminTagListEntry_identifier(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminTagListEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminTagListEntry_title(ctx context.Context, field graphql.CollectedField, obj *model.AdminTagListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminTagListEntry_title(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Title, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminTagListEntry_title(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminTagListEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminTagListEntry_retired(ctx context.Context, field graphql.CollectedField, obj *model.AdminTagListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminTagListEntry_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminTagListEntry_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminTagListEntry", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AdminTagListPage_entries(ctx context.Context, field graphql.CollectedField, obj *model.AdminTagListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminTagListPage_entries(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Entries, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []model.AdminTagListEntry) graphql.Marshaler {
+			return ec.marshalNAdminTagListEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminTagListEntryᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminTagListPage_entries(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminTagListPage",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminTagListEntry(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminTagListPage_endCursor(ctx context.Context, field graphql.CollectedField, obj *model.AdminTagListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminTagListPage_endCursor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EndCursor, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminTagListPage_endCursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminTagListPage", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminTagListPage_hasNextPage(ctx context.Context, field graphql.CollectedField, obj *model.AdminTagListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminTagListPage_hasNextPage(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.HasNextPage, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminTagListPage_hasNextPage(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminTagListPage", field, false, false, "Boolean")
 }
 
 func (ec *executionContext) _AdminTagTranslation_locale(ctx context.Context, field graphql.CollectedField, obj *model.AdminTagTranslation) (ret graphql.Marshaler) {
@@ -6031,6 +6344,50 @@ func (ec *executionContext) fieldContext_Query_adminTag(ctx context.Context, fie
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Query_adminTag_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminTags(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminTags(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminTags(ctx, fc.Args["locale"].(model.Locale), fc.Args["first"].(int), fc.Args["after"].(*string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminTagListPage) graphql.Marshaler {
+			return ec.marshalOAdminTagListPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminTagListPage(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminTags(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminTagListPage(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminTags_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -9752,6 +10109,97 @@ func (ec *executionContext) _AdminTag(ctx context.Context, sel ast.SelectionSet,
 	return out
 }
 
+var adminTagListEntryImplementors = []string{"AdminTagListEntry"}
+
+func (ec *executionContext) _AdminTagListEntry(ctx context.Context, sel ast.SelectionSet, obj *model.AdminTagListEntry) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminTagListEntryImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminTagListEntry")
+		case "id":
+			out.Values[i] = ec._AdminTagListEntry_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "identifier":
+			out.Values[i] = ec._AdminTagListEntry_identifier(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "title":
+			out.Values[i] = ec._AdminTagListEntry_title(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._AdminTagListEntry_retired(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminTagListPageImplementors = []string{"AdminTagListPage"}
+
+func (ec *executionContext) _AdminTagListPage(ctx context.Context, sel ast.SelectionSet, obj *model.AdminTagListPage) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminTagListPageImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminTagListPage")
+		case "entries":
+			out.Values[i] = ec._AdminTagListPage_entries(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "endCursor":
+			out.Values[i] = ec._AdminTagListPage_endCursor(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "hasNextPage":
+			out.Values[i] = ec._AdminTagListPage_hasNextPage(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
 var adminTagTranslationImplementors = []string{"AdminTagTranslation"}
 
 func (ec *executionContext) _AdminTagTranslation(ctx context.Context, sel ast.SelectionSet, obj *model.AdminTagTranslation) graphql.Marshaler {
@@ -11016,6 +11464,12 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 				func(ctx context.Context) graphql.Marshaler {
 					return ec._Query_adminTag(ctx, field)
 				})
+		case "adminTags":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminTags(ctx, field)
+				})
 		case "__type":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Query___type(ctx, field)
@@ -11852,6 +12306,26 @@ func (ec *executionContext) unmarshalNAdminAuthorSelector2githubᚗcomᚋRevoTal
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) marshalNAdminTagListEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminTagListEntry(ctx context.Context, sel ast.SelectionSet, v model.AdminTagListEntry) graphql.Marshaler {
+	return ec._AdminTagListEntry(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNAdminTagListEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminTagListEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []model.AdminTagListEntry) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 20, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNAdminTagListEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminTagListEntry(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
 func (ec *executionContext) unmarshalNAdminTagSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminTagSelector(ctx context.Context, v any) (model.AdminTagSelector, error) {
 	res, err := ec.unmarshalInputAdminTagSelector(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
@@ -12512,6 +12986,13 @@ func (ec *executionContext) marshalOAdminTag2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑ
 		return graphql.Null
 	}
 	return ec._AdminTag(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminTagListPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminTagListPage(ctx context.Context, sel ast.SelectionSet, v *model.AdminTagListPage) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminTagListPage(ctx, sel, v)
 }
 
 func (ec *executionContext) marshalOAdminTagTranslation2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminTagTranslation(ctx context.Context, sel ast.SelectionSet, v *model.AdminTagTranslation) graphql.Marshaler {

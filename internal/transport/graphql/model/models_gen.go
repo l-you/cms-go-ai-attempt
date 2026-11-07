@@ -109,6 +109,19 @@ type AdminTag struct {
 	Translation *AdminTagTranslation `json:"translation,omitempty"`
 }
 
+type AdminTagListEntry struct {
+	ID         uuid.UUID `json:"id"`
+	Identifier string    `json:"identifier"`
+	Title      *string   `json:"title,omitempty"`
+	Retired    bool      `json:"retired"`
+}
+
+type AdminTagListPage struct {
+	Entries     []AdminTagListEntry `json:"entries"`
+	EndCursor   *string             `json:"endCursor,omitempty"`
+	HasNextPage bool                `json:"hasNextPage"`
+}
+
 type AdminTagSelector struct {
 	ID     uuid.UUID `json:"id"`
 	Locale Locale    `json:"locale"`

@@ -31,3 +31,20 @@ type AdminTag {
 extend type Query {
   adminTag(selector: AdminTagSelector!): AdminTag
 }
+
+type AdminTagListEntry {
+  id: UUID!
+  identifier: String!
+  title: String
+  retired: Boolean!
+}
+
+type AdminTagListPage {
+  entries: [AdminTagListEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+extend type Query {
+  adminTags(locale: Locale!, first: Int! = 20, after: String): AdminTagListPage
+}

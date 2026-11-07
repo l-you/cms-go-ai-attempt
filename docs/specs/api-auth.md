@@ -267,7 +267,17 @@ revision UUIDs and lossless positive decimal versions. Retired tags and disabled
 remain inspectable. Missing translations return null without fallback. Missing/non-v7 tag
 IDs return null after authorization; malformed scalar UUIDs return redacted BAD_REQUEST.
 An inactive local mapping invalidates authentication, matching the existing Auth contract.
-Tag history, immutable snapshot inspection and the paginated index remain pending.
+Tag history and immutable snapshot inspection remain pending.
+
+`adminTags(locale, first: 20, after)` uses the same editorial permission. The page
+contains stable IDs, shared identifiers, retirement state and nullable exact-locale titles.
+It includes retired tags and stored titles in disabled locales. Ordering is ascending by
+immutable tag UUID; an edit cannot move a row across the continuation boundary. The maximum
+page size is 100, subject to operation complexity. SQL fetches at most first + 1 rows in one
+statement. A continuation is strict unpadded base64url over `tags:1:<locale>:<UUIDv7>`.
+The decoder rejects noncanonical encodings, other resource namespaces and other locales.
+An empty page has no end cursor and no next page; an exact final page retains its last cursor.
+The author index retains its existing `authors:1:<locale>:<UUIDv7>` wire format.
 
 `adminAuthor(selector: { id, locale })` requires `ReadDrafts` for OWNER and EDITOR. It reads shared fields
 and one exact stored locale in a single snapshot. Each scope returns the current revision UUID

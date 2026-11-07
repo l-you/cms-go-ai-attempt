@@ -3748,3 +3748,38 @@ exact assertion for the existing wire format, two pages and wrong-locale refusal
 Strict lint, source limits and all Go race tests pass.
 
 **Gate:** This refactor adds no tag endpoint. The tag index and history remain open.
+
+## 2026-11-07 — P04.04e2c1 expose the bounded editorial tag index
+
+**What:** Added adminTags with a default page of 20 and a maximum of 100. The single sqlc
+statement uses stable UUID keyset ordering and at most first + 1 rows. Entries include shared
+identifiers, retirement state and nullable exact-locale titles, including retained titles in
+disabled locales. A canonical tags:1 cursor binds the continuation to its resource and locale.
+
+Authors and tags now reuse a private typed metadata-index flow for editorial authorization,
+bounds, continuation validation and page construction. Each retains its concrete DTO, SQL
+port and invalid-page error. ReadDrafts checks are shared by metadata read operations.
+The SQL limit conversion explicitly reserves the overscan row within int32 range.
+
+**Why:** The static tag editor needs a bounded list that can inspect retired/incomplete tags
+without locale fallback. Shared pagination keeps the same authority and continuation rules
+across indexes while preserving existing author wire bytes.
+
+**Verification:** The native test first failed on the absent field. Real API/Ory/restricted
+SQL tests now verify two ordered pages, no repeated IDs, an exact final page and empty
+continuation, exact cursor bytes, retired entries and absent/disabled locale titles.
+Wrong resource/locale cursors, noncanonical padding, invalid page bounds and anonymous reads
+are rejected. Strict duplicate detection identified repeated page orchestration; it is now
+implemented once without exclusions. The overflow check guards the typed SQL overscan limit.
+
+The full native Ory race suite passed (42.792 s), including existing author list/history/detail
+regressions after shared read orchestration changed. Codegen drift, strict lint, source limits,
+architecture and all Go race tests passed. The production API protected-read probe passed
+(70.779 s): 7,000 correct requests, zero failures, target 100 req/s and concurrency 20,
+maximum independent VmHWM 16,666,624 bytes (15.89 MiB). The historical report was restored;
+current evidence is docs/reports/p04-tag-index-protected-resource.json.
+
+**Gate:** Tag history, exact immutable snapshot reads, editor/browser integration and P06
+reverse links remain open. The resource probe covers health/locales/viewer with this index
+mounted; it does not establish the final P14 content/write/media/AI mix. No schema/grant
+change, production action or push was performed.

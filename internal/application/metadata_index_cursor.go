@@ -10,12 +10,17 @@ import (
 
 type metadataIndexKind uint8
 
-const authorMetadataIndex metadataIndexKind = 1
+const (
+	authorMetadataIndex metadataIndexKind = 1
+	tagMetadataIndex    metadataIndexKind = 2
+)
 
 func metadataIndexCursorPrefix(kind metadataIndexKind, code locale.Code) string {
 	switch kind {
 	case authorMetadataIndex:
 		return "authors:1:" + string(code) + ":"
+	case tagMetadataIndex:
+		return "tags:1:" + string(code) + ":"
 	default:
 		return ""
 	}

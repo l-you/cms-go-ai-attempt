@@ -6,7 +6,6 @@ import (
 
 	"github.com/RevoTale/cms-go/internal/core/content"
 	"github.com/RevoTale/cms-go/internal/core/identifier"
-	"github.com/RevoTale/cms-go/internal/core/identity"
 	"github.com/RevoTale/cms-go/internal/core/locale"
 )
 
@@ -60,7 +59,7 @@ func NewAdminAuthors(store AdminAuthorStore) *AdminAuthors {
 func (service *AdminAuthors) ByID(
 	ctx context.Context, authorization Authorization, authorID identifier.ID, code locale.Code,
 ) (AdminAuthor, bool, error) {
-	err := requireAuthorRead(ctx, authorization)
+	err := requireEditorialRead(ctx, authorization)
 	if err != nil {
 		return AdminAuthor{}, false, err
 	}
@@ -78,17 +77,4 @@ func (service *AdminAuthors) ByID(
 	}
 
 	return author, found, nil
-}
-
-func requireAuthorRead(ctx context.Context, authorization Authorization) error {
-	if authorization == nil {
-		return errAuthConfiguration
-	}
-
-	_, err := authorization.Require(ctx, identity.ReadDrafts)
-	if err != nil {
-		return fmt.Errorf("authorize author read: %w", err)
-	}
-
-	return nil
 }
