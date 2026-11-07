@@ -15,7 +15,7 @@ P03 identity/session and P04 metadata/admin work remain in progress.
 - Atomic tasks: recorded in `docs/tasks/`; task gate explicitly approved in the same request.
 - Application code: Unicode post kind, strict API configuration, persisted locale registry and copied typed identity job inputs.
 - Quality: default-all Go lint, stable-all Biome, strict TS, AST source sizes and core graph checks pass.
-- Schema: Atlas through 20261107000400 verifies locale/CMS mappings, identity jobs, author/tag acceptance and shared/localized external-link history against real PostgreSQL. Claim/reclaim, lease/dispatch/result fences, retry and quarantine are verified; see [job persistence](runbooks/job-persistence.md).
+- Schema: Atlas through 20261108000100 verifies locale/CMS mappings, identity jobs, author/tag acceptance and shared/localized external-link history against real PostgreSQL. Claim/reclaim, lease/dispatch/result fences, retry and quarantine are verified; see [job persistence](runbooks/job-persistence.md).
 - Identity worker: native Ory/SQL outcomes and bounded fair polling are verified. Restricted-role native workflows, explicit private configuration and read-only startup authority checks and the private executable/SIGTERM lifecycle are verified; actual kill/restart is verified; identity-worker resources are measured separately at VmHWM16453632 bytes; future job kinds remain unmeasured. See [worker execution](runbooks/worker-execution.md) and [worker role](runbooks/worker-database-role.md).
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
 - Runnable API: public/protected API process passes startup/query/refusal/SIGTERM and full-duration current-subset load.
@@ -244,3 +244,18 @@ The new service has 100% statement coverage; the application package reports 75.
 so this is not final coverage acceptance. No API composition, SQL grant or schema changed.
 Next: c2a typed PostgreSQL receipts/audit and populated upgrade, c2b sqlc, c2c restricted
 transaction acceptance; native Ory/GraphQL and the new resource workload follow in c3.
+
+P04.05c2a verifies PostgreSQL operation 9 link-create receipts, typed revision foreign
+keys, exact initial snapshot/command provenance and redacted audit action 18 / target
+type 5. Native tests reject pending/partial/foreign receipts, inactive actors, wrong
+commands, unknown operations, cross-operation result fields, duplicate audits and
+payload-bearing or wrong-subject audits. Failed bundles leave no content/history/
+receipt/audit rows. Populated upgrade preserves every operation 1–8, old audit records
+and shared/localized link heads/history, then accepts the new operation.
+
+Atlas head/SchemaVersion is 20261108000100. Replay/local apply/drift, strict lint/format,
+source/architecture and Go race pass. PostgreSQL/Ory race: 23.053/48.552 s. Two Atlas
+MF101 advisories remain visible and are justified in the data model/worklog. No API
+write grants or GraphQL field changed. Next: c2b sqlc creation queries and c2c restricted
+transaction/replay/concurrency acceptance; mounted mutation/resource and browser follow.
+The prior native password-settings timeout/EOF and final P14 mix remain open.

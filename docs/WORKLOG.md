@@ -4186,3 +4186,42 @@ preserving operation 1–8 rows on upgrade. c2b generates native query paths and
 restricted transaction/replay/concurrency/rollback. GraphQL, editor/browser, defaults,
 full P14 mix and the prior native password-settings issue remain open. No production
 state, grants, container lifecycle, push or approved quality constraint changed.
+
+
+## 2026-11-08 — P04.05c2a enforce native external-link create receipts
+
+**What:** Added Atlas 20261108000100 with operation 9, typed initial root/shared/locale
+receipt fields and audit action 18 / target type 5. Deferred checks bind active editorial
+actor, same-entity initial current snapshots, human CREATE provenance and exact actor/
+command ID to a completed receipt and one empty-metadata audit. Existing operation/action
+codes retain their meanings. Added native bundle/shape/rollback and four populated
+upgrade groups covering all old operation codes 1–8 and retained link heads/history.
+
+**Why:** A typed application receipt must not become durable without every related
+effect. Cross-entity revisions and arbitrary audit payloads must fail even under direct
+schema-owner SQL. Extending a shared ledger must preserve accepted identities, authority,
+author and tag commands rather than merely replaying an empty database.
+
+**Verification:** RED: operation 9 failed idempotency_known_operation before migration.
+GREEN: complete/disabled-registered-locale bundles commit. Pending, missing audit, foreign
+locale snapshot, wrong command and inactive actor bundles fail deferred acceptance and
+leave zero content/history/receipt/audit rows. Unknown operation, partial or unrelated
+results and extra audit payload/subject fields fail CHECK; duplicate audit fails 23505.
+Populated before/after JSON and actual operation-code arrays prove retention of all
+eight prior operations, audit records and link heads/title/snapshots, then new creation.
+
+Atlas Community replay/local apply/checksum and sqlc/gqlgen drift pass. Replay retains two
+MF101 advisories: the new receipt unique key contains an already unique primary key,
+and the audit partial index selects operation 9 while the old audit shape still prohibits
+that operation. Existing data therefore cannot violate either added index; populated
+upgrade corroborates this. No diagnostic suppression or lint configuration changed.
+Strict Go lint/format, physical source limits, architecture and full Go race pass.
+Full PostgreSQL/Ory integration race suites pass at 23.053/48.552 s.
+
+**Gate:** c2a schema-owner acceptance is verified. The local database and SchemaVersion
+are now 20261108000100; older binaries expecting 20261107000400 refuse readiness.
+Use a matching forward-fixed build rather than deleting history or editing Atlas rows/
+checksums. c2b native sqlc query binding, c2c restricted transactions/grants, c3 GraphQL,
+editor/defaults and full P14 resource/recovery acceptance remain open. The earlier
+native recovery timeout/EOF remains unresolved. No production apply/access, API write
+grant expansion, container lifecycle action, new memory claim or push occurred.

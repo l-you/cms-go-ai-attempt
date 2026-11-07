@@ -359,11 +359,11 @@ change ID alone is not the selected revision identity: the application must reso
 requested revision ID in its exact entity/locale before using that change as provenance.
 A change containing only a shared snapshot cannot restore a localized title.
 
-Atlas head/SchemaVersion is 20261107000400. Upgrade preserves existing shared rows and
-then accepts localized snapshots. Previous binaries expecting 20261107000300 refuse
-readiness against this version; deploy a matching forward-fixed build. Additive tables
+Localized history was introduced by 20261107000400. Current Atlas head/SchemaVersion is
+20261108000100. Upgrade preserves existing shared/localized rows and prior receipts.
+Previous binaries expecting 20261107000400 refuse readiness against this version; deploy a matching forward-fixed build. Additive tables
 are not permission to drop retained history or rewrite Atlas checksums. Restricted
-commands/grants, receipt acceptance and GraphQL remain pending.
+commands/grants and GraphQL remain pending; the receipt schema is described below.
 
 ### External-link create command
 
@@ -383,9 +383,36 @@ receipt. Identical fingerprints replay the original initial-head receipt; change
 conflicts. A failed commit, canceled context or malformed receipt returns no receipt.
 Infrastructure diagnostics are redacted; canonical target conflicts retain a typed error.
 
-Application port fixtures verify this policy. They do not prove native SQL acceptance,
-restricted privileges, concurrent uniqueness or the GraphQL boundary; those remain next.
-The service uses the existing editorial flow and wires it once during composition.
+Application port fixtures verify this policy. The service uses the existing editorial
+flow and wires it once during composition. Restricted transaction/query acceptance and
+the GraphQL boundary remain separate gates.
+
+### External-link create acceptance
+
+Operation 9 CREATE_EXTERNAL_LINK stores typed root/shared/locale revision foreign keys.
+Its completed receipt requires all three fields; other operations cannot populate them.
+A pending claim cannot commit. Deferred checks require an active editorial actor, initial
+version-one current snapshots of the exact entity under one human CREATE change, original
+command namespace 1 and matching actor/command ID.
+
+Audit action 18 / target type 5 references the same accepted link through a deferred
+composite foreign key. One audit per actor/operation/command is permitted; it must fall
+inside the receipt acceptance interval and have empty metadata. Raw targets or extra
+subject fields cannot enter this audit. Request-hash storage remains exactly 32 bytes;
+core fingerprint construction is verified; native query binding remains c2b.
+
+Schema-owner PostgreSQL tests verify complete commits, malformed/foreign/incomplete
+refusal and rollback of every content/history/receipt/audit row. Populated upgrade
+fixtures retain all eight existing operation shapes, audit records, shared/localized
+link rows and their immutable snapshots before accepting operation 9. The API write
+grant template remains unchanged; this is not restricted-store or GraphQL acceptance.
+
+Atlas Community replay emits two MF101 advisory diagnostics for the new unique keys.
+The receipt key contains the existing actor/operation/command primary key, so duplicates
+cannot exist. The audit partial key selects operation 9, prohibited by the old audit
+shape while that index is built. Populated upgrade exercises those facts without
+suppressing diagnostics. Rollback uses a matching forward-fixed binary; never remove
+retained ledger data or alter applied migration checksums.
 
 ## Media
 
