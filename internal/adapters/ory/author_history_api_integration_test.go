@@ -3,6 +3,7 @@
 package ory_test
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"testing"
@@ -49,7 +50,7 @@ func TestAdminAuthorHistoryNativeGraphQL(t *testing.T) {
 	assert.Equal(t, "2", first.Entries[0].Head.Version)
 	assert.Equal(t, "DELETE", first.Entries[0].Action)
 	assert.True(t, first.HasNextPage)
-	require.NotNil(t, first.EndCursor)
+	assertAuthorHistoryCursor(t, receipt.AuthorID, first)
 
 	after := fmt.Sprintf("first:1,after:%q", *first.EndCursor)
 	second := readNativeAuthorHistory(t, request.reply(t, nativeAuthorHistoryQuery(shared, after)))
@@ -102,4 +103,12 @@ func readNativeAuthorHistory(t *testing.T, reply fixtureReply) nativeAuthorHisto
 	require.NoError(t, json.Unmarshal(reply.body, &envelope))
 
 	return envelope.Data.Page
+}
+
+func assertAuthorHistoryCursor(t *testing.T, id string, page nativeAuthorHistoryPage) {
+	t.Helper()
+
+	require.NotNil(t, page.EndCursor)
+	expected := fmt.Sprintf("1|%s||2|%s", id, page.Entries[0].Head.RevisionID)
+	assert.Equal(t, base64.RawURLEncoding.EncodeToString([]byte(expected)), *page.EndCursor)
 }

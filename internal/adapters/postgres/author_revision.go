@@ -97,7 +97,7 @@ func authorRevisionHeader(
 	revisionID pgtype.UUID, version int64, createdAt pgtype.Timestamptz, action int16,
 	sourceID pgtype.UUID, sourceVersion pgtype.Int8,
 ) (application.AuthorRevision, error) {
-	entry, err := authorHistoryEntry(revisionID, version, createdAt, action)
+	entry, err := metadataHistoryEntry(revisionID, version, createdAt, action)
 	if err != nil {
 		return application.AuthorRevision{}, err
 	}

@@ -3809,3 +3809,38 @@ Generation and Atlas checksum drift checks passed.
 health/readiness/publicLocales/viewer subset. They do not prove the final P14 content,
 write, media and AI mix. No threshold, request mix, concurrency or duration was reduced.
 Production deployment and full-product resource acceptance remain open. No push occurred.
+
+## 2026-11-07 — P04.04e2c2a expose exact-scope tag history
+
+**What:** Added protected adminTagHistory with independent shared and locale scopes,
+default 20 / maximum 100 summaries, timestamp/action/head fields and descending
+(version, revision ID) keyset continuation. Each SQL union branch limits work before
+the final bounded union. Tag cursors bind subject, entity and locale; author cursors
+retain their exact prior bytes. Authors and tags share typed pagination/summary
+mechanics without sharing concrete storage ports or domain validation errors.
+
+The restricted API role adds SELECT only for the existing tag_revisions.created_at.
+The role runbook records matching role/binary upgrade and rollback; no schema migration
+or additional write grant is required.
+
+**Why:** The static metadata editor needs retained revision history for exact-scope
+restore, including retired tags and disabled locales, without locale fallback or
+unbounded snapshot loading. Shared mechanics prevent author/tag continuation drift.
+
+**Verification:** The initial native test failed on the missing field; a separate RED
+test reproduced malformed scope UUIDs as INTERNAL_ERROR before the coercion fix.
+Real standalone API/Ory/restricted PostgreSQL tests now prove two-page history, exact
+cursor bytes, independent scopes, CREATE/UPDATE/RESTORE/DELETE actions, retained
+disabled/retired history, empty missing locale history, canonical timestamps, page
+bounds and cross-resource/entity/locale refusal. Anonymous reads are refused.
+Existing author history verifies its original cursor bytes.
+
+Generation/Atlas checksum drift, strict lint, source limits, architecture, all Go race
+tests, PostgreSQL integration race and native Ory race suite passed (Ory 47.459 s).
+The resource evidence and measured API runtime policy are recorded separately in
+ADR-0010 and docs/reports/p04-tag-history-resource.md; final two runs stayed within
+16 MiB for the existing protected-read subset with this schema mounted.
+
+**Gate:** Exact immutable tag snapshot inspection is P04.04e2c2b and remains open,
+alongside editor/browser integration, reverse links and full P14 workload acceptance.
+No production role application, data access, write enablement, deployment or push occurred.

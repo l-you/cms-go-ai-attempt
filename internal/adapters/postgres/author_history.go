@@ -26,7 +26,7 @@ func (reader *AdminAuthorReader) ListAuthorHistory(
 			return nil, fmt.Errorf("list shared author history: %w", connectionError{cause: err})
 		}
 
-		return mapAuthorHistory(rows)
+		return mapMetadataHistory(rows)
 	}
 
 	rows, err := reader.queries.ListLocalizedAuthorHistory(ctx, sqlgen.ListLocalizedAuthorHistoryParams{
@@ -36,40 +36,5 @@ func (reader *AdminAuthorReader) ListAuthorHistory(
 		return nil, fmt.Errorf("list localized author history: %w", connectionError{cause: err})
 	}
 
-	return mapAuthorHistory(rows)
-}
-
-func mapAuthorHistory[Row sqlgen.ListSharedAuthorHistoryRow | sqlgen.ListLocalizedAuthorHistoryRow](
-	rows []Row,
-) ([]application.AuthorHistoryEntry, error) {
-	entries := make([]application.AuthorHistoryEntry, 0, len(rows))
-
-	for _, result := range rows {
-		row := sqlgen.ListSharedAuthorHistoryRow(result)
-
-		entry, err := authorHistoryEntry(row.ID, row.RowVersion, row.CreatedAt, row.Action)
-		if err != nil {
-			return nil, err
-		}
-
-		entries = append(entries, entry)
-	}
-
-	return entries, nil
-}
-
-func authorHistoryEntry(
-	revisionID pgtype.UUID, version int64, createdAt pgtype.Timestamptz, storedAction int16,
-) (application.AuthorHistoryEntry, error) {
-	head, err := authorReadHead(revisionID, version)
-	if err != nil {
-		return application.AuthorHistoryEntry{}, err
-	}
-
-	action := application.MetadataAction(storedAction)
-	if !createdAt.Valid || action < application.MetadataCreate || action > application.MetadataDelete {
-		return application.AuthorHistoryEntry{}, errAdminAuthorRow
-	}
-
-	return application.AuthorHistoryEntry{Head: head, Action: action, CreatedAt: createdAt.Time}, nil
+	return mapMetadataHistory(rows)
 }

@@ -17,7 +17,7 @@ job/receipt/audit writes while keeping worker transitions and retained history i
 | authors | SELECT identity, profile, revision state and timestamps needed by queries; INSERT initial head; UPDATE shared profile fields, revision pointers and timestamps |
 | author_translations | SELECT and INSERT profile text and revision head; UPDATE name/bio/origin/version/current revision |
 | author revisions and metadata changes | SELECT columns needed by acceptance checks, including metadata command scope; INSERT immutable snapshots and change |
-| tags and tag revisions | SELECT fields needed by acceptance and search; INSERT heads and immutable snapshots including retirement; UPDATE shared identifier/head/timestamps |
+| tags and tag revisions | SELECT fields needed by acceptance, search and history; INSERT heads and immutable snapshots including retirement; UPDATE shared identifier/head/timestamps |
 | tag_translations and revisions | SELECT exact-locale title and revision fields; INSERT localized heads and snapshots; UPDATE title/origin/version/current revision |
 | search_documents | SELECT projection inputs; INSERT and UPDATE derived author/tag fields; table-level DELETE for projection removal |
 | job_attempts | SELECT job_id/attempt_number/finished_at/outcome only |
@@ -132,3 +132,15 @@ and the tag unchanged-receipt flag; snapshot INSERT includes the retirement mark
 Existing installations must reapply the role script after the corresponding schema migration
 before starting this API version. The exact read-only startup probe rejects missing or
 extra privileges. Production role/schema changes retain their separate approval boundary.
+
+### Tag history timestamp access
+
+The tag history API additionally requires SELECT on `tag_revisions.created_at`. The
+localized revision timestamp was already readable. No schema migration is required because
+both columns already exist. Reapply the committed role script before starting this binary;
+the exact startup probe rejects the previous grant set. Production changes need approval.
+
+A rollback to the prior binary must restore its matching committed role grants before
+startup; the prior exact probe rejects this additional column. No retained data is changed
+by this grant revision. Local native tests use fresh owned roles; production upgrade and
+rollback execution remain unverified.

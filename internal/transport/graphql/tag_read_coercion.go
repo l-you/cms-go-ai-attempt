@@ -3,7 +3,18 @@ package graphql
 import "github.com/vektah/gqlparser/v2/ast"
 
 func tagReadInputPath(name string, path ast.Path) bool {
-	if name != "adminTag" || len(path) != 2 || path[0] != ast.PathName("selector") {
+	var container ast.PathName
+
+	switch name {
+	case "adminTag":
+		container = "selector"
+	case "adminTagHistory":
+		container = "scope"
+	default:
+		return false
+	}
+
+	if len(path) != 2 || path[0] != container {
 		return false
 	}
 

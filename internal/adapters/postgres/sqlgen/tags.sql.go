@@ -124,3 +124,78 @@ func (q *Queries) ListAdminTags(ctx context.Context, arg ListAdminTagsParams) ([
 	}
 	return items, nil
 }
+
+const listTagHistory = `-- name: ListTagHistory :many
+WITH shared AS (
+    SELECT revision.id, revision.row_version, revision.created_at, change.action
+    FROM public.tag_revisions AS revision
+    JOIN public.metadata_changes AS change ON change.id = revision.change_id
+    WHERE revision.tag_id = $2::uuid AND $3::text IS NULL
+        AND (revision.row_version, revision.id) <
+            (COALESCE($4::bigint, 9223372036854775807),
+             COALESCE($5::uuid, 'ffffffff-ffff-ffff-ffff-ffffffffffff'::uuid))
+    ORDER BY revision.row_version DESC, revision.id DESC
+    LIMIT $1::integer
+), localized AS (
+    SELECT revision.id, revision.row_version, revision.created_at, change.action
+    FROM public.tag_translation_revisions AS revision
+    JOIN public.metadata_changes AS change ON change.id = revision.change_id
+    WHERE revision.tag_id = $2::uuid AND revision.locale = $3::text
+        AND (revision.row_version, revision.id) <
+            (COALESCE($4::bigint, 9223372036854775807),
+             COALESCE($5::uuid, 'ffffffff-ffff-ffff-ffff-ffffffffffff'::uuid))
+    ORDER BY revision.row_version DESC, revision.id DESC
+    LIMIT $1::integer
+)
+SELECT id, row_version, created_at, action FROM shared
+UNION ALL
+SELECT id, row_version, created_at, action FROM localized
+ORDER BY row_version DESC, id DESC
+LIMIT $1::integer
+`
+
+type ListTagHistoryParams struct {
+	PageSize      int32
+	TagID         pgtype.UUID
+	Locale        pgtype.Text
+	BeforeVersion pgtype.Int8
+	BeforeID      pgtype.UUID
+}
+
+type ListTagHistoryRow struct {
+	ID         pgtype.UUID
+	RowVersion int64
+	CreatedAt  pgtype.Timestamptz
+	Action     int16
+}
+
+func (q *Queries) ListTagHistory(ctx context.Context, arg ListTagHistoryParams) ([]ListTagHistoryRow, error) {
+	rows, err := q.db.Query(ctx, listTagHistory,
+		arg.PageSize,
+		arg.TagID,
+		arg.Locale,
+		arg.BeforeVersion,
+		arg.BeforeID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListTagHistoryRow{}
+	for rows.Next() {
+		var i ListTagHistoryRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.RowVersion,
+			&i.CreatedAt,
+			&i.Action,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}

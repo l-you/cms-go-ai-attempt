@@ -58,7 +58,7 @@ GRANT INSERT (id, author_id, locale, row_version, change_id, name, bio)
 GRANT SELECT (id, identifier, row_version, current_revision_id, updated_at, deleted_at) ON public.tags TO :"api_role";
 GRANT INSERT (id, identifier, row_version, current_revision_id) ON public.tags TO :"api_role";
 GRANT UPDATE (identifier, row_version, current_revision_id, updated_at, deleted_at) ON public.tags TO :"api_role";
-GRANT SELECT (id, tag_id, row_version, change_id, identifier, deleted_at) ON public.tag_revisions TO :"api_role";
+GRANT SELECT (id, tag_id, row_version, change_id, identifier, deleted_at, created_at) ON public.tag_revisions TO :"api_role";
 GRANT INSERT (id, tag_id, row_version, change_id, identifier, deleted_at) ON public.tag_revisions TO :"api_role";
 GRANT SELECT (tag_id, locale, title, row_version, current_revision_id) ON public.tag_translations TO :"api_role";
 GRANT INSERT (tag_id, locale, title, origin, row_version, current_revision_id) ON public.tag_translations TO :"api_role";

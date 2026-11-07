@@ -36,7 +36,7 @@ func (service *AdminTags) List(
 	ctx context.Context, authorization Authorization, code locale.Code, first int, after *string,
 ) (AdminTagListPage, error) {
 	page, err := readMetadataIndex(ctx, authorization, metadataIndexRequest{
-		kind: tagMetadataIndex, code: code, first: first, maximum: MaxTagPageSize, after: after,
+		kind: tagMetadataSubject, code: code, first: first, maximum: MaxTagPageSize, after: after,
 	}, service.store.ListAdminTags)
 	if errors.Is(err, errInvalidMetadataIndexPage) {
 		return AdminTagListPage{}, ErrInvalidTagListPage

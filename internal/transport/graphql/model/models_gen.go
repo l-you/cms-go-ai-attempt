@@ -463,6 +463,24 @@ type TagHead struct {
 	Version    string    `json:"version"`
 }
 
+type TagHistoryEntry struct {
+	Head      *TagHead       `json:"head"`
+	Action    MetadataAction `json:"action"`
+	CreatedAt time.Time      `json:"createdAt"`
+}
+
+type TagHistoryPage struct {
+	Entries     []TagHistoryEntry `json:"entries"`
+	EndCursor   *string           `json:"endCursor,omitempty"`
+	HasNextPage bool              `json:"hasNextPage"`
+}
+
+type TagHistoryScope struct {
+	ID uuid.UUID `json:"id"`
+	// Omit the locale to read shared tag history.
+	Locale *Locale `json:"locale,omitempty"`
+}
+
 type TagSharedTarget struct {
 	TagID              uuid.UUID `json:"tagId"`
 	ExpectedRevisionID uuid.UUID `json:"expectedRevisionId"`

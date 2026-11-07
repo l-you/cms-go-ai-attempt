@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"math"
 
 	"github.com/RevoTale/cms-go/internal/core/identifier"
 	"github.com/RevoTale/cms-go/internal/core/locale"
@@ -17,7 +16,7 @@ type metadataIndexEntry interface {
 }
 
 type metadataIndexRequest struct {
-	kind    metadataIndexKind
+	kind    metadataSubject
 	code    locale.Code
 	first   int
 	maximum int
@@ -41,7 +40,7 @@ func readMetadataIndex[E metadataIndexEntry](
 
 	code, _ := locale.Parse(string(request.code))
 
-	limit, valid := metadataIndexLimit(request.first, request.maximum)
+	limit, valid := metadataPageLimit(request.first, request.maximum)
 	if code == "" || !valid || metadataIndexCursorPrefix(request.kind, code) == "" {
 		return metadataIndexPage[E]{}, errInvalidMetadataIndexPage
 	}
@@ -68,12 +67,4 @@ func readMetadataIndex[E metadataIndexEntry](
 	}
 
 	return page, nil
-}
-
-func metadataIndexLimit(first, maximum int) (int32, bool) {
-	if first < 1 || first > maximum || first >= math.MaxInt32 {
-		return 0, false
-	}
-
-	return int32(first) + 1, true
 }

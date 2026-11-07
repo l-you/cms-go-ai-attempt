@@ -8,29 +8,22 @@ import (
 	"github.com/RevoTale/cms-go/internal/core/locale"
 )
 
-type metadataIndexKind uint8
-
-const (
-	authorMetadataIndex metadataIndexKind = 1
-	tagMetadataIndex    metadataIndexKind = 2
-)
-
-func metadataIndexCursorPrefix(kind metadataIndexKind, code locale.Code) string {
+func metadataIndexCursorPrefix(kind metadataSubject, code locale.Code) string {
 	switch kind {
-	case authorMetadataIndex:
+	case authorMetadataSubject:
 		return "authors:1:" + string(code) + ":"
-	case tagMetadataIndex:
+	case tagMetadataSubject:
 		return "tags:1:" + string(code) + ":"
 	default:
 		return ""
 	}
 }
 
-func encodeMetadataIndexCursor(kind metadataIndexKind, code locale.Code, id identifier.ID) string {
+func encodeMetadataIndexCursor(kind metadataSubject, code locale.Code, id identifier.ID) string {
 	return base64.RawURLEncoding.EncodeToString([]byte(metadataIndexCursorPrefix(kind, code) + id.String()))
 }
 
-func decodeMetadataIndexCursor(kind metadataIndexKind, code locale.Code, after *string) (identifier.ID, bool) {
+func decodeMetadataIndexCursor(kind metadataSubject, code locale.Code, after *string) (identifier.ID, bool) {
 	if after == nil {
 		var first identifier.ID
 

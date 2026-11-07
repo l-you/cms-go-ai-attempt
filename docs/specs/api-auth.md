@@ -267,7 +267,7 @@ revision UUIDs and lossless positive decimal versions. Retired tags and disabled
 remain inspectable. Missing translations return null without fallback. Missing/non-v7 tag
 IDs return null after authorization; malformed scalar UUIDs return redacted BAD_REQUEST.
 An inactive local mapping invalidates authentication, matching the existing Auth contract.
-Tag history and immutable snapshot inspection remain pending.
+Tag history is verified below; immutable snapshot inspection remains pending.
 
 `adminTags(locale, first: 20, after)` uses the same editorial permission. The page
 contains stable IDs, shared identifiers, retirement state and nullable exact-locale titles.
@@ -278,6 +278,19 @@ statement. A continuation is strict unpadded base64url over `tags:1:<locale>:<UU
 The decoder rejects noncanonical encodings, other resource namespaces and other locales.
 An empty page has no end cursor and no next page; an exact final page retains its last cursor.
 The author index retains its existing `authors:1:<locale>:<UUIDv7>` wire format.
+
+`adminTagHistory(scope, first: 20, after)` requires the same editorial permission. The
+scope contains a tag UUIDv7 and optional exact locale; omitted locale selects shared history.
+It retains history for retired tags and disabled locales. Summaries return the immutable
+head, closed action and creation time, ordered by descending version and revision UUID.
+The maximum page is 100 with one SQL lookahead row. Each SQL scope branch is bounded before
+the final union, and the nullable locale selects exactly one branch.
+
+The history continuation is strict unpadded base64url over five pipe-separated fields:
+`tags:1|<tag UUID>|<locale or empty>|<positive version>|<revision UUID>`. It is bounded to
+150 encoded bytes and rejects foreign subjects, tags, locales and noncanonical versions or
+encodings. Author history retains its existing format field `1` and wire bytes. Shared
+metadata read types and page mechanics preserve the concrete author and tag interfaces.
 
 `adminAuthor(selector: { id, locale })` requires `ReadDrafts` for OWNER and EDITOR. It reads shared fields
 and one exact stored locale in a single snapshot. Each scope returns the current revision UUID

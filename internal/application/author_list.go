@@ -32,7 +32,7 @@ func (service *AdminAuthors) List(
 	ctx context.Context, authorization Authorization, code locale.Code, first int, after *string,
 ) (AdminAuthorListPage, error) {
 	page, err := readMetadataIndex(ctx, authorization, metadataIndexRequest{
-		kind: authorMetadataIndex, code: code, first: first, maximum: MaxAuthorPageSize, after: after,
+		kind: authorMetadataSubject, code: code, first: first, maximum: MaxAuthorPageSize, after: after,
 	}, service.store.ListAdminAuthors)
 	if errors.Is(err, errInvalidMetadataIndexPage) {
 		return AdminAuthorListPage{}, ErrInvalidAuthorListPage

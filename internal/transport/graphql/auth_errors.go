@@ -19,7 +19,7 @@ func operationErrorCode(err error) string {
 	case errors.Is(err, authentication.ErrSessionQuota), errors.Is(err, errJobQuota):
 		return "RATE_LIMITED"
 	case errors.Is(err, application.ErrInvalidAuthorHistoryPage), errors.Is(err, application.ErrInvalidAuthorListPage),
-		errors.Is(err, application.ErrInvalidTagListPage):
+		errors.Is(err, application.ErrInvalidTagListPage), errors.Is(err, application.ErrInvalidTagHistoryPage):
 		return codeBadRequest
 	case errors.Is(err, application.ErrUnauthenticated):
 		return "UNAUTHENTICATED"

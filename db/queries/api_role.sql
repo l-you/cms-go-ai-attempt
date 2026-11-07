@@ -38,7 +38,7 @@ WITH role AS MATERIALIZED (
     UNION ALL SELECT 'public.tags'::text, 'SELECT'::text, ARRAY['id', 'identifier', 'row_version', 'current_revision_id', 'updated_at', 'deleted_at']
     UNION ALL SELECT 'public.tags'::text, 'INSERT'::text, ARRAY['id', 'identifier', 'row_version', 'current_revision_id']
     UNION ALL SELECT 'public.tags'::text, 'UPDATE'::text, ARRAY['identifier', 'row_version', 'current_revision_id', 'updated_at', 'deleted_at']
-    UNION ALL SELECT 'public.tag_revisions'::text, 'SELECT'::text, ARRAY['id', 'tag_id', 'row_version', 'change_id', 'identifier', 'deleted_at']
+    UNION ALL SELECT 'public.tag_revisions'::text, 'SELECT'::text, ARRAY['id', 'tag_id', 'row_version', 'change_id', 'identifier', 'deleted_at', 'created_at']
     UNION ALL SELECT 'public.tag_revisions'::text, 'INSERT'::text, ARRAY['id', 'tag_id', 'row_version', 'change_id', 'identifier', 'deleted_at']
     UNION ALL SELECT 'public.tag_translations'::text, 'SELECT'::text, ARRAY['tag_id', 'locale', 'title', 'row_version', 'current_revision_id']
     UNION ALL SELECT 'public.tag_translations'::text, 'INSERT'::text, ARRAY['tag_id', 'locale', 'title', 'origin', 'row_version', 'current_revision_id']

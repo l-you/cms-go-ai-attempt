@@ -35,6 +35,10 @@ func (query *queryResolver) AdminTags(
 }
 
 func tagListComplexity(child int, _ model.Locale, first int, _ *string) int {
+	return tagPageComplexity(child, first)
+}
+
+func tagPageComplexity(child, first int) int {
 	if first < 1 || first > application.MaxTagPageSize {
 		return 1 + child
 	}

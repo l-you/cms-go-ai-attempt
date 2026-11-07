@@ -48,3 +48,25 @@ type AdminTagListPage {
 extend type Query {
   adminTags(locale: Locale!, first: Int! = 20, after: String): AdminTagListPage
 }
+
+input TagHistoryScope {
+  id: UUID!
+  """Omit the locale to read shared tag history."""
+  locale: Locale
+}
+
+type TagHistoryEntry {
+  head: TagHead!
+  action: MetadataAction!
+  createdAt: Time!
+}
+
+type TagHistoryPage {
+  entries: [TagHistoryEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+extend type Query {
+  adminTagHistory(scope: TagHistoryScope!, first: Int! = 20, after: String): TagHistoryPage
+}

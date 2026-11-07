@@ -259,6 +259,7 @@ type ComplexityRoot struct {
 		AdminAuthorRevision   func(childComplexity int, selector model.AuthorRevisionSelector) int
 		AdminAuthors          func(childComplexity int, locale model.Locale, first int, after *string) int
 		AdminTag              func(childComplexity int, selector model.AdminTagSelector) int
+		AdminTagHistory       func(childComplexity int, scope model.TagHistoryScope, first int, after *string) int
 		AdminTags             func(childComplexity int, locale model.Locale, first int, after *string) int
 		PublicAuthorBySlug    func(childComplexity int, slug string, locale model.Locale) int
 		PublicLocales         func(childComplexity int) int
@@ -283,6 +284,18 @@ type ComplexityRoot struct {
 	TagHead struct {
 		RevisionID func(childComplexity int) int
 		Version    func(childComplexity int) int
+	}
+
+	TagHistoryEntry struct {
+		Action    func(childComplexity int) int
+		CreatedAt func(childComplexity int) int
+		Head      func(childComplexity int) int
+	}
+
+	TagHistoryPage struct {
+		EndCursor   func(childComplexity int) int
+		Entries     func(childComplexity int) int
+		HasNextPage func(childComplexity int) int
 	}
 
 	TagWriteAccepted struct {
@@ -354,6 +367,7 @@ type QueryResolver interface {
 	PublicTagByIdentifier(ctx context.Context, identifier string, locale model.Locale) (*model.PublicTag, error)
 	AdminTag(ctx context.Context, selector model.AdminTagSelector) (*model.AdminTag, error)
 	AdminTags(ctx context.Context, locale model.Locale, first int, after *string) (*model.AdminTagListPage, error)
+	AdminTagHistory(ctx context.Context, scope model.TagHistoryScope, first int, after *string) (*model.TagHistoryPage, error)
 }
 
 // endregion ************************** generated!.gotpl **************************
@@ -1192,6 +1206,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.AdminTag(childComplexity, args["selector"].(model.AdminTagSelector)), true
+	case "Query.adminTagHistory":
+		if e.ComplexityRoot.Query.AdminTagHistory == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminTagHistory_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminTagHistory(childComplexity, args["scope"].(model.TagHistoryScope), args["first"].(int), args["after"].(*string)), true
 	case "Query.adminTags":
 		if e.ComplexityRoot.Query.AdminTags == nil {
 			break
@@ -1284,6 +1309,44 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.TagHead.Version(childComplexity), true
+
+	case "TagHistoryEntry.action":
+		if e.ComplexityRoot.TagHistoryEntry.Action == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagHistoryEntry.Action(childComplexity), true
+	case "TagHistoryEntry.createdAt":
+		if e.ComplexityRoot.TagHistoryEntry.CreatedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagHistoryEntry.CreatedAt(childComplexity), true
+	case "TagHistoryEntry.head":
+		if e.ComplexityRoot.TagHistoryEntry.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagHistoryEntry.Head(childComplexity), true
+
+	case "TagHistoryPage.endCursor":
+		if e.ComplexityRoot.TagHistoryPage.EndCursor == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagHistoryPage.EndCursor(childComplexity), true
+	case "TagHistoryPage.entries":
+		if e.ComplexityRoot.TagHistoryPage.Entries == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagHistoryPage.Entries(childComplexity), true
+	case "TagHistoryPage.hasNextPage":
+		if e.ComplexityRoot.TagHistoryPage.HasNextPage == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagHistoryPage.HasNextPage(childComplexity), true
 
 	case "TagWriteAccepted.head":
 		if e.ComplexityRoot.TagWriteAccepted.Head == nil {
@@ -1402,6 +1465,7 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 			graphql.NewInputUnmarshaler("RestoreTagTranslationInput", ec.unmarshalInputRestoreTagTranslationInput),
 			graphql.NewInputUnmarshaler("RetireAuthorInput", ec.unmarshalInputRetireAuthorInput),
 			graphql.NewInputUnmarshaler("RetireTagInput", ec.unmarshalInputRetireTagInput),
+			graphql.NewInputUnmarshaler("TagHistoryScope", ec.unmarshalInputTagHistoryScope),
 			graphql.NewInputUnmarshaler("TagSharedTarget", ec.unmarshalInputTagSharedTarget),
 			graphql.NewInputUnmarshaler("TagTranslationTarget", ec.unmarshalInputTagTranslationTarget),
 		)
@@ -1990,6 +2054,28 @@ type AdminTagListPage {
 extend type Query {
   adminTags(locale: Locale!, first: Int! = 20, after: String): AdminTagListPage
 }
+
+input TagHistoryScope {
+  id: UUID!
+  """Omit the locale to read shared tag history."""
+  locale: Locale
+}
+
+type TagHistoryEntry {
+  head: TagHead!
+  action: MetadataAction!
+  createdAt: Time!
+}
+
+type TagHistoryPage {
+  entries: [TagHistoryEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+extend type Query {
+  adminTagHistory(scope: TagHistoryScope!, first: Int! = 20, after: String): TagHistoryPage
+}
 `, BuiltIn: false},
 	{Name: "../tag_write.graphqls", Input: `input TagSharedTarget {
   tagId: UUID!
@@ -2355,6 +2441,30 @@ func (ec *executionContext) childFields_TagHead(ctx context.Context, field graph
 		return ec.fieldContext_TagHead_version(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type TagHead", field.Name)
+}
+
+func (ec *executionContext) childFields_TagHistoryEntry(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "head":
+		return ec.fieldContext_TagHistoryEntry_head(ctx, field)
+	case "action":
+		return ec.fieldContext_TagHistoryEntry_action(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_TagHistoryEntry_createdAt(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type TagHistoryEntry", field.Name)
+}
+
+func (ec *executionContext) childFields_TagHistoryPage(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "entries":
+		return ec.fieldContext_TagHistoryPage_entries(ctx, field)
+	case "endCursor":
+		return ec.fieldContext_TagHistoryPage_endCursor(ctx, field)
+	case "hasNextPage":
+		return ec.fieldContext_TagHistoryPage_hasNextPage(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type TagHistoryPage", field.Name)
 }
 
 func (ec *executionContext) childFields_Viewer(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -2804,6 +2914,36 @@ func (ec *executionContext) field_Query_adminAuthors_args(ctx context.Context, r
 		return nil, err
 	}
 	args["locale"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "first",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNInt2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["first"] = arg1
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "after",
+		func(ctx context.Context, v any) (*string, error) {
+			return ec.unmarshalOString2ᚖstring(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["after"] = arg2
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminTagHistory_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "scope",
+		func(ctx context.Context, v any) (model.TagHistoryScope, error) {
+			return ec.unmarshalNTagHistoryScope2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHistoryScope(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["scope"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "first",
 		func(ctx context.Context, v any) (int, error) {
 			return ec.unmarshalNInt2int(ctx, v)
@@ -6394,6 +6534,50 @@ func (ec *executionContext) fieldContext_Query_adminTags(ctx context.Context, fi
 	return fc, nil
 }
 
+func (ec *executionContext) _Query_adminTagHistory(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminTagHistory(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminTagHistory(ctx, fc.Args["scope"].(model.TagHistoryScope), fc.Args["first"].(int), fc.Args["after"].(*string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.TagHistoryPage) graphql.Marshaler {
+			return ec.marshalOTagHistoryPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHistoryPage(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminTagHistory(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_TagHistoryPage(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminTagHistory_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
 func (ec *executionContext) _Query___type(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -6629,6 +6813,162 @@ func (ec *executionContext) _TagHead_version(ctx context.Context, field graphql.
 }
 func (ec *executionContext) fieldContext_TagHead_version(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("TagHead", field, false, false, "String")
+}
+
+func (ec *executionContext) _TagHistoryEntry_head(ctx context.Context, field graphql.CollectedField, obj *model.TagHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagHistoryEntry_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.TagHead) graphql.Marshaler {
+			return ec.marshalNTagHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagHistoryEntry_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "TagHistoryEntry",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_TagHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _TagHistoryEntry_action(ctx context.Context, field graphql.CollectedField, obj *model.TagHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagHistoryEntry_action(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Action, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MetadataAction) graphql.Marshaler {
+			return ec.marshalNMetadataAction2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMetadataAction(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagHistoryEntry_action(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagHistoryEntry", field, false, false, "MetadataAction")
+}
+
+func (ec *executionContext) _TagHistoryEntry_createdAt(ctx context.Context, field graphql.CollectedField, obj *model.TagHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagHistoryEntry_createdAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.CreatedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagHistoryEntry_createdAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagHistoryEntry", field, false, false, "Time")
+}
+
+func (ec *executionContext) _TagHistoryPage_entries(ctx context.Context, field graphql.CollectedField, obj *model.TagHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagHistoryPage_entries(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Entries, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []model.TagHistoryEntry) graphql.Marshaler {
+			return ec.marshalNTagHistoryEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHistoryEntryᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagHistoryPage_entries(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "TagHistoryPage",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_TagHistoryEntry(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _TagHistoryPage_endCursor(ctx context.Context, field graphql.CollectedField, obj *model.TagHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagHistoryPage_endCursor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EndCursor, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_TagHistoryPage_endCursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagHistoryPage", field, false, false, "String")
+}
+
+func (ec *executionContext) _TagHistoryPage_hasNextPage(ctx context.Context, field graphql.CollectedField, obj *model.TagHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagHistoryPage_hasNextPage(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.HasNextPage, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagHistoryPage_hasNextPage(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagHistoryPage", field, false, false, "Boolean")
 }
 
 func (ec *executionContext) _TagWriteAccepted_tagId(ctx context.Context, field graphql.CollectedField, obj *model.TagWriteAccepted) (ret graphql.Marshaler) {
@@ -9330,6 +9670,55 @@ func UnmarshalRetireTagInput(ctx context.Context, raw any) (model.RetireTagInput
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputTagHistoryScope(ctx context.Context, obj any) (model.TagHistoryScope, error) {
+	var it model.TagHistoryScope
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"id", "locale"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "id":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalTagHistoryScope unmarshals raw into the TagHistoryScope input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalTagHistoryScope(ctx context.Context, raw any) (model.TagHistoryScope, error) {
+	var out model.TagHistoryScope
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "TagHistoryScope", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputTagSharedTarget(ctx context.Context, obj any) (model.TagSharedTarget, error) {
 	var it model.TagSharedTarget
 	if obj == nil {
@@ -11470,6 +11859,12 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 				func(ctx context.Context) graphql.Marshaler {
 					return ec._Query_adminTags(ctx, field)
 				})
+		case "adminTagHistory":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminTagHistory(ctx, field)
+				})
 		case "__type":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Query___type(ctx, field)
@@ -11628,6 +12023,92 @@ func (ec *executionContext) _TagHead(ctx context.Context, sel ast.SelectionSet, 
 			}
 		case "version":
 			out.Values[i] = ec._TagHead_version(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var tagHistoryEntryImplementors = []string{"TagHistoryEntry"}
+
+func (ec *executionContext) _TagHistoryEntry(ctx context.Context, sel ast.SelectionSet, obj *model.TagHistoryEntry) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, tagHistoryEntryImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("TagHistoryEntry")
+		case "head":
+			out.Values[i] = ec._TagHistoryEntry_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "action":
+			out.Values[i] = ec._TagHistoryEntry_action(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "createdAt":
+			out.Values[i] = ec._TagHistoryEntry_createdAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var tagHistoryPageImplementors = []string{"TagHistoryPage"}
+
+func (ec *executionContext) _TagHistoryPage(ctx context.Context, sel ast.SelectionSet, obj *model.TagHistoryPage) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, tagHistoryPageImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("TagHistoryPage")
+		case "entries":
+			out.Values[i] = ec._TagHistoryPage_entries(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "endCursor":
+			out.Values[i] = ec._TagHistoryPage_endCursor(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "hasNextPage":
+			out.Values[i] = ec._TagHistoryPage_hasNextPage(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -12743,6 +13224,31 @@ func (ec *executionContext) marshalNTagHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑg
 	return ec._TagHead(ctx, sel, v)
 }
 
+func (ec *executionContext) marshalNTagHistoryEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHistoryEntry(ctx context.Context, sel ast.SelectionSet, v model.TagHistoryEntry) graphql.Marshaler {
+	return ec._TagHistoryEntry(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNTagHistoryEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHistoryEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []model.TagHistoryEntry) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 20, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNTagHistoryEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHistoryEntry(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) unmarshalNTagHistoryScope2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHistoryScope(ctx context.Context, v any) (model.TagHistoryScope, error) {
+	res, err := ec.unmarshalInputTagHistoryScope(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNTagSharedTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagSharedTarget(ctx context.Context, v any) (*model.TagSharedTarget, error) {
 	res, err := ec.unmarshalInputTagSharedTarget(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
@@ -13113,6 +13619,13 @@ func (ec *executionContext) marshalOString2ᚖstring(ctx context.Context, sel as
 	_ = ctx
 	res := graphql.MarshalString(*v)
 	return res
+}
+
+func (ec *executionContext) marshalOTagHistoryPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐTagHistoryPage(ctx context.Context, sel ast.SelectionSet, v *model.TagHistoryPage) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._TagHistoryPage(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx context.Context, v any) (*uuid.UUID, error) {
