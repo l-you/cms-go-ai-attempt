@@ -3,6 +3,7 @@
 package ory_test
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"slices"
@@ -57,6 +58,7 @@ func TestAdminAuthorsNativeGraphQL(t *testing.T) {
 	require.Len(t, first.Entries, 1)
 	require.NotNil(t, first.EndCursor)
 	require.True(t, first.HasNextPage)
+	assert.Equal(t, base64.RawURLEncoding.EncodeToString([]byte("authors:1:en-US:"+first.Entries[0].ID)), *first.EndCursor)
 
 	after := fmt.Sprintf("first:1,after:%q", *first.EndCursor)
 	last := readNativeAuthorList(t, request.reply(t, nativeAuthorListQuery(english, after)))

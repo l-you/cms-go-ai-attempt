@@ -3733,3 +3733,18 @@ current raw evidence is docs/reports/p04-tag-reads-protected-resource.json.
 canonical reverse links remain open. The resource probe covers the existing mounted-schema
 health/locales/viewer subset; it does not prove the final P14 content/write/media/AI mix.
 No migration, grant expansion, production access/write/deploy or push was performed.
+
+## 2026-11-07 — Share canonical metadata index cursor handling
+
+**What:** Extracted the author index's bounded canonical cursor codec into a private
+metadata-index component with a closed numeric namespace. The author wire prefix remains
+authors:1: plus the exact locale and UUID. Domain-specific page errors remain unchanged.
+
+**Why:** The tag index needs the same strict base64, UUIDv7 and locale binding without
+copying a second decoder or accepting an author continuation in another resource.
+
+**Verification:** The native author index race test passes (2.117 s), including a new
+exact assertion for the existing wire format, two pages and wrong-locale refusal.
+Strict lint, source limits and all Go race tests pass.
+
+**Gate:** This refactor adds no tag endpoint. The tag index and history remain open.

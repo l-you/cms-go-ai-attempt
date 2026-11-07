@@ -2,10 +2,8 @@ package application
 
 import (
 	"context"
-	"encoding/base64"
 	"errors"
 	"fmt"
-	"strings"
 
 	"github.com/RevoTale/cms-go/internal/core/identifier"
 	"github.com/RevoTale/cms-go/internal/core/locale"
@@ -43,9 +41,9 @@ func (service *AdminAuthors) List(
 		return AdminAuthorListPage{}, ErrInvalidAuthorListPage
 	}
 
-	afterID, err := decodeAuthorListCursor(canonical, after)
-	if err != nil {
-		return AdminAuthorListPage{}, err
+	afterID, valid := decodeMetadataIndexCursor(authorMetadataIndex, canonical, after)
+	if !valid {
+		return AdminAuthorListPage{}, ErrInvalidAuthorListPage
 	}
 
 	entries, err := service.store.ListAdminAuthors(ctx, canonical, afterID, int32(first)+1)
@@ -59,46 +57,9 @@ func (service *AdminAuthors) List(
 	}
 
 	if len(page.Entries) != 0 {
-		cursor := encodeAuthorListCursor(canonical, page.Entries[len(page.Entries)-1].ID)
+		cursor := encodeMetadataIndexCursor(authorMetadataIndex, canonical, page.Entries[len(page.Entries)-1].ID)
 		page.EndCursor = &cursor
 	}
 
 	return page, nil
-}
-
-func authorListCursorPrefix(code locale.Code) string {
-	return "authors:1:" + string(code) + ":"
-}
-
-func encodeAuthorListCursor(code locale.Code, authorID identifier.ID) string {
-	return base64.RawURLEncoding.EncodeToString([]byte(authorListCursorPrefix(code) + authorID.String()))
-}
-
-func decodeAuthorListCursor(code locale.Code, after *string) (identifier.ID, error) {
-	if after == nil {
-		var first identifier.ID
-
-		return first, nil
-	}
-
-	const uuidLength = 36
-
-	prefix := authorListCursorPrefix(code)
-	if len(*after) != base64.RawURLEncoding.EncodedLen(len(prefix)+uuidLength) {
-		return identifier.ID{}, ErrInvalidAuthorListPage
-	}
-
-	raw, err := base64.RawURLEncoding.Strict().DecodeString(*after)
-	if err != nil {
-		return identifier.ID{}, ErrInvalidAuthorListPage
-	}
-
-	value := strings.TrimPrefix(string(raw), prefix)
-
-	authorID, err := identifier.Parse(value)
-	if err != nil || !authorID.IsV7() || encodeAuthorListCursor(code, authorID) != *after {
-		return identifier.ID{}, ErrInvalidAuthorListPage
-	}
-
-	return authorID, nil
 }
