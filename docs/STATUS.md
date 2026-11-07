@@ -192,3 +192,15 @@ race pass. Native Ory passed its repeat after an initial password-settings timeo
 the unreproduced cause remains an explicit P14 verification issue. Auth limits are unchanged.
 P04.05b2a adversarial restore/released-target acceptance follows before b2 closes; b3
 localized titles and restricted API/editor work remain open. This adds no API resource claim.
+
+P04.05b2a adversarial acceptance is verified. Foreign identical historical targets,
+future-version restore sources and mismatched retirement state are refused. Released
+old targets wait on their old bucket before Read Committed acceptance or fixed-snapshot
+restart. The final PostgreSQL race suite passes at 22.875 s; strict lint/format/source
+limits pass. The native Ory repeat passed at 50.182 s without changed auth policy/limits.
+
+The initial native password-settings timeout/EOF remains an unresolved P14 verification
+item, with the failing and passing runs preserved in
+[the shared-link verification report](reports/p04-external-link-shared-verification.md).
+P04.05b2 is verified for shared SQL storage/uniqueness only. Next is b3 exact localized
+title history, then restricted commands/API. The overall rewrite and full P14 mix remain open.

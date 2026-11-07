@@ -47,9 +47,11 @@ Real PostgreSQL tests observe blocked backend PIDs before releasing the holder. 
 cover duplicate and distinct same-bucket inserts at all three isolation levels, competing
 updates, fresh retries, same-statement duplicates, 20 simultaneous inserts with exactly
 one committed head/snapshot/change, long targets and retained retirement uniqueness.
-They also verify lock-registry protection. Adversarial restore and released-target
-acceptance are recorded separately as P04.05b2a before that task closes. There is no
-mock database or synthetic-clock proof.
+They also verify lock-registry protection, released old-key waits and exact restore
+provenance, including foreign identical historical fields, future source refusal and
+selected retirement state. [Actual results and remaining issues](../reports/p04-external-link-shared-verification.md)
+include the retained native recovery failure and passing repeats. There is no mock
+database or synthetic-clock proof.
 
 Unrelated same-bucket writes may wait or require a fixed-snapshot retry. That is a bounded
 contention tradeoff, not a data collision. Multi-entity transactions still need normal

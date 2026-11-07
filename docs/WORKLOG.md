@@ -4045,3 +4045,26 @@ and stays open for the P14 audit rather than being hidden by the later green res
 adversarial restore and released-URL snapshot tests before closing b2. Localized title
 history is b3. Restricted API grants/commands, defaults, editor/browser and full resource
 mix remain open. No production apply, grant expansion, write enablement or push occurred.
+
+## 2026-11-07 — P04.05b2a prove restore and released-target boundaries
+
+**What:** Added adversarial shared restore and released-URL tests. A foreign source with
+identical historical target/state is refused, so field comparison cannot mask an ownership
+bug. Future-version sources fail deferred constraints and roll back; active/retired source
+state must match. Released-target waits deliberately use different old/new lock buckets.
+
+**Why:** Successful restore alone does not establish source ownership, prior-version
+ordering or retirement semantics. Concurrent insert/update conflicts do not by themselves
+prove that a released old target receives the right fresh-snapshot behavior.
+
+**Verification:** Actual backend lock waits verify old-key release under Read Committed,
+Repeatable Read and Serializable, with fixed snapshots retrying the whole transaction.
+All new adversarial tests, final strict lint/format/source limits and the full PostgreSQL
+integration race suite pass (22.875 s). Production source is unchanged from the base schema
+commit. The Go race/architecture checks and native Ory repeat remain valid for that same
+production source. Initial recovery timeout/EOF failures and the later passing repeats
+are retained explicitly in docs/reports/p04-external-link-shared-verification.md and P14.
+
+**Gate:** P04.05b2 shared/uniqueness acceptance is now verified. P04.05b3 localized history,
+restricted application/API, defaults, editor/browser and final resource acceptance remain
+open. No auth limits, security policy, grants, production state or push changed.
