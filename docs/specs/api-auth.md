@@ -156,7 +156,7 @@ rejection, current-head conflict or command conflict. Accepted locale is null fo
 metadata and the exact enum locale otherwise. Versions use the same lossless decimal format
 as author heads. Repeating a no-op retains its immutable head and receipt. Malformed literal
 or variable scalars return redacted `BAD_REQUEST`; infrastructure details never enter
-results. Public/admin tag queries and editor/browser integration remain pending.
+results. Public/admin tag detail queries are verified below; history/index and editor/browser integration remain pending.
 
 Shared author writes use a separate actor/operation/command receipt scope. The command binds the
 author UUID and the expected shared revision UUID and positive version. Edit carries the canonical
@@ -255,6 +255,19 @@ Administration covers:
 - audit-event inspection;
 - local user/role management and private identity-provisioning jobs for owners;
 - system readiness and migration status for owners.
+
+`publicTagByIdentifier(identifier, locale)` returns only the stable ID, exact identifier,
+requested locale and title. Selection preserves ASCII case and uses the database C collation.
+A missing tag/translation, invalid identifier, disabled locale or retired tag returns null.
+There is no locale fallback and no public revision or retirement metadata.
+
+`adminTag(selector: { id, locale })` requires `ReadDrafts` for OWNER and EDITOR. One
+SQL statement returns shared fields and the optional exact stored translation with separate
+revision UUIDs and lossless positive decimal versions. Retired tags and disabled locales
+remain inspectable. Missing translations return null without fallback. Missing/non-v7 tag
+IDs return null after authorization; malformed scalar UUIDs return redacted BAD_REQUEST.
+An inactive local mapping invalidates authentication, matching the existing Auth contract.
+Tag history, immutable snapshot inspection and the paginated index remain pending.
 
 `adminAuthor(selector: { id, locale })` requires `ReadDrafts` for OWNER and EDITOR. It reads shared fields
 and one exact stored locale in a single snapshot. Each scope returns the current revision UUID

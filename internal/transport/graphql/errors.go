@@ -52,7 +52,7 @@ func safeErrorCode(ctx context.Context, err error) string {
 		return codeInternal
 	}
 
-	if mutationInputCoercionError(ctx, graphError) {
+	if inputCoercionError(ctx, graphError) {
 		return codeBadRequest
 	}
 
@@ -118,18 +118,25 @@ func (handler *Handler) reject(writer http.ResponseWriter, request *http.Request
 	}
 }
 
-func mutationInputCoercionError(ctx context.Context, failure *gqlerror.Error) bool {
+func inputCoercionError(ctx context.Context, failure *gqlerror.Error) bool {
 	field := gql.GetFieldContext(ctx)
-	if field == nil || field.Object != "Mutation" || field.Args != nil {
+	if field == nil || field.Args != nil {
 		return false
 	}
 
 	path := failure.Path
-	if len(path) < 3 || path[0] != ast.PathName(field.Field.Alias) || path[1] != ast.PathName("input") {
+	if len(path) < 3 || path[0] != ast.PathName(field.Field.Alias) {
 		return false
 	}
 
-	return knownMutationInputPath(field.Field.Name, path[2:])
+	switch field.Object {
+	case "Mutation":
+		return path[1] == ast.PathName("input") && knownMutationInputPath(field.Field.Name, path[2:])
+	case "Query":
+		return tagReadInputPath(field.Field.Name, path[1:])
+	default:
+		return false
+	}
 }
 
 func knownMutationInputPath(name string, path ast.Path) bool {

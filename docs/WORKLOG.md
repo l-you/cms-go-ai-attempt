@@ -3694,3 +3694,42 @@ docs/reports/p04-tag-writes-protected-resource.json.
 post-reference retirement conflicts remain open. The resource result covers the existing
 protected-read subset with these mutations mounted; full P14 mixed acceptance remains open.
 No production access/write/deploy or push was performed.
+
+## 2026-11-07 — P04.04e2a/b read public and editorial tag detail
+
+**What:** Added sqlc reads, application ports and GraphQL publicTagByIdentifier/adminTag.
+Public selection preserves identifier case and requires one enabled exact locale and a live
+tag. It returns only ID, identifier, locale and title. Editorial detail requires ReadDrafts,
+retains retired tags and disabled locales, and returns separate current shared/localized
+heads with a nullable exact translation. Neither path falls back to another locale.
+
+Both scopes come from one SQL statement. Read composition requires auth for the protected
+service. The shared coercion classifier now checks the root/path before applying separate
+mutation and tag-selector allowlists; malformed admin UUIDs remain redacted client errors.
+
+**Why:** Public consumers need the localized tag label, while editors need exact optimistic
+heads to avoid overwriting another scope. Inspection must still support restore and missing
+locale creation. The legacy Tags source and e76418c uniqueness decision confirm the shared
+case-sensitive identifier and public localized title. The 926127e inverse post relation
+remains a P06 requirement.
+
+**Verification:** Public/admin native tests first failed on their absent schema fields.
+Application RED failed on the missing public lookup service. Real API/Ory/restricted-SQL
+cases now verify exact case and locale, absent/invalid selectors, no public revision fields,
+disabled locale visibility rules, retired tag visibility, OWNER/EDITOR reads and immediate
+public title changes after a committed locale edit. Anonymous/inactive local mappings fail
+authentication. The initial inactive test expected FORBIDDEN; Auth.Authenticate explicitly
+returns UNAUTHENTICATED for inactive mappings, and the assertion now follows that contract.
+A further red test reproduced malformed selector UUIDs as INTERNAL_ERROR before correction.
+
+The full native Ory race suite passed (44.926 s); the additional immediate-title-visibility
+public read test passed separately (2.093 s). Codegen drift, strict lint, source limits,
+architecture and all Go race tests passed. The production API protected-read probe passed
+(70.869 s): 7,000 correct requests, no failures, target 100 req/s and concurrency 20, maximum
+independent VmHWM 16,601,088 bytes (15.83 MiB). The original historical report was restored;
+current raw evidence is docs/reports/p04-tag-reads-protected-resource.json.
+
+**Gate:** Tag index/history, immutable snapshot inspection, editor/browser integration and
+canonical reverse links remain open. The resource probe covers the existing mounted-schema
+health/locales/viewer subset; it does not prove the final P14 content/write/media/AI mix.
+No migration, grant expansion, production access/write/deploy or push was performed.

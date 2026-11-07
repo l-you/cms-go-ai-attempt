@@ -22,7 +22,9 @@ import (
 // Options contains explicit composition-root budgets and diagnostic policy.
 type Options struct {
 	PublicAuthors     *application.PublicAuthors
+	PublicTags        *application.PublicTags
 	AdminAuthors      *application.AdminAuthors
+	AdminTags         *application.AdminTags
 	Auth              *application.Auth
 	Provisioning      *application.Provisioning
 	Authority         *application.AuthorityManagement
@@ -61,7 +63,8 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 
 	configuration.Resolvers = &resolver{
 		locales: locales, provisioning: options.Provisioning, authority: options.Authority,
-		authorCreation: options.AuthorCreation, authors: options.PublicAuthors, adminAuthors: options.AdminAuthors,
+		authorCreation: options.AuthorCreation, authors: options.PublicAuthors, tags: options.PublicTags,
+		adminAuthors: options.AdminAuthors, adminTags: options.AdminTags,
 		authorTranslation: options.AuthorTranslation, authorShared: options.AuthorShared,
 		tagCreation: options.TagCreation, tagWrites: options.TagWrites,
 	}
@@ -132,7 +135,7 @@ func validAuthenticationOptions(options Options) bool {
 
 	hasMutations := hasOwnerCommands || hasEditorialMutations(options)
 
-	if options.AdminAuthors != nil && options.Auth == nil {
+	if (options.AdminAuthors != nil || options.AdminTags != nil) && options.Auth == nil {
 		return false
 	}
 

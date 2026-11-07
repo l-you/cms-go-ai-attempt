@@ -101,6 +101,25 @@ type AdminAuthorTranslation struct {
 	Head   *AuthorHead `json:"head"`
 }
 
+type AdminTag struct {
+	ID          uuid.UUID            `json:"id"`
+	Identifier  string               `json:"identifier"`
+	Retired     bool                 `json:"retired"`
+	Head        *TagHead             `json:"head"`
+	Translation *AdminTagTranslation `json:"translation,omitempty"`
+}
+
+type AdminTagSelector struct {
+	ID     uuid.UUID `json:"id"`
+	Locale Locale    `json:"locale"`
+}
+
+type AdminTagTranslation struct {
+	Locale Locale   `json:"locale"`
+	Title  string   `json:"title"`
+	Head   *TagHead `json:"head"`
+}
+
 type AuthorCreated struct {
 	AuthorID         uuid.UUID `json:"authorId"`
 	GlobalRevisionID uuid.UUID `json:"globalRevisionId"`
@@ -363,6 +382,13 @@ type PublicAuthor struct {
 
 type PublicAuthorAvatar struct {
 	ID uuid.UUID `json:"id"`
+}
+
+type PublicTag struct {
+	ID         uuid.UUID `json:"id"`
+	Identifier string    `json:"identifier"`
+	Locale     Locale    `json:"locale"`
+	Title      string    `json:"title"`
 }
 
 type RestoreAuthorSharedInput struct {

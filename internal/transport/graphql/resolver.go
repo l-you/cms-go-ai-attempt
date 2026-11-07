@@ -12,7 +12,9 @@ import (
 
 type resolver struct {
 	authors           *application.PublicAuthors
+	tags              *application.PublicTags
 	adminAuthors      *application.AdminAuthors
+	adminTags         *application.AdminTags
 	locales           *application.Locales
 	provisioning      *application.Provisioning
 	authority         *application.AuthorityManagement
@@ -24,12 +26,17 @@ type resolver struct {
 }
 
 func (root *resolver) Query() generated.QueryResolver {
-	return &queryResolver{locales: root.locales, authors: root.authors, adminAuthors: root.adminAuthors}
+	return &queryResolver{
+		locales: root.locales, authors: root.authors, tags: root.tags,
+		adminAuthors: root.adminAuthors, adminTags: root.adminTags,
+	}
 }
 
 type queryResolver struct {
 	authors      *application.PublicAuthors
+	tags         *application.PublicTags
 	adminAuthors *application.AdminAuthors
+	adminTags    *application.AdminTags
 	locales      *application.Locales
 }
 

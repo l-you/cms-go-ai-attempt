@@ -118,6 +118,16 @@ version, origin, and optional AI call ID. The identifier preserves case and is u
 PostgreSQL `C` collation. Titles preserve valid text and reject empty or Unicode-whitespace-only
 values. Go also rejects invalid UTF-8 and NUL before sending text to PostgreSQL.
 
+Public tag reads select the live shared row and one enabled exact translation in one
+statement. Editorial detail reads retain retired rows and disabled locales, with a nullable
+exact translation and independent shared/localized heads. No read falls back to another locale.
+
+The [legacy tag contract](https://github.com/RevoTale/cms/blob/ee21e311dc38e5353cfb5ca1218b4613484cb687/src/payload/collections/Tags/index.ts)
+and [identifier uniqueness decision](https://github.com/RevoTale/cms/commit/e76418ca251b3d27f40039dca7e542803ff98020)
+remain the source for shared identifiers and public localized titles. The
+[inverse post relation](https://github.com/RevoTale/cms/commit/926127e6c4d5caab55e3865d17d2ee842399bd4b)
+remains in P06 rather than being inferred from these metadata reads.
+
 Translation tables have primary or unique keys on `(entity_id, locale)`.
 
 ## Metadata history without drafts

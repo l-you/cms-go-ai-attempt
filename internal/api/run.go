@@ -38,7 +38,9 @@ func Run(ctx context.Context, configuration config.Config, logger *slog.Logger) 
 	queries := localQueryServices{
 		locales:      application.NewLocales(postgres.NewLocaleReader(pool)),
 		authors:      application.NewPublicAuthors(postgres.NewPublicAuthorReader(pool)),
+		tags:         application.NewPublicTags(postgres.NewPublicTagReader(pool)),
 		adminAuthors: application.NewAdminAuthors(postgres.NewAdminAuthorReader(pool)),
+		adminTags:    application.NewAdminTags(postgres.NewAdminTagReader(pool)),
 	}
 
 	provisioning, err := application.NewProvisioning(postgres.NewProvisionStore(pool))
@@ -119,7 +121,9 @@ func verifyStartup(ctx context.Context, readiness application.Readiness) error {
 type localQueryServices struct {
 	locales      *application.Locales
 	authors      *application.PublicAuthors
+	tags         *application.PublicTags
 	adminAuthors *application.AdminAuthors
+	adminTags    *application.AdminTags
 }
 
 type localMutationServices struct {
@@ -170,7 +174,8 @@ func composeServer(
 	)
 
 	endpoint, err := graphql.NewHandler(queries.locales, graphql.Options{
-		PublicAuthors: queries.authors, AdminAuthors: queries.adminAuthors,
+		PublicAuthors: queries.authors, PublicTags: queries.tags,
+		AdminAuthors: queries.adminAuthors, AdminTags: queries.adminTags,
 		Auth: resources.service, SessionBudget: resources.gateway.AllowSessionLookup,
 		Provisioning: mutations.provisioning, Authority: mutations.authority, AuthorCreation: mutations.authors.creation,
 		AuthorTranslation: mutations.authors.translation, AuthorShared: mutations.authors.shared,

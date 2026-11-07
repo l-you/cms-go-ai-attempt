@@ -1,0 +1,33 @@
+type PublicTag {
+  id: UUID!
+  identifier: String!
+  locale: Locale!
+  title: String!
+}
+
+extend type Query {
+  publicTagByIdentifier(identifier: String!, locale: Locale!): PublicTag
+}
+
+input AdminTagSelector {
+  id: UUID!
+  locale: Locale!
+}
+
+type AdminTagTranslation {
+  locale: Locale!
+  title: String!
+  head: TagHead!
+}
+
+type AdminTag {
+  id: UUID!
+  identifier: String!
+  retired: Boolean!
+  head: TagHead!
+  translation: AdminTagTranslation
+}
+
+extend type Query {
+  adminTag(selector: AdminTagSelector!): AdminTag
+}

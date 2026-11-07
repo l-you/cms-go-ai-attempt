@@ -10,13 +10,16 @@ import (
 	"github.com/RevoTale/cms-go/internal/transport/graphql"
 )
 
-func TestEditorialMutationsRequireAuthenticationConfiguration(t *testing.T) {
+func TestEditorialServicesRequireAuthenticationConfiguration(t *testing.T) {
 	t.Parallel()
 
 	for _, scenario := range []struct {
 		name      string
 		configure func(*graphql.Options)
 	}{
+		{name: "admin tag read", configure: func(options *graphql.Options) {
+			options.AdminTags = new(application.AdminTags)
+		}},
 		{name: "tag writes", configure: func(options *graphql.Options) {
 			options.TagWrites = new(application.TagWriteService)
 		}},
