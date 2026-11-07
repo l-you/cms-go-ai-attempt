@@ -3601,3 +3601,24 @@ by the existing constraint; it now uses nondefault Ukrainian without relaxing th
 
 **Gate:** P04.04d2b still needs the restricted tag-write adapter and transaction acceptance.
 No new tag write mutation is mounted. Browser/admin and full P14 workload remain open.
+
+## 2026-11-07 — P04.04d2b1 persist scoped tag snapshots through sqlc
+
+**What:** Added generated shared and localized write queries with exact expected UUID/version
+checks. Shared queries edit identifiers, retire and restore retirement state. Localized queries
+edit titles, add absent locales and restore exact scoped snapshots. Unchanged edits keep the
+existing head without inserting a metadata change.
+
+**Why:** The transaction adapter needs typed writes that cannot copy a foreign tag or locale,
+overwrite a newer head, or reactivate a retired tag through a localized save.
+
+**Verification:** The initial test failed on the missing generated shared query.
+Real PostgreSQL tests cover changed and unchanged heads, foreign-owner/shared/localized
+restore refusal, exact title/identifier restore, duplicate locale addition and retirement
+followed by shared reactivation. Deferred snapshot constraints are forced inside the fixtures
+before rollback. Focused race tests passed (1.277 s), and the full PostgreSQL race suite
+passed (21.754 s). Generated drift, strict lint, source limits and architecture passed.
+
+**Gate:** These queries are not API wiring or a complete command transaction. P04.04d2b2
+still needs actor/tag locks, receipt replay, restricted grants and committed audit/search
+acceptance. Canonical reverse-link retirement conflicts remain dependent on P06.

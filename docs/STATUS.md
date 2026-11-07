@@ -70,3 +70,7 @@ PostgreSQL commit acceptance now covers shared/localized tag writes, restores, l
 addition, retirement and unchanged receipts. The populated upgrade preserves existing
 author/tag creation receipts. P04.04d2b still needs the restricted SQL writer; the API
 continues to expose tag creation only. Full browser and P14 mixed-load gates remain open.
+
+P04.04d2b1 verifies generated shared/localized tag write queries against real PostgreSQL,
+including exact restore scope, unchanged heads, locale addition and retirement/reactivation.
+P04.04d2b2 must connect these queries to the restricted transaction and command receipts.
