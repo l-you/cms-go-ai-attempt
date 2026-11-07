@@ -3890,3 +3890,35 @@ The historical P03 report was restored unchanged.
 and full P14 mixed-workload acceptance remain open. This resource probe covers only
 health/readiness/publicLocales/viewer with snapshots mounted. No production access,
 role application, write enablement, deploy, container lifecycle action or push occurred.
+
+## 2026-11-07 — P04.05a1 model normalized HTTPS targets and localized titles
+
+**What:** Added standard-library-only ExternalLinkTarget and ExternalLinkTranslation core
+values. URI normalization provides deterministic HTTPS scheme/host/port/path/escaping
+identity while retaining query ordering/duplicates, path case, encoded slash, explicit
+empty query and fragment identity. Invalid userinfo, raw whitespace/control/backslash,
+hosts, ports, escapes and UTF-8 yield a stable target error without the input.
+
+The specification records exact normalization semantics, import collision reconciliation
+and the pending IDNA boundary. P04.05 now has explicit core/IRI/persistence/API/defaults/UI
+slices. The legacy default-author hook is verified as latest updated post authors, then
+latest updated author; its SQL query waits for actual P05 post persistence.
+
+**Why:** CMS-META-003 requires normalized unique HTTPS targets, whereas legacy only checks
+HTTPS and exact text uniqueness. Core identity must be explicit before database constraints,
+history and import mappings encode it. Query reordering, fragment loss and slash collapsing
+would merge meaningful targets. IDNA conversion belongs outside the standard-library core;
+its absence here must not become an ASCII-only editor restriction.
+
+**Verification:** RED: the focused test failed on missing constructors. GREEN: normal-form
+and rejection tables, exact localized title tests, meaningful-distinction assertions and
+fuzz seeds pass. Strict Go lint, source limits, architecture and all Go race tests pass.
+A two-worker five-second fuzz budget completed 48,381 cases with no failures (6.012 s
+including shutdown). Content-package statement coverage is 96.0%. The focused Task command
+also ran all existing 70 TypeScript tests successfully. No dependency, schema, SQL grant
+or GraphQL generated artifact changed.
+
+**Gate:** This is core-value acceptance only. P04.05a2 Unicode DNS/IDNA normalization,
+PostgreSQL uniqueness/history/restore, application/API, real defaults and editor/browser
+acceptance remain open. No API resource claim, production action, container lifecycle
+change or push is made by this slice.

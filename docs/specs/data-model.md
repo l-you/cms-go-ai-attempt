@@ -266,6 +266,42 @@ creation and committed atomically.
 `external_links` stores stable ID, globally unique normalized HTTPS target URL, timestamps, and
 deletion state. `external_link_translations` stores required localized title.
 
+
+### External-link target normalization
+
+The standard-library core URI constructor accepts HTTPS with an ASCII DNS/IP host.
+The application input boundary must first map Unicode DNS names through IDNA; a core
+rejection of an unconverted Unicode host is not an editor restriction. That mapping is
+P04.05a2 and remains unimplemented in the P04.05a1 core-only slice.
+
+Canonicalization lowercases scheme/DNS host, formats IP literals, removes empty/default
+443 ports and leading port zeroes, uses "/" for an empty path, removes dot segments,
+uppercases percent hex and decodes percent-encoded unreserved bytes. UTF-8 path/query/
+fragment text is serialized as percent-encoded bytes. It preserves path case, repeated
+slashes, nondefault ports, query order and duplicate parameters, plus versus encoded
+space, explicit empty query, fragment text and an explicit empty fragment. Trailing DNS
+dots remain distinct. No query sorting, tracking-parameter removal, DNS lookup, redirect
+following, remote fetch or slash collapsing is performed.
+
+Userinfo is rejected to prevent publishing credentials. Malformed escapes, invalid
+DNS labels/ports, scoped IPv6 zones, raw whitespace/control/backslash and invalid UTF-8
+fail closed with a stable error that never includes the supplied URI. This parser is
+a content value, not authorization for a future worker to fetch its target.
+
+This normalization is a deterministic URI identity policy based on
+[RFC 3986 sections 5.2 and 6.2](https://www.rfc-editor.org/rfc/rfc3986#section-6.2)
+and [Go net/url escaping and resolution](https://pkg.go.dev/net/url).
+It is our CMS policy, not a claim that every remote endpoint treats all normalized forms
+identically. Import reconciliation must report normalized collisions instead of silently
+merging distinct legacy IDs; source IDs and historical targets remain mapped explicitly.
+Storage/index bounds are decided with persistence; this core slice adds no URL length cap.
+
+Legacy [outgoing-link introduction](https://github.com/RevoTale/cms/commit/56f9fb0e8545739c89c00b98fee49a123cceef19)
+and [collection relationship change](https://github.com/RevoTale/cms/commit/de4c3752c066d9ae68e53690b37c81c0fd182474)
+preserve HTTPS targets and localized required titles. Legacy used exact target uniqueness;
+normalization is the accepted CMS-META-003 refinement. Required localized titles preserve
+valid nonblank text exactly, with locale registry constraints added in persistence.
+
 ## Media
 
 `media_uploads` stores upload ID, owner, state, expected byte length, declared MIME, temporary

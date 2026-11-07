@@ -141,3 +141,15 @@ Raw evidence: docs/reports/p04-tag-revision-protected-resource.json. The workloa
 health/readiness/publicLocales/viewer; the final P14 content/write/media/AI mix is unverified.
 Next backend slice is P04.05 external links/creation defaults; static admin still awaits
 the recorded dependency/security gate and browser integration.
+
+P04.05a1 verifies typed normalized HTTPS URI and exact-locale title core values. The
+normalization contract preserves meaningful query/fragment/path distinctions and rejects
+userinfo and malformed input without echoing targets. Strict lint/source/architecture,
+all Go race tests, normal-form/rejection/distinction tables and 48,381 fuzz cases pass;
+content statement coverage is 96.0%. See docs/specs/data-model.md and docs/tasks/p04.md.
+
+Next is P04.05a2: map Unicode DNS names through IDNA at the application boundary, keeping
+external dependencies outside the core. Persistence/history/API/editor work is still open.
+Creation defaults require P05 post persistence to reproduce the verified legacy hook;
+do not substitute latest-author-only behavior. No new API route or resource acceptance
+was added by the core slice.
