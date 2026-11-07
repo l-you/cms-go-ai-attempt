@@ -3551,3 +3551,26 @@ is in `docs/reports/p04-tag-creation-protected-resource.json`.
 
 **Gate:** Tag writes, public/admin reads and browser acceptance remain open. The full mixed
 load remains in P14.
+
+## 2026-11-07 — P04.04d1 define scoped tag writes
+
+**What:** Added typed commands for shared identifier edits, localized title edits, locale
+addition, scoped restore and retirement. One target selects the shared scope or an exact
+locale. The application reuses the editorial transaction flow and validates each receipt
+against its command before commit. MetadataHead is shared by tag and existing author
+interfaces, with the existing author name retained as an alias.
+
+**Why:** Both tag scopes need the same authority, replay and commit rules while preserving
+independent versions and immutable restore sources. A shared model avoids separate policies
+for every tag field. Localized writes cannot reactivate a retired tag.
+
+**Verification:** Red tests failed on the absent commands and service. Golden fingerprints
+now cover every payload form. Transaction-port fixtures exercise replay before newer-head
+lookup, changed-command conflict, current-authority refusal, failed-commit redaction, stale
+heads, shared restore against retirement, absent-locale addition and no-op receipt checks.
+Strict lint, source limits, architecture and all Go race tests passed. Real PostgreSQL tag
+creation regressions passed (1.464 s), and native author/tag GraphQL creation passed (2.278 s).
+
+**Gate:** P04.04d2 still needs PostgreSQL acceptance and the restricted write adapter. The
+new tag-write service is not mounted in the API. Public/admin reads, tag write mutations,
+browser acceptance and the full P14 mixed workload remain open.

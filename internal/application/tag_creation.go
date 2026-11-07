@@ -25,7 +25,7 @@ type TagCreationReceipt struct {
 	LocaleRevisionID identifier.ID
 }
 
-func (receipt TagCreationReceipt) valid() bool {
+func (receipt TagCreationReceipt) matches(_ content.TagCreation) bool {
 	return receipt.TagID.IsV7() && receipt.GlobalRevisionID.IsV7() && receipt.LocaleRevisionID.IsV7()
 }
 
@@ -64,7 +64,7 @@ func (service *TagCreationService) Create(
 		return TagCreationReceipt{}, tagCreationFailure(errTagCreationStore)
 	}
 
-	flow := editorialCreationFlow[content.TagCreation, TagCreationReceipt, TagCreationTransaction]{
+	flow := editorialCommandFlow[content.TagCreation, TagCreationReceipt, TagCreationTransaction]{
 		transact: service.store.TransactTagCreation,
 		find:     TagCreationTransaction.FindTagCreation,
 		accept:   TagCreationTransaction.AcceptTagCreation,
@@ -72,7 +72,7 @@ func (service *TagCreationService) Create(
 
 	var receipt TagCreationReceipt
 
-	err := flow.create(ctx, authorization, request, ErrInvalidTagCreation, &receipt)
+	err := flow.apply(ctx, authorization, request, ErrInvalidTagCreation, &receipt)
 	if err != nil {
 		return TagCreationReceipt{}, tagCreationFailure(err)
 	}

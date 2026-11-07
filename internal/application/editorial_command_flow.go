@@ -8,24 +8,24 @@ import (
 	"github.com/RevoTale/cms-go/internal/core/identifier"
 )
 
-var errEditorialReceipt = errors.New("invalid editorial creation receipt")
+var errEditorialReceipt = errors.New("invalid editorial command receipt")
 
-type editorialCreationRequest interface {
+type editorialCommandRequest interface {
 	CommandID() identifier.ID
 	Fingerprint() ([32]byte, error)
 }
 
-type editorialCreationReceipt interface {
-	valid() bool
+type editorialCommandReceipt[C editorialCommandRequest] interface {
+	matches(command C) bool
 }
 
-type editorialCreationFlow[C editorialCreationRequest, R editorialCreationReceipt, T editorialActorLocker] struct {
+type editorialCommandFlow[C editorialCommandRequest, R editorialCommandReceipt[C], T editorialActorLocker] struct {
 	transact func(context.Context, func(T) error) error
 	find     func(T, context.Context, identifier.ID, identifier.ID) (R, [32]byte, bool, error)
 	accept   func(T, context.Context, identifier.ID, AuditContext, C, [32]byte) (R, error)
 }
 
-func (flow editorialCreationFlow[C, R, T]) create(
+func (flow editorialCommandFlow[C, R, T]) apply(
 	ctx context.Context, authorization Authorization, request C, invalid error, result *R,
 ) error {
 	principal, fingerprint, err := prepareEditorialCommand(ctx, authorization, request.Fingerprint, invalid)
@@ -42,7 +42,7 @@ func (flow editorialCreationFlow[C, R, T]) create(
 		return err
 	}
 
-	if !accepted.valid() {
+	if !accepted.matches(request) {
 		return errEditorialReceipt
 	}
 
@@ -51,7 +51,7 @@ func (flow editorialCreationFlow[C, R, T]) create(
 	return nil
 }
 
-func (flow editorialCreationFlow[C, R, T]) acceptCommand(
+func (flow editorialCommandFlow[C, R, T]) acceptCommand(
 	ctx context.Context, transaction T, principal Principal, request C, fingerprint [32]byte, accepted *R,
 ) error {
 	actor, err := lockEditorialActor(ctx, transaction, principal.ID())
@@ -82,7 +82,7 @@ func (flow editorialCreationFlow[C, R, T]) acceptCommand(
 		return err
 	}
 
-	if !receipt.valid() {
+	if !receipt.matches(request) {
 		return errEditorialReceipt
 	}
 

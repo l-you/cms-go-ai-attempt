@@ -124,6 +124,26 @@ schema. Invalid content returns a typed field, and an occupied identifier or aut
 failure returns a typed rejection. Malformed scalars use redacted `BAD_REQUEST`. The mutation
 uses the same session, exact-origin and local write budgets as author creation.
 
+Tag writes select either shared fields or one exact locale. The command records the tag UUID,
+expected revision UUID and positive scope-local version. Adding a locale records a zero
+expected UUID and version 0 and succeeds only when that locale has no head. Shared edits
+carry the validated identifier. Localized edits carry a title in the target locale. Restore
+identifies an immutable snapshot owned by the same tag and scope. Retirement selects only
+the shared scope.
+
+The tag-write fingerprint is SHA-256 over `cms.tag.write/v1` and a zero byte, the action byte
+(1 edit, 2 restore, 3 retire, 4 add locale), raw tag and expected revision UUIDs, and Go signed
+varint version. The next field is a length-prefixed locale, empty for shared scope. Edit
+appends the exact identifier or localized title. Locale addition appends the title. Restore
+appends the raw source revision UUID. Retirement has no extra payload. Text lengths are
+unsigned varint UTF-8 byte counts. The client command UUID scopes the receipt separately.
+
+The same editorial transaction flow checks fresh authority before replay for creation and
+tag writes. It validates the receipt against its command before commit and exposes it only
+after commit succeeds. A new tag write locks the owning tag before inspecting its scoped
+head. An unchanged edit may return that head. Restore against a retired tag is permitted
+only in shared scope, so restoring localized text cannot reactivate a tag.
+
 Shared author writes use a separate actor/operation/command receipt scope. The command binds the
 author UUID and the expected shared revision UUID and positive version. Edit carries the canonical
 slug, required linked user UUID and optional avatar UUID. Restore selects one shared snapshot of

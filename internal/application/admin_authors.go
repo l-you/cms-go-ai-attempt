@@ -10,11 +10,14 @@ import (
 	"github.com/RevoTale/cms-go/internal/core/locale"
 )
 
-// AuthorHead identifies a current immutable snapshot and its scope-local version.
-type AuthorHead struct {
+// MetadataHead identifies an immutable metadata snapshot and its scope-local version.
+type MetadataHead struct {
 	RevisionID identifier.ID
 	Version    int64
 }
+
+// AuthorHead is the metadata head used by existing author interfaces.
+type AuthorHead = MetadataHead
 
 // AdminAuthorTranslation pairs one stored translation with its optimistic edit head.
 type AdminAuthorTranslation struct {

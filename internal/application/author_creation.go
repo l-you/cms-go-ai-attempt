@@ -16,7 +16,7 @@ type AuthorCreationReceipt struct {
 	LocaleRevisionID identifier.ID
 }
 
-func (receipt AuthorCreationReceipt) valid() bool {
+func (receipt AuthorCreationReceipt) matches(_ content.AuthorCreation) bool {
 	return receipt.AuthorID.IsV7() && receipt.GlobalRevisionID.IsV7() && receipt.LocaleRevisionID.IsV7()
 }
 
@@ -69,7 +69,7 @@ func (service *AuthorCreationService) Create(
 		return AuthorCreationReceipt{}, authorCreationFailure(errAuthorCreationStore)
 	}
 
-	flow := editorialCreationFlow[content.AuthorCreation, AuthorCreationReceipt, AuthorCreationTransaction]{
+	flow := editorialCommandFlow[content.AuthorCreation, AuthorCreationReceipt, AuthorCreationTransaction]{
 		transact: service.store.TransactAuthorCreation,
 		find:     AuthorCreationTransaction.FindAuthorCreation,
 		accept:   AuthorCreationTransaction.AcceptAuthorCreation,
@@ -77,7 +77,7 @@ func (service *AuthorCreationService) Create(
 
 	var receipt AuthorCreationReceipt
 
-	err := flow.create(ctx, authorization, request, ErrInvalidAuthorCreation, &receipt)
+	err := flow.apply(ctx, authorization, request, ErrInvalidAuthorCreation, &receipt)
 	if err != nil {
 		return AuthorCreationReceipt{}, authorCreationFailure(err)
 	}
