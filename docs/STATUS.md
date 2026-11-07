@@ -148,8 +148,21 @@ userinfo and malformed input without echoing targets. Strict lint/source/archite
 all Go race tests, normal-form/rejection/distinction tables and 48,381 fuzz cases pass;
 content statement coverage is 96.0%. See docs/specs/data-model.md and docs/tasks/p04.md.
 
-Next is P04.05a2: map Unicode DNS names through IDNA at the application boundary, keeping
-external dependencies outside the core. Persistence/history/API/editor work is still open.
+P04.05a2 IDNA acceptance follows below. Persistence/history/API/editor work is still open.
 Creation defaults require P05 post persistence to reproduce the verified legacy hook;
 do not substitute latest-author-only behavior. No new API route or resource acceptance
 was added by the core slice.
+
+P04.05a2 verifies Unicode DNS input through the application mapper port and the real
+IDNA adapter. Nontransitional UTS 46 lookup mapping includes label, DNS-length, context
+and Bidi validation. Unicode, decomposed text, width variants and matching punycode share
+one target; ß remains distinct from ss. IPv4/IPv6 retain core normalization and scoped
+IPv6 remains refused. Only the authority is replaced, so raw invalid suffixes are still
+rejected and an explicit empty query/fragment survives.
+
+Strict lint, source/architecture checks, all Go race tests and actual SDK acceptance
+tables pass. The IDNA adapter has 100% statement coverage through application tests.
+Module checksums verify; govulncheck v1.9.0 reports no vulnerabilities. The dependency is
+pinned to golang.org/x/net v0.62.0 with no other root module version changes.
+The SDK remains outside core/application and is not mounted in the API composition yet.
+Next is P04.05b: PostgreSQL target uniqueness and typed immutable history.

@@ -270,9 +270,15 @@ deletion state. `external_link_translations` stores required localized title.
 ### External-link target normalization
 
 The standard-library core URI constructor accepts HTTPS with an ASCII DNS/IP host.
-The application input boundary must first map Unicode DNS names through IDNA; a core
-rejection of an unconverted Unicode host is not an editor restriction. That mapping is
-P04.05a2 and remains unimplemented in the P04.05a1 core-only slice.
+The application input boundary maps Unicode DNS names through an injected IDNA host mapper;
+a core rejection of an unconverted Unicode host is not an editor restriction. The idnahost
+adapter pins golang.org/x/net v0.62.0 and uses nontransitional UTS 46 lookup with Bidi,
+label/context and DNS-length validation. Errors discard partially mapped output. SDK
+types and imports remain outside both core and application. It maps case/NFC/width variants
+and Unicode/A-label equivalents while keeping ß distinct from ss. IP literals bypass DNS
+mapping and retain core validation. Only the raw authority is replaced, preserving raw
+invalid suffix refusal and explicit empty query/fragment. See the
+[pinned IDNA options](https://pkg.go.dev/golang.org/x/net@v0.62.0/idna).
 
 Canonicalization lowercases scheme/DNS host, formats IP literals, removes empty/default
 443 ports and leading port zeroes, uses "/" for an empty path, removes dot segments,

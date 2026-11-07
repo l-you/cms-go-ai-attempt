@@ -3922,3 +3922,35 @@ or GraphQL generated artifact changed.
 PostgreSQL uniqueness/history/restore, application/API, real defaults and editor/browser
 acceptance remain open. No API resource claim, production action, container lifecycle
 change or push is made by this slice.
+
+## 2026-11-07 — P04.05a2 normalize international external-link hosts
+
+**What:** Added an application URI-normalization function with a typed host-mapper port
+and an IDNA adapter using nontransitional UTS 46 lookup, strict label/context checks,
+Bidi validation and DNS-length verification. It replaces only the raw authority before
+the core constructor; raw invalid suffixes and empty fragment/query semantics are retained.
+The adapter discards partially processed SDK output on error and exposes no diagnostics.
+
+Pinned golang.org/x/net v0.62.0, released 2026-10-27; go.mod adds only that direct dependency
+and go.sum its two checksum entries. The existing x/text version is unchanged. Depguard
+allows the SDK exclusively inside idnahost, with its own narrower allowlist. Application
+and core import policy are unchanged.
+
+**Why:** Unicode and ASCII A-label hosts must identify the same target without an
+ASCII-only editor. Importing the SDK directly into application was correctly rejected
+by depguard; the typed port keeps external dependencies at the existing adapter boundary.
+Serializing the whole parsed URL would hide rejected raw spaces and drop an empty fragment.
+
+**Verification:** RED: tests failed on the absent normalization function. Actual IDNA
+SDK tests now verify case/NFC/width mapping, Unicode/punycode identity, ß versus ss,
+nondefault/default ports, IPv4/IPv6, query/fragment preservation, invalid punycode,
+joiners, Bidi, malformed input, missing mapper and stable input-free errors.
+Strict lint, source limits, architecture and full Go race suite pass. The actual
+application production dependency graph contains only the application and core packages.
+Cross-package coverage through application acceptance is 100% for the IDNA adapter.
+go mod verify passes; go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./... reports
+"No vulnerabilities found." Official pinned SDK documentation and source were inspected.
+
+**Gate:** P04.05b persistence, restricted transactions/API, defaults and editor/browser
+acceptance remain open. This boundary is not yet mounted in API composition and adds
+no new resource-acceptance claim. No production or container lifecycle action or push occurred.

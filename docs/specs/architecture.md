@@ -40,6 +40,7 @@ internal/
   application/
   adapters/
     postgres/
+    idnahost/
     ory/
     s3/
     openai/
@@ -73,6 +74,10 @@ or environment/configuration packages.
 
 `internal/application` owns use cases, transaction boundaries, authorization checks, ports,
 idempotency, and orchestration. It speaks in domain types, never generated GraphQL or SQL types.
+
+The external-link host mapper is a typed function port. The idnahost adapter contains
+the IDNA SDK and its lookup profile; neither core nor application imports the SDK.
+Depguard permits that dependency only inside the dedicated adapter.
 
 Adapters implement narrow application ports. Transport code maps GraphQL input/output to
 application commands and results. Generated code is replaceable and contains no policy.
