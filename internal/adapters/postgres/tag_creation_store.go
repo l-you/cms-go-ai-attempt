@@ -2,12 +2,9 @@ package postgres
 
 import (
 	"context"
-	"crypto/sha256"
 	"errors"
 	"fmt"
-	"time"
 
-	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -54,24 +51,14 @@ func (transaction *tagCreationTransaction) FindTagCreation(
 	row, err := transaction.queries.ReadTagCreationReceipt(ctx, sqlgen.ReadTagCreationReceiptParams{
 		ActorID: authorSQLUUID(actor), CommandID: authorSQLUUID(commandID),
 	})
-	if errors.Is(err, pgx.ErrNoRows) {
-		var absent application.TagCreationReceipt
+	ids, hash, found, err := readEditorialCreationReceipt(
+		err, row.RequestHash, row.ResultTagID,
+		row.ResultTagGlobalRevisionID, row.ResultTagLocaleRevisionID,
+	)
 
-		return absent, [32]byte{}, false, nil
-	}
-
-	if err != nil {
-		return application.TagCreationReceipt{}, [32]byte{}, false,
-			fmt.Errorf("read tag creation receipt: %w", connectionError{cause: err})
-	}
-
-	if len(row.RequestHash) != sha256.Size {
-		return application.TagCreationReceipt{}, [32]byte{}, false, errTagCreationStore
-	}
-
-	receipt, err := tagCreationReceipt(row.ResultTagID, row.ResultTagGlobalRevisionID, row.ResultTagLocaleRevisionID)
-
-	return receipt, [32]byte(row.RequestHash), err == nil, err
+	return application.TagCreationReceipt{
+		TagID: ids[0], GlobalRevisionID: ids[1], LocaleRevisionID: ids[2],
+	}, hash, found, err
 }
 
 func tagCreationReceipt(tag, global, localized pgtype.UUID) (application.TagCreationReceipt, error) {
@@ -155,17 +142,14 @@ func tagCreationParameters(
 		TagID: absent, ChangeID: absent, GlobalRevisionID: absent, LocaleRevisionID: absent,
 		Identifier: request.Identifier().String(), Locale: string(translation.Locale()), Title: translation.Title(),
 	}
-	auditID, now := absent, time.Now()
 
-	for _, target := range []*pgtype.UUID{
+	var auditID pgtype.UUID
+
+	err := assignEditorialCreationIDs(
 		&parameters.TagID, &parameters.ChangeID, &parameters.GlobalRevisionID, &parameters.LocaleRevisionID, &auditID,
-	} {
-		id, err := identifier.NewV7(now)
-		if err != nil {
-			return sqlgen.CreateTagWithInitialTranslationParams{}, absent, fmt.Errorf("generate tag identity: %w", err)
-		}
-
-		*target = authorSQLUUID(id)
+	)
+	if err != nil {
+		return parameters, absent, err
 	}
 
 	return parameters, auditID, nil

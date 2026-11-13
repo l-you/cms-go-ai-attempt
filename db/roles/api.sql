@@ -20,10 +20,12 @@ GRANT INSERT (actor_id, operation_code, command_id, request_hash)
     ON public.idempotency_keys TO :"api_role";
 GRANT UPDATE (command_state, result_job_id, result_user_id, completed_at,
     result_author_id, result_author_global_revision_id, result_author_locale_revision_id, author_translation_unchanged, author_shared_unchanged,
-    result_tag_id, result_tag_global_revision_id, result_tag_locale_revision_id, tag_write_unchanged)
+    result_tag_id, result_tag_global_revision_id, result_tag_locale_revision_id, tag_write_unchanged,
+    result_external_link_id, result_external_link_global_revision_id, result_external_link_locale_revision_id)
     ON public.idempotency_keys TO :"api_role";
 GRANT INSERT (
-    id, actor_id, operation_code, action_code, target_type, target_id, target_user_id, target_author_id, target_tag_id, command_id, request_id, metadata
+    id, actor_id, operation_code, action_code, target_type, target_id, target_user_id, target_author_id, target_tag_id,
+    target_external_link_id, command_id, request_id, metadata
 ) ON public.audit_events TO :"api_role";
 GRANT SELECT (version, applied, total, error)
     ON atlas_schema_revisions.atlas_schema_revisions TO :"api_role";
@@ -80,3 +82,25 @@ GRANT UPDATE (author_global_version, author_locale_version, author_global_revisi
     tag_global_version, tag_locale_version, tag_global_revision_id, tag_locale_revision_id) ON public.search_documents TO :"api_role";
 -- Disabled locales remove only their derived search document. Canonical tables still deny DELETE.
 GRANT DELETE ON public.search_documents TO :"api_role";
+
+-- Link creation uses invoker-security history checks and no-op URL bucket updates.
+GRANT SELECT (id, target_url, row_version, current_revision_id, deleted_at)
+    ON public.external_links TO :"api_role";
+GRANT INSERT (id, target_url, row_version, current_revision_id)
+    ON public.external_links TO :"api_role";
+GRANT SELECT (id, external_link_id, row_version, change_id, target_url, deleted_at)
+    ON public.external_link_revisions TO :"api_role";
+GRANT INSERT (id, external_link_id, row_version, change_id, target_url)
+    ON public.external_link_revisions TO :"api_role";
+GRANT SELECT (external_link_id, locale, title, row_version, current_revision_id)
+    ON public.external_link_translations TO :"api_role";
+GRANT INSERT (external_link_id, locale, title, origin, row_version, current_revision_id)
+    ON public.external_link_translations TO :"api_role";
+GRANT SELECT (id, external_link_id, locale, row_version, change_id, title)
+    ON public.external_link_translation_revisions TO :"api_role";
+GRANT INSERT (id, external_link_id, locale, row_version, change_id, title)
+    ON public.external_link_translation_revisions TO :"api_role";
+GRANT SELECT (bucket_id)
+    ON public.external_link_url_locks TO :"api_role";
+GRANT UPDATE (bucket_id)
+    ON public.external_link_url_locks TO :"api_role";

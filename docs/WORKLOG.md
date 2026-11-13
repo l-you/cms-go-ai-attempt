@@ -4255,3 +4255,50 @@ and explicitly prove restricted write privileges, actor locking, stable replay/c
 contention and failed-commit behavior. GraphQL, editor/defaults, new mutation resources
 and final P14 remain open. The older native recovery timeout/EOF is still unresolved.
 No migration, API grant expansion, production state, container lifecycle or push changed.
+
+## 2026-11-13 — Draft the restricted link creation store
+
+**What**
+
+Bound link creation to the existing PostgreSQL transaction and actor-lock helpers. Added
+column grants and a matching readiness allowlist for creation and the URL bucket update.
+Added native tests for replay, fresh actor authority, observed lock contention, deferred
+commit failure and denied history and registry operations.
+
+**Why**
+
+The restricted database session needs explicit privileges for the invoker triggers. The
+store returns receipts after commit and uses the actor row to serialize command retries.
+
+**Verification**
+
+Both configured Docker sockets were unavailable. Codegen, lint and native tests
+are pending in the cms-go devcontainer. The worktree is awaiting these checks before commit.
+
+The contention test now observes the blocking backend from a separate connection.
+Each poll gets a fresh pg_stat_activity snapshot while the owner transaction keeps the
+actor lock. The readiness matrix also covers a missing bucket UPDATE grant and an
+extra UPDATE grant on the link target. Both Docker endpoints still fail to connect.
+
+After resuming, OrbStack answered but the existing cms-go app and PostgreSQL containers
+were stopped. The restricted store test now reads back the committed fingerprint and
+all three revision/identity IDs through the restricted connection. Runtime verification
+awaits the owner opening cms-go in its devcontainer.
+
+The concurrent replay test now waits for both restricted commands to reach the actor
+lock before releasing it. This excludes a sequential replay from satisfying the test.
+
+**Verification after startup**
+
+The owner authorized the global devcontainer startup rule for this goal. The installed
+CLI started the existing app and PostgreSQL containers. Regenerated sqlc and verified
+drift. Reused receipt decoding and UUID allocation across link and tag creation to
+resolve strict lint findings. Formatting, lint, source and architecture checks, and
+the Go race suite passed. The first full PostgreSQL run found an empty local schema.
+Atlas applied all 29 migrations and the rerun passed in 26.393 seconds. Native Ory
+passed in 48.293 seconds.
+
+**Gate**
+
+The restricted PostgreSQL creation store is verified. GraphQL mutation wiring and
+resource measurements follow in c3.

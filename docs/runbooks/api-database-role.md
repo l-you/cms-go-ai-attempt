@@ -144,3 +144,15 @@ A rollback to the prior binary must restore its matching committed role grants b
 startup; the prior exact probe rejects this additional column. No retained data is changed
 by this grant revision. Local native tests use fresh owned roles; production upgrade and
 rollback execution remain unverified.
+
+### External link creation grant update
+
+The link creation adapter requires column-level INSERT and SELECT on link heads and
+snapshots, receipt completion columns, and the audit target column. Its URL uniqueness
+trigger uses SELECT and UPDATE on the fixed registry's bucket_id. The registry trigger
+permits no-op updates and rejects key changes. The regenerated readiness probe requires these grants. Apply the matching role template
+before deploying this build. Restore the previous grant matrix before rolling back.
+
+Verify the grant template and regenerated readiness query together in a disposable
+database. The link creation integration tests cover replay, actor locking, deferred
+commit failure, and denied mutations of history and the registry.

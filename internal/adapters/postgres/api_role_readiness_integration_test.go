@@ -20,6 +20,8 @@ func TestAPIRoleReadinessRejectsMissingAndExcessAuthority(t *testing.T) {
 		{"missing audit read", "REVOKE SELECT ON audit_events FROM {role}"},
 		{"missing attempt read", "REVOKE SELECT(job_id, attempt_number, finished_at, outcome) ON job_attempts FROM {role}"},
 		{"extra user authority", "GRANT UPDATE(email) ON cms_users TO {role}"},
+		{"missing link bucket update", "REVOKE UPDATE(bucket_id) ON external_link_url_locks FROM {role}"},
+		{"extra link target update", "GRANT UPDATE(target_url) ON external_links TO {role}"},
 		{"extra job update", "GRANT UPDATE(payload) ON jobs TO {role}"},
 		{"missing projection delete", "REVOKE DELETE ON search_documents FROM {role}"},
 		{"projection delete grant option", "GRANT DELETE ON search_documents TO {role} WITH GRANT OPTION"},

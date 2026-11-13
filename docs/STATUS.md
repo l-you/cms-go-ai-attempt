@@ -272,3 +272,8 @@ Full PostgreSQL/Ory race suites pass at 25.615/50.858 s. Schema remains 20261108
 no API write grant, transport field or resource claim changed. Next: c2c restricted
 actor-locked application store, replay/conflict and actual rollback/contention evidence.
 The full rewrite, editor/browser and P14 load/recovery gates remain open.
+
+P04.05c2c is verified. The restricted PostgreSQL store commits and replays link creation,
+serializes both concurrent callers on the actor row, and rolls back the bundle on deferred
+commit failure. SQLc drift, strict Go lint, architecture and source checks, Go race, and native
+PostgreSQL/Ory race suites passed. Next is GraphQL wiring and mutation acceptance.
