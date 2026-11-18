@@ -125,6 +125,10 @@ linters:
         text: '^(EditExternalLinkTarget|EditExternalLinkTitle|AddExternalLinkLocale|applyExternalLinkWrite) returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.ExternalLinkWriteResult\)$'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/link_write_resolver\.go$'
+        text: '^RetireExternalLink returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.ExternalLinkWriteResult\)$'
+        linters:
+          - ireturn
       - path: '^internal/transport/graphql/post_creation_resolver\.go$'
         text: '^CreatePost returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.CreatePostResult\)$'
         linters:

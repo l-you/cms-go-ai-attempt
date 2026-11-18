@@ -390,3 +390,13 @@ Q-023 covers golangci `ireturn` for the post deletion resolver.
   `internal/transport/graphql/post_delete_resolver.go` and its exact diagnostic.
 - Authority. Owner delegation recorded in Q-021 on 2026-11-18.
 - Owner. Project maintainer. Expiry. 2027-02-04.
+
+Q-024 covers golangci `ireturn` for the external-link retirement resolver.
+
+- Evidence. Default-all lint reports `RetireExternalLink returns interface
+  (github.com/RevoTale/cms-go/internal/transport/graphql/model.ExternalLinkWriteResult)`.
+  gqlgen requires this type for the shared external-link write result union.
+- Scope. Only `RetireExternalLink` in
+  `internal/transport/graphql/link_write_resolver.go` and its exact diagnostic.
+- Authority. Owner delegation recorded in Q-021 on 2026-11-18.
+- Owner. Project maintainer. Expiry. 2027-02-04.
