@@ -4503,3 +4503,20 @@ DB privilege or storage configuration is included in this commit. That
 worktree integration still fails the 16 MiB read probe (17.09765625 MiB),
 and full mixed-media resource acceptance remains open. Existing staged Go
 GraphQL files are preserved. No push or production action.
+
+## P07.07d0 checkpoint: expiring preview grant validation
+
+**What.** Commit only pure preview grant validation and its four tests.
+The parser accepts fresh HTTPS/numeric-loopback capabilities, recognizes
+missing media and rejects stale/invalid deadlines, unsafe schemes, userinfo
+and fragments. It does no fetch, DOM work, cache or persistent storage.
+**Why.** A framework-independent validation boundary can be reviewed and
+verified without prematurely landing the broader image/API runtime.
+**Verification.** Clean HEAD plus only these two files passed four Vitest
+tests and strict project TypeScript in an isolated Dev Container checkout,
+using the unchanged pinned Vitest 5.0.5 and TypeScript 6.0.3. Current full
+admin lint, both TS projects, 105 frontend tests, Go lint/race and generation
+drift pass. The broader native preview/recovery works in the worktree but
+is outside this commit. Its API resource gate remains failed at the last
+17.09765625 MiB measurement; no new memory claim. Two staged generated Go
+GraphQL files are preserved. No push, deploy or production operation.
