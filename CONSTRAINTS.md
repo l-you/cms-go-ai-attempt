@@ -316,3 +316,19 @@ Q-017 covers golangci `ireturn` for the generated `TagWriteResult` union.
   and applyTagWrite in `internal/transport/graphql/tag_write_result.go`.
 - Authority. The owner's strict default-all policy permits documented framework requirements.
 - Owner. Project maintainer. Expiry: 2027-02-04.
+
+Q-018 covers golangci `ireturn` for nine named gqlgen result signatures.
+
+- Evidence. Strict lint reported these exact signatures on 2026-11-18. The eight
+  resolver methods must implement gqlgen's union-returning `MutationResolver`.
+  The ninth method, `applyExternalLinkWrite`, maps the same generated union for
+  all three external-link write mutations.
+- Scope. Only `CreateExternalLink` in `link_creation_resolver.go`,
+  `RestoreExternalLink` in `link_restore_resolver.go`,
+  `EditExternalLinkTarget`, `EditExternalLinkTitle`, `AddExternalLinkLocale` and
+  `applyExternalLinkWrite` in `link_write_resolver.go`, `CreatePost` in
+  `post_creation_resolver.go`, `SavePostTranslationDraft` in
+  `post_draft_resolver.go`, and `SavePostSharedDraft` in
+  `post_shared_draft_resolver.go`, all under `internal/transport/graphql/`.
+- Authority. The owner explicitly approved exactly these nine signatures on 2026-11-18.
+- Owner: project maintainer. Expiry: 2027-02-04.
