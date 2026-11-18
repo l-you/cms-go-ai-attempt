@@ -17,6 +17,20 @@
     {
       "includes": ["tools/frontend/check.ts"],
       "linter": { "rules": { "correctness": { "noNodejsModules": "off" } } }
+    },
+    {
+      "includes": [
+        "admin/next.config.ts",
+        "admin/src/app/account/page.tsx",
+        "admin/src/app/auth-error/page.tsx",
+        "admin/src/app/layout.tsx",
+        "admin/src/app/login/page.tsx",
+        "admin/src/app/not-found.tsx",
+        "admin/src/app/page.tsx",
+        "admin/src/app/recovery/page.tsx",
+        "admin/src/app/verification/page.tsx"
+      ],
+      "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
     }
   ],
   "linter": {

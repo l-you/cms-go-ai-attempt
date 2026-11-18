@@ -342,3 +342,15 @@ Q-019 covers golangci `ireturn` for two named gqlgen publication and restore sig
   and `RestorePost` in `internal/transport/graphql/post_restore_resolver.go`.
 - Authority. The owner explicitly approved both exact diagnostics on 2026-11-18.
 - Owner: project maintainer. Expiry: 2027-02-04.
+
+Q-020 covers Biome `noDefaultExport` for the nine existing Next.js entry points.
+
+- Evidence. Warnings-as-errors reports these default exports. The static export
+  loads its root layout, six pages, not-found component and configuration using
+  the framework entry-point contract.
+- Scope. Only `admin/next.config.ts`, `admin/src/app/layout.tsx`,
+  `admin/src/app/not-found.tsx`, `admin/src/app/page.tsx`, and
+  `account/page.tsx`, `auth-error/page.tsx`, `login/page.tsx`,
+  `recovery/page.tsx`, `verification/page.tsx` under `admin/src/app/`.
+- Authority. The owner approved only these nine files on 2026-11-18.
+- Owner: project maintainer. Expiry: 2027-02-04.
