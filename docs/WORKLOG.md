@@ -4341,3 +4341,25 @@ HEAD, conditional GET, SHA-256 and PNG decode in the 1.380 s raster suite.
 Strict lint, full Go race and Go module verification passed. The tagged
 integration test stays with its uncommitted S3 prerequisites. The worker
 claim/publication path and additional legacy formats remain open.
+
+## 2026-11-18 — Preserve verified bytes at the final S3 key
+
+**What** — Define the digest/length blob identity and match the generated
+PostgreSQL key. The working-tree worker operation reads the accepted S3
+generation, owns a temporary staging file, checks SHA-256 and raster
+dimensions, and streams exactly the staged bytes to the final bucket.
+Conditional PUT and a checksum-enabled HEAD allow reuse only when
+persisted length, SHA-256 and MIME match.
+
+**Why** — A replaced temporary key cannot change verified bytes. An
+interrupted worker can reuse a previously stored blob without rewriting
+its object version. PostgreSQL registration still needs a separate
+lease-fenced transaction.
+
+**Verification** — RED failed on the absent key/PUT and worker operation.
+RustFS verified final object bytes, unchanged version on retry, and no
+final key for malformed PNG in the 1.251 s raster test suite. The S3
+suite passed in 1.448 s. Strict Go lint, full Go race and the native
+media GraphQL regression passed. Only the independent core identity
+is in this commit. The S3 and worker operation stay with their
+prerequisites in the worktree.
