@@ -420,3 +420,15 @@ Q-029 covers Biome default exports for the media library Next.js route.
 - Scope. Only noDefaultExport in that exact file. Q-020 remains unchanged.
 - Authority. Owner delegation recorded in Q-021 and reaffirmed on 2026-11-18.
 - Owner. Project maintainer. Expiry. 2027-02-04.
+
+Q-030 covers Biome noReactSpecificProps for the media choice label.
+
+- What. Permit React htmlFor only in admin/src/features/media/media-choices.tsx.
+- Why. React DOM and its strict TypeScript label contract use htmlFor. The
+  matching useId binds one exact accessible label to its select independently
+  of option text. Replacing it with native for fails the React type contract.
+- Scope. Only noReactSpecificProps in this exact file; no other rule changes.
+- Authority. Owner delegation recorded in Q-021; necessary framework contract.
+- Verification. Strict TypeScript and native browser selection/axe validate
+  the association. No source suppressions or general React rule exclusion.
+- Owner. Project maintainer. Expiry. 2027-02-04.

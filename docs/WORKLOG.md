@@ -4454,3 +4454,19 @@ static-admin browser acceptance passed with this configuration.
 
 **Gate.** Configuration-only checkpoint. Media application code and its
 existing uncommitted prerequisites remain in the worktree.
+
+## Q-030 checkpoint: exact React label contract
+
+**What.** Permit noReactSpecificProps only in the media choice component.
+**Why.** React's typed htmlFor/useId association separates the choice label
+from option text. Biome's framework-agnostic rule recommends native for,
+which conflicts with React's label contract. Q-021 delegates this necessary
+narrow exception. No other rule, source limit or threshold changes.
+
+**Verification.** Strict admin lint/source limits, both TypeScript projects,
+101 frontend tests and native browser selection/390px dark/axe passed.
+SQL/gqlgen/admin codegen drift and Atlas validation passed. The committed
+scope is quality configuration and documentation only. The new component,
+API and prior media/editor prerequisites remain verified in the worktree;
+this commit does not assert their availability in HEAD or phase completion.
+The two existing staged generated Go files are preserved. No push.

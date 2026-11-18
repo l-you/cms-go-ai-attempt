@@ -38,6 +38,10 @@
     {
       "includes": ["admin/src/app/media/page.tsx"],
       "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+    },
+    {
+      "includes": ["admin/src/features/media/media-choices.tsx"],
+      "linter": { "rules": { "suspicious": { "noReactSpecificProps": "off" } } }
     }
   ],
   "linter": {
