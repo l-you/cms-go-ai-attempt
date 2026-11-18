@@ -4424,3 +4424,17 @@ lint, Go race and SQL/GraphQL/admin codegen drift passed. The independent
 application contract is committed. SQL, API grants and GraphQL wiring stay
 with pending prerequisites in the worktree. Binary delivery and editor
 metadata/history remain open.
+
+## 2026-11-18 — Define localized media write commands
+
+**What.** Add typed media add-locale, edit and restore commands. Edit
+and restore bind the exact media, locale, expected revision ID and row
+version. Restore also binds an immutable source revision.
+
+**Why.** The API mutation contract and ADR-0008 require an exact optimistic
+precondition. Under the legacy CMS, alt, description and caption share the
+same locale. The new commands preserve those fields and their exact values.
+
+**Verification.** Core media tests cover valid and invalid command shapes,
+nullable text, exact scopes and head/source identity. The core race suite
+passed with 98.3% statement coverage across the media package.
