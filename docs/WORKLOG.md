@@ -4383,3 +4383,24 @@ history and an Atlas upgrade with registered media and an unchanged blob
 key. Atlas CE replay had no diagnostics and local apply succeeded.
 The schema stays with its dependent migrations in the worktree. Upload
 metadata capture and editor API commands remain open.
+
+## 2026-11-18 — Carry initial media text through worker registration
+
+**What** — Bind initial locale, alt, description and caption to the upload
+fingerprint and require them through the initialText shape (description
+and caption are optional). Persist the accepted fields under the restricted
+API role and publish revision one inside the worker registration transaction.
+
+**Why** — The initial text is editorial data. Reusing a command with changed
+text or locale must conflict, and a retry must preserve the accepted text
+even if the locale is disabled while verification runs.
+
+**Verification** — RED failed on the missing Go method and GraphQL field.
+Native Ory + GraphQL + RustFS passed in 7.986 s, including exact replay,
+changed text/locale conflict and disabled locale refusal. The compiled
+worker recovery suite passed in 7.140 s with an unchanged S3 version
+and one matching revision after restart. PostgreSQL completion, media
+history and a populated upgrade of a pre-text upload passed in 4.620 s.
+Strict Go lint, Go race, local Atlas apply/replay and SQL/GraphQL/admin
+codegen drift passed. The independent core fingerprint is committed.
+Migration and runtime wiring stay with pending prerequisite changes.

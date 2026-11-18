@@ -11,6 +11,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/RevoTale/cms-go/internal/core/identifier"
+	"github.com/RevoTale/cms-go/internal/core/locale"
 )
 
 const (
@@ -39,11 +40,13 @@ var (
 // UploadMetadata binds the declared object to a request without retaining client memory.
 // The declared MIME label is an assertion for the worker to verify.
 type UploadMetadata struct {
-	filename    string
-	mime        string
-	byteLength  int64
-	checksum    [sha256.Size]byte
-	hasChecksum bool
+	filename      string
+	mime          string
+	byteLength    int64
+	checksum      [sha256.Size]byte
+	hasChecksum   bool
+	initialLocale locale.Code
+	initialText   LocalizedText
 }
 
 // NewUploadMetadata validates the bounded declaration and preserves the exact display basename.
@@ -61,9 +64,12 @@ func NewUploadMetadata(filename, mime string, byteLength int64, checksum []byte)
 		return UploadMetadata{}, ErrUploadChecksum
 	}
 
+	var initial LocalizedText
+
 	result := UploadMetadata{
 		filename: filename, mime: mime, byteLength: byteLength,
 		checksum: [sha256.Size]byte{}, hasChecksum: checksum != nil,
+		initialLocale: "", initialText: initial,
 	}
 	copy(result.checksum[:], checksum)
 
@@ -99,7 +105,12 @@ func (metadata UploadMetadata) Fingerprint() [sha256.Size]byte {
 		encoded = append(encoded, metadata.checksum[:]...)
 	}
 
-	return sha256.Sum256(encoded)
+	base := sha256.Sum256(encoded)
+	if metadata.initialLocale != "" {
+		return metadata.localizedFingerprint(base)
+	}
+
+	return base
 }
 
 // TemporaryUploadKey derives storage identity only from a new CMS upload UUID.
