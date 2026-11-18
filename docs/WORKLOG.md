@@ -4302,3 +4302,22 @@ passed in 48.293 seconds.
 
 The restricted PostgreSQL creation store is verified. GraphQL mutation wiring and
 resource measurements follow in c3.
+
+## 2026-11-18 — Stage and hash bounded media payloads
+
+**What** — Stream exactly the expected byte count to a staging sink and
+return SHA-256 over those bytes. Require EOF after the accepted length and
+match the expected digest when present. A failed transfer may leave partial
+staging, which its owner discards. I/O failures remain distinct from proved
+length or digest mismatches.
+
+**Why** — The decoder and final copy need the exact bytes read from the
+accepted generation. A bounded stream also lets a worker keep staging on
+disk and avoid retaining the encoded payload in memory.
+
+**Verification** — RED reported the missing operation. Race tests cover
+exact length, the 20 MiB cap, short and extra bytes, checksum mismatch and
+interrupted reads or writes including at the length boundary. Full Go race
+and strict lint passed. The live RustFS test on the working tree staged both
+current and pinned-version bytes and matched their expected digests in
+the 1.390 s suite. Decoder and worker publication gates remain open.
