@@ -400,3 +400,15 @@ Q-024 covers golangci `ireturn` for the external-link retirement resolver.
   `internal/transport/graphql/link_write_resolver.go` and its exact diagnostic.
 - Authority. Owner delegation recorded in Q-021 on 2026-11-18.
 - Owner. Project maintainer. Expiry. 2027-02-04.
+
+Q-025 covers golangci `ireturn` for the two GraphQL upload mutation resolvers.
+
+- Evidence. Default-all lint reports `CreateMediaUpload returns interface
+  (github.com/RevoTale/cms-go/internal/transport/graphql/model.CreateMediaUploadResult)`
+  and `FinalizeMediaUpload returns interface
+  (github.com/RevoTale/cms-go/internal/transport/graphql/model.FinalizeMediaUploadResult)`.
+  gqlgen requires these types for the generated result unions.
+- Scope. Only those exact diagnostics in
+  `internal/transport/graphql/media_upload_resolver.go`.
+- Authority. Owner delegation recorded in Q-021 on 2026-11-18.
+- Owner. Project maintainer. Expiry. 2027-02-04.

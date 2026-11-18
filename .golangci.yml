@@ -129,6 +129,14 @@ linters:
         text: '^RetireExternalLink returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.ExternalLinkWriteResult\)$'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/media_upload_resolver\.go$'
+        text: '^CreateMediaUpload returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.CreateMediaUploadResult\)$'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/media_upload_resolver\.go$'
+        text: '^FinalizeMediaUpload returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.FinalizeMediaUploadResult\)$'
+        linters:
+          - ireturn
       - path: '^internal/transport/graphql/post_creation_resolver\.go$'
         text: '^CreatePost returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.CreatePostResult\)$'
         linters:
