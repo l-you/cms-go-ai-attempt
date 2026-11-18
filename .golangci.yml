@@ -113,6 +113,30 @@ linters:
         text: '^applyTagWrite returns interface'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/link_creation_resolver\.go$'
+        text: '^CreateExternalLink returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.CreateExternalLinkResult\)$'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/link_restore_resolver\.go$'
+        text: '^RestoreExternalLink returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.ExternalLinkRestoreResult\)$'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/link_write_resolver\.go$'
+        text: '^(EditExternalLinkTarget|EditExternalLinkTitle|AddExternalLinkLocale|applyExternalLinkWrite) returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.ExternalLinkWriteResult\)$'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/post_creation_resolver\.go$'
+        text: '^CreatePost returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.CreatePostResult\)$'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/post_draft_resolver\.go$'
+        text: '^SavePostTranslationDraft returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.SavePostTranslationDraftResult\)$'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/post_shared_draft_resolver\.go$'
+        text: '^SavePostSharedDraft returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.SavePostSharedDraftResult\)$'
+        linters:
+          - ireturn
       - path: '^internal/transport/graphql/author_creation_resolver\.go$'
         text: '^CreateAuthor returns interface'
         linters:
