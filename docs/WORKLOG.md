@@ -4404,3 +4404,23 @@ history and a populated upgrade of a pre-text upload passed in 4.620 s.
 Strict Go lint, Go race, local Atlas apply/replay and SQL/GraphQL/admin
 codegen drift passed. The independent core fingerprint is committed.
 Migration and runtime wiring stay with pending prerequisite changes.
+
+## 2026-11-18 — Read public media in one exact locale
+
+**What** — Add the public media read use case, SQL projection, narrow API
+grants and gqlgen query. Return current localized text and verified media
+dimensions, type and length. An absent locale or deleted media returns null.
+
+**Why** — Public pages need current localized presentation details without
+editorial history, creator data or object storage coordinates.
+
+**Verification** — RED rejected the missing GraphQL field. The standalone API
+with native Ory and PostgreSQL passed in 3.327 s. The anonymous fixture checked
+a current revision change, optional null/empty text, missing and disabled
+locales with a default translation present, and soft deletion. Restricted
+PostgreSQL projection/history/readiness passed in 1.837 s, including denied
+object-key, creator, current-revision, history and write access. Strict Go
+lint, Go race and SQL/GraphQL/admin codegen drift passed. The independent
+application contract is committed. SQL, API grants and GraphQL wiring stay
+with pending prerequisites in the worktree. Binary delivery and editor
+metadata/history remain open.
