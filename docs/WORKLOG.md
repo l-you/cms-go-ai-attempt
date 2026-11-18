@@ -4486,3 +4486,20 @@ also passed. The actual S3 adapter and real RustFS acceptance are verified
 in the worktree but are not part of this commit; no API endpoint, byte
 presentation, production policy or phase completion is claimed. Existing
 two staged generated Go files are preserved. No push.
+
+## P07.07b0 checkpoint: application live-file eligibility
+
+**What.** Commit the download store contract and application service that
+resolves one live typed blob before signing its grant. The request clock
+is captured before lookup, and a missing identity returns no grant.
+**Why.** Client-supplied object keys must never authorize storage reads;
+live identity and expiry belong in the application boundary, independently
+of gqlgen, PostgreSQL or S3 types.
+**Verification.** Clean HEAD plus only the two new application files passed
+all application race tests in an isolated Dev Container checkout (1.028 s).
+The broader worktree's PG/native API/browser checks, strict Go lint, full
+race and generation drift pass as recorded above. No adapter, API wiring,
+DB privilege or storage configuration is included in this commit. That
+worktree integration still fails the 16 MiB read probe (17.09765625 MiB),
+and full mixed-media resource acceptance remains open. Existing staged Go
+GraphQL files are preserved. No push or production action.
