@@ -145,6 +145,14 @@ decoded pixel bound, and metadata limits. SVG is excluded initially because it i
 Object reads use bounded buffers and timeouts. Generated and uploaded files share the same
 verification pipeline.
 
+The raster adapter currently verifies the legacy generation formats PNG, JPEG,
+and WebP. It scans up to 1 MiB for decode configuration, caps each side at
+8192 pixels and caps the decoded image at 16,777,216 pixels. It fully decodes
+the staged image and compares its dimensions to the configuration before
+returning dimensions. These are worker budgets; the API still never decodes
+image bodies. Legacy uploads accepted any image MIME. Additional formats and
+animation coverage remain part of the media parity gate.
+
 Delete first checks all retained revision and author references. An accepted delete marks the media
 unavailable. When no media record references its blob, it emits a blob-deletion job with a recovery
 delay. The job rechecks references before deleting. Failure remains visible and retryable.

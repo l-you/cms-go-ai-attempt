@@ -4321,3 +4321,23 @@ interrupted reads or writes including at the length boundary. Full Go race
 and strict lint passed. The live RustFS test on the working tree staged both
 current and pinned-version bytes and matched their expected digests in
 the 1.390 s suite. Decoder and worker publication gates remain open.
+
+## 2026-11-18 — Verify raster format and dimensions before publication
+
+**What** — Add a worker-side PNG/JPEG/WebP adapter for staged bytes. Bound
+configuration scans to 1 MiB, each side to 8192 pixels and decoded images
+to 16,777,216 pixels. Fully decode and recheck the dimensions. Pin the
+Go WebP decoder at v0.48.0 and update its x/text and x/sync requirements.
+The depguard rule permits that decoder only in this adapter.
+
+**Why** — The legacy generator supports these three formats. A plausible
+header or declared MIME does not establish valid image data. Early bounds
+prevent the worker from allocating pixels based only on an untrusted header.
+
+**Verification** — RED failed on the absent adapter. Tests decode valid
+PNG/JPEG/WebP and reject wrong MIME, truncated PNG, an oversized JPEG
+header and dimensions above both limits. Live RustFS exercised signed PUT,
+HEAD, conditional GET, SHA-256 and PNG decode in the 1.380 s raster suite.
+Strict lint, full Go race and Go module verification passed. The tagged
+integration test stays with its uncommitted S3 prerequisites. The worker
+claim/publication path and additional legacy formats remain open.

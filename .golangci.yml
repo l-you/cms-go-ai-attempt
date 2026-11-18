@@ -14,6 +14,7 @@ linters:
             - '$all'
             - '!$test'
             - '!**/internal/adapters/postgres/**'
+            - '!**/internal/adapters/raster/**'
             - '!**/internal/adapters/idnahost/**'
             - '!**/internal/transport/graphql/**'
           allow:
@@ -58,6 +59,13 @@ linters:
           allow:
             - '$gostd'
             - golang.org/x/net/idna
+        raster:
+          files:
+            - '**/internal/adapters/raster/**'
+            - '!$test'
+          allow:
+            - '$gostd'
+            - golang.org/x/image/webp
         application:
           files:
             - '**/internal/application/**'
