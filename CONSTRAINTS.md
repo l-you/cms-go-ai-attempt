@@ -370,3 +370,13 @@ The delegation applies to lint exceptions. Each exception still needs a
 specific framework or correctness requirement, the narrowest enforceable
 scope, and a ledger entry with the exact diagnostic and verification.
 Other quality gates and approval boundaries are unchanged.
+
+Q-022 covers golangci `ireturn` for the whole-post withdrawal resolver.
+
+- Evidence. Default-all lint reports the generated
+  `UnpublishAllPostLocalesResult` interface. gqlgen requires that union
+  for typed acceptance, rejection and command conflict.
+- Scope. Only `UnpublishAllPostLocales` in
+  `internal/transport/graphql/post_wide_unpublish_resolver.go` and its exact diagnostic.
+- Authority. Owner delegation recorded in Q-021 on 2026-11-18.
+- Owner. Project maintainer. Expiry. 2027-02-04.
