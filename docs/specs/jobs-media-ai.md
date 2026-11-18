@@ -120,6 +120,19 @@ locale. Limits may increase only after provider-rate, correctness, cost, and wor
    unreferenced object for cleanup.
 8. The browser observes job/media state and receives stable metadata, never storage credentials.
 
+The initial upload declaration preserves the exact UTF-8 display basename
+up to 255 bytes and rejects paths, control characters and blank or dot names.
+Declared MIME is a lowercase `image/` label of at most 127 bytes without parameters.
+SVG is excluded and the worker verifies the actual decoder and bytes. Length is
+1 byte through 20 MiB. An optional SHA-256 digest has exactly 32 bytes.
+
+The temporary key is `uploads/<uuidv7>`, generated independently of the filename.
+A scoped command UUID binds to the filename, MIME, length and optional digest.
+The fingerprint is SHA-256 over the `cms.media.upload/v1` namespace plus a zero
+byte, then the filename and MIME each prefixed by the Go signed varint of
+their UTF-8 lengths, the length as a signed varint, and the 32 digest bytes
+when present.
+
 The API never proxies upload/download bodies. Multipart upload is excluded initially because the
 20 MiB cap does not require it. Raising the cap requires a multipart lifecycle and abandoned-part
 cleanup specification.
