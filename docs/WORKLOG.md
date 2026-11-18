@@ -4363,3 +4363,23 @@ suite passed in 1.448 s. Strict Go lint, full Go race and the native
 media GraphQL regression passed. Only the independent core identity
 is in this commit. The S3 and worker operation stay with their
 prerequisites in the worktree.
+
+## 2026-11-18 — Add localized media text and revision history
+
+**What** — Define required alt text and optional description/caption as
+exact UTF-8 values with byte limits. Add a PostgreSQL current head and
+immutable text snapshots per media/locale. The database requires matched
+head fields and versions and checks exact source text on restore.
+
+**Why** — A media variant needs localized editorial history independent
+of blob deduplication. Restoring an old caption must neither rewrite
+other locales nor change which bytes back the media.
+
+**Verification** — RED failed on the absent Go text type and PostgreSQL
+tables. Strict lint, Go race and sqlc drift passed. PostgreSQL history,
+blob and schema tests passed in 1.833 s. They exercised exact text restore,
+cross-locale rejection, altered restore text, version skips, immutable
+history and an Atlas upgrade with registered media and an unchanged blob
+key. Atlas CE replay had no diagnostics and local apply succeeded.
+The schema stays with its dependent migrations in the worktree. Upload
+metadata capture and editor API commands remain open.
