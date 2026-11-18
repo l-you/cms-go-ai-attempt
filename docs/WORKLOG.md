@@ -4470,3 +4470,19 @@ scope is quality configuration and documentation only. The new component,
 API and prior media/editor prerequisites remain verified in the worktree;
 this commit does not assert their availability in HEAD or phase completion.
 The two existing staged generated Go files are preserved. No push.
+
+## P07.07a1 checkpoint: private download grant contract
+
+**What.** Commit the application GET signer port, 60-second maximum and
+bearer-safe grant with diagnostic tests, plus the approved private-bucket
+delivery decision. This is a typed application contract with no new I/O.
+**Why.** Direct S3 delivery must stay within the approved expiry and avoid
+leaking bearer URLs through fmt, JSON or structured logs. Core blob values
+remain independent of storage; API authorization belongs in later wiring.
+**Verification.** Clean HEAD plus only the two new application files passed
+all application tests under race in an isolated Dev Container checkout
+(1.026 s). Current worktree full Go race and every strict Go lint tag set
+also passed. The actual S3 adapter and real RustFS acceptance are verified
+in the worktree but are not part of this commit; no API endpoint, byte
+presentation, production policy or phase completion is claimed. Existing
+two staged generated Go files are preserved. No push.

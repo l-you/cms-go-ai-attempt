@@ -331,3 +331,16 @@ must reach success, failure, or unknown based on evidence.
 Each job and attempt logs stable IDs, kind, state transition, lease timing, provider request ID when
 safe, duration, retry class, and bounded usage. Logs never include full content or prompt bodies.
 Metrics use bounded labels: job kind/state/error class, never entity IDs or locale-generated text.
+
+## Binary delivery decision (owner, 2026-11-19)
+
+The final blob bucket stays private. Verified live media is delivered through
+short-lived signed S3 GET URLs with a 60-second maximum validity. API services
+return/redirect to the URL and never proxy object bodies. A grant already issued
+may remain usable until its original expiry even after the media is retired;
+the owner accepted this bounded revocation delay. Public CDN URLs are not the
+initial delivery contract. Credential expiry may shorten a grant, never extend
+it. Signing secrets and signed URLs must not enter logs or persistent browser
+storage. The API's final-bucket identity requires read-only object access;
+worker write permissions remain distinct. Physical deletion's version/key
+contract is still a separate open decision.
