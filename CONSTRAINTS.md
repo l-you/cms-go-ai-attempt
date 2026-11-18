@@ -354,3 +354,19 @@ Q-020 covers Biome `noDefaultExport` for the nine existing Next.js entry points.
   `recovery/page.tsx`, `verification/page.tsx` under `admin/src/app/`.
 - Authority. The owner approved only these nine files on 2026-11-18.
 - Owner: project maintainer. Expiry: 2027-02-04.
+
+Q-021 covers golangci `ireturn` for the exact-locale withdrawal resolver.
+
+- Evidence. Default-all lint reports the generated `UnpublishPostResult`
+  interface. gqlgen requires the union to return acceptance, rejection,
+  or command conflict through the typed GraphQL contract.
+- Scope. Only `UnpublishPost` in
+  `internal/transport/graphql/post_unpublish_resolver.go` and its exact diagnostic.
+- Authority. The owner approved this signature on 2026-11-18 and delegated
+  approval of justified future lint exceptions in this project.
+- Owner. Project maintainer. Expiry. 2027-02-04.
+
+The delegation applies to lint exceptions. Each exception still needs a
+specific framework or correctness requirement, the narrowest enforceable
+scope, and a ledger entry with the exact diagnostic and verification.
+Other quality gates and approval boundaries are unchanged.

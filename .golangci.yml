@@ -145,6 +145,10 @@ linters:
         text: '^RestorePost returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.RestorePostResult\)$'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/post_unpublish_resolver\.go$'
+        text: '^UnpublishPost returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.UnpublishPostResult\)$'
+        linters:
+          - ireturn
       - path: '^internal/transport/graphql/author_creation_resolver\.go$'
         text: '^CreateAuthor returns interface'
         linters:
