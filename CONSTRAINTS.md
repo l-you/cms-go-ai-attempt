@@ -332,3 +332,13 @@ Q-018 covers golangci `ireturn` for nine named gqlgen result signatures.
   `post_shared_draft_resolver.go`, all under `internal/transport/graphql/`.
 - Authority. The owner explicitly approved exactly these nine signatures on 2026-11-18.
 - Owner: project maintainer. Expiry: 2027-02-04.
+
+Q-019 covers golangci `ireturn` for two named gqlgen publication and restore signatures.
+
+- Evidence. Strict lint reported the exact `PublishPostResult` and
+  `RestorePostResult` union signatures. Both methods implement gqlgen's generated
+  `MutationResolver` and the GraphQL mutation contract requires a result union.
+- Scope. Only `PublishPost` in `internal/transport/graphql/post_publish_resolver.go`
+  and `RestorePost` in `internal/transport/graphql/post_restore_resolver.go`.
+- Authority. The owner explicitly approved both exact diagnostics on 2026-11-18.
+- Owner: project maintainer. Expiry: 2027-02-04.

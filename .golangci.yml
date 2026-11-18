@@ -137,6 +137,14 @@ linters:
         text: '^SavePostSharedDraft returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.SavePostSharedDraftResult\)$'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/post_publish_resolver\.go$'
+        text: '^PublishPost returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.PublishPostResult\)$'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/post_restore_resolver\.go$'
+        text: '^RestorePost returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.RestorePostResult\)$'
+        linters:
+          - ireturn
       - path: '^internal/transport/graphql/author_creation_resolver\.go$'
         text: '^CreateAuthor returns interface'
         linters:
