@@ -153,6 +153,10 @@ linters:
         text: '^UnpublishAllPostLocales returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.UnpublishAllPostLocalesResult\)$'
         linters:
           - ireturn
+      - path: '^internal/transport/graphql/post_delete_resolver\.go$'
+        text: '^DeletePost returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.DeletePostResult\)$'
+        linters:
+          - ireturn
       - path: '^internal/transport/graphql/author_creation_resolver\.go$'
         text: '^CreateAuthor returns interface'
         linters:

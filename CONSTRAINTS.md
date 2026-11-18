@@ -380,3 +380,13 @@ Q-022 covers golangci `ireturn` for the whole-post withdrawal resolver.
   `internal/transport/graphql/post_wide_unpublish_resolver.go` and its exact diagnostic.
 - Authority. Owner delegation recorded in Q-021 on 2026-11-18.
 - Owner. Project maintainer. Expiry. 2027-02-04.
+
+Q-023 covers golangci `ireturn` for the post deletion resolver.
+
+- Evidence. Default-all lint reported the generated `DeletePostResult`
+  interface. gqlgen requires the union for acceptance, rejection and
+  command conflict.
+- Scope. Only `DeletePost` in
+  `internal/transport/graphql/post_delete_resolver.go` and its exact diagnostic.
+- Authority. Owner delegation recorded in Q-021 on 2026-11-18.
+- Owner. Project maintainer. Expiry. 2027-02-04.
