@@ -9,6 +9,9 @@
       "biome.json",
       "!!cms",
       "!!.pnpm-store",
+      "!!admin/.next",
+      "!!admin/out",
+      "!admin/next-env.d.ts",
       "!admin/src/generated"
     ]
   },
@@ -30,6 +33,10 @@
         "admin/src/app/recovery/page.tsx",
         "admin/src/app/verification/page.tsx"
       ],
+      "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+    },
+    {
+      "includes": ["admin/src/app/media/page.tsx"],
       "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
     }
   ],

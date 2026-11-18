@@ -4438,3 +4438,19 @@ same locale. The new commands preserve those fields and their exact values.
 **Verification.** Core media tests cover valid and invalid command shapes,
 nullable text, exact scopes and head/source identity. The core race suite
 passed with 98.3% statement coverage across the media package.
+
+### Q-029 — Static admin Biome boundary
+
+**What.** Exclude generated Next.js output and next-env.d.ts from source
+lint, and allow only noDefaultExport for admin/src/app/media/page.tsx.
+Record the framework requirement and delegated approval in CONSTRAINTS.md.
+
+**Why.** Keep application sources under strict Biome checks while treating
+Next.js generated output as build artifacts and its default page export
+as a required framework contract. Q-020 and all other rules keep their scope.
+
+**Verification.** task lint:admin, both TypeScript projects and native
+static-admin browser acceptance passed with this configuration.
+
+**Gate.** Configuration-only checkpoint. Media application code and its
+existing uncommitted prerequisites remain in the worktree.

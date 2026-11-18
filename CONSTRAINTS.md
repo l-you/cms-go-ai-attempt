@@ -412,3 +412,11 @@ Q-025 covers golangci `ireturn` for the two GraphQL upload mutation resolvers.
   `internal/transport/graphql/media_upload_resolver.go`.
 - Authority. Owner delegation recorded in Q-021 on 2026-11-18.
 - Owner. Project maintainer. Expiry. 2027-02-04.
+
+Q-029 covers Biome default exports for the media library Next.js route.
+
+- Evidence. Strict lint rejects the default export in admin/src/app/media/page.tsx.
+  Next.js App Router requires a default page component export.
+- Scope. Only noDefaultExport in that exact file. Q-020 remains unchanged.
+- Authority. Owner delegation recorded in Q-021 and reaffirmed on 2026-11-18.
+- Owner. Project maintainer. Expiry. 2027-02-04.
