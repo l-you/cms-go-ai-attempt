@@ -1,0 +1,40 @@
+# github.com/RevoTale/cms-go/cmd/cms-api
+runtime.runPerThreadSyscall: nosplit stack over 792 byte limit
+runtime.runPerThreadSyscall<1>
+    grows 720 bytes, calls runtime.fatal<1>
+        grows 64 bytes, calls runtime.systemstack<0>
+            grows 16 bytes, calls indirect
+                grows 0 bytes, calls runtime.morestack<0>
+                8 bytes over limit
+            grows 16 bytes, calls runtime.abort<0>
+            8 bytes over limit
+            grows 16 bytes, calls gosave_systemstack_switch<23>
+                grows 0 bytes, calls runtime.abort<0>
+                8 bytes over limit
+            grows 16 bytes, calls runtime.save_g<0>
+            8 bytes over limit
+            grows 16 bytes, calls indirect
+                grows 0 bytes, calls runtime.morestack<0>
+                8 bytes over limit
+            grows 16 bytes, calls runtime.save_g<0>
+            8 bytes over limit
+        grows 64 bytes, calls runtime.fatalthrow<1>
+            grows 64 bytes, calls runtime.systemstack<0>
+                grows 16 bytes, calls indirect
+                    grows 0 bytes, calls runtime.morestack<0>
+                    72 bytes over limit
+                grows 16 bytes, calls runtime.abort<0>
+                72 bytes over limit
+                grows 16 bytes, calls gosave_systemstack_switch<23>
+                    grows 0 bytes, calls runtime.abort<0>
+                    72 bytes over limit
+                grows 16 bytes, calls runtime.save_g<0>
+                72 bytes over limit
+                grows 16 bytes, calls indirect
+                    grows 0 bytes, calls runtime.morestack<0>
+                    72 bytes over limit
+                grows 16 bytes, calls runtime.save_g<0>
+                72 bytes over limit
+exit status 2
+exit status 1
+exit status 1

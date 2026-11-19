@@ -1,0 +1,4 @@
+bb48d134cb5558a9c01363efc672ac5075cc6429befff30be315e37d104cfbf2  bin/cms-api
+169c2cc47d5068a441d82454573f0f04088f303f44025c15698c353b8b6b2db8  /tmp/cms-go-garble-tiny-api
+15b38c724d8a5ca2765525fb5cb2fbf645f8424394d1bfeeacd31935c920a10e  /tmp/cms-go-garble-normal-api
+46f75909d30783326d2faaaa29bbada7b97f1bc201d5fe36524bb1614b156adf  /tmp/cms-go-garble-tiny-default-api

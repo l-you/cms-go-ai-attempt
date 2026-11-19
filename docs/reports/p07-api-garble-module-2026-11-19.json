@@ -1,0 +1,16 @@
+{
+	"Path": "mvdan.cc/garble",
+	"Version": "v0.18.0",
+	"Info": "/go/pkg/mod/cache/download/mvdan.cc/garble/@v/v0.18.0.info",
+	"GoMod": "/go/pkg/mod/cache/download/mvdan.cc/garble/@v/v0.18.0.mod",
+	"Zip": "/go/pkg/mod/cache/download/mvdan.cc/garble/@v/v0.18.0.zip",
+	"Dir": "/go/pkg/mod/mvdan.cc/garble@v0.18.0",
+	"Sum": "h1:PWKaJuaU7pN8Wdb8R++L324hjRCYb53HWRAj+/g8aJY=",
+	"GoModSum": "h1:CKUeF8Iv9cDz2UraZbKufmbv/wX8dUqVjUijcLf5W0s=",
+	"Origin": {
+		"VCS": "git",
+		"URL": "https://github.com/burrowers/garble",
+		"Hash": "2c27eb365c923b9aae4f65fdddf484d6362fc2bf",
+		"Ref": "refs/tags/v0.18.0"
+	}
+}

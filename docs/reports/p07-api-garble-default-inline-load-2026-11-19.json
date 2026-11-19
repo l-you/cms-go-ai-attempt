@@ -1,0 +1,5 @@
+{
+  "encoding": "utf-8",
+  "sha256": "9ea6808b85228aa395db17d21f6bdb0bcddf743a1e2bb346403a727dcf76b0cf",
+  "text": "--- FAIL: TestAPIProtectedResourceProbe (70.80s)\n    api_resource_integration_test.go:62: \n        \tError Trace:\t/workspaces/cms-go/internal/adapters/ory/api_resource_integration_test.go:62\n        \tError:      \tReceived unexpected error:\n        \t            \tAPI VmHWM exceeds 16 MiB\n        \t            \tAPI VmHWM exceeds 16 MiB\n        \tTest:       \tTestAPIProtectedResourceProbe\n    api_resource_integration_test.go:63: \n        \tError Trace:\t/workspaces/cms-go/internal/adapters/ory/api_resource_integration_test.go:63\n        \tError:      \tShould be true\n        \tTest:       \tTestAPIProtectedResourceProbe\nFAIL\nFAIL\tgithub.com/RevoTale/cms-go/internal/adapters/ory\t70.801s\nFAIL\n"
+}

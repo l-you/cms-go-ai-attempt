@@ -4774,3 +4774,45 @@ Named observations of the restored original confirm HTTP200 for duplicate
 variables, duplicate nested extensions and invalid UTF-8 variables; the candidate
 required400 for all three. Its protocol tightening is rejected with the candidate.
 The owned compatibility observation source was also removed.
+
+## 2026-11-19 — P02.06j: rejected pinned compiler-wrapper experiment
+
+**What.** Inspected pinned Garble v0.18.0 source and current operational caveats,
+then built isolated temporary controls under existing Go1.27.3/Linux arm64.
+Kept module sums/build logs/binary hashes/native raw reports. No project dependency
+was added; normal container module/build caches only, no host install.
+
+**Why.** Prior owned-PTE attribution measured substantial function/type metadata;
+a smaller metadata representation deserved an actual kernel test before any
+material compiler/diagnostic proposal. File size could not establish RSS.
+
+**Verification.** Tiny/all-no-inlining failed the unchanged nosplit link check.
+Runtime-only inlining built a12,714,108-byte candidate, but API and independent
+fmt/runtime smoke program both exited2 before main/readiness. Tiny/default
+inlining smoke/API controls reached main; non-Tiny API control also reached normal
+missing-config validation. Exact internal fatal cause remains unknown; no check
+was bypassed. Startup native report completed zero requests and is not acceptance.
+Tiny/default-inlining API then completed7000 correct native Ory/PostgreSQL/HTTP
+responses,701 samples, but VmHWM19,910,656 bytes FAILED. No single-mechanism causal
+RSS claim because wrapper and inlining differ. Rebuilt/restored ordinary API;
+build info confirms normal flags and missing-config exit1/structured error.
+Project go.mod/go.sum hashes stayed exact; original staged GraphQL entries preserved.
+
+**Gate.** All variants rejected, no source/compiler/CI/diagnostic policy adopted.
+The pending order proposal does not change the large-feature stop condition.
+Full92-requirement implementation/final mixed load and16 MiB remain open. No
+production action or push. See reports/p07-api-garble-2026-11-19.md.
+
+Fresh-context review requested retained reduced/control/restoration evidence and
+Final/max reconciliation. Added actual minimal/API output, normal build metadata,
+manifest/default-report hashes and exact original staged-blob comparison. The
+rebuilt normal binary differs from the saved one (VCS defa6c5 versus4f3d92f);
+no byte-identical binary claim. Final VmHWM19,619,840 and aggregate19,910,656
+are not simultaneous: sampler is canceled/joined after Final, and its maximum
+has no timestamp. Both fail; retain larger observation without assigning a load
+phase or asserting kernel counter decrease. No complete dirty-tree hash snapshot
+was retained. Cross-model review skipped: autonomous context.
+
+Raw Go failure/build-info output contains whitespace rejected by Git checks.
+Stored those three outputs losslessly as UTF-8 JSON text plus SHA256; verified
+exact decode/hash round trips. No whitespace check or raw content was weakened.

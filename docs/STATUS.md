@@ -344,3 +344,12 @@ Candidate also tightened nested extension duplicate-key rejection. Exact origina
 decoder/contract restored; normal API rebuilt, transport race/strict lint pass.
 [Evidence and reproduction](reports/p07-api-typed-envelope-2026-11-19.md).
 The phase-order proposal remains unanswered; no requirement or gate changed.
+
+### P02.06j: compiler metadata experiment rejected
+
+Pinned Garble Tiny with current no-inlining policy failed build/startup controls;
+normal-inlining Tiny reached7000 correct native responses but FAILED at19,910,656
+bytes VmHWM. Startup-only samples are not memory passes. Ordinary Go binary/build
+policy restored, source/manifests unchanged; no diagnostic loss adopted.
+[Exact evidence](reports/p07-api-garble-2026-11-19.md). Phase-order decision remains
+unanswered; full implementation/mixed acceptance and16 MiB remain mandatory.
