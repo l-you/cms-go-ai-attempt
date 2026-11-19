@@ -254,6 +254,20 @@ tasks:
           PROFILE: '{{.COVERAGE_RUN}}/tests.out,{{.COVERAGE_RUN}}/processes.out'
           COMPLETE: 'true'
 
+  security:go:
+    desc: Reject known reachable Go vulnerabilities in runtime and native/test build scopes.
+    cmds:
+      - task: go:version
+      - go tool -modfile=tools/security/go.mod govulncheck -format=text -show=version,traces ./...
+      - go tool -modfile=tools/security/go.mod govulncheck -format=text -show=version,traces -tags=integration,s3integration -test ./...
+
+  security:go:tool:
+    desc: Verify real affected/fixed scanner fixtures without executing vulnerable code.
+    dir: tools/security
+    cmds:
+      - go test -tags=securityintegration -parallel=2 -count=1 -timeout=3m ./...
+      - go tool -modfile=../go.mod golangci-lint run --config ../../.golangci.yml --build-tags=securityintegration ./...
+
   test:coverage:tool:
     desc: Verify the pinned reporter and exact nonempty coverage boundaries.
     dir: tools/coverage

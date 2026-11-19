@@ -17,7 +17,11 @@ The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databa
 | --- | --- |
 | `task test` | Run Go and TS tests; optional Go flags follow `--` |
 | `task test:race` | Run tests with the race detector |
-| `task test:coverage` | Report coverage; threshold enforcement is still pending |
+| `task test:coverage` | Report-only coverage; blocking core/native gates are separate |
+| `task test:coverage:core` | Fresh core collection and exact90% gate |
+| `task test:coverage:native COVERAGE_RUN=<fresh-project-coverage-path>` | Real native/process coverage and exact90/80/completeness gates |
+| `task security:go` | Blocking runtime/native source scan; current result is recorded in docs/STATUS.md |
+| `task security:go:tool` | Real affected/fixed scanner fixture regressions |
 | `task lint:go` | Pinned golangci-lint 2.15.0 with `default: all` |
 | `task format:check` | Check Go formatting without changing files |
 | `task check:architecture` | Check real core dependency graph and forbidden-import fixtures |

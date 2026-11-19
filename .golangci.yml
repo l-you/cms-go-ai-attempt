@@ -103,6 +103,12 @@ linters:
     generated: strict
     presets: []
     rules:
+      # Q-031: private test fixture path, fixed pinned Go command, no shell.
+      - path: '^tools/security/scanner_integration_test\.go$'
+        text: '^G204: Subprocess launched with variable$'
+        source: '^\s*command := exec\.CommandContext\(t\.Context\(\), "go", "tool", "-modfile=go\.mod",$'
+        linters:
+          - gosec
       - path: '^internal/transport/graphql/resolver\.go$'
         text: '^Query returns interface'
         linters:

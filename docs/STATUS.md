@@ -8,10 +8,12 @@ Stage 5: implementation. P01 foundation is verified locally. Current API resourc
 is FAILED against 16 MiB; historical feasibility results do not establish current compliance.
 P03–P07 functional implementation remains in progress; final mixed workload is unverified.
 
-Next independent task: [P01.07 coverage enforcement](tasks/p01.md). Fresh unit-only
-core coverage is93.4089%; non-generated files in that profile are41.1438%, with
-native/cross-process coverage not yet merged. Enforce the existing90/80 bar;
-large functional phases and the16 MiB/full-mix condition remain unchanged.
+Current independent quality task: [P01.08 Go vulnerability gates](tasks/p01.md).
+Pinned scanner/tool regressions and Task/CI enforcement are verified, but root
+and native/test scans FAIL GO-2026-6859 under Go1.27.3. Current CMS exploitability
+is not demonstrated; no finding is suppressed. The dedicated Go1.27.4 upgrade
+is [prepared for owner approval](plans/go-1.27.4-security-upgrade.md), not applied.
+Coverage wiring/native evidence is recorded below;16 MiB/full-mix gates remain open.
 
 P01.07 reporter checkpoint: pinned v2.23.0 with exact nonempty90/80 gates;
 core collection passes907/971. Tool fixtures/race and strict lint pass. Unit-only

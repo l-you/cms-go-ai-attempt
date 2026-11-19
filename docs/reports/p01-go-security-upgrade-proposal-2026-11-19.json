@@ -1,0 +1,43 @@
+{
+  "proposedImage": "golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d",
+  "patchSHA256": "140d6b0f9031823371db769211aade88b332797a192475db414db9a359813ecf",
+  "files": [
+    "go.mod",
+    "tools/go.mod",
+    "tools/ci/go.mod",
+    "tools/sql/go.mod",
+    "tools/graphql/go.mod",
+    "tools/coverage/go.mod",
+    "tools/security/go.mod",
+    "tools/coverage/reporter_test.go",
+    "tools/security/scanner_integration_test.go",
+    "Taskfile.yml",
+    ".devcontainer/devcontainer.json",
+    "CONSTRAINTS.md",
+    "README.md",
+    "docs/specs/operations-migration.md",
+    ".woodpecker/quality.yml",
+    ".woodpecker/postgres.yml"
+  ],
+  "applied": false,
+  "containerRebuilt": false,
+  "toolchainDownloaded": false,
+  "registrySource": "docker buildx imagetools inspect golang:1.27.4-trixie",
+  "platforms": [
+    {
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "digest": "sha256:2cd7e1ebf475c6208122d2b9cefc638d98fcc8dfd8554c8872c9dd0c21f4ac61"
+    },
+    {
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      },
+      "digest": "sha256:96335ac31f35abde9f40cbb1032e06d8571fc43c51230e9a90e14145debc6199"
+    }
+  ]
+}

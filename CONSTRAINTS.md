@@ -432,3 +432,17 @@ Q-030 covers Biome noReactSpecificProps for the media choice label.
 - Verification. Strict TypeScript and native browser selection/axe validate
   the association. No source suppressions or general React rule exclusion.
 - Owner. Project maintainer. Expiry. 2027-02-04.
+
+Q-031 covers gosec G204 for the real scanner regression's owned temporary path.
+
+- Evidence. `scanFixture` invokes the fixed `go tool -modfile=go.mod govulncheck`
+  command with `-C` set only from `scannerFixture`/`t.TempDir`. Both private callers
+  use generated fixed source and versions; argv is passed directly without a shell.
+  The scanner analyzes that source; the vulnerable fixture is never executed.
+- Scope. Only the exact G204 message in `tools/security/scanner_integration_test.go`
+  and the exact source line naming that fixed pinned command. No other process,
+  security check or scanner finding is exempt. The actual net/http finding remains
+  blocking and has no suppression.
+- Authority. Owner delegation recorded in Q-021 on 2026-11-18.
+- Owner. Project maintainer. Expiry. 2027-02-04; remove sooner if the command/provenance
+  changes or the analyzer recognizes this owned-fixture path.

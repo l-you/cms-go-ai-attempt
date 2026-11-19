@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-19",
+  "scope": "10d7785 plus dirty working tree; no claim of full clean-HEAD or hosted execution",
+  "scanner": "govulncheck@v1.10.0",
+  "go": "go1.27.3",
+  "database": "https://vuln.go.dev",
+  "databaseUpdated": "2026-11-11T02:51:11Z",
+  "logs": {
+    "root": {
+      "path": "docs/reports/p01-govuln-root-2026-11-19.json",
+      "sha256": "59a31f896864f5ef159e3093e55e242d96178ffab1b8c1b5544ad86d93cbedcc",
+      "exitCode": 3
+    },
+    "native": {
+      "path": "docs/reports/p01-govuln-native-2026-11-19.json",
+      "sha256": "a4fa47ba7b2d4ca54c6222661e4efcf0e6794bd9bca874cca5b0cc9c341d047a",
+      "exitCode": 3
+    }
+  },
+  "finding": "GO-2026-6859",
+  "fixedIn": "go1.27.4",
+  "thirdPartyFindingsReported": 0,
+  "status": "FAILED scanner gate; current application exploitability not demonstrated",
+  "conditions": "advisory requires MaxBytesReader/MaxBytesHandler concurrent body reads and header writes; current JSON-only CMS uses io.LimitReader",
+  "negativeFixture": {
+    "module": "golang.org/x/text@v0.3.7",
+    "entrypoint": "language.ParseAcceptLanguage",
+    "finding": "GO-2022-1059",
+    "scannerExitCode": 3,
+    "codeExecuted": false
+  },
+  "positiveFixture": {
+    "module": "golang.org/x/text@v0.44.0",
+    "scannerExitCode": 0,
+    "codeExecuted": false
+  },
+  "upgradeApplied": false,
+  "containerRebuilt": false,
+  "hostedCI": false,
+  "osvSeverityGate": "pending",
+  "gitleaks": "pending",
+  "limits": [
+    "Static symbol matches are conservative; findings are not proof of a satisfiable exploit path",
+    "Source scans do not verify native RustFS/Ory binaries, OS image packages, frontend dependencies or reflection-only edges",
+    "JSON/SARIF output cannot be used as a blocking exit-status gate"
+  ]
+}

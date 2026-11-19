@@ -4998,3 +4998,24 @@ installation and clean-HEAD full native collection are explicitly unverified.
 **Gate:** Local wiring/evidence complete; no full CMS or RAM acceptance. Next
 independent gap is enforced Go vulnerability scanning. [Evidence](reports/p01-native-ci-2026-11-19.md).
 No production operation, container rebuild, push or deployment.
+
+## 2026-11-19: P01.08 blocking Go vulnerability scanner
+
+**What:** Pin official govulncheck1.10.0 in tools/security; add real affected/fixed
+fixture regressions and text-mode root/native Task/Woodpecker gates. Q-031 is an
+exact delegated lint exception for an owned test path, not a vulnerability waiver.
+**Why:** The approved contract requires actual reachable-known-vulnerability checks;
+JSON/SARIF successful exit status alone would silently bypass that bar.
+**Verification:** Real x/text0.3.7 ParseAcceptLanguage fixture returns finding
+GO-2022-1059/exit3;0.44.0 equivalent returns0. Strict scanner lint, module tidy,
+CI config, source limits and exact isolated source regressions pass. Actual
+runtime/native source scans both return3 for GO-2026-6859; Task propagates201.
+The advisory's required MaxBytesReader/concurrent-header trigger is not shown in
+the current JSON/io.LimitReader routes; conservative symbol match is not exploit
+proof. No suppression was added and project security acceptance remains FAILED.
+**Decision pending:** Prepared an unapplied16-file Go1.27.4 patch and inspected
+its official pinned image manifest. CONSTRAINTS exact pin and Dev Container
+configuration rules require owner approval; no SDK/config/container change occurred.
+[Evidence](reports/p01-govuln-2026-11-19.md), [proposal](plans/go-1.27.4-security-upgrade.md).
+**Gate:** P01.08 implementation verified, acceptance open/failed. OSV/gitleaks and
+RAM/full-mix remain open. No push, production access or deployment.

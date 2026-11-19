@@ -1,0 +1,94 @@
+--- a/go.mod
++++ b/go.mod
+@@ -3 +3 @@
+-go 1.27.3
++go 1.27.4
+--- a/tools/go.mod
++++ b/tools/go.mod
+@@ -3 +3 @@
+-go 1.27.3
++go 1.27.4
+--- a/tools/ci/go.mod
++++ b/tools/ci/go.mod
+@@ -3 +3 @@
+-go 1.27.3
++go 1.27.4
+--- a/tools/sql/go.mod
++++ b/tools/sql/go.mod
+@@ -3 +3 @@
+-go 1.27.3
++go 1.27.4
+--- a/tools/graphql/go.mod
++++ b/tools/graphql/go.mod
+@@ -3 +3 @@
+-go 1.27.3
++go 1.27.4
+--- a/tools/coverage/go.mod
++++ b/tools/coverage/go.mod
+@@ -3 +3 @@
+-go 1.27.3
++go 1.27.4
+--- a/tools/security/go.mod
++++ b/tools/security/go.mod
+@@ -3 +3 @@
+-go 1.27.3
++go 1.27.4
+--- a/tools/coverage/reporter_test.go
++++ b/tools/coverage/reporter_test.go
+@@ -63 +63 @@
+-	writeFixture(t, filepath.Join(root, "go.mod"), "module github.com/RevoTale/cms-go\n\ngo 1.27.3\n")
++	writeFixture(t, filepath.Join(root, "go.mod"), "module github.com/RevoTale/cms-go\n\ngo 1.27.4\n")
+--- a/tools/security/scanner_integration_test.go
++++ b/tools/security/scanner_integration_test.go
+@@ -51 +51 @@
+-	module := "module example.test/cms-security-fixture\n\ngo 1.27.3\n\nrequire golang.org/x/text " + version + "\n"
++	module := "module example.test/cms-security-fixture\n\ngo 1.27.4\n\nrequire golang.org/x/text " + version + "\n"
+--- a/Taskfile.yml
++++ b/Taskfile.yml
+@@ -220,2 +220,2 @@
+-      - sh: test "$(go env GOVERSION)" = go1.27.3
+-        msg: Use the project's Go 1.27.3 Dev Container.
++      - sh: test "$(go env GOVERSION)" = go1.27.4
++        msg: Use the project's Go 1.27.4 Dev Container.
+--- a/.devcontainer/devcontainer.json
++++ b/.devcontainer/devcontainer.json
+@@ -11 +11 @@
+-      "version": "1.27.3"
++      "version": "1.27.4"
+--- a/CONSTRAINTS.md
++++ b/CONSTRAINTS.md
+@@ -36 +36 @@
+-| Toolchain | Go 1.27.3 exactly until a dedicated upgrade | `go version` plus `go.mod`/CI check |
++| Toolchain | Go 1.27.4 exactly until a dedicated upgrade | `go version` plus `go.mod`/CI check |
+--- a/README.md
++++ b/README.md
+@@ -11 +11 @@
+-The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databases `cms` and
++The container provides Go 1.27.4, Node, pnpm, Task, Atlas, and PostgreSQL databases `cms` and
+--- a/docs/specs/operations-migration.md
++++ b/docs/specs/operations-migration.md
+@@ -8 +8 @@
+-The Dev Container is based on Debian Trixie and pins Go 1.27.3, Node 26.8.1, pnpm 11.22.0,
++The Dev Container is based on Debian Trixie and pins Go 1.27.4, Node 26.8.1, pnpm 11.22.0,
+--- a/.woodpecker/quality.yml
++++ b/.woodpecker/quality.yml
+@@ -18 +18 @@
+-    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
++    image: golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
+@@ -21 +21 @@
+-      - test "$(go env GOVERSION)" = go1.27.3
++      - test "$(go env GOVERSION)" = go1.27.4
+--- a/.woodpecker/postgres.yml
++++ b/.woodpecker/postgres.yml
+@@ -35 +35 @@
+-    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
++    image: golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
+@@ -58 +58 @@
+-    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
++    image: golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
+@@ -75 +75 @@
+-    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
++    image: golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
+@@ -104 +104 @@
+-    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
++    image: golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
