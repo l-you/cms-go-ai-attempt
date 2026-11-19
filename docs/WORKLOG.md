@@ -5125,3 +5125,27 @@ container configuration, requirement, feature or production change is inferred.
 and completeness traversal omit handwritten nested tool modules. No runtime-only
 coverage exception exists. P01.11 now records real collection/aggregation and
 missing-source rejection as the next independent task; goal remains active.
+
+## P01.11: include nested handwritten Go modules in coverage
+
+**What:** Collect actual atomic/race tool-module profiles in the existing Task
+and Woodpecker native path, including zero-hit CLI source. COMPLETE inventories
+Git-selected modules/sources and validates every module's compiled native set;
+allow genuine pin-only modules but reject missing tracked source and missing
+profiles. Document the Git-checkout requirement.
+
+**Why:** Root `./...` excludes nested modules, so prior83.8% did not establish
+all-handwritten80%. An independent review additionally reproduced the empty-
+module false pass caused by deleted tracked source. Both regressions were RED
+before their fixes. No threshold/exclusion/runtime dependency relaxation.
+
+**Verification:** Full current-tree native/race Task passes core943/971 and all
+modules8929/10668;56 API/19 worker counters. Actual omitted-module and zero-hit
+CLI negatives fail. Isolated exact source passes race/default-all lint/tidy,
+source limits and Woodpecker strict lint. Redacted source/history/staged secret
+checks pass. Ordinary binary hashes and unrelated staged GraphQL blobs stay
+unchanged. [Metadata, output and limits](reports/p01-nested-coverage-2026-11-19.md).
+
+**Gate:** P01.11 locally verified. Hosted CI and clean-HEAD full native coverage
+remain unverified; RAM still FAILED, full mixed acceptance incomplete. SDK and
+phase-order proposals remain unapproved. Continue bounded independent P02 work.

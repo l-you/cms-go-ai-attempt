@@ -97,8 +97,19 @@ steps:
       - test -n "$(find coverage/ci/processes/cms-api -name 'covcounters.*' -print -quit)"
       - test -n "$(find coverage/ci/processes/cms-worker -name 'covcounters.*' -print -quit)"
       - go tool covdata textfmt -i=coverage/ci/processes/cms-api,coverage/ci/processes/cms-worker -o=coverage/ci/processes.out
+      - >-
+        go -C tools/coverage test -race -count=1 -covermode=atomic -coverpkg=./...
+        -coverprofile="$(pwd)/coverage/ci/tool-coverage.out" ./...
+      - >-
+        go -C tools/security test -race -tags=securityintegration -parallel=2 -count=1 -timeout=3m
+        -covermode=atomic -coverpkg=./... -coverprofile="$(pwd)/coverage/ci/tool-security.out" ./...
+      - >-
+        go -C tools/osv test -race -tags=securityintegration -parallel=2 -count=1 -timeout=5m
+        -covermode=atomic -coverpkg=./... -coverprofile="$(pwd)/coverage/ci/tool-osv.out" ./...
       - go -C tools/coverage run . -scope core -source ../.. -profile ../../coverage/ci/tests.out,../../coverage/ci/processes.out
-      - go -C tools/coverage run . -scope go -source ../.. -complete -profile ../../coverage/ci/tests.out,../../coverage/ci/processes.out
+      - >-
+        go -C tools/coverage run . -scope go -source ../.. -complete
+        -profile ../../coverage/ci/tests.out,../../coverage/ci/processes.out,../../coverage/ci/tool-coverage.out,../../coverage/ci/tool-security.out,../../coverage/ci/tool-osv.out
 
   - name: api-resource
     image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17

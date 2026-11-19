@@ -246,12 +246,22 @@ tasks:
         go tool covdata textfmt
         -i='{{.COVERAGE_RUN}}/processes/cms-api,{{.COVERAGE_RUN}}/processes/cms-worker'
         -o='{{.COVERAGE_RUN}}/processes.out'
+      - >-
+        go -C tools/coverage test -race -count=1 -covermode=atomic -coverpkg=./...
+        -coverprofile='{{.COVERAGE_RUN}}/tool-coverage.out' ./...
+      - >-
+        go -C tools/security test -race -tags=securityintegration -parallel=2 -count=1 -timeout=3m
+        -covermode=atomic -coverpkg=./... -coverprofile='{{.COVERAGE_RUN}}/tool-security.out' ./...
+      - >-
+        go -C tools/osv test -race -tags=securityintegration -parallel=2 -count=1 -timeout=5m
+        -covermode=atomic -coverpkg=./... -coverprofile='{{.COVERAGE_RUN}}/tool-osv.out' ./...
       - task: coverage:report:core
         vars:
           PROFILE: '{{.COVERAGE_RUN}}/tests.out,{{.COVERAGE_RUN}}/processes.out'
       - task: coverage:report:go
         vars:
-          PROFILE: '{{.COVERAGE_RUN}}/tests.out,{{.COVERAGE_RUN}}/processes.out'
+          PROFILE: >-
+            {{.COVERAGE_RUN}}/tests.out,{{.COVERAGE_RUN}}/processes.out,{{.COVERAGE_RUN}}/tool-coverage.out,{{.COVERAGE_RUN}}/tool-security.out,{{.COVERAGE_RUN}}/tool-osv.out
           COMPLETE: 'true'
 
   security:dependencies:

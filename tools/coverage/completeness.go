@@ -24,7 +24,7 @@ const cmsModulePrefix = "github.com/RevoTale/cms-go/"
 
 var errIncomplete = errors.New("incomplete coverage input")
 
-// checkComplete verifies the compiled native source set, never a hand-selected allowlist.
+// checkComplete verifies every owned module compiled source set, never a hand-selected allowlist.
 func checkComplete(profile, source string) error {
 	present, err := profileFiles(profile)
 	if err != nil {
@@ -34,20 +34,41 @@ func checkComplete(profile, source string) error {
 	ctx, stop := context.WithTimeout(context.Background(), time.Minute)
 	defer stop()
 
-	command := exec.CommandContext(ctx, "go", "list", "-json", "-tags=integration,s3integration", "./...")
-	command.Dir = source
-
-	output, err := command.Output()
-	if err != nil {
-		return fmt.Errorf("list native coverage sources: %w", err)
-	}
-
 	root, err := filepath.Abs(source)
 	if err != nil {
 		return fmt.Errorf("resolve coverage source: %w", err)
 	}
 
-	return validatePackages(root, output, present)
+	modules, err := sourceModules(ctx, root)
+	if err != nil {
+		return err
+	}
+
+	sources := 0
+
+	for _, directory := range modules {
+		command := exec.CommandContext(ctx, "go", "list", "-json",
+			"-tags=integration,s3integration,securityintegration", "./...")
+		command.Dir = directory
+
+		output, listErr := command.Output()
+		if listErr != nil {
+			return fmt.Errorf("list compiled coverage sources: %w", listErr)
+		}
+
+		count, validateErr := validatePackages(root, output, present)
+		if validateErr != nil {
+			return validateErr
+		}
+
+		sources += count
+	}
+
+	if sources == 0 {
+		return fmt.Errorf("%w: empty compiled source set", errIncomplete)
+	}
+
+	return nil
 }
 
 func profileFiles(profiles string) (map[string]bool, error) {
@@ -71,7 +92,7 @@ func profileFiles(profiles string) (map[string]bool, error) {
 	return present, nil
 }
 
-func validatePackages(root string, output []byte, present map[string]bool) error {
+func validatePackages(root string, output []byte, present map[string]bool) (int, error) {
 	decoder := json.NewDecoder(bytes.NewReader(output))
 	sources := 0
 
@@ -84,21 +105,17 @@ func validatePackages(root string, output []byte, present map[string]bool) error
 
 		err := decoder.Decode(&compiled)
 		if errors.Is(err, io.EOF) {
-			if sources == 0 {
-				return fmt.Errorf("%w: empty native source set", errIncomplete)
-			}
-
-			return nil
+			return sources, nil
 		}
 
 		if err != nil {
-			return fmt.Errorf("decode native source set: %w", err)
+			return 0, fmt.Errorf("decode native source set: %w", err)
 		}
 
 		for _, filename := range append(compiled.GoFiles, compiled.CgoFiles...) {
 			path, relativeErr := filepath.Rel(root, filepath.Join(compiled.Dir, filename))
 			if relativeErr != nil || !fs.ValidPath(filepath.ToSlash(path)) {
-				return fmt.Errorf("%w: source outside module", errIncomplete)
+				return 0, fmt.Errorf("%w: source outside module", errIncomplete)
 			}
 
 			if generatedPath(path) {
@@ -109,7 +126,7 @@ func validatePackages(root string, output []byte, present map[string]bool) error
 
 			err = validateSource(os.DirFS(root), path, present[path])
 			if err != nil {
-				return err
+				return 0, err
 			}
 		}
 	}

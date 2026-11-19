@@ -8,11 +8,12 @@ Stage 5: implementation. P01 foundation is verified locally. Current API resourc
 is FAILED against 16 MiB; historical feasibility results do not establish current compliance.
 P03–P07 functional implementation remains in progress; final mixed workload is unverified.
 
-Current independent next task: [P01.11 nested-module coverage completeness](tasks/p01.md).
-Fresh read-only review confirmed that the root collector/checker omits handwritten
-coverage/security/OSV tool helpers; no accepted scope exception exists. Earlier
-root83.8% is not repository-wide80% acceptance. Preserve the90/80 bar and three
-generated exclusions; collect actual tool-module data and reject missing source.
+P01.11 is locally verified: all handwritten Go8929/10668=83.6989%, core943/971=97.1164%,
+with actual nested tool profiles and complete compiled-source validation. Missing
+nested profiles and zero-hit CLI records fail; exact isolated source passes race,
+strict lint/tidy/source/CI checks. [Evidence and limits](reports/p01-nested-coverage-2026-11-19.md).
+Earlier root83.8% remains root-only; hosted CI/clean-HEAD full collection are unverified.
+Next independent work: bounded P02 memory investigation under the unchanged16MiB gate.
 P02.06o rejected DB maximum1 (16.984375MiB) and list workers1 (17.21484375MiB),
 each7000 correct responses/701 samples. Exact ordinary policy/report/index restored.
 [Evidence](reports/p07-api-resource-controls-2026-11-19.md). Security has0 high,

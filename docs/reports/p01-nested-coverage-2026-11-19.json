@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-19",
+  "base_head": "c1d20280bf392a54ba8eeb680268abb08a465d0c",
+  "source": "current dirty working tree; isolated candidate separately verified",
+  "candidate_source_tree": "075fea137c86d3f8a0904348ce25df79abc22d22",
+  "compiler": "go1.27.3 linux/arm64",
+  "native_task_exit": 0,
+  "run_directory": "/workspaces/cms-go/coverage/p01-11-native-2026-11-19",
+  "modules": [
+    "go.mod",
+    "tools/go.mod",
+    "tools/ci/go.mod",
+    "tools/coverage/go.mod",
+    "tools/graphql/go.mod",
+    "tools/osv/go.mod",
+    "tools/security/go.mod",
+    "tools/sql/go.mod"
+  ],
+  "core": {
+    "covered": 943,
+    "total": 971,
+    "threshold": 90
+  },
+  "root_only": {
+    "covered": 8513,
+    "total": 10151,
+    "complete": false
+  },
+  "all_handwritten": {
+    "covered": 8929,
+    "total": 10668,
+    "threshold": 80,
+    "compiled_file_complete": true
+  },
+  "nested_delta": {
+    "covered": 416,
+    "total": 517
+  },
+  "child_counter_files": {
+    "api": 56,
+    "worker": 19
+  },
+  "negative_controls": {
+    "omitted_nested_profile": "exit1; tools/coverage/completeness.go omitted",
+    "omitted_zero_hit_cli": "exit1; tools/security/cmd/source-snapshot/main.go omitted",
+    "missing_tracked_source": "RED before fix; GREEN after fix"
+  },
+  "profiles": [
+    {
+      "name": "tests.out",
+      "sha256": "a8f9cc864a132575559682a7801f3c30a6b840b46f039f3cb6d3bbc539220060",
+      "bytes": 47098646
+    },
+    {
+      "name": "processes.out",
+      "sha256": "f42c817db519e7db3c1f3581616ba93e779f4f88a94ad1e2bf73fba1041cea28",
+      "bytes": 1736474
+    },
+    {
+      "name": "tool-coverage.out",
+      "sha256": "eba5db1845ff142e809e2ffdc33887f66da39601036e5f50ac11b8a003e12a12",
+      "bytes": 9125,
+      "archive": "p01-nested-coverage-2026-11-19-tool-coverage.out.gz"
+    },
+    {
+      "name": "tool-security.out",
+      "sha256": "a52120b33146893503555bfbd9e1155e402f3aa5e6b3a71021c8f31e481f4051",
+      "bytes": 19453,
+      "archive": "p01-nested-coverage-2026-11-19-tool-security.out.gz"
+    },
+    {
+      "name": "tool-osv.out",
+      "sha256": "94c51e210d276d76c8c305b8a19ac05fb81d789813af5637410bc7f83f2367b0",
+      "bytes": 36685,
+      "archive": "p01-nested-coverage-2026-11-19-tool-osv.out.gz"
+    }
+  ],
+  "ordinary_binaries": [
+    {
+      "name": "cms-api",
+      "sha256": "733c0f1593d22ee26438b5a14d43dfd9c499acb92d85860420a081d8d47fce90"
+    },
+    {
+      "name": "cms-worker",
+      "sha256": "2c0bd4e55b0cc28b020c736bfcb99ee2b408928434df58d0ba2478ef24207e50"
+    }
+  ],
+  "verification": {
+    "tool_race": "PASS; working tree and isolated candidate",
+    "default_all_lint": "PASS zero issues; no new exceptions",
+    "tidy": "PASS no diff; isolated candidate",
+    "source_limits": "PASS working tree and isolated candidate",
+    "woodpecker_strict": "PASS working tree and isolated candidate",
+    "secrets": "PASS final1568 candidate files plus history/staged; exact candidate staged scan PASS",
+    "checksum_false_positive": "generic-api-key on api hash field; changed checksum representation, no scanner policy change"
+  },
+  "limits": [
+    "Hosted CI and clean-HEAD full native collection are unverified.",
+    "File presence does not attest unedited per-block counters or killed-path coverage.",
+    "API memory gate remains FAILED; final full mixed workload unverified.",
+    "Go1.27.4 patch and resource-gate-order proposal remain unapplied/unapproved."
+  ]
+}

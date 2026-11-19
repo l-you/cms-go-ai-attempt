@@ -37,11 +37,11 @@ func TestCoverageCompletenessUsesActualSourceBodies(t *testing.T) {
 	}
 }
 
-func TestCoverageCompletenessRejectsEmptyAndMalformedSourceSets(t *testing.T) {
+func TestCoverageCompletenessRejectsMalformedSourceSets(t *testing.T) {
 	t.Parallel()
 
-	for _, output := range []string{"", "invalid", `{"Dir":"/outside","GoFiles":["source.go"]}`} {
-		err := validatePackages(t.TempDir(), []byte(output), nil)
+	for _, output := range []string{"invalid", `{"Dir":"/outside","GoFiles":["source.go"]}`} {
+		_, err := validatePackages(t.TempDir(), []byte(output), nil)
 		if err == nil {
 			t.Fatal("invalid native source set passed")
 		}
