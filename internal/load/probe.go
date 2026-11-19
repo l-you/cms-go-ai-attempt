@@ -20,20 +20,21 @@ var errPeak = errors.New("API VmHWM exceeds 16 MiB")
 
 // Report records the current read-only feasibility subset, never final CMS acceptance.
 type Report struct {
-	Scope          string         `json:"scope"`
-	GoVersion      string         `json:"goVersion"`
-	Architecture   string         `json:"architecture"`
-	StartedUTC     time.Time      `json:"startedUtc"`
-	TargetRate     int            `json:"targetRate"`
-	Concurrency    int            `json:"concurrency"`
-	PeakLimitBytes uint64         `json:"peakLimitBytes"`
-	Baseline       Observation    `json:"baseline"`
-	Warm           Observation    `json:"warm"`
-	Final          Observation    `json:"final"`
-	Sampling       MemorySampling `json:"sampling"`
-	Warmup         Workload       `json:"warmup"`
-	Measurement    Workload       `json:"measurement"`
-	Passed         bool           `json:"passed"`
+	Scope           string         `json:"scope"`
+	GoVersion       string         `json:"goVersion"`
+	Architecture    string         `json:"architecture"`
+	StartedUTC      time.Time      `json:"startedUtc"`
+	TargetRate      int            `json:"targetRate"`
+	Concurrency     int            `json:"concurrency"`
+	PeakLimitBytes  uint64         `json:"peakLimitBytes"`
+	MaximumObserved ProcessMemory  `json:"maximumObserved"`
+	Baseline        Observation    `json:"baseline"`
+	Warm            Observation    `json:"warm"`
+	Final           Observation    `json:"final"`
+	Sampling        MemorySampling `json:"sampling"`
+	Warmup          Workload       `json:"warmup"`
+	Measurement     Workload       `json:"measurement"`
+	Passed          bool           `json:"passed"`
 }
 
 // RunProbe owns one real API child; the load generator is outside its memory accounting.
@@ -96,6 +97,7 @@ func (api *ownedAPI) measureStages(ctx context.Context, plan measurementPlan) (R
 		TargetRate: probeRate, Concurrency: probeConcurrency, PeakLimitBytes: apiPeakLimit,
 		Baseline: report.Baseline, Warm: report.Warm, Final: report.Final,
 		Warmup: report.Warmup, Measurement: report.Measurement, Sampling: report.Sampling, Passed: false,
+		MaximumObserved: report.MaximumObserved,
 	}
 
 	err := api.ready(ctx, plan.client)

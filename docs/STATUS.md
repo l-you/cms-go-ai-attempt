@@ -386,3 +386,13 @@ unit-only profile gives core93.4089%, but41.1438% for non-generated files presen
 in that profile. Native/cross-process coverage is not merged, and existing Task
 only reports; those numbers do not certify all-handwritten80% acceptance.
 P01.07 tracks scope/completeness, native counter collection and strict enforcement.
+
+### P02.06n: all-source reporting maximum
+
+Added maximumObserved across all stored discrete/periodic kernel reads. TDD/load
+and full Go race/coverage, strict Go lint/source limits pass. Actual unprofiled
+normal API7000 correct requests/701 samples emits18,063,360 bytes and correctly
+FAILS16 MiB. Original gates/settings unchanged; no profiling/compiler adopted.
+[Evidence](reports/p07-api-report-maximum-2026-11-19.md). Current unit/race baseline
+is core93.4089%, handwritten files present in that profile41.1438%; native counters
+are still absent and all-handwritten80% acceptance remains unproven. P01.07 next.

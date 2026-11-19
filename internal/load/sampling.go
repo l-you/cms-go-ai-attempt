@@ -63,6 +63,8 @@ func startMemorySampling(parent context.Context, processID int) func(*Report, er
 
 		result := <-finished
 		report.Sampling = result.samples
+		report.UpdateMaximumObserved()
+
 		peakErr := ValidateAPIPeak(result.samples.Maximum)
 		combined := errors.Join(runErr, result.err, peakErr)
 		report.Passed = combined == nil

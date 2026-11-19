@@ -165,3 +165,16 @@ The actual native JSON/accounting checks and three failed kernel results
 are in ../reports/p07-api-runtime-classes-2026-11-19.md. Profiling-rate/soft-
 target experiments were rejected; the existing API runtime defaults remain.
 The 16 MiB final kernel gate and full mixed workload are unchanged.
+
+### All recorded kernel observations (P02.06n)
+
+**What.** New reports expose maximumObserved after periodic sampling has stopped
+and joined. It combines baseline/warm/final kernel snapshots and sampling.maximum.
+**Why.** The final observer can exceed the last periodic sample; an earlier sample
+can exceed Final. Use the largest included VmHWM, never whichever source is lower.
+RSS/peak maxima may come from different reads and have no synthetic timestamp.
+The existing individual counter/error gates remain authoritative; a partial report
+with a small maximum is not acceptance. Old raw reports have no new field and
+are never backfilled as if freshly measured. See
+[actual normal probe/reporting tests](../reports/p07-api-report-maximum-2026-11-19.md).
+No normal API memory/runtime policy changed; final16 MiB/full mix remains mandatory.

@@ -1,0 +1,17 @@
+{
+  "output": {
+    "encoding": "utf-8",
+    "sha256": "4f968975c5ea9abdc066dadf8aecfb0788b22a977791d73d5a60ed95e5b66575",
+    "text": "--- FAIL: TestAPIProtectedResourceProbe (70.92s)\n    api_resource_integration_test.go:62: \n        \tError Trace:\t/workspaces/cms-go/internal/adapters/ory/api_resource_integration_test.go:62\n        \tError:      \tReceived unexpected error:\n        \t            \tAPI VmHWM exceeds 16 MiB\n        \t            \tAPI VmHWM exceeds 16 MiB\n        \tTest:       \tTestAPIProtectedResourceProbe\n    api_resource_integration_test.go:63: \n        \tError Trace:\t/workspaces/cms-go/internal/adapters/ory/api_resource_integration_test.go:63\n        \tError:      \tShould be true\n        \tTest:       \tTestAPIProtectedResourceProbe\nFAIL\nFAIL\tgithub.com/RevoTale/cms-go/internal/adapters/ory\t70.928s\nFAIL\n"
+  },
+  "computedMaximumFromStoredReads": {
+    "peakBytes": 18063360,
+    "rssBytes": 18063360
+  },
+  "defaultReportRestoration": {
+    "saved": "/tmp/cms-go-maximum-report.l6uOrw/original-report.json",
+    "savedSHA256": "4c345e877b39eb0163ed4c8c886aa60a0527ad096c680a5b6e78c4fe437f82d3",
+    "restoredSHA256": "4c345e877b39eb0163ed4c8c886aa60a0527ad096c680a5b6e78c4fe437f82d3",
+    "exactBytes": true
+  }
+}

@@ -4890,3 +4890,40 @@ not a new large functional phase. See the compiler/allocation reports and P01.07
 Refreshed only evidence/rationale in the still-Proposed phase-order document;
 no approval/order/threshold change. Promoted P01.07 as the independent next task
 in current status, preserving the narrower historical P01.01–06 evidence.
+
+## 2026-11-19 — P02.06n: report the largest of every stored kernel read
+
+**What.** Added maximumObserved aggregation after sampler join, without changing
+any existing counter/error/memory gate. Corrected the allocation prose: final
+22,073,344 exceeds periodic20,209,664. Old raw JSON remains immutable.
+
+**Why.** Independent review found that quoting only sampling.maximum understated
+that profiled run. Both later-final and earlier-sampler peaks must be retained;
+neither should be selected because it is smaller. Independent maxima have no
+invented simultaneity/timestamp and cannot accept incomplete startup.
+
+**Verification.** RED missing API/field, then actual-history regression/JSON/
+partial/recompute cases and load race pass. Full Go race/coverage, strict selected
+and default-tag root lint and source limits pass, no new exception. Whitespace
+issues fixed; existing linter deprecation warnings retained. Fresh-context source
+review found no material issue; no reviewer workload was run. Cross-model skipped:
+autonomous context. Real normal API/Ory/restricted PG probe completed7000 correct
+requests/701 samples; emitted aggregate18,063,360 bytes equals independent all-
+source recomputation and still FAILS16 MiB. Default report restored exactly.
+The refreshed unit/race profile contains907/971 core and4144/10072 handwritten
+statements covered (93.4089%/41.1438%), excludes only3 generated dirs and omits
+native counter merging. This supersedes the earlier unit-only4138/10066 baseline;
+lossless current profile/task output is retained, not full coverage acceptance.
+
+**Gate.** Reporting correctness improved; CMS resource/full functionality remains
+unfinished. No API/schema/dependency/runtime/compiler/collector change, production
+or push. P01.07 independent coverage enforcement remains the next approved scope.
+
+Independent allocation artifact review corrected the higher final counter,
+retaining both20,209,664 periodic and22,073,344 final bytes without rewriting
+raw data. Private container facts were provenance, not independently rerun by
+the reviewer. The report-maximum source review found no material issue.
+
+Exact clean HEAD+4 source candidate8ef9a290789cf85cbcaf3f0b4db8f9d9db0e0af6
+also passed load race and strict selected lint inside the existing Dev Container;
+the real staged GraphQL index was not used or changed for that verification.
