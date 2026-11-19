@@ -5019,3 +5019,20 @@ configuration rules require owner approval; no SDK/config/container change occur
 [Evidence](reports/p01-govuln-2026-11-19.md), [proposal](plans/go-1.27.4-security-upgrade.md).
 **Gate:** P01.08 implementation verified, acceptance open/failed. OSV/gitleaks and
 RAM/full-mix remain open. No push, production access or deployment.
+
+## 2026-11-19: P01.09a bounded candidate-source export
+
+**What:** Add an isolated security-tool CLI that exports current Git-selected
+tracked/nonignored files to a fresh direct child of coverage/. Exclude legacy
+and ignored output; reject authentication namespaces, symlinks, nonregular files
+and multiple hardlinks before reading content. os.Root confines destination I/O;
+no Git index mutation occurs. Deleted current files are absent from the snapshot.
+**Why:** A Git-history scan alone cannot verify current uncommitted source, while
+a recursive directory scan could inspect ignored runtime authentication state.
+**Verification:** Real Git/filesystem race fixtures and strict default-all lint
+pass. Added RED/GREEN tests for external hardlinks and an escaping destination
+parent; read-only independent review found no remaining Linux-scope boundary
+issue. Exact clean-candidate checks are recorded in the linked report.
+**Gate:** Export helper only; gitleaks policy/Task/CI and final source/history
+scan evidence land separately. Go upgrade/RAM decisions remain pending.
+[What/Why and verification](reports/p01-source-snapshot-2026-11-19.md). No push.
