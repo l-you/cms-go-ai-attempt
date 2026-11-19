@@ -78,7 +78,7 @@ The subset is an early risk probe; the final workload remains mandatory in P14.
 Dependencies: P01. Areas: `cmd/cms-api`, `internal/transport`, `internal/adapters/postgres`,
 `db/`, load-test tooling. Owner decision2026-11-19 permits P04-P13 functional
 implementation to continue while early RAM acceptance remains failed. Continue measured
-probes and report failures explicitly. VmHWM <=16MiB under the complete P14 workload
+probes and report failures explicitly. VmHWM <=20MiB under the complete P14 workload
 and every final quality/recovery check remain mandatory before acceptance/release.
 See [accepted phase-order decision](resource-gate-order-proposal.md).
 
@@ -236,7 +236,7 @@ backup/restore, observability, key rotation, stuck jobs, unknown outcomes, and c
 
 Exit evidence: all constraints and requirement IDs mapped to passing checks; codegen/migration
 replay and upgrade fixtures; real Ory/S3/PostgreSQL integration; production static admin build;
-full 10-second warm-up plus 60-second 100 req/s/concurrency-20 request mix with `VmHWM <= 16 MiB`.
+full 10-second warm-up plus 60-second 100 req/s/concurrency-20 request mix with `VmHWM <= 20 MiB`.
 Record offered/achieved rate, request counts, errors, p50/p95/p99, goroutines, GC, heap and RSS.
 Worker memory has a separate report. Backup restore drill proves authenticated read recovery.
 
@@ -281,7 +281,7 @@ separate scope authorization; document those exact handoffs before cutover.
 
 | Risk | Early evidence and response |
 | --- | --- |
-| 16 MiB cannot fit selected stack | P02/P03 profile real process; keep gate red; owner decides changes |
+| 20 MiB cannot fit selected stack | P02/P03 profile real process; keep gate red; owner decides changes |
 | Password format/Ory incompatibility | P03 real import/login/rehash fixture before importer investment |
 | Global/locale publication races | P05/P06 adversarial transactions and two-editor UI checks |
 | Replayed upload changes verified bytes | P07 version/conditional-copy test against selected S3 service |

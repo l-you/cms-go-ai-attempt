@@ -18,6 +18,8 @@ direction; implementation and runtime verification are tracked separately in
 | [0010](0010-api-runtime-memory-headroom.md) | API-only runtime memory target with an unchanged kernel gate |
 | [0011](0011-exact-long-url-uniqueness.md) | Exact long-URL uniqueness with bounded lock metadata |
 
+| [0012](0012-api-memory-budget-20mib.md) | Owner-approved20MiB API ceiling; all final gates retained |
+
 Keep the numbering stable. Supersede decisions with a new linked record rather than deleting or
 rewriting the original rationale. New implementation details use the owning specification; add
 an ADR only when the choice is significant or expensive to reverse.

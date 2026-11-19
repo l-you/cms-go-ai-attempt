@@ -1,0 +1,49 @@
+{
+  "approval": "Explicit owner instruction2026-11-19;20MiB API VmHWM; all final checks remain mandatory.",
+  "compiler": "go1.27.4 linux/arm64",
+  "task_exits": {
+    "public": 0,
+    "protected": 0
+  },
+  "runs": [
+    {
+      "kind": "public",
+      "file": "p02-20mib-public-2026-11-19.json",
+      "sha256": "d3d592d4b9db5f2ef5747013012ea09b91b71f90a6ffee82d5a61101c280a594",
+      "limit": 20971520,
+      "maximumObserved": {
+        "peakBytes": 18038784,
+        "rssBytes": 18038784
+      },
+      "correct": 7000,
+      "sampling": {
+        "count": 701,
+        "maximum": {
+          "peakBytes": 18038784,
+          "rssBytes": 18038784
+        }
+      },
+      "achieved": 99.99949219757865
+    },
+    {
+      "kind": "protected",
+      "file": "p02-20mib-protected-2026-11-19.json",
+      "sha256": "d362c2f0e1be90aa9c3f21602e2a5dc5d4a4f8cb8c6b14aa98628d726bf5cf6f",
+      "limit": 20971520,
+      "maximumObserved": {
+        "peakBytes": 18251776,
+        "rssBytes": 18251776
+      },
+      "correct": 7000,
+      "sampling": {
+        "count": 701,
+        "maximum": {
+          "peakBytes": 18251776,
+          "rssBytes": 18251776
+        }
+      },
+      "achieved": 99.9998074070376
+    }
+  ],
+  "scope": "Real current-tree read subsets only. Full final CMS mixed workload remains unverified. Historical16MiB reports restored exactly."
+}

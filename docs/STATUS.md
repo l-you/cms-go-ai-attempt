@@ -5,7 +5,8 @@ Last updated: 2026-11-19
 ## Current gate
 
 Stage 5: implementation. P01 foundation is verified locally. Current API resource acceptance
-is FAILED against 16 MiB; historical feasibility results do not establish current compliance.
+passes fresh public/protected read subsets at the owner-approved20MiB ceiling. Historical16MiB
+failures retain their original meaning; final mixed workload remains unverified.
 P03–P07 functional implementation remains in progress; final mixed workload is unverified.
 
 P01.11 is locally verified: all handwritten Go8929/10668=83.6989%, core943/971=97.1164%,
@@ -17,10 +18,13 @@ Owner approval2026-11-19 resumes autonomous implementation: dedicated Go1.27.4
 upgrade and P04-P13 continuation with open RAM acceptance are approved. P01.11
 is complete; P01.12 security/toolchain checks are locally verified onGo1.27.4
 in the existing container, without rebuilding/replacing it. The plan reflects
-the accepted phase-order decision.16MiB/full mixed workload and all final
+the accepted phase-order decision.20MiB/full mixed workload and all final
 checks remain mandatory. SDK scanners/strict/native checks pass; RAM probes remain
 FAILED at17,989,632 public /18,186,240 protected bytes. [Actual evidence](reports/p01-go1274-2026-11-19.md).
-Next: P04.04f metadata tag administration. Production/push remain closed.
+Owner instruction resumes work without goal mode or per-task stops.
+[ADR-0012](adr/0012-api-memory-budget-20mib.md) records20MiB; old reports are unchanged.
+Fresh20MiB probes pass:18,038,784 public /18,251,776 protected bytes,7000 correct responses each.
+Current: P04.04f metadata tag administration; full final mix remains open. Production/push remain closed.
 
 P01.07 reporter checkpoint: pinned v2.23.0 with exact nonempty90/80 gates;
 core collection passes907/971. Tool fixtures/race and strict lint pass. Unit-only
@@ -53,7 +57,7 @@ Current source/evidence inventory: [all92 requirements](reports/requirements-aud
 and targeted evidence were found, not a passed full requirement. This audit covers
 HEAD `d7cdd94` plus the dirty working tree; no complete acceptance suite was rerun.
 Public search/rebuild, AI workflows, full importer, remaining admin and operational
-rehearsals remain open. The owner approved functional continuation on2026-11-19;16MiB/full-mix gates remain mandatory.
+rehearsals remain open. The owner approved functional continuation on2026-11-19;20MiB/full-mix gates remain mandatory.
 
 - Capability map: approved.
 - Specifications and constraints: approved on 2026-10-28; baseline `d22b1fe`.

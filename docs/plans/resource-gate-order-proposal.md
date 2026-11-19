@@ -2,6 +2,9 @@
 
 Status: Accepted by the owner on 2026-11-19. The implementation plan incorporates this decision.
 
+Current memory ceiling is20MiB under [ADR-0012](../adr/0012-api-memory-budget-20mib.md).
+The earlier16MiB reasoning below is historical; every final check remains required.
+
 ## What
 
 Allow the already approved functional phases P04–P13 to continue in small,

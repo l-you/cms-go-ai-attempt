@@ -91,7 +91,7 @@ or lint rules never exempts generated output from reproducibility.
 
 | Metric | Rule | Command |
 | --- | --- | --- |
-| API peak RSS | `VmHWM <= 16 MiB` | `task test:load` |
+| API peak RSS | `VmHWM <= 20 MiB` | `task test:load` |
 | Workload | 10 s warm-up + 60 s at 100 req/s, concurrency 20 | `task test:load` |
 | HTTP correctness | zero unexpected responses in the fixed mix | load harness assertions |
 | Worker memory | measured and reported separately; no hidden API attribution | worker load report |

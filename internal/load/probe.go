@@ -12,11 +12,11 @@ import (
 const (
 	warmupSeconds      = 10
 	measurementSeconds = 60
-	apiPeakLimit       = 16 * 1024 * 1024
+	apiPeakLimit       = 20 * 1024 * 1024
 	requestTimeout     = 20 * time.Second
 )
 
-var errPeak = errors.New("API VmHWM exceeds 16 MiB")
+var errPeak = errors.New("API VmHWM exceeds 20 MiB")
 
 // Report records the current read-only feasibility subset, never final CMS acceptance.
 type Report struct {

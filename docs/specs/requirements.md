@@ -153,7 +153,7 @@ tests, implementation tasks, and migration evidence.
 - **CMS-JOB-003**: Duplicate active jobs for the same semantic resource are prevented by a
   database constraint.
 - **CMS-JOB-004**: API and worker are separate processes. The worker is excluded from the API
-  16 MiB gate and has its own measured report.
+  20 MiB gate and has its own measured report.
 - **CMS-AI-001**: Translation jobs reference an immutable source revision, target locale, prompt
   policy version, requester, and expected target revision.
 - **CMS-AI-002**: Translation uses strict structured output for allowed fields and then validates
@@ -204,7 +204,7 @@ tests, implementation tasks, and migration evidence.
 - **CMS-OPS-005**: CMS and Ory databases have separate roles, backups, and restore verification.
 - **CMS-OPS-006**: Woodpecker is the only CI provider. Workflows use pinned official images and
   native plugins without GitHub Actions, Bash wrappers, or config-extension dependencies.
-- **CMS-PERF-001**: After a 10-second warm-up, the Linux API process stays at or below 16 MiB
+- **CMS-PERF-001**: After a 10-second warm-up, the Linux API process stays at or below 20 MiB
   `VmHWM` during a 60-second mixed workload at 100 requests/second and concurrency 20.
 - **CMS-PERF-002**: The benchmark reports error rate, p50/p95/p99 latency, `VmHWM`, goroutines,
   GC count, heap, `Sys`, and released memory. Only `VmHWM` is the RSS gate.

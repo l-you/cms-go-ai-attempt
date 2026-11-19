@@ -64,8 +64,11 @@ changes, production access/deploy/write enablement, and Docker lifecycle retain 
 
 The owner approved the dedicated Go1.27.4 upgrade and continued functional implementation
 with an open early RAM gate on2026-11-19. Follow the updated implementation plan;
-16MiB/full mixed workload and all final checks remain mandatory. The upgrade may
+20MiB/full mixed workload and all final checks remain mandatory. The upgrade may
 change the Go feature pin but does not authorize rebuilding/replacing this container.
+
+The latest owner instruction on2026-11-19 continues autonomous work without goal mode
+or per-task stops, with an API20MiB ceiling. Every final check remains mandatory.
 
 ## Architecture and quality
 
@@ -75,7 +78,7 @@ change the Go feature pin but does not authorize rebuilding/replacing this conta
 - Canonical content is Markdown; Lexical is a reversible editor adapter.
 - Use Atlas Community/self-hosted, pgx, sqlc, gqlgen, shadcn/ui, Lexical, and Woodpecker.
 - No GitHub Actions, generic Bash wrappers, hidden workflow extensions, or Node production runtime.
-- Keep API `VmHWM` at or below 16 MiB under the specified workload. Report, never hide, misses.
+- Keep API `VmHWM` at or below 20 MiB under the specified workload. Report, never hide, misses.
 - Use `testing/synctest` only for deterministic internal concurrency, never real I/O substitution.
 
 ## Source CMS

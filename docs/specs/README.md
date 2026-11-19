@@ -79,7 +79,7 @@ authorization, import, deployment, backup, restore, and one production cutover.
 - The Ory Admin API is reachable only from private service networks and migration tooling.
 - Atlas Community Edition migrations are forward-only.
 - The API and worker are separate processes so AI and image memory cannot hide API RSS.
-- The production API process must stay at or below 16 MiB peak RSS under the defined smoke load.
+- The production API process must stay at or below 20 MiB peak RSS under the defined smoke load.
 - The only CI system is Woodpecker.
 
 ## Accepted compatibility changes

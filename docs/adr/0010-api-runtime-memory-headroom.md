@@ -1,5 +1,8 @@
 # ADR-0010: API runtime memory headroom
 
+Current ceiling superseded by [ADR-0012](0012-api-memory-budget-20mib.md):20MiB.
+The16MiB measurements and decisions below remain historical evidence.
+
 Status: Implementation decision under the unchanged owner-approved 16 MiB API VmHWM
 requirement and autonomous implementation gates. Production deployment remains separate.
 

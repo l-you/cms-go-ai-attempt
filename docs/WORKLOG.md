@@ -5201,3 +5201,28 @@ and both staged blobs. Both real7000-response resource probes fail16MiB; maxima
 [Actual evidence and scope](reports/p01-go1274-2026-11-19.md).
 **Gate:** Security/toolchain verified, RAM/full mixed/hosted CI still open. No
 existing-container rebuild, push or production. Continue approved tag admin.
+
+## 2026-11-19: owner approves20MiB and autonomous continuation without goal mode
+
+**What:** Record ADR-0012, update active policies and the actual load gate to20MiB;
+keep old reports immutable. Open P04.04f tag admin create/list then edit/history.
+**Why:** Explicit owner instruction increases only the memory ceiling and removes
+reliance on unavailable goal-resume control. All full final checks remain required.
+**Verification:** Boundary tests changed first and failed against the old16MiB
+implementation; new20MiB implementation and fresh native verification follow.
+**Gate:** Implementation in progress, no new full acceptance or production/push.
+
+## ADR-0012: fresh20MiB native acceptance
+
+**What:** Raise only the owner-approved API peak gate to20,971,520 bytes and
+synchronize current constraints/specification/plan/agent rules. Preserve all old
+16MiB reports. Fresh public/protected Go1.27.4 runs pass at18,038,784/18,251,776
+bytes; each completes7000 correct responses and701 kernel observations.
+**Why:** Explicit owner instruction changes the ceiling, never the workload,
+correctness, sampling or required full final acceptance. Continue without goal
+mode and without per-task stops. Worker memory remains separately reported.
+**Verification:** Boundary RED at20MiB against old16MiB implementation, then load
+race tests and unchanged strict lint pass. Both real native Task exits0;
+original report files restored byte-for-byte. Full mixed workload still open.
+[Actual fresh reports](reports/p02-20mib-2026-11-19.json).
+**Gate:** Current read subsets pass20MiB; no full CMS/production/push acceptance.

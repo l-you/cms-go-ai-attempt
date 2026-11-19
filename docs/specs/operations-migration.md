@@ -86,7 +86,7 @@ The deterministic request mix is:
 The harness uses fixed seeded data large enough to exercise pagination and relations. It rejects
 unexpected status codes and validates small response invariants so cached error pages cannot pass.
 
-Hard gate: Linux `/proc/<pid>/status` `VmHWM` is at most 16 MiB. The report also records RSS samples,
+Hard gate: Linux `/proc/<pid>/status` `VmHWM` is at most 20 MiB. The report also records RSS samples,
 heap, `Sys`, `HeapReleased`, GC count/pause, goroutines, request count, error rate, and latency
 percentiles. `GOMEMLIMIT`, heap metrics, PSS, container totals, or a single idle sample do not
 substitute for `VmHWM`.
