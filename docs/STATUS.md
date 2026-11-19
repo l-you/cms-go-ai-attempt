@@ -1,12 +1,20 @@
 # Project status
 
-Last updated: 2026-11-08
+Last updated: 2026-11-19
 
 ## Current gate
 
 Stage 5: implementation. P01 foundation is verified locally. Current API resource acceptance
 is FAILED against 16 MiB; historical feasibility results do not establish current compliance.
 P03–P07 functional implementation remains in progress; final mixed workload is unverified.
+
+Current source/evidence inventory: [all92 requirements](reports/requirements-audit-2026-11-19.md).
+39 CODE,35 PARTIAL,16 MISSING,1 UNKNOWN,1 FAILED; CODE means an implementation
+and targeted evidence were found, not a passed full requirement. This audit covers
+HEAD `d7cdd94` plus the dirty working tree; no complete acceptance suite was rerun.
+Public search/rebuild, AI workflows, full importer, remaining admin and operational
+rehearsals remain open. The phase-order proposal still has no owner answer; the
+P02 large-feature stop condition and 16 MiB/full-mix gates remain in force.
 
 - Capability map: approved.
 - Specifications and constraints: approved on 2026-10-28; baseline `d22b1fe`.

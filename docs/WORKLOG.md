@@ -4715,3 +4715,33 @@ Next: use the bounded runtime classes together with resident-section evidence
 for a concrete optimization or complete independent requirement auditing.
 No schema, public GraphQL, dependency, legacy source or production change.
 Original staged generated GraphQL entries remain preserved; no push.
+
+## 2026-11-19 — P02.06h: full requirement evidence inventory
+
+**What.** Added one source/evidence row for every92 stable requirements, including
+I18N, with explicit CODE/PARTIAL/MISSING/UNKNOWN/FAILED meanings. Recorded missing
+search/rebuild, AI workflows, full importer, UI and operational acceptance. Corrected
+P08's stale claim that protected publish does not call the projection writer and
+P09's phase-level implication that its already implemented prerequisites are absent.
+
+**Why.** Hundreds of current worktree changes and historical green subsets cannot
+establish complete CMS acceptance. A traceable inventory prevents infrastructure,
+numeric job kinds, search projections or planned tasks being counted as implemented
+end-to-end workflows. Current read-subset memory still exceeds the mandatory16 MiB.
+
+**Verification.** Exact ordered ID set/uniqueness against requirements.md, including
+all92 IDs; every linked evidence path exists. Source inspection confirms publish
+refresh occurs before receipt in the same transaction, and current worker executables
+cover identity/retention/media only. CODE39/PARTIAL35/MISSING16/UNKNOWN1/FAILED1 are
+inventory classifications, not a completion percentage or current test pass. No
+application workloads were rerun for this documentation-only slice. Source code,
+legacy submodule and quality thresholds were unchanged; no production or push.
+
+**Gate.** Full implementation and final acceptance remain open. Unanswered phase-order
+proposal is still proposed; dependent large-feature work remains subject to the P02
+stop condition. Physical blob cleanup also retains its pending storage-contract decision.
+
+Independent read-only audit review confirmed32 SEARCH/JOB/AI/MIG/OPS rows.
+Corrected AI image/SEO/call-retention task ownership to P11, retained the160-scalar
+absolute description cap/non-post version fences, and linked actual shared fan-out
+and withdrawal evidence for SEARCH-005. P08/P09 reconciliation was completed.
