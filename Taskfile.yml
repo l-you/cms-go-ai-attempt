@@ -218,6 +218,42 @@ tasks:
       - go build -cover -covermode=atomic -trimpath -o coverage/bin/cms-api ./cmd/cms-api
       - go build -cover -covermode=atomic -trimpath -o coverage/bin/cms-worker ./cmd/cms-worker
 
+  test:coverage:native:
+    desc: Collect actual unit/native and API/worker counters into an explicit fresh run directory.
+    requires:
+      vars: [COVERAGE_RUN]
+    preconditions:
+      - sh: test ! -e '{{.COVERAGE_RUN}}'
+        msg: COVERAGE_RUN must be a fresh absolute directory within this project's coverage directory.
+      - sh: test '{{.COVERAGE_RUN | dir}}' = '{{.ROOT_DIR}}/coverage'
+        msg: COVERAGE_RUN must be directly within the project coverage directory.
+    env:
+      CMS_TEST_DATABASE_URL: '{{.DATABASE_URL}}'
+      CMS_TEST_COVERAGE_DIR: '{{.COVERAGE_RUN}}/processes'
+    cmds:
+      - task: atlas:check
+      - task: ory:check
+      - task: rustfs:check
+      - mkdir -p coverage
+      - mkdir '{{.COVERAGE_RUN}}'
+      - task: build:coverage
+      - >-
+        go test -p=1 -parallel=2 -race -count=1 -tags=integration,s3integration
+        -covermode=atomic -coverpkg=./... -coverprofile='{{.COVERAGE_RUN}}/tests.out' ./...
+      - test -n "$(find '{{.COVERAGE_RUN}}/processes/cms-api' -name 'covcounters.*' -print -quit)"
+      - test -n "$(find '{{.COVERAGE_RUN}}/processes/cms-worker' -name 'covcounters.*' -print -quit)"
+      - >-
+        go tool covdata textfmt
+        -i='{{.COVERAGE_RUN}}/processes/cms-api,{{.COVERAGE_RUN}}/processes/cms-worker'
+        -o='{{.COVERAGE_RUN}}/processes.out'
+      - task: coverage:report:core
+        vars:
+          PROFILE: '{{.COVERAGE_RUN}}/tests.out,{{.COVERAGE_RUN}}/processes.out'
+      - task: coverage:report:go
+        vars:
+          PROFILE: '{{.COVERAGE_RUN}}/tests.out,{{.COVERAGE_RUN}}/processes.out'
+          COMPLETE: 'true'
+
   test:coverage:tool:
     desc: Verify the pinned reporter and exact nonempty coverage boundaries.
     dir: tools/coverage

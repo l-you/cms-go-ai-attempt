@@ -4980,3 +4980,21 @@ ordering/stale entries without changing dependency versions. No container rebuil
 production operation, push or deployment.
 **Gate:** Foundation prerequisite verified; full native Task/CI integration remains
 pending; RAM/full-mix conditions unchanged. [Evidence](reports/p01-s3-fixture-2026-11-19.md).
+
+## 2026-11-19: P01.07 native coverage Task and CI gates
+
+**What:** Wire fresh native collection and exact90/80/source-completeness into Task
+and Woodpecker after the committed S3 fixture prerequisite. Preserve the ordinary
+public API resource command as a separate step following coverage. Keep native
+fixture scheduling bounded and explicit internal contention unchanged.
+**Why:** Reporting unit coverage alone omits owned processes and real service
+boundaries; missing/partial/stale inputs must not manufacture a pass.
+**Verification:** Fresh current-tree unit/native race suite passes core943/971,
+handwritten8513/10151, complete sources and56 API/19 worker counter files. Existing
+run reuse exits201; CI-style environment assignment passes the real owned worker
+PID flush test. Strict CI config, tooling race/default-all lint, source limits and
+isolated Task expansion pass. Ordinary binary hashes match. Hosted image/package
+installation and clean-HEAD full native collection are explicitly unverified.
+**Gate:** Local wiring/evidence complete; no full CMS or RAM acceptance. Next
+independent gap is enforced Go vulnerability scanning. [Evidence](reports/p01-native-ci-2026-11-19.md).
+No production operation, container rebuild, push or deployment.

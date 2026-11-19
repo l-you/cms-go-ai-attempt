@@ -32,6 +32,13 @@ isolation, strict lint and module/source checks pass. RustFS1.0.5 is checksum-pi
 arm64 ran locally, amd64 runtime remains unverified. Global CI wiring is next.
 [Fixture evidence](reports/p01-s3-fixture-2026-11-19.md).
 
+P01.07 Task/Woodpecker wiring is implemented and configuration-verified. Fresh
+current-tree native/race collection passes exact core943/971 and handwritten
+8513/10151 with complete source validation and56 API/19 worker counter files.
+Ordinary binaries are unchanged. Hosted CI and clean-HEAD full collection remain
+unverified; no overall completion is claimed. [Evidence and limits](reports/p01-native-ci-2026-11-19.md).
+Next independent quality gap: enforce the existing Go vulnerability-scanning contract.
+
 Current source/evidence inventory: [all92 requirements](reports/requirements-audit-2026-11-19.md).
 39 CODE,35 PARTIAL,16 MISSING,1 UNKNOWN,1 FAILED; CODE means an implementation
 and targeted evidence were found, not a passed full requirement. This audit covers

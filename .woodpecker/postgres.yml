@@ -49,7 +49,7 @@ steps:
       - bin/atlas-community migrate apply --env ci --tx-mode file
       - go tool -modfile=tools/sql/go.mod sqlc diff
       - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/postgres/...
-      - go test -tags=integration -race -count=1 ./internal/adapters/postgres
+      - go test -parallel=2 -tags=integration -race -count=1 ./internal/adapters/postgres
       - >-
         CGO_ENABLED=0 go build -trimpath -tags=nopgxregisterdefaulttypes,nethttpomithttp2
         -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
@@ -70,4 +70,42 @@ steps:
       - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/ory/...
       - CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o bin/cms-worker ./cmd/cms-worker
       - go test -parallel=2 -tags=integration -race -count=1 ./internal/adapters/ory
+
+  - name: native-coverage
+    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
+    depends_on: [ory-private-configuration]
+    environment:
+      CMS_TEST_DATABASE_URL: postgres://cms@postgres:5432/cms?sslmode=disable
+      PGPASSWORD:
+        from_secret: cms_ci_postgres_password
+    commands:
+      - apt-get update
+      - apt-get install --yes --no-install-recommends unzip
+      - curl --fail --silent --show-error --location --output bin/rustfs-linux-$(go env GOARCH).zip https://github.com/rustfs/rustfs/releases/download/1.0.5/rustfs-linux-$(go env GOARCH | sed 's/amd64/x86_64/; s/arm64/aarch64/')-gnu-v1.0.5.zip
+      - sha256sum --check tools/rustfs/linux-$(go env GOARCH).sha256
+      - unzip -o -j bin/rustfs-linux-$(go env GOARCH).zip rustfs -d bin
+      - unzip -p bin/rustfs-linux-$(go env GOARCH).zip rustfs | cmp -s - bin/rustfs
+      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration,s3integration ./internal/adapters/postgres/... ./internal/adapters/ory/... ./internal/testfixture/rustfs/...
+      - mkdir -p coverage/bin
+      - mkdir coverage/ci
+      - CGO_ENABLED=0 go build -cover -covermode=atomic -trimpath -o coverage/bin/cms-api ./cmd/cms-api
+      - CGO_ENABLED=0 go build -cover -covermode=atomic -trimpath -o coverage/bin/cms-worker ./cmd/cms-worker
+      - >-
+        CMS_TEST_COVERAGE_DIR="$(pwd)/coverage/ci/processes"
+        go test -p=1 -parallel=2 -race -count=1 -tags=integration,s3integration
+        -covermode=atomic -coverpkg=./... -coverprofile=coverage/ci/tests.out ./...
+      - test -n "$(find coverage/ci/processes/cms-api -name 'covcounters.*' -print -quit)"
+      - test -n "$(find coverage/ci/processes/cms-worker -name 'covcounters.*' -print -quit)"
+      - go tool covdata textfmt -i=coverage/ci/processes/cms-api,coverage/ci/processes/cms-worker -o=coverage/ci/processes.out
+      - go -C tools/coverage run . -scope core -source ../.. -profile ../../coverage/ci/tests.out,../../coverage/ci/processes.out
+      - go -C tools/coverage run . -scope go -source ../.. -complete -profile ../../coverage/ci/tests.out,../../coverage/ci/processes.out
+
+  - name: api-resource
+    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
+    depends_on: [native-coverage]
+    environment:
+      CMS_TEST_DATABASE_URL: postgres://cms@postgres:5432/cms?sslmode=disable
+      PGPASSWORD:
+        from_secret: cms_ci_postgres_password
+    commands:
       - go test -tags=integration,resource -count=1 -timeout=4m -run '^TestAPIPublicResourceProbe$' ./internal/adapters/ory

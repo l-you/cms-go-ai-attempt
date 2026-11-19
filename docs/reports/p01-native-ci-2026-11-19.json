@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-19",
+  "scope": "working-tree native test suite; not a clean-HEAD global or hosted CI run",
+  "baseAtStart": "0eedaea",
+  "fixtureFoundationCommit": "bb86eb3ba48ecbe49a2060554ff6ef808e0c4623",
+  "command": "task test:coverage:native COVERAGE_RUN=/workspaces/cms-go/coverage/native-20261119-b",
+  "profiles": {
+    "tests": {
+      "path": "docs/reports/p01-native-ci-tests-2026-11-19.out.gz",
+      "sha256": "966d88e06f1980b4c8869e9e776fe82a057abe0b2dbcf601033294aaae540bac",
+      "bytes": 47098628,
+      "gzipSha256": "2b0bb5a4de030630112bdcae9fbe7cf18bb4bbdfbd6b1ba276890339f1bc60ca"
+    },
+    "processes": {
+      "path": "docs/reports/p01-native-ci-processes-2026-11-19.out.gz",
+      "sha256": "f9d0d2d8743c5b4f059c8e8c14aba751bb5c7a76cc8b28154e23397aab8c5e0d",
+      "bytes": 1736470,
+      "gzipSha256": "48db426d8cec394db443b4329cd4c6920ac37e19effeb4df30b677171d602cf8"
+    }
+  },
+  "testExitCode": 0,
+  "core": {
+    "covered": 943,
+    "total": 971
+  },
+  "handwritten": {
+    "covered": 8513,
+    "total": 10151,
+    "complete": true
+  },
+  "counterFiles": {
+    "api": 56,
+    "worker": 19
+  },
+  "negativeExistingRun": {
+    "exit": 201,
+    "overwritten": false
+  },
+  "ciEnvironmentPrefixTest": "real owned-schema worker/PID flush passed",
+  "ordinarySHA256": {
+    "api": "bb48d134cb5558a9c01363efc672ac5075cc6429befff30be315e37d104cfbf2",
+    "worker": "2c0bd4e55b0cc28b020c736bfcb99ee2b408928434df58d0ba2478ef24207e50"
+  },
+  "ordinaryBinariesUnchanged": true,
+  "hostedCI": false,
+  "ciImageExecution": false,
+  "ciAptInstallReplayed": false,
+  "memoryAcceptance": false,
+  "notes": [
+    "CI and Task use atomic coverage, all root packages, native integration+s3integration and -p1/-parallel2",
+    "SIGKILL cannot flush counters; no killed execution coverage claim",
+    "Complete source set and thresholds passed; archives preserve original actual profiles",
+    "Clean snapshot verification covers configuration, task expansion, tool regressions and source limits; full clean collection is not claimed"
+  ]
+}
