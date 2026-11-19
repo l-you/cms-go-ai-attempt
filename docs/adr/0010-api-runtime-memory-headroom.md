@@ -39,3 +39,21 @@ Rollback restores the prior runtime policy and requires remeasurement; this tag-
 failed under the previous no-soft-target default. Do not hide that failure by restoring a green
 historical report. Every kept/rejected attempt remains in
 [the experiment record](../reports/p04-tag-history-resource.md).
+
+## P07 observation coverage and rejected cache experiment (2026-11-19)
+
+The fresh read baseline's three observations peaked at 17,600,512 bytes.
+An independent sampler observed 18,210,816 bytes in the same process; near
+that maximum RSS was 11,748 KiB file-backed plus 6,036 KiB anonymous. Keep
+regular parent-owned kernel sampling every 100 ms, bounded to count/maxima,
+and include its maximum in the unchanged gate. Sampling errors fail closed.
+This strengthens measurement without changing runtime policy or requests.
+
+An eight-document gqlgen parse cache reduced total allocations by 47,104,360
+bytes but still failed the kernel ceiling. It was reverted. No unproven cache
+or lower memory target is retained. The final continuously sampled probe
+observed 18,067,456 bytes (701 samples; 7000 correct responses). Resource
+acceptance remains failed. Full mixed-workload proof is still outstanding.
+See p07-media-gif-protected-{baseline,baseline-samples,query-cache,sampled}
+reports under ../reports/. Historical three-point reports are not promoted
+to equivalent sampling coverage or used to claim present compliance.

@@ -123,3 +123,24 @@ The P04 translation build passed twice with the lean build tags. Its maximum ind
 sample was 15.65 MiB. [P04 measurements](../reports/p04-author-translation-lean-samples.json) See the
 [provisioning resource report](../reports/p03-api-provision-resource.md). P03.06 and P14
 cover later API slices and the final workload.
+
+## Continuous kernel observation (P02.06d)
+
+The parent load runner now reads only its owned API PID every 100 ms,
+including startup readiness, warm-up and measurement. Reports add sampling
+with count and maximum.peakBytes / maximum.rssBytes in bytes. These are
+independent maxima across observations, not one simultaneous snapshot.
+The observer is stopped and joined before the API exits. A missing/invalid
+counter fails the gate; no per-sample history is retained in memory.
+
+Use the largest kernel peak across sampling.maximum and baseline/warm/final.
+A lower final value cannot discard a higher sampled value. Runtime snapshots
+and the unchanged 16 MiB ceiling remain separate. Sampling does not force GC
+and cannot claim to catch every sub-100 ms transient. Existing historical
+reports without sampling retain their original, narrower observation scope.
+
+The current protected-read run recorded 701 samples, 7000 correct responses
+and 18,067,456 bytes peak (17.23046875 MiB), so resource acceptance is FAILED.
+See ../reports/p07-media-gif-protected-sampled-2026-11-19.json. This is not the
+final media/mutation workload. An eight-entry parse-cache experiment failed
+and was reverted; neither cache nor runtime defaults changed.

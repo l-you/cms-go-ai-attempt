@@ -277,3 +277,17 @@ P04.05c2c is verified. The restricted PostgreSQL store commits and replays link 
 serializes both concurrent callers on the actor row, and rolls back the bundle on deferred
 commit failure. SQLc drift, strict Go lint, architecture and source checks, Go race, and native
 PostgreSQL/Ory race suites passed. Next is GraphQL wiring and mutation acceptance.
+
+P02.06d strengthens the API resource probe with 100 ms parent-owned kernel
+observations and constant-space maxima. A larger observed value cannot be
+discarded by a lower final snapshot; observer failure also fails the gate.
+Four real Linux tests and the exact clean candidate's full Go race/lint pass.
+The current native protected-read run completed all 7000 responses at the
+unchanged rate/concurrency, with 701 samples and 18,067,456 bytes maximum
+VmHWM (17.23046875 MiB). The 16 MiB gate remains FAILED; full mixed load is
+unverified. See reports/p07-media-gif-protected-sampled-2026-11-19.json.
+An eight-entry parse cache reduced allocations but failed RAM acceptance
+and was reverted. No runtime/build/cache policy, schema or lint rule changed.
+Continue profiling file-backed and anonymous residency before further large
+feature expansion. Physical cleanup still awaits its storage decision;
+remaining formats, downstream capabilities and production actions stay open.

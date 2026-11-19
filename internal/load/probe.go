@@ -20,19 +20,20 @@ var errPeak = errors.New("API VmHWM exceeds 16 MiB")
 
 // Report records the current read-only feasibility subset, never final CMS acceptance.
 type Report struct {
-	Scope          string      `json:"scope"`
-	GoVersion      string      `json:"goVersion"`
-	Architecture   string      `json:"architecture"`
-	StartedUTC     time.Time   `json:"startedUtc"`
-	TargetRate     int         `json:"targetRate"`
-	Concurrency    int         `json:"concurrency"`
-	PeakLimitBytes uint64      `json:"peakLimitBytes"`
-	Baseline       Observation `json:"baseline"`
-	Warm           Observation `json:"warm"`
-	Final          Observation `json:"final"`
-	Warmup         Workload    `json:"warmup"`
-	Measurement    Workload    `json:"measurement"`
-	Passed         bool        `json:"passed"`
+	Scope          string         `json:"scope"`
+	GoVersion      string         `json:"goVersion"`
+	Architecture   string         `json:"architecture"`
+	StartedUTC     time.Time      `json:"startedUtc"`
+	TargetRate     int            `json:"targetRate"`
+	Concurrency    int            `json:"concurrency"`
+	PeakLimitBytes uint64         `json:"peakLimitBytes"`
+	Baseline       Observation    `json:"baseline"`
+	Warm           Observation    `json:"warm"`
+	Final          Observation    `json:"final"`
+	Sampling       MemorySampling `json:"sampling"`
+	Warmup         Workload       `json:"warmup"`
+	Measurement    Workload       `json:"measurement"`
+	Passed         bool           `json:"passed"`
 }
 
 // RunProbe owns one real API child; the load generator is outside its memory accounting.
@@ -78,6 +79,15 @@ func (api *ownedAPI) measure(ctx context.Context) (Report, error) {
 }
 
 func (api *ownedAPI) measureWith(ctx context.Context, plan measurementPlan) (Report, error) {
+	finishSampling := startMemorySampling(ctx, api.command.Process.Pid)
+	report, err := api.measureStages(ctx, plan)
+
+	err = finishSampling(&report, err)
+
+	return report, err
+}
+
+func (api *ownedAPI) measureStages(ctx context.Context, plan measurementPlan) (Report, error) {
 	var report Report
 
 	report = Report{
@@ -85,7 +95,7 @@ func (api *ownedAPI) measureWith(ctx context.Context, plan measurementPlan) (Rep
 		GoVersion: runtime.Version(), Architecture: runtime.GOARCH, StartedUTC: time.Now().UTC(),
 		TargetRate: probeRate, Concurrency: probeConcurrency, PeakLimitBytes: apiPeakLimit,
 		Baseline: report.Baseline, Warm: report.Warm, Final: report.Final,
-		Warmup: report.Warmup, Measurement: report.Measurement, Passed: false,
+		Warmup: report.Warmup, Measurement: report.Measurement, Sampling: report.Sampling, Passed: false,
 	}
 
 	err := api.ready(ctx, plan.client)

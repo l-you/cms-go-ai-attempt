@@ -4553,3 +4553,45 @@ Only the two pipeline/task files and checkpoint docs are committed. Original
 staged GraphQL entries are preserved. Broader GIF worker/browser wiring
 remains in the worktree; physical cleanup and the failed API RAM gate remain
 open. This five-second fuzz target does not replace durability/load checks.
+
+## P02.06d: continuously observe the owned API memory gate
+
+**What.** Sample the owned API PID's kernel VmHWM/RSS every 100 ms from
+startup readiness through warm-up and measurement. Retain only sample count
+and maxima in report.sampling, join the observer before process shutdown,
+and fail the unchanged gate on observer errors or an excessive sampled peak.
+The existing three kernel/runtime observations remain. No forced GC or
+network profiling route is added; the parent owns all sampling allocations.
+
+**Why.** The current native read baseline failed. Its three observations
+reported maximum 17,600,512 bytes, while an independent 200 ms sampler
+observed 18,210,816 bytes (17.3671875 MiB) in the same run. At that observed
+maximum, RSS comprised 11,748 KiB file and 6,036 KiB anonymous memory.
+This is direct sample evidence; no unverified kernel-causality claim is made.
+Checking only three observations can omit a larger actually observed value.
+The strengthened probe must not accept an omitted sampled failure.
+
+**Experiment.** An eight-document gqlgen parse cache reduced total reported
+allocations from 191,121,592 to 144,017,232 bytes and GC count from 3,169 to
+2,668. It still failed the kernel gate (17,915,904 bytes across three
+observations); the cache was reverted exactly, preserving prior handler
+changes. Sampling coverage differed, so these peaks do not establish a RAM
+improvement. No cache policy or runtime/build default was changed.
+
+**Verification.** RED: missing SampleProcessMemory. Four real Linux tests
+now cover normal deadline completion, initial sampling despite pre-canceled
+context, invalid PID and inaccessible procfs counters. The exact clean HEAD
+candidate with only three load files passed all Go race tests and strict
+Go lint. Full worktree race and the complete strict Go lint matrix passed. The final native Ory/PostgreSQL/API
+resource run completed 1000 warm-up plus 6000 measured requests, zero failures,
+20 maximum concurrency and 99.99894 req/s. Its 701 regular observations
+recorded 18,067,456 bytes (17.23046875 MiB), above 16,777,216. The three
+snapshots alone peaked at 17,645,568 bytes. The command correctly failed;
+this is verification of the measurement change, not resource acceptance.
+
+**Evidence.** docs/reports/p07-media-gif-protected-{baseline,baseline-samples,
+query-cache,sampled}-2026-11-19.json. These artifacts describe the full current
+worktree API and native fixtures, not only the small source checkpoint.
+No browser/admin behavior, dependency, schema or lint exception changed.
+Other image formats/animation containers, physical cleanup, full feature
+implementation and final mixed-load acceptance remain open. No push/deploy.
