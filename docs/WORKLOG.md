@@ -5170,3 +5170,16 @@ The remaining goal, hosted CI, RAM and full-mix gates are incomplete.
 **Gate:** Blocked awaiting the two existing owner decisions; no duplicate question,
 production access, write enablement, deploy or push. Resume against STATUS and
 the owner's actual answer, never infer it from automatic continuation.
+
+## 2026-11-19: owner resumes goal and approves security/phase-order changes
+
+**What:** Record explicit approval for Go1.27.4 and continued functional phases
+with open early RAM acceptance. Update the implementation plan and stable agent
+instructions; begin P01.12. Apply only the reviewed prepared compiler-pin patch.
+**Why:** Resolve both recorded owner-decision blockers while preserving16MiB,
+complete final checks and production/push boundaries. Existing container reuse
+with the official toolchain download avoids an unapproved rebuild/replacement.
+**Verification:** Patch applicability checked against current tree; compiler,
+security/native/drift/resource verification remains in progress. Prior failed
+RAM results are preserved and are not acceptance for the upgraded compiler.
+**Gate:** Implementation resumed by explicit owner instruction; not complete.

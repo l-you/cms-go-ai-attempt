@@ -62,6 +62,11 @@ The owner explicitly approved the current rewrite plan/task gates and autonomous
 2026-10-28. Continue the ledger without repeatedly requesting those approvals. Material requirement
 changes, production access/deploy/write enablement, and Docker lifecycle retain their boundaries.
 
+The owner approved the dedicated Go1.27.4 upgrade and continued functional implementation
+with an open early RAM gate on2026-11-19. Follow the updated implementation plan;
+16MiB/full mixed workload and all final checks remain mandatory. The upgrade may
+change the Go feature pin but does not authorize rebuilding/replacing this container.
+
 ## Architecture and quality
 
 - Follow `docs/specs/` and `CONSTRAINTS.md`; never weaken them to pass a change.

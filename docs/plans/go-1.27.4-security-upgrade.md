@@ -1,7 +1,8 @@
 # Proposed Go1.27.4 security upgrade
 
-Status: Proposed; owner approval required. No version/configuration change or
-container rebuild has been performed. The existing project pin is still1.27.3.
+Status: Accepted by the owner on2026-11-19; implementation/verification in progress.
+The prepared patch is applied, including the Dev Container feature pin.
+No existing container rebuild/replacement is authorized or performed.
 
 ## What
 
@@ -65,3 +66,6 @@ Reverting the patch/toolchain restores the old pin but also restores this known
 scanner finding. Such a diagnostic rollback is not security acceptance or a
 production release approval. No production access, deployment, push or write
 permission is requested here.
+
+Owner approval resolves the permission requirement described above. Historical
+pre-approval evidence remains unchanged; acceptance requires actual checks below.

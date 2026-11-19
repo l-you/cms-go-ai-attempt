@@ -13,21 +13,13 @@ with actual nested tool profiles and complete compiled-source validation. Missin
 nested profiles and zero-hit CLI records fail; exact isolated source passes race,
 strict lint/tidy/source/CI checks. [Evidence and limits](reports/p01-nested-coverage-2026-11-19.md).
 Earlier root83.8% remains root-only; hosted CI/clean-HEAD full collection are unverified.
-P01.11 independent correction is complete. Goal is blocked awaiting the existing
-owner decisions: exact Go1.27.4 upgrade (security acceptance cannot pass on the
-approved1.27.3 pin) and proposed phase-order change (P02 still holds dependent
-large features after measured RAM failures). Both have remained unanswered
-across preceding goal checkpoints; no additional independent implementation task
-is currently open. This does not prove16MiB impossible or relax any requirement.
-Resume after the owner resolves the documented proposals; keep production/push
-closed. No new approval request or inferred consent is recorded here.
-P02.06o rejected DB maximum1 (16.984375MiB) and list workers1 (17.21484375MiB),
-each7000 correct responses/701 samples. Exact ordinary policy/report/index restored.
-[Evidence](reports/p07-api-resource-controls-2026-11-19.md). Security has0 high,
-8 unresolved occurrences of the same Go1.27.3 advisory; its [17-file patch](plans/go-1.27.4-security-upgrade.md)
-and the [phase-order proposal](plans/resource-gate-order-proposal.md) remain
-unapproved. P04-P13 large-feature investment remains held; full CMS/final mixed
-16MiB acceptance and hosted CI are incomplete. No SDK/config/constraint change.
+Owner approval2026-11-19 resumes autonomous implementation: dedicated Go1.27.4
+upgrade and P04-P13 continuation with open RAM acceptance are approved. P01.11
+is complete; P01.12 now applies/verifies the prepared security upgrade inside
+the existing container, without rebuilding/replacing it. The plan reflects
+the accepted phase-order decision.16MiB/full mixed workload and all final
+checks remain mandatory. RAM acceptance is still FAILED; SDK verification is
+in progress, not yet a security pass. Production/push remain closed.
 
 P01.07 reporter checkpoint: pinned v2.23.0 with exact nonempty90/80 gates;
 core collection passes907/971. Tool fixtures/race and strict lint pass. Unit-only
@@ -60,8 +52,7 @@ Current source/evidence inventory: [all92 requirements](reports/requirements-aud
 and targeted evidence were found, not a passed full requirement. This audit covers
 HEAD `d7cdd94` plus the dirty working tree; no complete acceptance suite was rerun.
 Public search/rebuild, AI workflows, full importer, remaining admin and operational
-rehearsals remain open. The phase-order proposal still has no owner answer; the
-P02 large-feature stop condition and 16 MiB/full-mix gates remain in force.
+rehearsals remain open. The owner approved functional continuation on2026-11-19;16MiB/full-mix gates remain mandatory.
 
 - Capability map: approved.
 - Specifications and constraints: approved on 2026-10-28; baseline `d22b1fe`.

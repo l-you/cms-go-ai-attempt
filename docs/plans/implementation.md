@@ -76,8 +76,11 @@ both offered and achieved request rates and all errors. Re-run after real Ory in
 The subset is an early risk probe; the final workload remains mandatory in P14.
 
 Dependencies: P01. Areas: `cmd/cms-api`, `internal/transport`, `internal/adapters/postgres`,
-`db/`, load-test tooling. Stop investment in dependent large features if the required stack already
-exceeds the memory target; profile and fix it or request a separate measured constraint decision.
+`db/`, load-test tooling. Owner decision2026-11-19 permits P04-P13 functional
+implementation to continue while early RAM acceptance remains failed. Continue measured
+probes and report failures explicitly. VmHWM <=16MiB under the complete P14 workload
+and every final quality/recovery check remain mandatory before acceptance/release.
+See [accepted phase-order decision](resource-gate-order-proposal.md).
 
 ## P03: Identity and credential migration proof
 

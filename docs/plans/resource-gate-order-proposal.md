@@ -1,6 +1,6 @@
 # Proposal: continue functional implementation while memory acceptance remains open
 
-Status: Proposed; requires owner decision. The current implementation plan remains in force.
+Status: Accepted by the owner on 2026-11-19. The implementation plan incorporates this decision.
 
 ## What
 
@@ -63,3 +63,10 @@ responses each: DB maximum1 failed at17,809,408 bytes; list workers1 failed at
 See ../reports/p07-api-resource-controls-2026-11-19.md. These are failing read
 subsets, not final mixed acceptance or proof of a reproducible improvement.
 This proposal remains unapproved and does not change the16MiB final limit.
+
+## Owner approval, 2026-11-19
+
+The owner explicitly approved continuing implementation with an open RAM gate.
+VmHWM <=16MiB and all complete final checks remain mandatory. This approval
+changes phase order only; no memory/security threshold or release boundary changes.
+Earlier proposal/evidence paragraphs above describe the pre-approval state.
