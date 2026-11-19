@@ -344,3 +344,19 @@ it. Signing secrets and signed URLs must not enter logs or persistent browser
 storage. The API's final-bucket identity requires read-only object access;
 worker write permissions remain distinct. Physical deletion's version/key
 contract is still a separate open decision.
+
+## Animated GIF verification limits (owner, 2026-11-19)
+
+Preserve original GIF bytes and animation. Accept at most 1024 frames and
+16,777,216 cumulative logical-canvas pixels: canvas width * canvas height *
+frame count. The existing 8192-per-side and static canvas pixel caps still
+apply. For example, 512x512 allows 64 frames. This is an approved bounded
+compatibility difference from the legacy image/* upload declaration.
+
+Preflight the GIF block framing and every image descriptor before retaining
+frames in the standard-library DecodeAll. Reject out-of-canvas geometry,
+excess frame/pixel budgets and truncated framing before decode allocation.
+Then DecodeAll validates actual pixel streams in every frame, including
+later frames that Decode would not inspect. API processes never decode GIF
+bodies. Other animation/container formats remain explicitly unverified until
+their own complete validator exists; this is not a claim of all-format parity.

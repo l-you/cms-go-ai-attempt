@@ -4520,3 +4520,21 @@ drift pass. The broader native preview/recovery works in the worktree but
 is outside this commit. Its API resource gate remains failed at the last
 17.09765625 MiB measurement; no new memory claim. Two staged generated Go
 GraphQL files are preserved. No push, deploy or production operation.
+
+## P07.02b3 source checkpoint: complete bounded GIF decoding
+
+**What.** Extend the existing bounded raster library with GIF framing
+preflight and complete DecodeAll, with normal/boundary/fuzz tests.
+Existing pinned x/image and lint boundaries suffice; no dependency changes.
+**Why.** A usable, independently verified validator can land before the
+broader private worker/API/browser wiring. GIF must preserve logical canvas
+and animation while rejecting malformed later frames and pre-allocation
+budget violations under the owner's approved 1024-frame / 16M-canvas-pixel cap.
+**Verification.** The exact candidate is HEAD plus four changed raster files.
+In an isolated Dev Container checkout it passed all Go race tests, existing
+HEAD strict lint and fuzzing (19,658 executions after 86 baseline cases;
+configured 5 s, 6.011 s wall time). Worktree S3 and browser integration also
+pass as recorded above, but are not included in this source checkpoint.
+Worker/API/UI wiring, physical cleanup and the failed 16 MiB resource gate
+remain open. Existing two staged generated GraphQL files are preserved.
+No production operation or push.

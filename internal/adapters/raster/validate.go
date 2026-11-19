@@ -4,6 +4,7 @@ package raster
 import (
 	"errors"
 	"image"
+	"image/gif"
 	"image/jpeg"
 	"image/png"
 	"io"
@@ -51,6 +52,10 @@ func Validate(staged io.ReadSeeker, mime string) (image.Point, error) {
 		return image.Point{}, ErrRasterStaging
 	}
 
+	if mime == "image/gif" {
+		return validateGIF(staged, size)
+	}
+
 	picture, err := codec.decode(staged)
 	if err != nil || picture.Bounds().Size() != size {
 		return image.Point{}, ErrRasterInvalid
@@ -83,6 +88,8 @@ func readRasterConfig(staged io.ReadSeeker, codec decoder) (image.Point, error) 
 
 func decoderFor(mime string) (decoder, error) {
 	switch mime {
+	case "image/gif":
+		return decoder{config: gif.DecodeConfig, decode: gif.Decode}, nil
 	case "image/jpeg":
 		return decoder{config: jpeg.DecodeConfig, decode: jpeg.Decode}, nil
 	case "image/png":
