@@ -183,6 +183,36 @@ tasks:
     cmds:
       - go tool -modfile=tools/go.mod golangci-lint fmt
 
+  test:coverage:tool:
+    desc: Verify the pinned reporter and exact nonempty coverage boundaries.
+    dir: tools/coverage
+    cmds:
+      - go test -race -count=1 ./...
+      - go tool -modfile=../go.mod golangci-lint run --config ../../.golangci.yml ./...
+
+  test:coverage:core:
+    desc: Collect fresh core coverage and enforce the exact 90 percent aggregate.
+    cmds:
+      - mkdir -p coverage
+      - go test -count=1 -covermode=atomic -coverprofile=coverage/core.out ./internal/core/...
+      - task: coverage:report:core
+
+  coverage:report:core:
+    desc: Enforce core 90 percent for the supplied profile; does not prove profile completeness.
+    dir: tools/coverage
+    vars:
+      PROFILE: '{{.PROFILE | default "../../coverage/core.out"}}'
+    cmds:
+      - go run . -scope core -source ../.. -profile '{{.PROFILE}}'
+
+  coverage:report:go:
+    desc: Enforce handwritten 80 percent for the supplied profile; native collection remains pending.
+    dir: tools/coverage
+    vars:
+      PROFILE: '{{.PROFILE | default "../../coverage/go.out"}}'
+    cmds:
+      - go run . -scope go -source ../.. -profile '{{.PROFILE}}'
+
   test:coverage:
     desc: Report current Go coverage; threshold enforcement follows in the quality slice.
     cmds:

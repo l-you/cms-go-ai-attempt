@@ -17,9 +17,17 @@ linters:
             - '!**/internal/adapters/raster/**'
             - '!**/internal/adapters/idnahost/**'
             - '!**/internal/transport/graphql/**'
+            - '!**/tools/coverage/**'
           allow:
             - '$gostd'
             - github.com/RevoTale/cms-go
+        coverage-tool:
+          files:
+            - '**/tools/coverage/**/*.go'
+            - '!$test'
+          allow:
+            - '$gostd'
+            - github.com/vladopajic/go-test-coverage/v2/pkg/testcoverage
         core:
           files:
             - '**/internal/core/**/*.go'

@@ -4927,3 +4927,23 @@ the reviewer. The report-maximum source review found no material issue.
 Exact clean HEAD+4 source candidate8ef9a290789cf85cbcaf3f0b4db8f9d9db0e0af6
 also passed load race and strict selected lint inside the existing Dev Container;
 the real staged GraphQL index was not used or changed for that verification.
+
+## 2026-11-19: P01.07 exact coverage reporter foundation
+
+**What:** Pin go-test-coverage v2.23.0 in tools/coverage, add exact nonempty aggregate
+90/80 checks, real reporter profile fixtures, strict tooling lint, fresh core Task
+and Woodpecker gates. Tool imports are confined to this isolated module.
+**Why:** Upstream zero totals pass and percentages round before threshold comparison;
+those defaults would weaken the existing contract. API/runtime builds are unchanged.
+**Verification:** RED undefined meetsThreshold; GREEN real reporter/race fixtures;
+strict module lint0 issues; fresh core907/971 PASS; unit-only4144/10072 fails80% with
+nonzero Task exit; source limits and strict Woodpecker config pass. Combined Go
+lint passes all configured tag scopes with0 issues. No production/push/hosted run performed.
+**Gate:** P01.07 in progress. Native/cross-process completeness and annotation
+prevention are pending; global acceptance and resource/full-mix gates are unchanged.
+See [checkpoint](reports/p01-exact-coverage-reporter-2026-11-19.md).
+
+Exact isolated HEAD-plus-change tree `efd7bbb316d47cbe583e5eb896721283ea0d1ef9` also passes
+reporter race/strict lint, core gate and CI config. Its committed core source
+yields648/669=96.8609865%; this differs from907/971 in the larger dirty worktree.
+Both are explicitly separate scopes; no uncommitted feature source is included.

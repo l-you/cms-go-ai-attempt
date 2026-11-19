@@ -13,6 +13,11 @@ core coverage is93.4089%; non-generated files in that profile are41.1438%, with
 native/cross-process coverage not yet merged. Enforce the existing90/80 bar;
 large functional phases and the16 MiB/full-mix condition remain unchanged.
 
+P01.07 reporter checkpoint: pinned v2.23.0 with exact nonempty90/80 gates;
+core collection passes907/971. Tool fixtures/race and strict lint pass. Unit-only
+handwritten4144/10072 correctly fails80%; native/process completeness remains
+pending. See [What/Why and limits](reports/p01-exact-coverage-reporter-2026-11-19.md).
+
 Current source/evidence inventory: [all92 requirements](reports/requirements-audit-2026-11-19.md).
 39 CODE,35 PARTIAL,16 MISSING,1 UNKNOWN,1 FAILED; CODE means an implementation
 and targeted evidence were found, not a passed full requirement. This audit covers
