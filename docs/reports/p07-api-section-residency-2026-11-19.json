@@ -1,0 +1,153 @@
+{
+  "scope": "Owned API ELF section residency via present bits only; no PFNs or heap contents; page-aligned section boundaries may overlap",
+  "pageSize": 4096,
+  "observed": 684,
+  "exitCode": 201,
+  "observerError": null,
+  "snapshots": [
+    {
+      "utc": "2026-11-19T01:42:51.581Z",
+      "elapsedMs": 4,
+      "statusBefore": {
+        "VmHWM": 12996,
+        "VmRSS": 12996,
+        "RssAnon": 4116,
+        "RssFile": 8880,
+        "RssShmem": 0
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "sectionBytes": 5923940,
+          "spannedPages": 1447,
+          "residentPages": 1091,
+          "residentBytes": 4468736
+        },
+        {
+          "name": ".rodata",
+          "sectionBytes": 647545,
+          "spannedPages": 159,
+          "residentPages": 156,
+          "residentBytes": 638976
+        },
+        {
+          "name": ".gopclntab",
+          "sectionBytes": 4734433,
+          "spannedPages": 1156,
+          "residentPages": 483,
+          "residentBytes": 1978368
+        },
+        {
+          "name": ".go.type",
+          "sectionBytes": 1740040,
+          "spannedPages": 426,
+          "residentPages": 391,
+          "residentBytes": 1601536
+        },
+        {
+          "name": ".go.func",
+          "sectionBytes": 6136,
+          "spannedPages": 3,
+          "residentPages": 3,
+          "residentBytes": 12288
+        }
+      ]
+    },
+    {
+      "utc": "2026-11-19T01:43:01.612Z",
+      "elapsedMs": 10033,
+      "statusBefore": {
+        "VmHWM": 17216,
+        "VmRSS": 17216,
+        "RssAnon": 5572,
+        "RssFile": 11644,
+        "RssShmem": 0
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "sectionBytes": 5923940,
+          "spannedPages": 1447,
+          "residentPages": 1315,
+          "residentBytes": 5386240
+        },
+        {
+          "name": ".rodata",
+          "sectionBytes": 647545,
+          "spannedPages": 159,
+          "residentPages": 156,
+          "residentBytes": 638976
+        },
+        {
+          "name": ".gopclntab",
+          "sectionBytes": 4734433,
+          "spannedPages": 1156,
+          "residentPages": 889,
+          "residentBytes": 3641344
+        },
+        {
+          "name": ".go.type",
+          "sectionBytes": 1740040,
+          "spannedPages": 426,
+          "residentPages": 424,
+          "residentBytes": 1736704
+        },
+        {
+          "name": ".go.func",
+          "sectionBytes": 6136,
+          "spannedPages": 3,
+          "residentPages": 3,
+          "residentBytes": 12288
+        }
+      ]
+    },
+    {
+      "utc": "2026-11-19T01:43:51.601Z",
+      "elapsedMs": 60022,
+      "statusBefore": {
+        "VmHWM": 17680,
+        "VmRSS": 17680,
+        "RssAnon": 6000,
+        "RssFile": 11680,
+        "RssShmem": 0
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "sectionBytes": 5923940,
+          "spannedPages": 1447,
+          "residentPages": 1315,
+          "residentBytes": 5386240
+        },
+        {
+          "name": ".rodata",
+          "sectionBytes": 647545,
+          "spannedPages": 159,
+          "residentPages": 156,
+          "residentBytes": 638976
+        },
+        {
+          "name": ".gopclntab",
+          "sectionBytes": 4734433,
+          "spannedPages": 1156,
+          "residentPages": 900,
+          "residentBytes": 3686400
+        },
+        {
+          "name": ".go.type",
+          "sectionBytes": 1740040,
+          "spannedPages": 426,
+          "residentPages": 424,
+          "residentBytes": 1736704
+        },
+        {
+          "name": ".go.func",
+          "sectionBytes": 6136,
+          "spannedPages": 3,
+          "residentPages": 3,
+          "residentBytes": 12288
+        }
+      ]
+    }
+  ]
+}

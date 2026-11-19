@@ -4,8 +4,9 @@ Last updated: 2026-11-08
 
 ## Current gate
 
-Stage 5: implementation. P01 foundation and P02 resource feasibility are verified locally;
-P03 identity/session and P04 metadata/admin work remain in progress.
+Stage 5: implementation. P01 foundation is verified locally. Current API resource acceptance
+is FAILED against 16 MiB; historical feasibility results do not establish current compliance.
+P03–P07 functional implementation remains in progress; final mixed workload is unverified.
 
 - Capability map: approved.
 - Specifications and constraints: approved on 2026-10-28; baseline `d22b1fe`.
@@ -18,7 +19,7 @@ P03 identity/session and P04 metadata/admin work remain in progress.
 - Schema: Atlas through 20261108000100 verifies locale/CMS mappings, identity jobs, author/tag acceptance and shared/localized external-link history against real PostgreSQL. Claim/reclaim, lease/dispatch/result fences, retry and quarantine are verified; see [job persistence](runbooks/job-persistence.md).
 - Identity worker: native Ory/SQL outcomes and bounded fair polling are verified. Restricted-role native workflows, explicit private configuration and read-only startup authority checks and the private executable/SIGTERM lifecycle are verified; actual kill/restart is verified; identity-worker resources are measured separately at VmHWM16453632 bytes; future job kinds remain unmeasured. See [worker execution](runbooks/worker-execution.md) and [worker role](runbooks/worker-database-role.md).
 - API: gqlgen publicLocales, request budgets, error redaction and HTTP-to-SQL cancellation pass.
-- Runnable API: public/protected API process passes startup/query/refusal/SIGTERM and full-duration current-subset load.
+- Runnable API: public/protected startup/query/refusal/SIGTERM and HTTP correctness pass. The current full-duration protected-read memory gate FAILS; see the latest P02.06f checkpoint.
 - Identity: native private directory create/find/deactivate and typed provider failure evidence are verified; core/SQL mapping and real Ory private configuration/database isolation, native/signed-cookie sessions, actual CMS authority and gateway transport/peer quotas/native protocol pass; public runtime mount verified; native protected mapping and actual cancellation verified; runtime shared-quota exhaustion verified; protected-read resource acceptance passed twice on the P04.03e3 build. Full mix remains pending.
 - Admin/content/importer: static transport and auth clients are implemented. Author core values and the PostgreSQL metadata change ledger are verified. Media identity, blob schema, and typed author snapshots are verified. Author and scoped tag commands are verified through PostgreSQL and GraphQL. Built admin and importer acceptance remain pending.
 
@@ -37,7 +38,7 @@ The rebuilt `cms-go_devcontainer-app-1` is running. Verified inside it on 2026-1
 - Go 1.27.3 is active on Linux arm64;
 - Node 26.8.1, pnpm 11.22.0, Task 3.54.0, and Atlas 1.3.0 are available.
 
-## Next action
+## Next action (historical P03/P04 checkpoint)
 
 1. Private identity worker authority, executable, SIGTERM/SIGKILL/restart and separate identity-work resource report are verified locally. See [worker resource report](reports/p03-worker-resource.md).
 2. P03.04a1 canonical provision request/fingerprint is verified. a2 application-owned fresh OWNER/transaction policy is verified through port fixtures. b1 strict idempotency/audit schema and real complete/failed commits are verified. b2a UUIDv7 and b2b real pgx/sqlc transaction/lock/replay/conflict/rollback acceptance are verified; b2c restricted API grants/standalone authority probe are verified; b2d real commit-acknowledgment-loss recovery is verified. P03.04c is verified through native Ory login, API/worker executables, restricted SQL roles, exact origin, replay and job quota. P03.04d1 application policy and d2 typed PostgreSQL acceptance schema are verified. P03.04d3 verifies guarded pgx/sqlc writes, restricted grants and concurrent last-owner protection. P03.04d4 verifies both GraphQL mutations and native deactivation from API acceptance to Ory session refusal. Bootstrap/invitation and password import remain open.
@@ -304,3 +305,14 @@ See reports/p07-api-memory-experiments-2026-11-19.md. Next: investigate schema,
 Go metadata and existing observation work before another source change;
 large feature expansion stays held under the plan. No candidate or weaker
 resource gate was retained. Full rewrite/mixed workload remains incomplete.
+
+P02.06f provides direct owned-PID page-present observations. At60 s, .text
+held 5,386,240 bytes, .gopclntab 3,686,400 and .go.type 1,736,704. These are
+adjacent non-atomic section reads with overlapping boundary pages, not an
+exact summed breakdown or proof of removable memory. Native workload again
+completed all 7000 responses; its regular peak 18,173,952 bytes still FAILS.
+See reports/p07-api-section-attribution-2026-11-19.md. Scratch gqlgen/pgx
+builds were not adopted and do not establish database or RSS acceptance.
+The draft plans/resource-gate-order-proposal.md awaits owner decision;
+current large-feature stop rule remains active. Continue independent
+P02.06g aggregate runtime class/live-heap attribution while waiting.

@@ -4635,3 +4635,44 @@ schema/Go metadata and the existing observation path before choosing a
 further implementation. Large feature expansion remains held under the
 plan. Other implementation, physical cleanup/storage decision, format parity
 and authorized production cutover requirements remain open. No push/deploy.
+
+## P02.06f: direct section residency and bounded prototype decisions
+
+**What.** Read only present bits for the owned normal API's five relevant
+ELF sections during the actual native workload. Record static function-table
+layout and isolated gqlgen/pgx prototype build results. Prepare an explicitly
+unapproved phase-order proposal; leave the effective plan unchanged.
+
+**Why.** Actual resident metadata, code size and cumulative initialization
+allocations are different evidence. The current kernel gate fails, and the
+plan's P02 stop condition requires owner approval before larger downstream
+feature investment can resume. The proposal preserves full scope,16 MiB and
+final mixed-workload acceptance, but makes the additional investment risk
+reviewable. The asynchronous owner question remains pending.
+
+**Verification.** The normal probe completed all 7000 responses, target 100
+req/s and concurrency 20 with 701 samples; maximum18,173,952 bytes still FAILS.
+After 60 s, present-bit observations show5,386,240 bytes .text,3,686,400
+.gopclntab and1,736,704 .go.type. Reads are non-atomic and boundary pages can
+overlap; no summed breakdown or removable-memory claim is made. The static
+subtable inspector had no live PID and explicitly has no residency data.
+See reports/p07-api-section-attribution-2026-11-19.md and its raw artifacts.
+
+Source inspection ruled out redundant panic recovery. Isolated gqlgen
+function-syntax generation/build succeeded but gave no file-size reduction.
+A scratch pgx registry prototype removed 49 registrations and saved 256 KiB
+of file size; PostgreSQL compatibility and RSS were not tested. Neither
+prototype changes the project. Their builds used the existing Dev Container.
+A malformed wrapper attempted go on the host, where it was absent; it was
+corrected before the actual prototype workload. No host Go work executed.
+
+Correct the earlier nm name-byte count: JavaScript string.length counted
+UTF-16 code units for generated Unicode identifiers. Actual UTF-8 bytes are
+1,369,485, not1,364,579. This does not change any kernel result or decision.
+
+**Gate.** Resource acceptance remains failed and the full goal remains open.
+The order proposal is a draft, not authority to bypass the existing plan.
+Next independent task: expose aggregate runtime memory-class counters without
+heap dumps or forced GC, then measure actual API metadata/live-heap pressure.
+No codegen drift, staged-source change, dependency adoption, weaker quality
+gate, production action or push was introduced.

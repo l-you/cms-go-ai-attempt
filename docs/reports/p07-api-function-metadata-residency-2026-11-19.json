@@ -1,0 +1,35 @@
+{
+  "scope": "Pinned Go 1.27 pcHeader layout and optional owned-PID present bits; boundary pages may overlap; no PFNs or heap bytes",
+  "utc": "2026-11-19T01:44:12.552Z",
+  "pid": null,
+  "magic": "fffffff1",
+  "functions": 21329,
+  "pageSize": 4096,
+  "entries": [
+    {
+      "name": "functionNames",
+      "offset": 72,
+      "bytes": 1390040
+    },
+    {
+      "name": "compilationUnits",
+      "offset": 1390112,
+      "bytes": 29312
+    },
+    {
+      "name": "fileNames",
+      "offset": 1419424,
+      "bytes": 68184
+    },
+    {
+      "name": "pcData",
+      "offset": 1487608,
+      "bytes": 1009776
+    },
+    {
+      "name": "functionData",
+      "offset": 2497384,
+      "bytes": 2237049
+    }
+  ]
+}

@@ -90,7 +90,7 @@ Status and smaps reads are adjacent, not an atomic simultaneous snapshot.
 No heap contents or credentials were collected.
 
 An otherwise equivalent unstripped binary has 21,331 text symbols with
-1,364,579 bytes of symbol names in the nm listing. The largest repeated
+1,369,485 UTF-8 bytes of symbol names in the nm listing. The largest repeated
 first-party generic family examined contributed about 36 KiB of text and
 37 KiB of names; this is insufficient evidence to redesign transaction
 or receipt logic. Selectively enabling first-party or model inlining changed
