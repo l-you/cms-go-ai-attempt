@@ -8,6 +8,11 @@ Stage 5: implementation. P01 foundation is verified locally. Current API resourc
 is FAILED against 16 MiB; historical feasibility results do not establish current compliance.
 P03–P07 functional implementation remains in progress; final mixed workload is unverified.
 
+Next independent task: [P01.07 coverage enforcement](tasks/p01.md). Fresh unit-only
+core coverage is93.4089%; non-generated files in that profile are41.1438%, with
+native/cross-process coverage not yet merged. Enforce the existing90/80 bar;
+large functional phases and the16 MiB/full-mix condition remain unchanged.
+
 Current source/evidence inventory: [all92 requirements](reports/requirements-audit-2026-11-19.md).
 39 CODE,35 PARTIAL,16 MISSING,1 UNKNOWN,1 FAILED; CODE means an implementation
 and targeted evidence were found, not a passed full requirement. This audit covers
@@ -363,3 +368,21 @@ unprofiled classic-GC control completed7000 correct responses/701 samples but FA
 at18,243,584 bytes. Exact ordinary binary/default report restored, no collector,
 observer or source change retained. [Evidence](reports/p07-api-cpu-attribution-2026-11-19.md).
 16 MiB/full mix and the pending phase-order decision remain unchanged.
+
+### P02.06l/m: upstream compiler and retained-allocation checkpoint
+
+New immutable upstream Tiny/runtime-only-inlining source starts the API but still
+FAILED at22,282,240 bytes with7000 correct responses. No compiler change adopted.
+[Compiler evidence](reports/p07-api-garble-upstream-2026-11-19.md).
+A separate private count/stack allocation profile identifies sampled schema/runtime/
+HTTP/pgx sites without object contents or forced GC. Its instrumented RSS is not
+acceptance;1850.31 pprof kB≈1.81 MiB corrects the earlier1.85 MiB conversion.
+[Allocation evidence](reports/p07-api-allocation-attribution-2026-11-19.md).
+Exact ordinary binaries/default reports restored; production source/flags unchanged.
+The large-feature stop rule/proposed phase-order change remains unchanged.
+
+Independent next action: enforce the already-approved quality contracts. A fresh
+unit-only profile gives core93.4089%, but41.1438% for non-generated files present
+in that profile. Native/cross-process coverage is not merged, and existing Task
+only reports; those numbers do not certify all-handwritten80% acceptance.
+P01.07 tracks scope/completeness, native counter collection and strict enforcement.

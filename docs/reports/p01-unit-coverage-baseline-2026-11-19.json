@@ -1,0 +1,21 @@
+{
+  "scope": "Fresh unit/race profile after maximum-report change; tagged native and subprocess coverage not included",
+  "mode": "mode: atomic",
+  "excludedGeneratedPrefixes": [
+    "/internal/adapters/postgres/sqlgen/",
+    "/internal/transport/graphql/generated/",
+    "/internal/transport/graphql/model/"
+  ],
+  "core": {
+    "files": 47,
+    "statements": 971,
+    "covered": 907,
+    "percent": 93.40885684860969
+  },
+  "handwrittenInThisUnitProfile": {
+    "files": 370,
+    "statements": 10072,
+    "covered": 4144,
+    "percent": 41.14376489277204
+  }
+}

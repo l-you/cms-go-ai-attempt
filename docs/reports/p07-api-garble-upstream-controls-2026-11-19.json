@@ -1,0 +1,53 @@
+{
+  "version": "v0.18.1-0.20261118164635-81f681835abb",
+  "sourceHash": "81f681835abbed847576075a1e11de95bf3de8d2",
+  "minimalSource": "package main\nimport (\n \"fmt\"\n \"runtime\"\n)\nfunc main() { fmt.Printf(\"runtime reached main; processors=%d\\n\",runtime.GOMAXPROCS(0)) }\n",
+  "allNoInliningBuild": {
+    "exitStatus": 1,
+    "output": {
+      "encoding": "utf-8",
+      "sha256": "7625d5a28d434f707ef652a4b9f324955d3e0275c634e4a56c268a2e0ade8289",
+      "text": "go: downloading github.com/tinylib/msgp v1.6.5\n# command-line-arguments\njHIUx_N.flgty8Q0u: nosplit stack over 792 byte limit\njHIUx_N.flgty8Q0u<1>\n    grows 720 bytes, calls jHIUx_N.zJvVdPbFz<1>\n        grows 64 bytes, calls jHIUx_N.wsIcUk<0>\n            grows 16 bytes, calls indirect\n                grows 0 bytes, calls jHIUx_N.uOVHSREs<0>\n                8 bytes over limit\n            grows 16 bytes, calls jHIUx_N.vO7keTz<0>\n            8 bytes over limit\n            grows 16 bytes, calls gosave_systemstack_switch<14>\n                grows 0 bytes, calls jHIUx_N.vO7keTz<0>\n                8 bytes over limit\n            grows 16 bytes, calls jHIUx_N.bpFQ5s7Mxa<0>\n            8 bytes over limit\n            grows 16 bytes, calls indirect\n                grows 0 bytes, calls jHIUx_N.uOVHSREs<0>\n                8 bytes over limit\n            grows 16 bytes, calls jHIUx_N.bpFQ5s7Mxa<0>\n            8 bytes over limit\n        grows 64 bytes, calls jHIUx_N.gAPS1b2N<1>\n            grows 64 bytes, calls jHIUx_N.wsIcUk<0>\n                grows 16 bytes, calls indirect\n                    grows 0 bytes, calls jHIUx_N.uOVHSREs<0>\n                    72 bytes over limit\n                grows 16 bytes, calls jHIUx_N.vO7keTz<0>\n                72 bytes over limit\n                grows 16 bytes, calls gosave_systemstack_switch<14>\n                    grows 0 bytes, calls jHIUx_N.vO7keTz<0>\n                    72 bytes over limit\n                grows 16 bytes, calls jHIUx_N.bpFQ5s7Mxa<0>\n                72 bytes over limit\n                grows 16 bytes, calls indirect\n                    grows 0 bytes, calls jHIUx_N.uOVHSREs<0>\n                    72 bytes over limit\n                grows 16 bytes, calls jHIUx_N.bpFQ5s7Mxa<0>\n                72 bytes over limit\nexit status 2\nexit status 1\nexit status 1\n"
+    }
+  },
+  "runtimeInlineBuild": {
+    "exitStatus": 0,
+    "output": {
+      "encoding": "utf-8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    }
+  },
+  "runtimeInlineMinimal": {
+    "file": "/tmp/cms-go-garble-upstream-runtime-inline-smoke",
+    "exitStatus": 0,
+    "stdout": "runtime reached main; processors=15\n",
+    "stderr": ""
+  },
+  "apiMissingConfig": {
+    "file": "/tmp/cms-go-garble-upstream-api",
+    "exitStatus": 1,
+    "stdout": "",
+    "stderr": "{\"time\":\"2026-11-19T04:06:03.795096088Z\",\"level\":\"ERROR\",\"msg\":\"api.configuration_failed\",\"error\":\"invalid configuration: CMS_ENV\"}\n"
+  },
+  "candidateBinary": {
+    "file": "/tmp/cms-go-garble-upstream-api",
+    "bytes": 12583036,
+    "sha256": "ff00630dfd4f2272600508d5263c32d04e60113a951b2b209fbb4b6c47e3b1c7"
+  },
+  "nativeOutput": {
+    "encoding": "utf-8",
+    "sha256": "09488d5a00510e246f22f7f4584c6503180a00bf04e740ed6a50b03e5113a17f",
+    "text": "--- FAIL: TestAPIProtectedResourceProbe (70.86s)\n    api_resource_integration_test.go:62: \n        \tError Trace:\t/workspaces/cms-go/internal/adapters/ory/api_resource_integration_test.go:62\n        \tError:      \tReceived unexpected error:\n        \t            \tAPI VmHWM exceeds 16 MiB\n        \t            \tAPI VmHWM exceeds 16 MiB\n        \tTest:       \tTestAPIProtectedResourceProbe\n    api_resource_integration_test.go:63: \n        \tError Trace:\t/workspaces/cms-go/internal/adapters/ory/api_resource_integration_test.go:63\n        \tError:      \tShould be true\n        \tTest:       \tTestAPIProtectedResourceProbe\nFAIL\nFAIL\tgithub.com/RevoTale/cms-go/internal/adapters/ory\t70.866s\nFAIL\n"
+  },
+  "dependencyBaseline": "c3077e5019c65344ddcea7a314eff7558032820b53d4cb7aa06fb938e2f94ab1  go.mod\nba8ceaa07b3f1e8d77a2833905955ff8aab74f6f2f6185d63debaef5769cf15e  go.sum\n",
+  "restoration": {
+    "savedBinary": "/tmp/cms-go-garble-upstream-probe.rBDaBP/normal-api",
+    "savedBinarySHA256": "bb48d134cb5558a9c01363efc672ac5075cc6429befff30be315e37d104cfbf2",
+    "ordinaryBinarySHA256": "bb48d134cb5558a9c01363efc672ac5075cc6429befff30be315e37d104cfbf2",
+    "savedReport": "/tmp/cms-go-garble-upstream-probe.rBDaBP/original-report.json",
+    "savedReportSHA256": "4c345e877b39eb0163ed4c8c886aa60a0527ad096c680a5b6e78c4fe437f82d3",
+    "currentReportSHA256": "4c345e877b39eb0163ed4c8c886aa60a0527ad096c680a5b6e78c4fe437f82d3",
+    "exactByteComparisons": true
+  }
+}

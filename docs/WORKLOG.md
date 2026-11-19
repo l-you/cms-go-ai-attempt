@@ -4851,3 +4851,42 @@ Retained separately identified paths/hash pairs and exact-byte comparison
 results for both CPU and classic-GC runs, plus directory mode0700. No other
 material artifact issue found; reviewer did not access private container files.
 Cross-model review skipped: autonomous context.
+
+## 2026-11-19 — P02.06l/m: close compiler control and profile retained allocation
+
+**What.** Resolved upstream Garble to immutable81f681835abb, retained minimal
+safety/startup controls and actual API load; captured normal-Go owned allocation
+counts/stacks through an overlay; measured fresh unit-only coverage for independent
+quality-enforcement work. No permanent production source/flag change.
+
+**Why.** The previous compiler failure left compatibility untested; CPU/PTE data
+left heap sites unknown. Neither binary size nor profile estimates can replace
+16 MiB, and further large implementation remains subject to the approved stop rule.
+Existing90% core/80% handwritten quality enforcement is independently incomplete.
+
+**Verification.** New compiler/runtime-only-inlining starts minimal/API controls,
+but full all-no-inlining still fails unchanged nosplit checks. Native7000 correct
+responses/701 samples,22,282,240-byte VmHWM FAILED. Normal-Go allocation run also
+completed7000 correct responses with4096-byte sampling/forcedGC0. Its RSS is
+instrumented, not acceptance. pprof in-use1850.31 kB≈1.81 MiB is estimated/delayed
+up to2 GC cycles; corrected earlier conversational1.85 MiB label. Numeric bytes
+labels are builtin size buckets, not arbitrary request data. No object contents,
+HTTP profiling or remote symbol lookup. Raw private profiles remain mode0600 in
+owned mode0700 directories. Separate retained saved-path/hash/byte comparisons
+restore ordinary binary/default report; manifests unchanged.
+
+Refreshed `task test:coverage -- -race -count=1 -coverprofile=...` passed. Core907/971
+statements=93.4089%; handwritten files present in unit profile4144/10072=41.1438%,
+excluding only3 known generated directories. This omits tagged native and binary
+coverage and does not prove or redefine complete all-handwritten coverage. Actual
+output and profile hash retained. No threshold lowered, runtime source/legacy
+submodule/staged generated entry changed, production/push/lifecycle action.
+
+**Gate.** Full16 MiB/mixed acceptance and missing CMS functionality remain open.
+No decision is inferred from silence on the phase-order proposal. Next independent
+P01.07 scope is strict coverage completeness/enforcement with real native evidence,
+not a new large functional phase. See the compiler/allocation reports and P01.07.
+
+Refreshed only evidence/rationale in the still-Proposed phase-order document;
+no approval/order/threshold change. Promoted P01.07 as the independent next task
+in current status, preserving the narrower historical P01.01–06 evidence.

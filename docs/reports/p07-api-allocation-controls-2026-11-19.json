@@ -1,0 +1,32 @@
+{
+  "scope": "Statistical allocation count/stack sampling only; instrumented RSS is not normal acceptance",
+  "sampleRateBytes": 4096,
+  "profile": {
+    "path": "/tmp/cms-go-owned-allocation.4CbuCR/api.allocs.pprof",
+    "sha256": "5c7baa805f956bcf4fcaada8cb2612dc5cafdf46648df4b11a64db4afd84e3fb",
+    "bytes": 59022,
+    "mode": "600",
+    "directoryMode": "700",
+    "labelNames": [
+      "bytes"
+    ],
+    "labelOutputSHA256": "e4487304ce34da037c48f1dfd1ee1915138975b687f2d36def5b2aa66ca1e383"
+  },
+  "candidateBinarySHA256": "8addca4d7bcb49662015fb546bafa0c9f3c9b3baff34833be0173b3d586cbb29",
+  "overlaySHA256": "df20ea32f79d3b31e5d8b8ec4fe552455fd1a5384c3ab0a76b25a59e0bd559be",
+  "overlaySource": "package main\n\nimport (\n\t\"context\"\n\t\"log/slog\"\n\t\"os\"\n\t\"os/signal\"\n\t\"runtime/pprof\"\n\t\"syscall\"\n\n\t\"github.com/RevoTale/cms-go/internal/telemetry\"\n)\n\nfunc observeMemory(parent context.Context, logger *slog.Logger) func() {\n\tctx, cancel := context.WithCancel(parent)\n\tnotifications := make(chan os.Signal, 1)\n\tdone := make(chan struct{})\n\n\tsignal.Notify(notifications, syscall.SIGUSR1)\n\n\tgo func() {\n\t\tdefer close(done)\n\t\tobservations := 0\n\n\t\tfor {\n\t\t\tselect {\n\t\t\tcase <-ctx.Done():\n\t\t\t\treturn\n\t\t\tcase <-notifications:\n\t\t\t\tobservations++\n\t\t\t\tif observations == 3 && !captureAllocationProfile() {\n\t\t\t\t\tlogger.ErrorContext(ctx, \"api.profile_failed\")\n\t\t\t\t}\n\t\t\t\tlogger.InfoContext(ctx, \"api.memory\", \"snapshot\", telemetry.CaptureMemory())\n\t\t\t}\n\t\t}\n\t}()\n\n\treturn func() {\n\t\tsignal.Stop(notifications)\n\t\tcancel()\n\t\t<-done\n\t}\n}\n\nfunc captureAllocationProfile() bool {\n\tfile, err := os.OpenFile(\"/tmp/cms-go-owned-allocation.4CbuCR/api.allocs.pprof\", os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)\n\tif err != nil {\n\t\treturn false\n\t}\n\terr = pprof.Lookup(\"allocs\").WriteTo(file, 0)\n\tcloseErr := file.Close()\n\treturn err == nil && closeErr == nil\n}\n",
+  "nativeOutput": {
+    "encoding": "utf-8",
+    "sha256": "1c02534436a1585c565de36384594364011c7bd53e911cfe9ca5aa58105304b0",
+    "text": "--- FAIL: TestAPIProtectedResourceProbe (70.86s)\n    api_resource_integration_test.go:62: \n        \tError Trace:\t/workspaces/cms-go/internal/adapters/ory/api_resource_integration_test.go:62\n        \tError:      \tReceived unexpected error:\n        \t            \tAPI VmHWM exceeds 16 MiB\n        \t            \tAPI VmHWM exceeds 16 MiB\n        \tTest:       \tTestAPIProtectedResourceProbe\n    api_resource_integration_test.go:63: \n        \tError Trace:\t/workspaces/cms-go/internal/adapters/ory/api_resource_integration_test.go:63\n        \tError:      \tShould be true\n        \tTest:       \tTestAPIProtectedResourceProbe\nFAIL\nFAIL\tgithub.com/RevoTale/cms-go/internal/adapters/ory\t70.868s\nFAIL\n"
+  },
+  "restoration": {
+    "savedBinary": "/tmp/cms-go-owned-allocation.4CbuCR/normal-api",
+    "savedBinarySHA256": "bb48d134cb5558a9c01363efc672ac5075cc6429befff30be315e37d104cfbf2",
+    "ordinaryBinarySHA256": "bb48d134cb5558a9c01363efc672ac5075cc6429befff30be315e37d104cfbf2",
+    "savedReport": "/tmp/cms-go-owned-allocation.4CbuCR/original-report.json",
+    "savedReportSHA256": "4c345e877b39eb0163ed4c8c886aa60a0527ad096c680a5b6e78c4fe437f82d3",
+    "currentReportSHA256": "4c345e877b39eb0163ed4c8c886aa60a0527ad096c680a5b6e78c4fe437f82d3",
+    "exactByteComparisons": true
+  }
+}

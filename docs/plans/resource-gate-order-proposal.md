@@ -19,7 +19,7 @@ Any later architectural/API/constraint change needs its own material decision.
 
 The current normal API's observed peak is 18,182,144 bytes, with 7000 correct
 responses at concurrency 20 and 100 req/s. The report covers the read subset,
-not the final full CMS mix. Four measured candidates failed and were removed.
+not the final full CMS mix. The first four measured candidates failed and were removed; subsequent controlled\nexperiments also failed and were not adopted.
 Mapping attribution separates substantial read-only metadata from executable
 RSS; neither inittrace totals nor binary size proves reclaimable resident
 memory. Further implementation remains possible, while the exact optimization
@@ -41,3 +41,15 @@ If 16 MiB cannot be demonstrated for the complete product, the goal remains
 unfinished and release/cutover stays closed until a separately approved
 resolution. The owner may instead retain the current order and require the
 16 MiB feasibility gate to be recovered before further large feature work.
+
+## 2026-11-19 evidence refresh
+
+Private CPU/allocation attribution and immutable upstream compiler controls are
+recorded in ../reports/p07-api-cpu-attribution-2026-11-19.md,
+../reports/p07-api-allocation-attribution-2026-11-19.md and
+../reports/p07-api-garble-upstream-2026-11-19.md. New transformed compiler candidate
+completed7000 correct read-subset responses but failed at21.25 MiB; its diagnostic
+tradeoff was not adopted. Instrumented profile RSS is never normal acceptance.
+These results do not prove16 MiB impossible, approve this proposal or replace
+the required final full mix. Independent enforcement of existing quality
+contracts remains available while the large-feature stop condition holds.
