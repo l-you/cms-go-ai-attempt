@@ -144,3 +144,24 @@ and 18,067,456 bytes peak (17.23046875 MiB), so resource acceptance is FAILED.
 See ../reports/p07-media-gif-protected-sampled-2026-11-19.json. This is not the
 final media/mutation workload. An eight-entry parse-cache experiment failed
 and was reverted; neither cache nor runtime defaults changed.
+
+## Runtime class accounting (P02.06g)
+
+Private api.memory snapshots additionally expose stack/span/cache/profiling/
+collector/other Sys classes. With heapSysBytes they sum to sysBytes from one
+MemStats read; runtimeUsedBytes remains sysBytes minus heapReleasedBytes.
+These counters include runtime-reserved virtual memory and are not class RSS.
+The gcSysBytes class is separate from ELF function/type metadata mappings.
+
+heapLiveBytes describes the previous GC's marked heap. gcLimiterLastCycle
+records the last cycle on which the CPU limiter was enabled, not whether it
+is currently active. Those metrics can be from an adjacent cycle and must
+not be subtracted as simultaneous accounting. heapProfileRate reports the
+actual sampling interval, while forcedGcCount detects forced GC. The
+observer sets none of those policies and still forces no collection.
+
+Older reports missing these keys have unknown values, not measured zeroes.
+The actual native JSON/accounting checks and three failed kernel results
+are in ../reports/p07-api-runtime-classes-2026-11-19.md. Profiling-rate/soft-
+target experiments were rejected; the existing API runtime defaults remain.
+The 16 MiB final kernel gate and full mixed workload are unchanged.

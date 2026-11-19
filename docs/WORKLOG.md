@@ -4676,3 +4676,42 @@ Next independent task: expose aggregate runtime memory-class counters without
 heap dumps or forced GC, then measure actual API metadata/live-heap pressure.
 No codegen drift, staged-source change, dependency adoption, weaker quality
 gate, production action or push was introduced.
+
+## P02.06g: typed aggregate runtime classes and real native evidence
+
+**What.** Extend the private memory snapshot with system stack/span/cache/
+profile/collector/other classes, previous-GC live heap, last CPU-limiter
+cycle, forced-GC count and actual profiling rate. Preserve existing fields,
+read-only policy, bounded numeric output and separate kernel accounting.
+
+**Why.** Operators need to distinguish reserved system classes, live heap
+and actual file/anonymous RSS. Initializer totals and unused profiling
+reservations are not sufficient evidence for a resident-memory optimization.
+No diagnostic URL, heap dump, stack dump, credential or request data is added.
+
+**Verification.** RED: missing class fields, then missing sampling-rate
+field. Real-runtime accounting/no-forced-GC/policy tests passed, followed by
+strict selected-package lint, exact clean HEAD full race/lint, and complete
+worktree race/lint matrix. One unchecked test integer conversion was replaced
+with numeric equality; no rule was suppressed. Native JSON checks verified
+all class sums/units and zero forced collections throughout the workload.
+The actual API and Ory/restricted PostgreSQL completed all 7000 responses in
+each run at the fixed target 100 req/s/concurrency 20 with701 kernel samples.
+
+The normal class run FAILED at 17,977,344 bytes. Early heap-sampling disable
+and then an 8 MiB soft target also FAILED at 19,181,568 and 18,190,336 bytes.
+The sampling option reduced profiling Sys from 1,444,529 to 4377 bytes, but
+not kernel acceptance. These counters represent reservations, not class RSS.
+No launch/runtime/CI flag was retained; the ordinary API was rebuilt. Exact
+results, timing caveats and source scope are in
+reports/p07-api-runtime-classes-2026-11-19.md and its three raw JSON reports.
+The normal run predates the final extra profiling-rate counter; its absence
+is not filled with zero or presented as measured data.
+
+**Gate.** Instrumentation is independently verified; API memory acceptance
+and full mixed workload remain open/failed. The existing phase-order
+proposal still awaits owner decision and does not change the active plan.
+Next: use the bounded runtime classes together with resident-section evidence
+for a concrete optimization or complete independent requirement auditing.
+No schema, public GraphQL, dependency, legacy source or production change.
+Original staged generated GraphQL entries remain preserved; no push.

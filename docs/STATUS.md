@@ -316,3 +316,14 @@ builds were not adopted and do not establish database or RSS acceptance.
 The draft plans/resource-gate-order-proposal.md awaits owner decision;
 current large-feature stop rule remains active. Continue independent
 P02.06g aggregate runtime class/live-heap attribution while waiting.
+
+P02.06g verifies typed aggregate system classes, previous-GC live heap,
+last limiter cycle, forced-GC count and actual profiling interval through
+real runtime tests and native API snapshots. Exact clean-HEAD and complete
+worktree Go race/lint passed. Every native run completed all 7000 responses;
+the normal class run still FAILED at 17,977,344 bytes, while two command-local
+profiling/soft-target experiments failed at 19,181,568 and 18,190,336 bytes.
+No experimental policy was retained. Sys classes are not RSS; the live/limiter
+metrics can belong to an adjacent cycle. See
+reports/p07-api-runtime-classes-2026-11-19.md. The order proposal remains
+pending and final full-scope/16 MiB acceptance is not achieved.
