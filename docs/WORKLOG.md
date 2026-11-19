@@ -4816,3 +4816,38 @@ was retained. Cross-model review skipped: autonomous context.
 Raw Go failure/build-info output contains whitespace rejected by Git checks.
 Stored those three outputs losslessly as UTF-8 JSON text plus SHA256; verified
 exact decode/hash round trips. No whitespace check or raw content was weakened.
+
+## 2026-11-19 — P02.06k: owned CPU attribution and rejected collector control
+
+**What.** Compared current private Memory JSON serialization with a test-only
+24-field typed slog projection; captured a private, mode0600 CPU profile of the
+actual API via a temporary Go overlay; tested an unprofiled nogreenteagc build.
+Kept benchmark source/output, CPU summaries, build/profile hashes and real native
+reports/logs. Private raw stack/count profile remains in the owned container
+mode0700 directory; no labels, heap/request/credential content or remote lookup.
+
+**Why.** Replace unsupported allocation/CPU-to-RSS assumptions with direct
+measurements. The observer candidate used1216–1217 bytes/op versus384–385, so was
+rejected without production implementation. CPU attribution now identifies GC
+scan/assist and gqlgen parsing/validation costs without declaring them RSS causes.
+
+**Verification.** Profiled API:7000 correct native responses/701 samples,5.22 s
+weighted CPU samples over70.04 s; RSS18,350,080 is instrumented and explicitly not
+normal acceptance. Heap sampling remained0. Cumulative CPU paths overlap; no
+percentage summation or heap-saving inference. Separate unprofiled classic GC:
+7000 correct responses,701 samples,18,243,584-byte VmHWM FAILED and p9941.092325 ms.
+Automatic traps and retained exact SHA256 comparisons restore both ordinary binary
+and pre-existing default report. Production main/capture source remains unchanged;
+owned temporary benchmark source removed. No weakened assertions or full suite
+claim for this source-unchanged outcome.
+
+**Gate.** No observer, compiler/collector or CI change retained. Current16 MiB and
+complete mixed workload remain mandatory; large-feature stop rule/proposed order
+change unchanged. No production/push/lifecycle action. See
+reports/p07-api-cpu-attribution-2026-11-19.md.
+
+Fresh-context artifact review found one per-run restoration evidence gap.
+Retained separately identified paths/hash pairs and exact-byte comparison
+results for both CPU and classic-GC runs, plus directory mode0700. No other
+material artifact issue found; reviewer did not access private container files.
+Cross-model review skipped: autonomous context.

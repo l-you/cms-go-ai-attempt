@@ -1,0 +1,56 @@
+package telemetry_test
+
+import (
+	"context"
+	"github.com/RevoTale/cms-go/internal/telemetry"
+	"io"
+	"log/slog"
+	"testing"
+)
+
+type memoryLogProbe telemetry.Memory
+
+func (snapshot memoryLogProbe) LogValue() slog.Value {
+	return slog.GroupValue(
+		slog.Uint64("heapAllocBytes", uint64(snapshot.HeapAllocBytes)),
+		slog.Uint64("heapInuseBytes", uint64(snapshot.HeapInuseBytes)),
+		slog.Uint64("heapSysBytes", uint64(snapshot.HeapSysBytes)),
+		slog.Uint64("heapReleasedBytes", uint64(snapshot.HeapReleasedBytes)),
+		slog.Uint64("stackInuseBytes", uint64(snapshot.StackInuseBytes)),
+		slog.Uint64("stackSysBytes", uint64(snapshot.StackSysBytes)),
+		slog.Uint64("spanSysBytes", uint64(snapshot.SpanSysBytes)),
+		slog.Uint64("cacheSysBytes", uint64(snapshot.CacheSysBytes)),
+		slog.Uint64("profileSysBytes", uint64(snapshot.ProfileSysBytes)),
+		slog.Int("heapProfileRate", snapshot.HeapProfileRate),
+		slog.Uint64("gcSysBytes", uint64(snapshot.GCSysBytes)),
+		slog.Uint64("otherSysBytes", uint64(snapshot.OtherSysBytes)),
+		slog.Uint64("heapLiveBytes", uint64(snapshot.HeapLiveBytes)),
+		slog.Uint64("gcLimiterLastCycle", uint64(snapshot.GCLimiterLastCycle)),
+		slog.Uint64("sysBytes", uint64(snapshot.SysBytes)),
+		slog.Uint64("runtimeUsedBytes", uint64(snapshot.RuntimeUsedBytes)),
+		slog.Uint64("totalAllocBytes", uint64(snapshot.TotalAllocBytes)),
+		slog.Uint64("gcCount", uint64(snapshot.GCCount)),
+		slog.Uint64("forcedGcCount", uint64(snapshot.ForcedGCCount)),
+		slog.Uint64("gcPauseTotalNs", uint64(snapshot.GCPauseTotalNS)),
+		slog.Int("goroutines", snapshot.Goroutines),
+		slog.Int("gomaxprocs", snapshot.MaxProcessors),
+		slog.Uint64("gogcPercent", uint64(snapshot.GCPercent)),
+		slog.Uint64("goMemoryLimitBytes", uint64(snapshot.SoftLimitBytes)),
+	)
+}
+func BenchmarkMemoryLoggingProbe(b *testing.B) {
+	snapshot := telemetry.CaptureMemory()
+	logger := slog.New(slog.NewJSONHandler(io.Discard, nil))
+	b.Run("existing", func(b *testing.B) {
+		b.ReportAllocs()
+		for b.Loop() {
+			logger.InfoContext(context.Background(), "api.memory", "snapshot", snapshot)
+		}
+	})
+	b.Run("typed", func(b *testing.B) {
+		b.ReportAllocs()
+		for b.Loop() {
+			logger.InfoContext(context.Background(), "api.memory", "snapshot", memoryLogProbe(snapshot))
+		}
+	})
+}

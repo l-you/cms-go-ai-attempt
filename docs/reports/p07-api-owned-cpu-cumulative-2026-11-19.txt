@@ -1,0 +1,54 @@
+File: cms-api
+Build ID: 87d8193d4a8a4b99494b6b39a03676931f2dab23
+Type: cpu
+Time: 2026-11-19 03:25:13 UTC
+Duration: 70.04s, Total samples = 5.22s ( 7.45%)
+Showing nodes accounting for 1.20s, 22.99% of 5.22s total
+Dropped 361 nodes (cum <= 0.03s)
+Showing top 45 nodes out of 350
+      flat  flat%   sum%        cum   cum%
+     0.01s  0.19%  0.19%      3.16s 60.54%  runtime.systemstack
+     0.01s  0.19%  0.38%      2.49s 47.70%  net/http.(*conn).serve
+         0     0%  0.38%      1.97s 37.74%  github.com/RevoTale/cms-go/internal/transport/requestmeta.Wrap.func1
+         0     0%  0.38%      1.97s 37.74%  net/http.HandlerFunc.ServeHTTP
+         0     0%  0.38%      1.97s 37.74%  net/http.serverHandler.ServeHTTP
+         0     0%  0.38%      1.95s 37.36%  github.com/RevoTale/cms-go/internal/transport.(*Router).ServeHTTP
+         0     0%  0.38%      1.83s 35.06%  github.com/RevoTale/cms-go/internal/transport/graphql.(*Handler).ServeHTTP
+         0     0%  0.38%      1.73s 33.14%  github.com/99designs/gqlgen/graphql/handler.(*Server).ServeHTTP
+     0.01s  0.19%  0.57%      1.73s 33.14%  github.com/99designs/gqlgen/graphql/handler/transport.POST.Do
+         0     0%  0.57%      1.62s 31.03%  runtime.gcBgMarkWorker
+         0     0%  0.57%      1.58s 30.27%  runtime.gcBgMarkWorker.func2
+     0.01s  0.19%  0.77%      1.57s 30.08%  runtime.gcDrain
+         0     0%  0.77%      1.39s 26.63%  runtime.gcDrainMarkWorkerFractional
+     0.07s  1.34%  2.11%      1.11s 21.26%  runtime.mallocgc
+         0     0%  2.11%      1.10s 21.07%  runtime.gcAssistAlloc
+         0     0%  2.11%      1.09s 20.88%  runtime.gcAssistAlloc.func2
+         0     0%  2.11%      1.09s 20.88%  runtime.gcAssistAlloc1
+     0.01s  0.19%  2.30%      1.08s 20.69%  runtime.gcDrainN
+     0.03s  0.57%  2.87%      0.99s 18.97%  runtime.mallocgcSmallScanSlowPath
+     0.01s  0.19%  3.07%      0.97s 18.58%  runtime.scanSpan
+     0.15s  2.87%  5.94%      0.90s 17.24%  runtime.scanObject
+         0     0%  5.94%      0.85s 16.28%  github.com/99designs/gqlgen/graphql/executor.(*Executor).CreateOperationContext
+     0.42s  8.05% 13.98%      0.83s 15.90%  runtime.scanObjectsSmall
+     0.01s  0.19% 14.18%      0.81s 15.52%  github.com/99designs/gqlgen/graphql/executor.(*Executor).parseQuery
+     0.36s  6.90% 21.07%      0.79s 15.13%  runtime.tryDeferToSpanScan
+         0     0% 21.07%      0.75s 14.37%  github.com/RevoTale/cms-go/internal/transport/graphql.operationDeadline.func1.1
+     0.01s  0.19% 21.26%      0.71s 13.60%  runtime.markroot
+         0     0% 21.26%      0.67s 12.84%  github.com/99designs/gqlgen/graphql/executor.(*Executor).DispatchOperation.func1.1
+         0     0% 21.26%      0.66s 12.64%  github.com/99designs/gqlgen/graphql/executor.(*Executor).DispatchOperation.func1.1.1
+         0     0% 21.26%      0.66s 12.64%  github.com/99designs/gqlgen/graphql/executor.processExtensions.func2
+         0     0% 21.26%      0.66s 12.64%  github.com/RevoTale/cms-go/internal/transport/graphql/generated.(*executableSchema).Exec.func2
+     0.01s  0.19% 21.46%      0.63s 12.07%  github.com/vektah/gqlparser/v2/validator.ValidateWithRules
+         0     0% 21.46%      0.56s 10.73%  github.com/RevoTale/cms-go/internal/transport/graphql/generated.(*executionContext)._Query
+         0     0% 21.46%      0.51s  9.77%  runtime.markroot.func1
+         0     0% 21.46%      0.51s  9.77%  runtime.scanstack
+         0     0% 21.46%      0.44s  8.43%  github.com/99designs/gqlgen/graphql.(*FieldSet).Dispatch
+         0     0% 21.46%      0.44s  8.43%  github.com/99designs/gqlgen/graphql.(*FieldSet).ResolveRootConcurrently.func1
+         0     0% 21.46%      0.44s  8.43%  github.com/99designs/gqlgen/graphql.(*FieldSet).ResolveRootConcurrently.func1.1
+         0     0% 21.46%      0.44s  8.43%  github.com/99designs/gqlgen/graphql.(*FieldSet).executeDelayed
+         0     0% 21.46%      0.44s  8.43%  github.com/99designs/gqlgen/graphql.recoverToNull
+         0     0% 21.46%      0.44s  8.43%  github.com/99designs/gqlgen/graphql/executor.processExtensions.func3
+     0.01s  0.19% 21.65%      0.39s  7.47%  runtime.mallocgcSmallScanNoHeaderSC5
+         0     0% 21.65%      0.37s  7.09%  runtime.wbBufFlush
+     0.07s  1.34% 22.99%      0.36s  6.90%  runtime.findObject
+         0     0% 22.99%      0.36s  6.90%  runtime.newobject

@@ -1,0 +1,54 @@
+File: cms-api
+Build ID: 87d8193d4a8a4b99494b6b39a03676931f2dab23
+Type: cpu
+Time: 2026-11-19 03:25:13 UTC
+Duration: 70.04s, Total samples = 5.22s ( 7.45%)
+Showing nodes accounting for 3.60s, 68.97% of 5.22s total
+Dropped 361 nodes (cum <= 0.03s)
+Showing top 45 nodes out of 350
+      flat  flat%   sum%        cum   cum%
+     0.42s  8.05%  8.05%      0.83s 15.90%  runtime.scanObjectsSmall
+     0.36s  6.90% 14.94%      0.79s 15.13%  runtime.tryDeferToSpanScan
+     0.24s  4.60% 19.54%      0.24s  4.60%  internal/runtime/syscall/linux.Syscall6
+     0.20s  3.83% 23.37%      0.27s  5.17%  runtime.typePointers.next
+     0.17s  3.26% 26.63%      0.30s  5.75%  runtime.heapArenaOf
+     0.16s  3.07% 29.69%      0.32s  6.13%  runtime.pcvalue
+     0.15s  2.87% 32.57%      0.90s 17.24%  runtime.scanObject
+     0.14s  2.68% 35.25%      0.14s  2.68%  runtime.arenaIdx.l2
+     0.14s  2.68% 37.93%      0.14s  2.68%  runtime.typePointers.nextFast
+     0.13s  2.49% 40.42%      0.13s  2.49%  runtime.step
+     0.12s  2.30% 42.72%      0.27s  5.17%  runtime.spanOf
+     0.11s  2.11% 44.83%      0.11s  2.11%  runtime.arenaIndex
+     0.09s  1.72% 46.55%      0.26s  4.98%  runtime.scanblock
+     0.08s  1.53% 48.08%      0.08s  1.53%  runtime.arenaIdx.l1
+     0.07s  1.34% 49.43%      0.36s  6.90%  runtime.findObject
+     0.07s  1.34% 50.77%      1.11s 21.26%  runtime.mallocgc
+     0.06s  1.15% 51.92%      0.11s  2.11%  runtime.bulkBarrierPreWrite
+     0.05s  0.96% 52.87%      0.25s  4.79%  runtime.(*stkframe).getStackMap
+     0.05s  0.96% 53.83%      0.06s  1.15%  runtime.extractHeapBitsSmall
+     0.04s  0.77% 54.60%      0.04s  0.77%  runtime.(*mspan).base
+     0.04s  0.77% 55.36%      0.04s  0.77%  runtime.getGCMask
+     0.04s  0.77% 56.13%      0.04s  0.77%  runtime.nanotime
+     0.04s  0.77% 56.90%      0.09s  1.72%  runtime.pageIndexOf
+     0.04s  0.77% 57.66%      0.08s  1.53%  runtime.scanObjectSmall
+     0.04s  0.77% 58.43%      0.04s  0.77%  runtime.spanClass.noscan
+     0.04s  0.77% 59.20%      0.04s  0.77%  runtime.spanClass.sizeclass
+     0.03s  0.57% 59.77%      0.03s  0.57%  cmpbody
+     0.03s  0.57% 60.34%      0.03s  0.57%  internal/runtime/maps.(*ctrlGroup).setEmpty
+     0.03s  0.57% 60.92%      0.04s  0.77%  runtime.(*gcBits).bytep
+     0.03s  0.57% 61.49%      0.03s  0.57%  runtime.(*gcControllerState).memoryLimitHeapGoal
+     0.03s  0.57% 62.07%      0.03s  0.57%  runtime.(*moduledata).textAddr
+     0.03s  0.57% 62.64%      0.07s  1.34%  runtime.(*mspan).moveInlineMarks
+     0.03s  0.57% 63.22%      0.03s  0.57%  runtime.addb
+     0.03s  0.57% 63.79%      0.03s  0.57%  runtime.findfunc
+     0.03s  0.57% 64.37%      0.06s  1.15%  runtime.gcUsesSpanInlineMarkBits
+     0.03s  0.57% 64.94%      0.03s  0.57%  runtime.heapBitsInSpan
+     0.03s  0.57% 65.52%      0.99s 18.97%  runtime.mallocgcSmallScanSlowPath
+     0.03s  0.57% 66.09%      0.04s  0.77%  runtime.spanSetScans
+     0.03s  0.57% 66.67%      0.36s  6.90%  runtime.wbBufFlush1
+     0.02s  0.38% 67.05%      0.33s  6.32%  gcWriteBarrier
+     0.02s  0.38% 67.43%      0.22s  4.21%  github.com/RevoTale/cms-go/internal/adapters/postgres/sqlgen.(*Queries).ListLocales
+     0.02s  0.38% 67.82%      0.06s  1.15%  io.ReadAll
+     0.02s  0.38% 68.20%      0.06s  1.15%  runtime.(*mspan).markBitsForIndex
+     0.02s  0.38% 68.58%      0.04s  0.77%  runtime.adjustpointers
+     0.02s  0.38% 68.97%      0.09s  1.72%  runtime.greyobject

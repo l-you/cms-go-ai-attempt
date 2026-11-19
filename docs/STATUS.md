@@ -353,3 +353,13 @@ bytes VmHWM. Startup-only samples are not memory passes. Ordinary Go binary/buil
 policy restored, source/manifests unchanged; no diagnostic loss adopted.
 [Exact evidence](reports/p07-api-garble-2026-11-19.md). Phase-order decision remains
 unanswered; full implementation/mixed acceptance and16 MiB remain mandatory.
+
+### P02.06k: CPU attribution and collector control
+
+Observer projection increased allocations and was rejected without production change.
+An owned private CPU profile completed real native requests and exposes GC/query
+parse/validation cost; its instrumented RSS is not normal acceptance. The separate
+unprofiled classic-GC control completed7000 correct responses/701 samples but FAILED
+at18,243,584 bytes. Exact ordinary binary/default report restored, no collector,
+observer or source change retained. [Evidence](reports/p07-api-cpu-attribution-2026-11-19.md).
+16 MiB/full mix and the pending phase-order decision remain unchanged.

@@ -1,0 +1,11 @@
+goos: linux
+goarch: arm64
+pkg: github.com/RevoTale/cms-go/internal/telemetry
+BenchmarkMemoryLoggingProbe/existing-15         	  921016	      1297 ns/op	     385 B/op	       2 allocs/op
+BenchmarkMemoryLoggingProbe/existing-15         	  948538	      1334 ns/op	     385 B/op	       2 allocs/op
+BenchmarkMemoryLoggingProbe/existing-15         	  958410	      1396 ns/op	     384 B/op	       2 allocs/op
+BenchmarkMemoryLoggingProbe/typed-15            	  641271	      1945 ns/op	    1217 B/op	       2 allocs/op
+BenchmarkMemoryLoggingProbe/typed-15            	  653836	      1824 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkMemoryLoggingProbe/typed-15            	  703238	      1888 ns/op	    1217 B/op	       2 allocs/op
+PASS
+ok  	github.com/RevoTale/cms-go/internal/telemetry	7.586s
