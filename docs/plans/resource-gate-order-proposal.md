@@ -53,3 +53,13 @@ tradeoff was not adopted. Instrumented profile RSS is never normal acceptance.
 These results do not prove16 MiB impossible, approve this proposal or replace
 the required final full mix. Independent enforcement of existing quality
 contracts remains available while the large-feature stop condition holds.
+
+## Latest bounded controls and pending decision
+
+After the all-source report fix, the last ordinary read result was18,063,360
+bytes, still failed. Two additional configuration controls completed7000 correct
+responses each: DB maximum1 failed at17,809,408 bytes; list workers1 failed at
+18,051,072 bytes. Both were rejected and exact ordinary source/policy restored.
+See ../reports/p07-api-resource-controls-2026-11-19.md. These are failing read
+subsets, not final mixed acceptance or proof of a reproducible improvement.
+This proposal remains unapproved and does not change the16MiB final limit.

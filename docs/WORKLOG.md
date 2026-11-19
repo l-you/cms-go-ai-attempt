@@ -5104,3 +5104,24 @@ correctly remains FAILED. Optional rardecode2.2 compile incompatibility was
 reverted to the existing2.1 medium finding; no test or policy was weakened.
 Go1.27.4 approval, RAM/full-mix, phase ordering and full CMS remain open.
 No runtime/DB/production/container lifecycle change or push occurred.
+
+## 2026-11-19: P02.06o bounded configuration controls
+
+**What:** Test default DB maximum1 and isolated gqlgen list worker1 against the
+unchanged native Ory/restricted PostgreSQL/API read probe; reject both, restore
+exact config/test/report/index and ordinary build policy. No source candidate kept.
+**Why:** Check two previously untested standard controls while16MiB feasibility
+holds dependent large features. Preserve real failures and the full requested scope.
+**Verification:** Default-policy RED/GREEN/race; snapshot generation differs only
+at21 list-worker literals, models unchanged, transport race passed. Both native
+runs complete7000 correct responses/701 samples; observed maxima17,809,408 and
+18,051,072 bytes still FAIL. Restoration hashes and config/transport race pass.
+[Reproduction and ownership boundaries](reports/p07-api-resource-controls-2026-11-19.md).
+**Gate:** No adopted RAM fix/full mixed acceptance. Compiler upgrade and phase-order
+owner decisions remain unanswered across preceding goal checkpoints; no new SDK,
+container configuration, requirement, feature or production change is inferred.
+
+**Scope follow-up:** Independent read-only review found the root-only collector
+and completeness traversal omit handwritten nested tool modules. No runtime-only
+coverage exception exists. P01.11 now records real collection/aggregation and
+missing-source rejection as the next independent task; goal remains active.

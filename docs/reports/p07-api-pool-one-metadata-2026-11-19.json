@@ -1,0 +1,21 @@
+{
+  "candidate": "PostgreSQL default maximum connections 4 -> 1 only",
+  "adopted": false,
+  "baselineBinarySHA256": "bb48d134cb5558a9c01363efc672ac5075cc6429befff30be315e37d104cfbf2",
+  "candidateBinarySHA256": "065e33a1edba4e67b9d3a51a503351c0224d9035650c34cf682b9e360b8d0576",
+  "candidateSourceSHA256": "d3ac1572f16925fbe25a8ca9baad69f04c3ee006ce96b4010e244ee05938f3ee",
+  "candidateConfigRace": "passed 1.039s",
+  "maximumObserved": {
+    "peakBytes": 17809408,
+    "rssBytes": 17809408
+  },
+  "exactSourceRestoration": true,
+  "originalReportSHA256": "4c345e877b39eb0163ed4c8c886aa60a0527ad096c680a5b6e78c4fe437f82d3",
+  "runtimeCompiler": "Go1.27.3",
+  "limitBytes": 16777216,
+  "fullMixedLoadVerified": false,
+  "restoredSourceSHA256": "03ce0d0acba3c86e0c5a1c923a766238b4a214b77ea92e4486f26e9703f9772e",
+  "restoredBinarySHA256": "733c0f1593d22ee26438b5a14d43dfd9c499acb92d85860420a081d8d47fce90",
+  "restoredConfigRace": "passed 1.012s",
+  "binaryRestorationNote": "Normal API rebuilt with exact restored sources and original Task flags; current Git VCS metadata differs from the old baseline. Byte identity is not claimed."
+}

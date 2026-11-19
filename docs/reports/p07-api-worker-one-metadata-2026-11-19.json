@@ -1,0 +1,23 @@
+{
+  "candidate": "gqlgen worker_limit 20 -> 1 for list marshaling only; DB maximum restored to4",
+  "adopted": false,
+  "listCallSites": 21,
+  "normalizedGeneratedMatchesRoot": true,
+  "modelBytesUnchanged": true,
+  "candidateSourceSHA256": "449442e172e81df3ce0170d27d8919fb8261a3005f36694b840eb998e62edd02",
+  "candidateBinarySHA256": "01c4895fe43ecc5f2394115c65d15c7625af52da40a2d3c2e1e3430d7a957760",
+  "ordinaryBinarySHA256": "733c0f1593d22ee26438b5a14d43dfd9c499acb92d85860420a081d8d47fce90",
+  "transportRace": "passed1.029s",
+  "snapshotFiles": 1556,
+  "compiler": "Go1.27.3",
+  "maximumObserved": {
+    "peakBytes": 18051072,
+    "rssBytes": 18051072
+  },
+  "commandExit": 1,
+  "sourceRestoration": "Root generator/config/model sources were never modified; candidate remains in ignored snapshot only.",
+  "ordinaryBinaryRestoredSHA256": "733c0f1593d22ee26438b5a14d43dfd9c499acb92d85860420a081d8d47fce90",
+  "originalReportRestoredSHA256": "4c345e877b39eb0163ed4c8c886aa60a0527ad096c680a5b6e78c4fe437f82d3",
+  "restoredConfigRace": "passed1.011s",
+  "restoredTransportRace": "passed1.029s"
+}

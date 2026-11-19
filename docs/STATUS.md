@@ -8,15 +8,18 @@ Stage 5: implementation. P01 foundation is verified locally. Current API resourc
 is FAILED against 16 MiB; historical feasibility results do not establish current compliance.
 P03–P07 functional implementation remains in progress; final mixed workload is unverified.
 
-Current independent quality checkpoint: [P01.10b tool dependency remediation](tasks/p01.md).
-All reported high/critical tool groups are fixed:13->0. Complete9-manifest scan
-retains1133 package-source occurrences; unresolved51->8, all the same Go1.27.3
-GO-2026-6859 compiler advisory. Five lower findings remain visible. Overall security
-acceptance still FAILS; no waiver/policy/runtime change. [Evidence](reports/p01-tool-dependencies-2026-11-19.md).
-Real scanner/reporter/SQL/CI controls, strict lint/module/source and secret checks
-pass. The dedicated [Go1.27.4 proposal](plans/go-1.27.4-security-upgrade.md) remains
-unapplied, awaiting owner approval. Hosted CI is unverified.16 MiB/full-mix and
-large-feature phase ordering remain unchanged; full implementation is incomplete.
+Current independent next task: [P01.11 nested-module coverage completeness](tasks/p01.md).
+Fresh read-only review confirmed that the root collector/checker omits handwritten
+coverage/security/OSV tool helpers; no accepted scope exception exists. Earlier
+root83.8% is not repository-wide80% acceptance. Preserve the90/80 bar and three
+generated exclusions; collect actual tool-module data and reject missing source.
+P02.06o rejected DB maximum1 (16.984375MiB) and list workers1 (17.21484375MiB),
+each7000 correct responses/701 samples. Exact ordinary policy/report/index restored.
+[Evidence](reports/p07-api-resource-controls-2026-11-19.md). Security has0 high,
+8 unresolved occurrences of the same Go1.27.3 advisory; its [17-file patch](plans/go-1.27.4-security-upgrade.md)
+and the [phase-order proposal](plans/resource-gate-order-proposal.md) remain
+unapproved. P04-P13 large-feature investment remains held; full CMS/final mixed
+16MiB acceptance and hosted CI are incomplete. No SDK/config/constraint change.
 
 P01.07 reporter checkpoint: pinned v2.23.0 with exact nonempty90/80 gates;
 core collection passes907/971. Tool fixtures/race and strict lint pass. Unit-only
