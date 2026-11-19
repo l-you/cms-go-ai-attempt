@@ -4538,3 +4538,18 @@ pass as recorded above, but are not included in this source checkpoint.
 Worker/API/UI wiring, physical cleanup and the failed 16 MiB resource gate
 remain open. Existing two staged generated GraphQL files are preserved.
 No production operation or push.
+
+## P07.02b3 CI checkpoint: bounded GIF fuzzing
+
+**What.** Add test:fuzz:gif and run its five-second, two-worker GIF fuzz
+command in the existing Woodpecker Go quality step, after race tests.
+**Why.** Keep malformed-frame and allocation-budget invariants exercised
+without a long-running benchmark, a new image or weaker quality thresholds.
+**Verification.** The exact clean candidate passed strict local Woodpecker
+lint for both pipelines and the Taskfile target in the matching Dev
+Container: 297,302 fuzz executions, 87 baseline cases, seven new interesting
+cases, 6.009 s wall time. No hosted CI run is claimed; push is not authorized.
+Only the two pipeline/task files and checkpoint docs are committed. Original
+staged GraphQL entries are preserved. Broader GIF worker/browser wiring
+remains in the worktree; physical cleanup and the failed API RAM gate remain
+open. This five-second fuzz target does not replace durability/load checks.

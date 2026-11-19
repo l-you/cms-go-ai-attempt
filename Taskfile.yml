@@ -152,6 +152,11 @@ tasks:
         vars:
           CLI_ARGS: ''
 
+  test:fuzz:gif:
+    desc: Exercise bounded GIF validation with real malformed-byte mutations.
+    cmds:
+      - go test -run=FuzzGIFValidation -fuzz=FuzzGIFValidation -fuzztime=5s -parallel=2 ./internal/adapters/raster
+
   test:race:
     desc: Run Go tests with the race detector.
     cmds:
