@@ -1,6 +1,6 @@
 {
   "proposedImage": "golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d",
-  "patchSHA256": "1043d7cf3b299b7aa4d03fa2d84bed7566f47720c3b2bfefd17d14b2da8f334b",
+  "patchSHA256": "cbec639b2f8e425a6190a04cd77510f0ea40664f17c1d7cb2f41a95da9ce68a7",
   "files": [
     "go.mod",
     "tools/go.mod",
@@ -9,6 +9,7 @@
     "tools/graphql/go.mod",
     "tools/coverage/go.mod",
     "tools/security/go.mod",
+    "tools/osv/go.mod",
     "tools/coverage/reporter_test.go",
     "tools/security/scanner_integration_test.go",
     "Taskfile.yml",

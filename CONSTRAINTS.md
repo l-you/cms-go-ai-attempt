@@ -458,12 +458,22 @@ Q-032 covers gosec G204 for the exact secret-policy canary scanner invocation.
 - Authority. Owner's useful-lint-exception delegation recorded in Q-021.
 - Owner. Project maintainer. Expiry. 2027-02-04, or earlier on invocation/provenance change.
 
-Q-034 covers gosec G204 for the fixed OSV scanner regression invocation.
+Q-033 covers the pinned OSV JSON field max_severity.
 
-- Evidence. The development-only test invokes the pinned Go tool with a fixed
-  policy and an owned temporary manifest; no shell, fixture execution or credential
-  query occurs. The path must vary to isolate real positive/fixed scanner fixtures.
-- Scope. Exact G204 file/message/source diagnostic in
+- Evidence. OSV-Scanner2.7.1 emits max_severity in pkg/models/results.go.
+  Renaming that tag to camelCase would silently lose upstream severity.
+- Scope. Only the exact tagliatelle diagnostic in tools/osv/gate/report.go.
+- Authority. Owner's useful-lint-exception delegation recorded in Q-021.
+- Owner. Project maintainer. Expiry. 2027-02-04, or earlier on report-contract change.
+
+Q-034 covers gosec G204 for two fixed OSV scanner invocations.
+
+- Evidence. The development-only runner invokes the pinned Go tool with explicit
+  owned module/config files and Git-selected manifest paths; its CLI obtains them
+  from Inventory, which rejects missing, unexpected and linked source inputs.
+  The integration test invokes that same scanner on an owned temporary manifest.
+  Neither invocation uses a shell, executes fixture code or queries credentials.
+- Scope. Exact G204 file/message/source diagnostics in tools/osv/scan/run.go and
   tools/osv/scanner_integration_test.go; no other subprocess or finding is exempt.
 - Authority. Owner's useful-lint-exception delegation recorded in Q-021.
 - Owner. Project maintainer. Expiry. 2027-02-04, or earlier on invocation/provenance change.

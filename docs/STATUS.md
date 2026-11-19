@@ -8,14 +8,15 @@ Stage 5: implementation. P01 foundation is verified locally. Current API resourc
 is FAILED against 16 MiB; historical feasibility results do not establish current compliance.
 P03–P07 functional implementation remains in progress; final mixed workload is unverified.
 
-Current independent quality checkpoint: [P01.09 secret gate](tasks/p01.md).
-Pinned real scanner/redaction/policy canaries and local history/staged/current-source
-checks pass. [Scope and evidence](reports/p01-secrets-2026-11-19.md); hosted CI
-is unverified. P01.08 Go scans still FAIL GO-2026-6859 under Go1.27.3; exploitability
-is not demonstrated and no finding is suppressed. The dedicated Go1.27.4 upgrade
-is [prepared for owner approval](plans/go-1.27.4-security-upgrade.md), not applied.
-Next independent gap: OSV dependency severity gate.16 MiB/full-mix and large-feature
-phase ordering remain unchanged; coverage evidence is recorded below.
+Current independent quality checkpoint: [P01.10 OSV dependency gate](tasks/p01.md).
+Scanner/race/severity/inventory/native-error tests and strict tool/config checks
+pass. Actual9-manifest scan FAILS:1133 package-source occurrences,78 advisory
+groups,13 high/critical and51 unresolved. [Evidence](reports/p01-osv-gate-2026-11-19.md).
+Next: remediate isolated development-tool dependencies and re-scan; unknown scores
+remain unresolved. P01.08 Go1.27.3 scans still FAIL GO-2026-6859; the dedicated
+[Go1.27.4 proposal](plans/go-1.27.4-security-upgrade.md) is unapplied, awaiting owner
+approval. Secret scans pass locally; hosted CI is unverified.16 MiB/full-mix and
+large-feature phase ordering remain unchanged. No overall acceptance is claimed.
 
 P01.07 reporter checkpoint: pinned v2.23.0 with exact nonempty90/80 gates;
 core collection passes907/971. Tool fixtures/race and strict lint pass. Unit-only

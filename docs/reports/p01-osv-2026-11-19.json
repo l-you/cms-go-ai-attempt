@@ -1,0 +1,91 @@
+{
+  "goVersion": "go1.27.3",
+  "observedAt": "2026-11-19T07:10:23.111182087Z",
+  "manifests": [
+    "/workspaces/cms-go/go.mod",
+    "/workspaces/cms-go/pnpm-lock.yaml",
+    "/workspaces/cms-go/tools/ci/go.mod",
+    "/workspaces/cms-go/tools/coverage/go.mod",
+    "/workspaces/cms-go/tools/go.mod",
+    "/workspaces/cms-go/tools/graphql/go.mod",
+    "/workspaces/cms-go/tools/osv/go.mod",
+    "/workspaces/cms-go/tools/security/go.mod",
+    "/workspaces/cms-go/tools/sql/go.mod"
+  ],
+  "result": {
+    "scannerExit": 1,
+    "summary": {
+      "sources": 9,
+      "packages": 1133,
+      "groups": 78,
+      "highRisk": 13,
+      "unresolved": 51
+    }
+  },
+  "taskExit": 201,
+  "sourceScope": "current unfinished worktree, all Git-selected source/tool manifests and root pnpm lockfile",
+  "rawEnvelopeSHA256": "504f2d8ff314b1c877dd4dcd792f3998dbddfaf081af0757424f6aef68e74cc5",
+  "reducedReport": "docs/reports/p01-osv-reduced-2026-11-19.json.gz",
+  "reducedReportSHA256": "2f1df38d39ef31097797714a64576d4e8a579931a342656b2fc8ab52c5ff2e76",
+  "databaseGlobalTimestamp": "not provided by online OSV scan",
+  "notes": [
+    "Reduced report preserves source/package identity, advisory IDs and native max severity; descriptions/aliases/provenance fields omitted.",
+    "Root runtime and development tooling are distinct scopes. No application exploitability is inferred from lockfile matches.",
+    "Go1.27.4 upgrade, resource gate and full implementation remain pending."
+  ],
+  "scannerModule": "github.com/google/osv-scanner/v2@v2.7.1",
+  "scannerUpstreamCommit": "02f96a40691c2d155fdda799af436e111231e365",
+  "manifestSHA256": [
+    {
+      "path": "go.mod",
+      "sha256": "c3077e5019c65344ddcea7a314eff7558032820b53d4cb7aa06fb938e2f94ab1"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "c18f16fb3941d72e4344a67d36dc988324e44f426adf5d5fbade1c17fd5918dd"
+    },
+    {
+      "path": "tools/ci/go.mod",
+      "sha256": "653063f10e17ee49ec0c6f2b33c057561efb60ff958dcec76ef7eb9aea269722"
+    },
+    {
+      "path": "tools/coverage/go.mod",
+      "sha256": "84bb1aed9c5dbd2e4ed572aad586d58d68ba35200e9a8b3ecf8f1e75c33bace6"
+    },
+    {
+      "path": "tools/go.mod",
+      "sha256": "0e12dda04e990aa099e20695406cfec3346fefe69bb5bcb9bafbe53ae63bef55"
+    },
+    {
+      "path": "tools/graphql/go.mod",
+      "sha256": "b1a3dd3855637b6d76c98dcf64a3d796c0526b1c22ff00439cd5090166ffcd27"
+    },
+    {
+      "path": "tools/osv/go.mod",
+      "sha256": "ad5a449fbfd6d56534a96eedf01012ce5df44e69c09295afe8903bc7758cd970"
+    },
+    {
+      "path": "tools/security/go.mod",
+      "sha256": "46c8b181ee2da42922f75a5b2ecb2ae050d900f0a1fae2c095f94e3763e43c34"
+    },
+    {
+      "path": "tools/sql/go.mod",
+      "sha256": "b90f8511dd4b98d3b6e1c1d7697afb7f3f12efd1642097c238b27cec31ca9550"
+    }
+  ],
+  "cleanCandidate": {
+    "sourceScope": "exact isolated candidate archived from the auxiliary Git tree, with fresh owned temporary Git metadata",
+    "goVersion": "go1.27.3",
+    "observedAt": "2026-11-19T07:19:31.822199695Z",
+    "scannerExit": 1,
+    "summary": {
+      "sources": 9,
+      "packages": 816,
+      "groups": 77,
+      "highRisk": 13,
+      "unresolved": 51
+    },
+    "taskExit": 201,
+    "rawEnvelopeSHA256": "c3b3e3e5ddc8b455bf9984431edff0d2d691594a53adae450a31bd46a94caa5f"
+  }
+}

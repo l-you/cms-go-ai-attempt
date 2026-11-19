@@ -33,6 +33,11 @@
 @@ -3 +3 @@
 -go 1.27.3
 +go 1.27.4
+--- a/tools/osv/go.mod
++++ b/tools/osv/go.mod
+@@ -3 +3 @@
+-go 1.27.3
++go 1.27.4
 --- a/tools/coverage/reporter_test.go
 +++ b/tools/coverage/reporter_test.go
 @@ -63 +63 @@
@@ -50,6 +55,9 @@
 -        msg: Use the project's Go 1.27.3 Dev Container.
 +      - sh: test "$(go env GOVERSION)" = go1.27.4
 +        msg: Use the project's Go 1.27.4 Dev Container.
+@@ -311 +311 @@
+-      - sh: test "$(go env GOVERSION)" = go1.27.3
++      - sh: test "$(go env GOVERSION)" = go1.27.4
 --- a/.devcontainer/devcontainer.json
 +++ b/.devcontainer/devcontainer.json
 @@ -11 +11 @@
@@ -79,6 +87,12 @@
 -    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
 +    image: golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
 @@ -40 +40 @@
+-      - test "$(go env GOVERSION)" = go1.27.3
++      - test "$(go env GOVERSION)" = go1.27.4
+@@ -47 +47 @@
+-    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
++    image: golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
+@@ -50 +50 @@
 -      - test "$(go env GOVERSION)" = go1.27.3
 +      - test "$(go env GOVERSION)" = go1.27.4
 --- a/.woodpecker/postgres.yml

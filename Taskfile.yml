@@ -254,6 +254,21 @@ tasks:
           PROFILE: '{{.COVERAGE_RUN}}/tests.out,{{.COVERAGE_RUN}}/processes.out'
           COMPLETE: 'true'
 
+  security:dependencies:
+    desc: Scan complete Go/tool/pnpm dependency inventory and reject high/critical or unresolved severity.
+    preconditions:
+      - sh: test "$(go env GOVERSION)" = go1.27.3
+        msg: Dependency acceptance requires the approved exact compiler pin.
+    cmds:
+      - go -C tools/osv run ./cmd/check -source ../..
+
+  security:dependencies:tool:
+    desc: Verify real OSV finding/fixed fixtures, severity/completeness logic and strict tooling lint.
+    cmds:
+      - task: go:version
+      - go -C tools/osv test -race -tags=securityintegration -parallel=2 -count=1 -timeout=5m ./...
+      - go -C tools/osv tool -modfile=../go.mod golangci-lint run --config ../../.golangci.yml --build-tags=securityintegration ./...
+
   security:secrets:
     desc: Scan full local Git history and staged source with redacted output and no bypass files.
     preconditions:

@@ -5067,3 +5067,22 @@ or other tool graphs. No vulnerable fixture, package script or call analysis run
 checks and primary sources are [recorded](reports/p01-osv-tool-2026-11-19.md).
 **Gate:** Foundation only. Severity/inventory/Task/CI remains a separate checkpoint;
 Go upgrade/RAM decisions and overall rewrite acceptance remain open. No push.
+
+## 2026-11-19: P01.10 complete OSV inventory/severity Task and CI
+
+**What:** Add current Git manifest discovery, complete-report validation, exact
+high/critical threshold, unresolved severity refusal and preserved native JSON.
+Wire Task/CI before source writers. Q-033 scopes the upstream JSON tag; Q-034 also
+covers the actual fixed-executable runner with owned inventory/config arguments.
+**Why:** Native findings exit1 alone cannot enforce a severity-specific contract;
+unknown scores, empty scans and malformed/contradictory reports must not pass.
+**Verification:** RED/GREEN duplicate-field (including Unicode-folded keys),
+severity/error/inventory cases; real vulnerable/fixed/missing/empty scanner tests;
+full tool race/default-all lint, tidy, source and CI configuration checks pass.
+Independent read-only reviews found no remaining substantive issue; cross-model
+skipped in autonomous mode. [Actual scope/evidence](reports/p01-osv-gate-2026-11-19.md).
+**Gate:** Actual current9-source scan FAILS:1133 package-source occurrences,
+78 groups,13 high/critical and51 unresolved; native1/gate1/Task201. Next: isolated
+tool dependency fixes; no waiver or runtime dependency change. Go upgrade proposal
+refreshed to17 files but unapplied, no SDK/config/container change. RAM/full-mix,
+phase order, hosted CI and full rewrite acceptance remain open. No push/production.
