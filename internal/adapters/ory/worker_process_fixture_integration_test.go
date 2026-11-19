@@ -12,6 +12,8 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
+
+	"github.com/RevoTale/cms-go/internal/testfixture/processcoverage"
 )
 
 const fixtureProductionEnvironment = "CMS_ENV=production"
@@ -55,6 +57,9 @@ func startWorkerProcessEnvironment(t *testing.T, environment []string) *nativeWo
 	}
 
 	process.command.Stdout, process.command.Stderr = &process.logs, &process.logs
+
+	require.NoError(t, processcoverage.Configure(process.command, "../../..", os.Getenv("CMS_TEST_COVERAGE_DIR")))
+
 	require.NoError(t, process.command.Start())
 
 	go func() {

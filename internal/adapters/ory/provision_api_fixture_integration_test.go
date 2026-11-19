@@ -15,6 +15,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/RevoTale/cms-go/internal/testfixture/processcoverage"
+
 	"github.com/RevoTale/cms-go/internal/core/identity"
 	"github.com/RevoTale/cms-go/internal/load"
 )
@@ -97,6 +99,8 @@ func startProvisionAPIProcess(t *testing.T, fixture *oryFixture, settings ...str
 	command.Env = load.ProbeEnvironment(os.Environ(), fixture.database.apiURL, address)
 	command.Env = append(command.Env, "CMS_ORY_PUBLIC_ORIGIN="+fixture.publicURL)
 	command.Env = append(command.Env, settings...)
+
+	require.NoError(t, processcoverage.Configure(command, "../../..", os.Getenv("CMS_TEST_COVERAGE_DIR")))
 
 	var logs fixtureLogs
 

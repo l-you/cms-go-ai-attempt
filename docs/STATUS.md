@@ -18,6 +18,14 @@ core collection passes907/971. Tool fixtures/race and strict lint pass. Unit-onl
 handwritten4144/10072 correctly fails80%; native/process completeness remains
 pending. See [What/Why and limits](reports/p01-exact-coverage-reporter-2026-11-19.md).
 
+P01.07 native checkpoint: real unit/PostgreSQL/Ory/S3 race suites plus separate
+API/worker counters pass core943/971=97.1164% and handwritten8514/10151=83.8735%.
+Compiled native file completeness passes; removing an entrypoint is rejected.
+These are dirty-working-tree results, not clean-HEAD global acceptance. Independent
+selector/completeness source passes targeted clean-schema native verification.
+Full native Task/S3 integration and global CI wiring remain pending. See
+[native evidence and scope](reports/p01-native-coverage-2026-11-19.md).
+
 Current source/evidence inventory: [all92 requirements](reports/requirements-audit-2026-11-19.md).
 39 CODE,35 PARTIAL,16 MISSING,1 UNKNOWN,1 FAILED; CODE means an implementation
 and targeted evidence were found, not a passed full requirement. This audit covers

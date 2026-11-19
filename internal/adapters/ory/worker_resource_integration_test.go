@@ -33,6 +33,8 @@ type workerResourceReport struct {
 func TestIdentityWorkerResourceProbe(t *testing.T) {
 	t.Parallel()
 
+	require.Empty(t, os.Getenv("CMS_TEST_COVERAGE_DIR"), "resource probes require ordinary binaries")
+
 	fixture := startOryFixture(t)
 	fixture.lockLocalMappings(t)
 	process := startWorkerProcessEnvironment(t, []string{

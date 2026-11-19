@@ -28,6 +28,7 @@ linters:
           allow:
             - '$gostd'
             - github.com/vladopajic/go-test-coverage/v2/pkg/testcoverage
+            - golang.org/x/tools/cover
         core:
           files:
             - '**/internal/core/**/*.go'

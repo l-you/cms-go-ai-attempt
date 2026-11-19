@@ -14,6 +14,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/RevoTale/cms-go/internal/testfixture/processcoverage"
 )
 
 func TestStaticAdminExecutableServesConfiguredBundle(t *testing.T) {
@@ -54,6 +56,9 @@ func TestStaticAdminExecutableRejectsIncompleteBundleBeforeListen(t *testing.T) 
 		"CMS_ALLOWED_ORIGINS=http://127.0.0.1:8080", "CMS_PUBLIC_ORIGIN=http://127.0.0.1:8080",
 		"CMS_ORY_PUBLIC_ORIGIN=http://127.0.0.1:1", "CMS_ADMIN_EXPORT_PATH=" + t.TempDir(),
 	}
+
+	require.NoError(t, processcoverage.Configure(command, "../../..", os.Getenv("CMS_TEST_COVERAGE_DIR")))
+
 	output, err := command.CombinedOutput()
 	require.Error(t, err)
 	assert.Contains(t, string(output), "invalid static admin bundle")

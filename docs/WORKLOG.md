@@ -4947,3 +4947,21 @@ Exact isolated HEAD-plus-change tree `efd7bbb316d47cbe583e5eb896721283ea0d1ef9` 
 reporter race/strict lint, core gate and CI config. Its committed core source
 yields648/669=96.8609865%; this differs from907/971 in the larger dirty worktree.
 Both are explicitly separate scopes; no uncommitted feature source is included.
+
+## 2026-11-19: P01.07 native counters and source completeness
+
+**What:** Add opt-in API/worker fixture coverage selection and separate binaries;
+validate native Go source-file presence, atomic CMS profiles and forbidden ignore
+annotations. Collect the real unit/PostgreSQL/Ory/S3 race suite plus child counters.
+**Why:** Parent tests alone omit owned child execution; a partial profile must not
+reduce the handwritten denominator. RAM binaries and constraints remain unchanged.
+**Verification:** RED missing selector/validateSource; GREEN race/strict lint and
+actual native suites. Core943/971=97.1164%; handwritten8514/10151=83.8735%;56 API and
+18 worker counter files; omitted main.go returns nonzero. Exact isolated source
+also passes selector/tool tests, coverage builds and matching-schema native API/
+worker lifecycle with own-PID flush assertion. Initial symlink and old-schema
+shared-worker setup failures are retained in the report and resolved by fixture
+isolation, without weakening the version check. Ordinary binary hashes match.
+**Gate:** P01.07b current-worktree verified; clean global/S3 integration and full CI
+wiring remain pending. RAM/full-mix and large-feature boundaries are unchanged.
+[Evidence and limits](reports/p01-native-coverage-2026-11-19.md). No push/production.

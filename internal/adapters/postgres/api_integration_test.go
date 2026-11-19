@@ -22,6 +22,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/RevoTale/cms-go/internal/testfixture/processcoverage"
 )
 
 func TestAPIProcess(t *testing.T) {
@@ -47,6 +49,8 @@ func TestAPIProcess(t *testing.T) {
 	command.WaitDelay = time.Second
 	command.Dir = directory
 	command.Env = apiEnvironment(role.address, address)
+
+	require.NoError(t, processcoverage.Configure(command, root, os.Getenv("CMS_TEST_COVERAGE_DIR")))
 
 	logs := apiLogs{mutex: sync.Mutex{}, data: nil, memory: make(chan struct{}, 1)}
 
@@ -119,6 +123,8 @@ func TestAPIRefusesUnknownSchema(t *testing.T) {
 	command.WaitDelay = time.Second
 	command.Dir = directory
 	command.Env = apiEnvironment(parsed.String(), "127.0.0.1:18081")
+
+	require.NoError(t, processcoverage.Configure(command, root, os.Getenv("CMS_TEST_COVERAGE_DIR")))
 	output, err := command.CombinedOutput()
 	require.Error(t, err)
 	assert.Contains(t, string(output), "verify API schema")
@@ -128,6 +134,10 @@ func TestAPIRefusesUnknownSchema(t *testing.T) {
 
 func buildAPI(t *testing.T, root string) string {
 	t.Helper()
+
+	if os.Getenv("CMS_TEST_COVERAGE_DIR") != "" {
+		return filepath.Join(root, "coverage", "bin")
+	}
 
 	directory := t.TempDir()
 	filesystem, err := os.OpenRoot(directory)
@@ -243,6 +253,8 @@ func TestAPIRefusesPrivilegedDatabaseRole(t *testing.T) {
 	require.NoError(t, reservation.Close())
 
 	command.Env = apiEnvironment(database.address, address)
+
+	require.NoError(t, processcoverage.Configure(command, root, os.Getenv("CMS_TEST_COVERAGE_DIR")))
 	output, err := command.CombinedOutput()
 	require.Error(t, err)
 	assert.Contains(t, string(output), "database API role is not ready")

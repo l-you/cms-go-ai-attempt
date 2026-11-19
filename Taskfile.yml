@@ -183,6 +183,16 @@ tasks:
     cmds:
       - go tool -modfile=tools/go.mod golangci-lint fmt
 
+  build:coverage:
+    desc: Build separate instrumented binaries; ordinary API and worker binaries are unchanged.
+    env:
+      CGO_ENABLED: '0'
+    cmds:
+      - task: go:version
+      - mkdir -p coverage/bin
+      - go build -cover -covermode=atomic -trimpath -o coverage/bin/cms-api ./cmd/cms-api
+      - go build -cover -covermode=atomic -trimpath -o coverage/bin/cms-worker ./cmd/cms-worker
+
   test:coverage:tool:
     desc: Verify the pinned reporter and exact nonempty coverage boundaries.
     dir: tools/coverage
@@ -211,7 +221,7 @@ tasks:
     vars:
       PROFILE: '{{.PROFILE | default "../../coverage/go.out"}}'
     cmds:
-      - go run . -scope go -source ../.. -profile '{{.PROFILE}}'
+      - go run . -scope go -source ../.. -profile '{{.PROFILE}}' {{if .COMPLETE}}-complete{{end}}
 
   test:coverage:
     desc: Report current Go coverage; threshold enforcement follows in the quality slice.
