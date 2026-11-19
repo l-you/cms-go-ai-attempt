@@ -291,3 +291,16 @@ and was reverted. No runtime/build/cache policy, schema or lint rule changed.
 Continue profiling file-backed and anonymous residency before further large
 feature expansion. Physical cleanup still awaits its storage decision;
 remaining formats, downstream capabilities and production actions stay open.
+
+P02.06e records four rejected memory experiments and restores all original
+source/build/runtime settings. Every probe completed 7000 correct responses;
+none passed 16 MiB. The largest actually observed peak in the latest normal
+mapping-attribution run was 18,182,144 bytes (17.33984375 MiB), above its
+regular sampler's 18,108,416-byte maximum. Keep the larger observed failure.
+The native mapping/ELF data separates executable from read-only RSS; it does
+not yet establish per-section residency or retained schema allocations.
+A fresh-context read-only review identified the required attribution gaps.
+See reports/p07-api-memory-experiments-2026-11-19.md. Next: investigate schema,
+Go metadata and existing observation work before another source change;
+large feature expansion stays held under the plan. No candidate or weaker
+resource gate was retained. Full rewrite/mixed workload remains incomplete.

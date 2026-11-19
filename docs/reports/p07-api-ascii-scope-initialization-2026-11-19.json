@@ -1,0 +1,850 @@
+{
+  "scope": "API package initialization after ASCII signing-scope validation; no workload or kernel acceptance",
+  "packages": [
+    {
+      "package": "github.com/RevoTale/cms-go/internal/transport/graphql/generated",
+      "bytes": 534744,
+      "allocations": 6054
+    },
+    {
+      "package": "github.com/yuin/goldmark/util",
+      "bytes": 139464,
+      "allocations": 437
+    },
+    {
+      "package": "github.com/yuin/goldmark/parser",
+      "bytes": 110824,
+      "allocations": 942
+    },
+    {
+      "package": "encoding/xml",
+      "bytes": 18808,
+      "allocations": 8
+    },
+    {
+      "package": "runtime/metrics",
+      "bytes": 14192,
+      "allocations": 85
+    },
+    {
+      "package": "unicode",
+      "bytes": 11400,
+      "allocations": 16
+    },
+    {
+      "package": "github.com/vektah/gqlparser/v2/validator",
+      "bytes": 6624,
+      "allocations": 55
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/adapters/s3",
+      "bytes": 5744,
+      "allocations": 87
+    },
+    {
+      "package": "mime",
+      "bytes": 5064,
+      "allocations": 11
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/core/media",
+      "bytes": 4944,
+      "allocations": 76
+    },
+    {
+      "package": "golang.org/x/text/internal/language",
+      "bytes": 4208,
+      "allocations": 14
+    },
+    {
+      "package": "crypto/internal/fips140/rsa",
+      "bytes": 3264,
+      "allocations": 24
+    },
+    {
+      "package": "net/http",
+      "bytes": 2960,
+      "allocations": 73
+    },
+    {
+      "package": "github.com/jackc/pgpassfile",
+      "bytes": 2760,
+      "allocations": 23
+    },
+    {
+      "package": "golang.org/x/text/cases",
+      "bytes": 2600,
+      "allocations": 38
+    },
+    {
+      "package": "crypto/tls",
+      "bytes": 2560,
+      "allocations": 24
+    },
+    {
+      "package": "regexp/syntax",
+      "bytes": 2344,
+      "allocations": 6
+    },
+    {
+      "package": "github.com/jackc/pgx/v5/pgtype",
+      "bytes": 2248,
+      "allocations": 36
+    },
+    {
+      "package": "net",
+      "bytes": 2136,
+      "allocations": 40
+    },
+    {
+      "package": "github.com/aws/aws-sdk-go-v2/aws/signer/internal/v4",
+      "bytes": 2136,
+      "allocations": 6
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/application",
+      "bytes": 2128,
+      "allocations": 133
+    },
+    {
+      "package": "encoding/base64",
+      "bytes": 1408,
+      "allocations": 4
+    },
+    {
+      "package": "github.com/jackc/pgx/v5/internal/iobufpool",
+      "bytes": 1152,
+      "allocations": 36
+    },
+    {
+      "package": "hash/crc32",
+      "bytes": 1152,
+      "allocations": 5
+    },
+    {
+      "package": "vendor/golang.org/x/net/dns/dnsmessage",
+      "bytes": 1120,
+      "allocations": 28
+    },
+    {
+      "package": "encoding/json/jsontext",
+      "bytes": 1056,
+      "allocations": 26
+    },
+    {
+      "package": "github.com/yuin/goldmark/ast",
+      "bytes": 992,
+      "allocations": 5
+    },
+    {
+      "package": "vendor/golang.org/x/net/http/httpguts",
+      "bytes": 984,
+      "allocations": 4
+    },
+    {
+      "package": "crypto/internal/fips140/edwards25519",
+      "bytes": 976,
+      "allocations": 21
+    },
+    {
+      "package": "golang.org/x/text/secure/precis",
+      "bytes": 760,
+      "allocations": 24
+    },
+    {
+      "package": "net/netip",
+      "bytes": 744,
+      "allocations": 18
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/adapters/postgres",
+      "bytes": 704,
+      "allocations": 44
+    },
+    {
+      "package": "crypto/x509",
+      "bytes": 672,
+      "allocations": 15
+    },
+    {
+      "package": "crypto/x509/pkix",
+      "bytes": 664,
+      "allocations": 4
+    },
+    {
+      "package": "encoding/json/v2",
+      "bytes": 648,
+      "allocations": 30
+    },
+    {
+      "package": "encoding/base32",
+      "bytes": 640,
+      "allocations": 2
+    },
+    {
+      "package": "crypto/internal/fips140/ecdsa",
+      "bytes": 608,
+      "allocations": 16
+    },
+    {
+      "package": "golang.org/x/text/internal/language/compact",
+      "bytes": 560,
+      "allocations": 8
+    },
+    {
+      "package": "os",
+      "bytes": 512,
+      "allocations": 15
+    },
+    {
+      "package": "syscall",
+      "bytes": 480,
+      "allocations": 5
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/core/content",
+      "bytes": 448,
+      "allocations": 28
+    },
+    {
+      "package": "github.com/jackc/pgx/v5/pgconn",
+      "bytes": 416,
+      "allocations": 7
+    },
+    {
+      "package": "crypto/internal/fips140/aes/gcm",
+      "bytes": 400,
+      "allocations": 2
+    },
+    {
+      "package": "mime/multipart",
+      "bytes": 400,
+      "allocations": 7
+    },
+    {
+      "package": "net/http/httputil",
+      "bytes": 400,
+      "allocations": 8
+    },
+    {
+      "package": "time",
+      "bytes": 336,
+      "allocations": 7
+    },
+    {
+      "package": "vendor/golang.org/x/net/http/httpproxy",
+      "bytes": 336,
+      "allocations": 2
+    },
+    {
+      "package": "crypto/internal/fips140",
+      "bytes": 320,
+      "allocations": 8
+    },
+    {
+      "package": "golang.org/x/text/language",
+      "bytes": 320,
+      "allocations": 7
+    },
+    {
+      "package": "internal/godebug",
+      "bytes": 312,
+      "allocations": 7
+    },
+    {
+      "package": "crypto/internal/fips140/mldsa",
+      "bytes": 256,
+      "allocations": 14
+    },
+    {
+      "package": "crypto/internal/fips140/ecdh",
+      "bytes": 256,
+      "allocations": 6
+    },
+    {
+      "package": "github.com/99designs/gqlgen/graphql/errcode",
+      "bytes": 256,
+      "allocations": 2
+    },
+    {
+      "package": "github.com/aws/aws-sdk-go-v2/internal/auth",
+      "bytes": 256,
+      "allocations": 2
+    },
+    {
+      "package": "encoding/json",
+      "bytes": 240,
+      "allocations": 3
+    },
+    {
+      "package": "compress/flate",
+      "bytes": 232,
+      "allocations": 7
+    },
+    {
+      "package": "crypto/internal/fips140/sha512",
+      "bytes": 192,
+      "allocations": 1
+    },
+    {
+      "package": "crypto",
+      "bytes": 176,
+      "allocations": 1
+    },
+    {
+      "package": "bufio",
+      "bytes": 176,
+      "allocations": 11
+    },
+    {
+      "package": "log/slog",
+      "bytes": 176,
+      "allocations": 3
+    },
+    {
+      "package": "database/sql",
+      "bytes": 160,
+      "allocations": 8
+    },
+    {
+      "package": "io",
+      "bytes": 144,
+      "allocations": 9
+    },
+    {
+      "package": "crypto/internal/fips140/edwards25519/field",
+      "bytes": 144,
+      "allocations": 3
+    },
+    {
+      "package": "crypto/rsa",
+      "bytes": 144,
+      "allocations": 6
+    },
+    {
+      "package": "context",
+      "bytes": 128,
+      "allocations": 2
+    },
+    {
+      "package": "internal/poll",
+      "bytes": 120,
+      "allocations": 5
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/core/jobs",
+      "bytes": 112,
+      "allocations": 7
+    },
+    {
+      "package": "github.com/jackc/pgx/v5",
+      "bytes": 112,
+      "allocations": 6
+    },
+    {
+      "package": "net/mail",
+      "bytes": 104,
+      "allocations": 3
+    },
+    {
+      "package": "math/rand",
+      "bytes": 96,
+      "allocations": 2
+    },
+    {
+      "package": "crypto/internal/fips140/sha3",
+      "bytes": 96,
+      "allocations": 1
+    },
+    {
+      "package": "net/url",
+      "bytes": 96,
+      "allocations": 2
+    },
+    {
+      "package": "internal/oserror",
+      "bytes": 80,
+      "allocations": 5
+    },
+    {
+      "package": "golang.org/x/text/transform",
+      "bytes": 80,
+      "allocations": 5
+    },
+    {
+      "package": "net/http/internal",
+      "bytes": 80,
+      "allocations": 5
+    },
+    {
+      "package": "vendor/golang.org/x/text/transform",
+      "bytes": 80,
+      "allocations": 5
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/core/identity",
+      "bytes": 80,
+      "allocations": 5
+    },
+    {
+      "package": "log",
+      "bytes": 64,
+      "allocations": 2
+    },
+    {
+      "package": "crypto/internal/fips140/ed25519",
+      "bytes": 64,
+      "allocations": 2
+    },
+    {
+      "package": "crypto/internal/fips140/mlkem",
+      "bytes": 64,
+      "allocations": 2
+    },
+    {
+      "package": "github.com/coder/websocket",
+      "bytes": 64,
+      "allocations": 2
+    },
+    {
+      "package": "encoding/json/internal",
+      "bytes": 48,
+      "allocations": 3
+    },
+    {
+      "package": "bytes",
+      "bytes": 48,
+      "allocations": 3
+    },
+    {
+      "package": "crypto/internal/fips140/sha256",
+      "bytes": 48,
+      "allocations": 1
+    },
+    {
+      "package": "crypto/fips140",
+      "bytes": 48,
+      "allocations": 1
+    },
+    {
+      "package": "crypto/internal/rand",
+      "bytes": 48,
+      "allocations": 1
+    },
+    {
+      "package": "github.com/aws/aws-sdk-go-v2/internal/rand",
+      "bytes": 48,
+      "allocations": 2
+    },
+    {
+      "package": "github.com/aws/smithy-go/time",
+      "bytes": 48,
+      "allocations": 2
+    },
+    {
+      "package": "database/sql/driver",
+      "bytes": 48,
+      "allocations": 3
+    },
+    {
+      "package": "vendor/golang.org/x/crypto/cryptobyte",
+      "bytes": 48,
+      "allocations": 2
+    },
+    {
+      "package": "crypto/ecdsa",
+      "bytes": 48,
+      "allocations": 3
+    },
+    {
+      "package": "crypto/ed25519",
+      "bytes": 48,
+      "allocations": 1
+    },
+    {
+      "package": "github.com/99designs/gqlgen/graphql",
+      "bytes": 48,
+      "allocations": 3
+    },
+    {
+      "package": "github.com/99designs/gqlgen/graphql/handler/transport",
+      "bytes": 48,
+      "allocations": 3
+    },
+    {
+      "package": "strconv",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "github.com/jackc/puddle/v2",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "io/fs",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "encoding/binary",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "fmt",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "github.com/jackc/pgx/v5/internal/pgio",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "compress/gzip",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "crypto/mldsa",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "github.com/sosodev/duration",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "math/big",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "encoding/asn1",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/adapters/ory/session",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/transport/authentication",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/transport/authproxy",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/transport",
+      "bytes": 32,
+      "allocations": 2
+    },
+    {
+      "package": "errors",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "iter",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "math/rand/v2",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "path",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "internal/filepathlite",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "golang.org/x/text/secure/bidirule",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "crypto/cipher",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "encoding/hex",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "encoding/json/internal/jsonwire",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "crypto/dsa",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/core/identifier",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "path/filepath",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "github.com/aws/aws-sdk-go-v2/internal/sync/singleflight",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "github.com/aws/smithy-go/internal/sync/singleflight",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "uuid",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "vendor/golang.org/x/crypto/chacha20poly1305",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "vendor/golang.org/x/text/secure/bidirule",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "net/textproto",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/transport/graphql",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "github.com/RevoTale/cms-go/internal/api",
+      "bytes": 16,
+      "allocations": 1
+    },
+    {
+      "package": "internal/bytealg",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "internal/runtime/sys",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "runtime",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140deps/cpu",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "sync",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "github.com/aws/aws-sdk-go-v2/internal/sdk",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "os/signal",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "golang.org/x/text/width",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "reflect",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "golang.org/x/text/unicode/bidi",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "golang.org/x/text/unicode/norm",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140/hmac",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140/check",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140/aes",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140/bigmod",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140/drbg",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140/hkdf",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140/nistec",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140/pbkdf2",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140/tls12",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/internal/fips140/tls13",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/md5",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/sha1",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/sha256",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/sha3",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/sha512",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/tls/internal/fips140tls",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "golang.org/x/net/idna",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/rand",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "github.com/aws/smithy-go/rand",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "github.com/aws/smithy-go/eventstream",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "regexp",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "crypto/hpke",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "vendor/golang.org/x/text/unicode/bidi",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "vendor/golang.org/x/text/unicode/norm",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "vendor/golang.org/x/net/idna",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "github.com/google/uuid",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "github.com/go-viper/mapstructure/v2",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "github.com/aws/smithy-go/encoding/httpbinding",
+      "bytes": 0,
+      "allocations": 0
+    },
+    {
+      "package": "github.com/aws/aws-sdk-go-v2/aws/middleware",
+      "bytes": 0,
+      "allocations": 0
+    }
+  ]
+}

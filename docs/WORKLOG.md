@@ -4595,3 +4595,43 @@ worktree API and native fixtures, not only the small source checkpoint.
 No browser/admin behavior, dependency, schema or lint exception changed.
 Other image formats/animation containers, physical cleanup, full feature
 implementation and final mixed-load acceptance remain open. No push/deploy.
+
+## P02.06e: reject neutral memory changes and attribute resident segments
+
+**What.** Compare normal API policy with JSON-v1 compatibility, an 8 MiB
+runtime target, early one-processor startup and an ASCII signer refactor.
+Retain aggregate inittrace and real native workload artifacts, then restore
+all original source/build/runtime settings. Collect only owned-process
+status/smaps and ELF layout in another normal-policy native probe.
+
+**Why.** The 16 MiB miss requires evidence-led changes. Lower cumulative
+allocation, a smaller binary or a lower individual failing peak is not
+resource acceptance. Avoid retaining or repeatedly retrying neutral changes.
+The independent read-only review distinguished file-backed RSS from text,
+inittrace from retained heap, and measurement code from the application
+paths it also exercises. These findings changed the attribution plan.
+
+**Verification.** Every full probe completed all 7000 requests with zero
+failures, target 100 req/s and concurrency 20. Four candidates all failed the
+unchanged gate; detailed peaks, p99 and GC counts are in
+reports/p07-api-memory-experiments-2026-11-19.md. The ASCII version passed
+boundary/unit race, focused strict lint, real RustFS S3/raster race
+(1.414/1.163 s), full Go race and full lint matrix. Its inittrace reduced
+S3 cumulative startup allocations from 98,912 to 5,744 bytes, but VmHWM did
+not improve, so it was reverted. Restored signer race passed in 1.021 s and
+the normal API rebuilt. No new dependency, lint exception or schema change.
+
+The separate mapping observer saw 18,182,144 bytes (17.33984375 MiB), larger
+than the same run's regular sampler maximum 18,108,416. Keep both evidence
+scopes and the larger observed miss. Near that snapshot, executable and
+read-only mappings held about 5264 and 5928 KiB RSS. ELF metadata sizes are
+not per-section resident measurements. Selective first-party/model inlining
+only changed sections by a few KiB, leaving file sizes equal; neither was
+load-tested or retained. No raw heap, credential or request body was read.
+
+**Gate.** P02.06e attribution is verified; the API memory requirement remains
+FAILED and final full mixed load remains unverified. Next: attribute live
+schema/Go metadata and the existing observation path before choosing a
+further implementation. Large feature expansion remains held under the
+plan. Other implementation, physical cleanup/storage decision, format parity
+and authorized production cutover requirements remain open. No push/deploy.

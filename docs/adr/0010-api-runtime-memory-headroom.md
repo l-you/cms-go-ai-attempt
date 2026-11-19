@@ -57,3 +57,20 @@ acceptance remains failed. Full mixed-workload proof is still outstanding.
 See p07-media-gif-protected-{baseline,baseline-samples,query-cache,sampled}
 reports under ../reports/. Historical three-point reports are not promoted
 to equivalent sampling coverage or used to claim present compliance.
+
+## P07 isolated experiments and mapping attribution (2026-11-19)
+
+Retain the existing runtime/build policy. JSON-v1 compatibility, an 8 MiB
+soft target and one processor before package initialization still failed.
+An ASCII signing-scope refactor reduced cumulative initializer allocations
+but not measured RSS and was reverted. Selective inlining changed only a
+few KiB of sections and was not retained or promoted to a resource claim.
+See ../reports/p07-api-memory-experiments-2026-11-19.md for exact results.
+
+A separate normal-process observer saw 18,182,144 bytes (17.33984375 MiB),
+above the regular sampler's 18,108,416-byte maximum in the same run. Both
+remain failed evidence. File-backed RSS is not specifically code: adjacent
+smaps observations show about 5264 KiB executable and 5928 KiB read-only
+mapping RSS. ELF section sizes cannot establish each section's residency.
+Global schema and observation-path attribution are next hypotheses, not
+accepted changes. The 16 MiB ceiling and full-workload obligation stand.
