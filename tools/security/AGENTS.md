@@ -18,3 +18,10 @@ multiple hardlinks, nonregular files and known authentication namespaces before
 content reads. Use fresh direct children of project coverage/ and os.Root for
 source/destination I/O. Keep index/history checks separate from current bytes.
 This filesystem boundary is verified for the Linux Dev Container.
+
+Gitleaks is pinned here and runs offline. Use upstream default rules, redact100%,
+explicit project config and no inline/ignore/fingerprint/baseline bypass. Reviewed
+generic-api-key allowances require an exact file AND full literal non-secret
+line, with real same-file/same-line canaries retained. Never export raw reports
+with match/source/commit-message fields. History and staged checks are distinct
+from current-source snapshots. CI scans sources before codegen/build writers.

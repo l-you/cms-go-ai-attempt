@@ -1,0 +1,115 @@
+title = "RevoTale CMS source secret detection"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Reviewed non-secret source/measurement text; see P01.09 evidence"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/reports/p01-native-ci-2026-11-19\.json$''']
+regexes = [
+  '''^\s*"api": "bb48d134cb5558a9c01363efc672ac5075cc6429befff30be315e37d104cfbf2",\s*$''',
+]
+
+[[rules.allowlists]]
+description = "Reviewed non-secret source/measurement text; see P01.09 evidence"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/reports/p07-api-allocation-attribution-2026-11-19\.md$''']
+regexes = [
+  '''^\s*Status: investigation only; no API production source, sampling/default runtime\s*$''',
+]
+
+[[rules.allowlists]]
+description = "Reviewed non-secret source/measurement text; see P01.09 evidence"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^internal/adapters/ory/provision_api_integration_test\.go$''']
+regexes = [
+  '''^\s*throttled := nativeProvisionReply\(t, endpoint, token, "880052ae-d32c-4b56-b82d-0dc711080912", "other-"\+email\)\s*$''',
+]
+
+[[rules.allowlists]]
+description = "Reviewed non-secret source/measurement text; see P01.09 evidence"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^docs/reports/p01-native-coverage-2026-11-19\.json$''']
+regexes = [
+  '''^\s*"api": "bb48d134cb5558a9c01363efc672ac5075cc6429befff30be315e37d104cfbf2",\s*$''',
+  '''^\s*"api": "6a224c391aa6d3c2fd8be2343c43a5ed8510727ca36ae3317e161ca1a37c1ad8",\s*$''',
+  '''^\s*"db/queries/api_role\.sql": "0009c5e49197c35f8bb1a201278c6975409e7701e890e9dc7f8bbf110ba0cb80",\s*$''',
+  '''^\s*"db/roles/api\.sql": "468261f65bca48da37313e1420d79994e334a9d9c90f7b2323432380e464ad83",\s*$''',
+  '''^\s*"internal/adapters/ory/legacy_password_integration_test\.go": "112f597fde45f1993c22401af68d863cd37418b57f467235854f482f290a0657",\s*$''',
+  '''^\s*"internal/adapters/ory/link_admin_api_integration_test\.go": "85f3952cbc7bf3f1d3c0021e4d783582da58e33f4319c14ade4c8f20f8af8f1b",\s*$''',
+  '''^\s*"internal/adapters/ory/link_creation_api_integration_test\.go": "905ece09640dd4b15016b827e1f6713a8d97d928a98797391b55ebb2a433fbd9",\s*$''',
+  '''^\s*"internal/adapters/ory/link_history_api_integration_test\.go": "e3ce210163ac7ae0f8668fb439b6a6bf303554803029bc44a69e17d345afeb35",\s*$''',
+  '''^\s*"internal/adapters/ory/link_index_api_integration_test\.go": "711a98ad9dc6447dcb8fcb8cc5eb579c352378a7b9818fe06fe63caddf24cd01",\s*$''',
+  '''^\s*"internal/adapters/ory/link_publication_api_integration_test\.go": "803746cfd6cdff4a23b5b1e4ef4c4ead33e2ab9a97ae9df5ea35fb8d7e04997c",\s*$''',
+  '''^\s*"internal/adapters/ory/link_read_api_integration_test\.go": "e08b148f358af614f9d5d8b9e0cc46a575edb99847a355ed954c39683ee8d141",\s*$''',
+  '''^\s*"internal/adapters/ory/link_restore_api_integration_test\.go": "b77f07ea97a1dca157bb8dbd2362ed51a246555e75d1994b8a9cd9efe5cff9c2",\s*$''',
+  '''^\s*"internal/adapters/ory/link_revision_api_integration_test\.go": "eb9be72047f0686bc6475ed633527b5ec15bc27ddb67e5b5593e97b28eb3622e",\s*$''',
+  '''^\s*"internal/adapters/ory/link_write_api_integration_test\.go": "46ab15a2170eaaa3ee8c4a0d7aace761b11d24ec86806cc01ed3a72fa601a18c",\s*$''',
+  '''^\s*"internal/adapters/ory/media_delete_api_integration_test\.go": "adc554b50a8a7bf8fa0de894b43ba8e1e97a4f8def2306f04f0ee1569538fc4f",\s*$''',
+  '''^\s*"internal/adapters/ory/media_download_api_integration_test\.go": "bc1b44d9bb72d81b3590f571040c71985957fe42082d70cd0bf4c1da91273cbf",\s*$''',
+  '''^\s*"internal/adapters/ory/media_file_api_integration_test\.go": "a224b1d4a902d9b88c7129b1806bdf4c0aaf27e22b910dbcf879408c8054416e",\s*$''',
+  '''^\s*"internal/adapters/ory/media_list_api_integration_test\.go": "e3dedd2baabd4aea9bb69ef3ee3664ae29090cfc377941039e3b759a525e35bf",\s*$''',
+  '''^\s*"internal/adapters/ory/media_translation_api_integration_test\.go": "433ad60e13e9abfb8ce1fa7ec863cc7d882068bf333d7be04302c3e768b3fd4c",\s*$''',
+  '''^\s*"internal/adapters/ory/media_upload_api_integration_test\.go": "ff91e9a3d65fadaa1b4b7789bf2de7498a3abc1748f6d32431a09f67a41d6d90",\s*$''',
+  '''^\s*"internal/adapters/ory/post_creation_api_integration_test\.go": "b45d62ef8d2e8145c3cca4420b6a59e77c2b21b56852b12864dfb21810132f9a",\s*$''',
+  '''^\s*"internal/adapters/ory/post_delete_api_integration_test\.go": "e931b58fc903097426dda83d23768a7bd808637851f8f8d0596ca260bb8ba7bc",\s*$''',
+  '''^\s*"internal/adapters/ory/post_draft_api_integration_test\.go": "4ab9b26f736c0be05287397a2b0f0036fd17bda2a03ffb1af0fba1c2a67ab3d5",\s*$''',
+  '''^\s*"internal/adapters/ory/post_editor_api_integration_test\.go": "6597043d40459a3bee77d43523a8d9f4a23b3bed2e5dc3ec07b421f7a1cdb032",\s*$''',
+  '''^\s*"internal/adapters/ory/post_history_api_integration_test\.go": "3f54196e4d15f93945771a2763fe36d73f50f8293721ec9aa599e34ade4f6bf7",\s*$''',
+  '''^\s*"internal/adapters/ory/post_index_api_integration_test\.go": "0522368927cc46f2b73f83c33dab9cfc939345a745bd48596c7728c4e5fa8638",\s*$''',
+  '''^\s*"internal/adapters/ory/post_publish_api_integration_test\.go": "7e46e7b0da0155b2d5925a6d7f7f753ef635c6ec145e924472227d8262e3c5a7",\s*$''',
+  '''^\s*"internal/adapters/ory/post_restore_api_integration_test\.go": "c34a1a298be4786ad121f653d27358ef9eef9144c32e9e966c07a2fdb1339046",\s*$''',
+  '''^\s*"internal/adapters/ory/post_shared_api_integration_test\.go": "892b567d90c28fd8308f70f867fcc738e40179d99436b2503ba43b6d4bec76b4",\s*$''',
+  '''^\s*"internal/adapters/ory/post_unpublish_api_integration_test\.go": "7ec681feb3a496998af0f29337bd0abc25140c06071a83c92781dbc701bd966b",\s*$''',
+  '''^\s*"internal/adapters/ory/post_wide_unpublish_api_integration_test\.go": "2cfe6dd2f1472738750204ce4f4155e334c56159f54831650c8ca8f4e7e8d2f2",\s*$''',
+  '''^\s*"internal/adapters/ory/provision_api_integration_test\.go": "ed667bfe15fd4f3db8d4bcc16ae122503f74e6f00ed7fce2e2a2f94f9130ad1a",\s*$''',
+  '''^\s*"internal/adapters/ory/tag_admin_api_integration_test\.go": "3501a09c3b64e217a00f05624f2ba60be4749fcfa47a66c247ee37e0f63e96c4",\s*$''',
+  '''^\s*"internal/adapters/ory/tag_creation_api_integration_test\.go": "ddc30c1654bce461281079b048889b9b661156d5b4d250fb88b6fc43b64ed86a",\s*$''',
+  '''^\s*"internal/adapters/ory/tag_history_api_integration_test\.go": "6a382f5bbc7019fc355854c69d40d64c58e22f8d44d8fd7313503d599060a1ad",\s*$''',
+  '''^\s*"internal/adapters/ory/tag_list_api_integration_test\.go": "a8e63c8409567f3e65e0ad6f05fdb63868e97ad57f4ddb432abfba1c5766c0b0",\s*$''',
+  '''^\s*"internal/adapters/ory/tag_read_api_integration_test\.go": "3c20bf9d0ecf529d751d459c867bca0509c21c572396e5061cba0e977dea8b6b",\s*$''',
+  '''^\s*"internal/adapters/ory/tag_revision_api_integration_test\.go": "176ce565d8a430d12fcab7bb8ba41611f372c68dee090826e183ee7e71072043",\s*$''',
+  '''^\s*"internal/adapters/ory/tag_write_api_integration_test\.go": "8dc84614095589173a1f459b92c40063b3b73fba71882ae2b1630691f86835b2",\s*$''',
+  '''^\s*"internal/adapters/ory/tag_write_lifecycle_api_integration_test\.go": "3e431966c02499e4db74566fa5519223ea916257dd65afef44924fc2300ef256",\s*$''',
+  '''^\s*"internal/adapters/postgres/api_auth_integration_test\.go": "b1bf948ea258972b1028a1b79d548fe0a8d10cfd704e41bc7bdbea005e46aded",\s*$''',
+  '''^\s*"internal/adapters/postgres/api_integration_test\.go": "9b8fa807adb51b9e071926ea68aa6a22775bff7261f2f7890b60900a6ff7e898",\s*$''',
+  '''^\s*"internal/adapters/postgres/api_readiness\.go": "ad2da15497e281d8aa3e2e7829391cc638c8f7fe9a4d396515074e99b4c9ac29",\s*$''',
+  '''^\s*"internal/adapters/postgres/sqlgen/api_role\.sql\.go": "fa7c272bcf7252d1b402b1fca8e05cfcccd1f3a7227b15fd5497705c719a8ae7",\s*$''',
+  '''^\s*"internal/adapters/s3/credentials\.go": "081727bb3f0a4d30e6861df88a5dbeb37456efd45e0bc09feaae7408717490de",\s*$''',
+  '''^\s*"internal/api/authentication\.go": "a2a32f93034faf129c6a36dbc8e85cab442362a7d6b660f99240093740a5d0ea",\s*$''',
+  '''^\s*"internal/application/auth\.go": "47b4878513386a47ebfdbcadedcd8e345b3455b9fb92447fd072d93cc3bac84e",\s*$''',
+  '''^\s*"internal/application/auth_cache\.go": "c527ffda55a100ed0cbcaaa45038e07773867b9702fda1e4df799ab068e28e0a",\s*$''',
+  '''^\s*"internal/application/auth_errors\.go": "5673b1bad8fd691c163723f2c1af6662a3d16377f861219fb0d3e15671c719f8",\s*$''',
+  '''^\s*"internal/application/auth_fixture_test\.go": "9df9b00e57fabb76592649bb0557f351c74d23aa075dd4d7284e7956773a99bd",\s*$''',
+  '''^\s*"internal/application/auth_scope\.go": "eff2757fa1298f3895c88dc5c21070a619617c1c943a599e5846e1599fec4fd6",\s*$''',
+  '''^\s*"internal/application/auth_scope_credentials_test\.go": "c779637ae1fa72672519732646248fee4d47b27600fc2ef5c9e737bffe3f76e3",\s*$''',
+  '''^\s*"internal/application/auth_scope_test\.go": "8bcb11e787c7faa93374318aede685b738515aafe8a1cdbd95f4040ab3cbf71b",\s*$''',
+  '''^\s*"internal/application/auth_test\.go": "ef3ccc614f2e27c4bd3df8316b9674afdb1e8abf74ae516c3ca9744ff6d5e3a2",\s*$''',
+  '''^\s*"internal/application/credential\.go": "ab1f34bd2749e62eb5fccb935a283c6dd28050657e99db4391a1b53649828011",\s*$''',
+  '''^\s*"internal/application/credential_test\.go": "24fe684dffe7d8ca0d068c98a38ec38142642e97d8a98276ad4a484d22b89d87",\s*$''',
+  '''^\s*"internal/config/authentication\.go": "755415fc8825abc7a7d225a00f84ffad54a99f9cf51cf1786cfcc04d22750515",\s*$''',
+  '''^\s*"internal/config/authentication_test\.go": "b7d4c7a48886bcbe89478017ca6390e7c5174090512010665a99f3a4f2d4f15c",\s*$''',
+  '''^\s*"internal/migration/password\.go": "f38a8c8ce62f5c68ccbb0d927c04c4bbef0d0174e87c8c348c3a98567528eee1",\s*$''',
+  '''^\s*"internal/migration/password_test\.go": "982748004003b9b0a00715284a45c9dc7e3552a3c50a2464822ce0b9a847e63c",\s*$''',
+  '''^\s*"internal/transport/authentication/credential\.go": "150f9ff27a05f576995455ca08b1944ae24d40d94e33b0b3d8e718e6070a24d6",\s*$''',
+  '''^\s*"internal/transport/authentication/credential_test\.go": "de943a20be457e2557d9da2ada7c2a767de558fabec4fdd67b202ad5ad588f9f",\s*$''',
+  '''^\s*"internal/transport/graphql/auth_errors\.go": "432ba5455138065ff5cd726f11791b92dbc30568745563b1372cc9eb01a1f89b",\s*$''',
+  '''^\s*"internal/transport/graphql/authentication\.go": "52763376cf2a347f8c6b44e321369c4b9bb76505a8c7daeddfb1bd5965b20485",\s*$''',
+]
+
+[[rules.allowlists]]
+description = "Reviewed non-secret source/measurement text; see P01.09 evidence"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^internal/adapters/ory/process_fixture_integration_test\.go$''']
+regexes = [
+  '''^\s*"DSN=" \+ dsn, "SECRETS_COOKIE=" \+ cookieSecret, "SECRETS_CIPHER=" \+ cipherSecret, "SQA_OPT_OUT=true",\s*$''',
+]

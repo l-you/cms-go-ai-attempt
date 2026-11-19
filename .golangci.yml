@@ -40,6 +40,7 @@ linters:
         tests:
           files:
             - '$test'
+            - '!**/tools/security/secrets_policy_integration_test.go'
           allow:
             - '$gostd'
             - github.com/RevoTale/cms-go
@@ -84,6 +85,12 @@ linters:
             - github.com/RevoTale/cms-go/internal/testfixture/rustfs
             - github.com/aws/aws-sdk-go-v2/aws
             - github.com/stretchr/testify
+        secret-policy-tests:
+          files:
+            - '**/tools/security/secrets_policy_integration_test.go'
+          allow:
+            - '$gostd'
+            - github.com/pelletier/go-toml/v2
         application:
           files:
             - '**/internal/application/**'
@@ -103,6 +110,12 @@ linters:
     generated: strict
     presets: []
     rules:
+      # Q-032: exact pinned scanner invocation with owned temporary source/config paths.
+      - path: '^tools/security/secrets_policy_integration_test\.go$'
+        text: '^G204: Subprocess launched with a potential tainted input or cmd arguments$'
+        source: '^\s*command := exec\.CommandContext\(t\.Context\(\), "go", "tool", "-modfile="\+module, "gitleaks", "dir", "\.",$'
+        linters:
+          - gosec
       # Q-031: private test fixture path, fixed pinned Go command, no shell.
       - path: '^tools/security/scanner_integration_test\.go$'
         text: '^G204: Subprocess launched with variable$'

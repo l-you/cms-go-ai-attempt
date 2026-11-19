@@ -7,6 +7,8 @@ clone:
     image: woodpeckerci/plugin-git:2.10.1@sha256:550075c844fcec0af41d9d28f9860aa5d8c43e1e9419be4b9266dc02c2f29804
     settings:
       recursive: false
+      partial: false
+      depth: 0
 
 steps:
   - name: configuration
@@ -14,9 +16,26 @@ steps:
     commands:
       - woodpecker-cli --disable-update-check lint --strict .woodpecker/
 
-  - name: go
+  - name: secrets
     image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
     depends_on: [configuration]
+    commands:
+      - test "$(git rev-parse --is-shallow-repository)" = false
+      - test ! -e .gitleaksignore
+      - go -C tools/security test -tags=securityintegration -parallel=2 -count=1 -timeout=3m -run TestSecret ./...
+      - go -C tools/security run ./cmd/source-snapshot -repository ../.. -destination ../../coverage/secrets-ci
+      - >-
+        go -C coverage/secrets-ci tool -modfile=../../tools/security/go.mod gitleaks dir .
+        --config=../../.gitleaks.toml --redact=100 --ignore-gitleaks-allow
+        --gitleaks-ignore-path=/dev/null --no-banner --log-level=warn --max-archive-depth=1
+      - >-
+        go tool -modfile=tools/security/go.mod gitleaks git . --config=.gitleaks.toml
+        --redact=100 --ignore-gitleaks-allow --gitleaks-ignore-path=/dev/null
+        --log-opts=--all --no-banner --log-level=warn
+
+  - name: go
+    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
+    depends_on: [secrets]
     commands:
       - test "$(go env GOVERSION)" = go1.27.3
       - go mod download
@@ -43,7 +62,7 @@ steps:
 
   - name: typescript
     image: node:26.8.1-trixie@sha256:f5d1cc40abc10c2843339a2134d07817cf33c405cb16bfd052b0ed790254c3a3
-    depends_on: [configuration]
+    depends_on: [secrets]
     commands:
       - npm install --global pnpm@11.22.0
       - pnpm install --frozen-lockfile

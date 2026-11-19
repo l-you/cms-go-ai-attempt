@@ -72,10 +72,13 @@
 +The Dev Container is based on Debian Trixie and pins Go 1.27.4, Node 26.8.1, pnpm 11.22.0,
 --- a/.woodpecker/quality.yml
 +++ b/.woodpecker/quality.yml
-@@ -18 +18 @@
+@@ -20 +20 @@
 -    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
 +    image: golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
-@@ -21 +21 @@
+@@ -37 +37 @@
+-    image: golang:1.27.3-trixie@sha256:f0778846091f55d452c0aafb693f919e79bfa349d59dc5664d5ccd8924af6d17
++    image: golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d
+@@ -40 +40 @@
 -      - test "$(go env GOVERSION)" = go1.27.3
 +      - test "$(go env GOVERSION)" = go1.27.4
 --- a/.woodpecker/postgres.yml

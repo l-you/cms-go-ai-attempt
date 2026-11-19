@@ -446,3 +446,14 @@ Q-031 covers gosec G204 for the real scanner regression's owned temporary path.
 - Authority. Owner delegation recorded in Q-021 on 2026-11-18.
 - Owner. Project maintainer. Expiry. 2027-02-04; remove sooner if the command/provenance
   changes or the analyzer recognizes this owned-fixture path.
+
+Q-032 covers gosec G204 for the exact secret-policy canary scanner invocation.
+
+- Evidence. assertPolicyScan selects only the pinned tool-module file and the
+  repository policy; command.Dir is an owned t.TempDir with fixed generated
+  nonfunctional canaries. No shell or external credential/provider lookup occurs.
+- Scope. Only the exact G204 diagnostic/file/source line in
+  tools/security/secrets_policy_integration_test.go. No scanner rule, real finding,
+  other command or source path is exempt.
+- Authority. Owner's useful-lint-exception delegation recorded in Q-021.
+- Owner. Project maintainer. Expiry. 2027-02-04, or earlier on invocation/provenance change.

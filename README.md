@@ -20,6 +20,8 @@ The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databa
 | `task test:coverage` | Report-only coverage; blocking core/native gates are separate |
 | `task test:coverage:core` | Fresh core collection and exact90% gate |
 | `task test:coverage:native COVERAGE_RUN=<fresh-project-coverage-path>` | Real native/process coverage and exact90/80/completeness gates |
+| `task security:secrets` | Fully redacted reachable-history and staged-content scan |
+| `task security:secrets:source SCAN_DIR=<fresh-project-coverage-path>` | Scan current Git-candidate source through a bounded snapshot |
 | `task security:go` | Blocking runtime/native source scan; current result is recorded in docs/STATUS.md |
 | `task security:go:tool` | Real affected/fixed scanner fixture regressions |
 | `task lint:go` | Pinned golangci-lint 2.15.0 with `default: all` |

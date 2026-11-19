@@ -254,6 +254,51 @@ tasks:
           PROFILE: '{{.COVERAGE_RUN}}/tests.out,{{.COVERAGE_RUN}}/processes.out'
           COMPLETE: 'true'
 
+  security:secrets:
+    desc: Scan full local Git history and staged source with redacted output and no bypass files.
+    preconditions:
+      - sh: test "$(git rev-parse --is-shallow-repository)" = false
+        msg: Secret-history acceptance requires full reachable history.
+      - sh: test ! -e .gitleaksignore
+        msg: Fingerprint ignore files are not allowed; use reviewed exact non-secret policy.
+    cmds:
+      - task: go:version
+      - >-
+        go tool -modfile=tools/security/go.mod gitleaks git . --config=.gitleaks.toml
+        --redact=100 --ignore-gitleaks-allow --gitleaks-ignore-path=/dev/null
+        --log-opts=--all --no-banner --log-level=warn
+      - >-
+        go tool -modfile=tools/security/go.mod gitleaks git . --staged --config=.gitleaks.toml
+        --redact=100 --ignore-gitleaks-allow --gitleaks-ignore-path=/dev/null --no-banner --log-level=warn
+
+  security:secrets:source:
+    desc: Scan actual tracked/nonignored candidate files from an owned fresh snapshot.
+    requires:
+      vars: [SCAN_DIR]
+    preconditions:
+      - sh: test '{{.SCAN_DIR | dir}}' = '{{.ROOT_DIR}}/coverage'
+        msg: SCAN_DIR must be a fresh direct child of the project's coverage directory.
+      - sh: test ! -e .gitleaksignore
+        msg: Secret ignore files are not allowed.
+    cmds:
+      - task: go:version
+      - mkdir -p coverage
+      - >-
+        go -C tools/security run ./cmd/source-snapshot -repository '{{.ROOT_DIR}}'
+        -destination '{{.SCAN_DIR}}'
+      - task: security:secrets:scan-source
+        vars:
+          SCAN_DIR: '{{.SCAN_DIR}}'
+
+  security:secrets:scan-source:
+    internal: true
+    dir: '{{.SCAN_DIR}}'
+    cmds:
+      - >-
+        go tool -modfile='{{.ROOT_DIR}}/tools/security/go.mod' gitleaks dir .
+        --config='{{.ROOT_DIR}}/.gitleaks.toml' --redact=100 --ignore-gitleaks-allow
+        --gitleaks-ignore-path=/dev/null --no-banner --log-level=warn --max-archive-depth=1
+
   security:go:
     desc: Reject known reachable Go vulnerabilities in runtime and native/test build scopes.
     cmds:

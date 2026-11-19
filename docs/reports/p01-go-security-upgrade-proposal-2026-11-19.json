@@ -1,6 +1,6 @@
 {
   "proposedImage": "golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d",
-  "patchSHA256": "140d6b0f9031823371db769211aade88b332797a192475db414db9a359813ecf",
+  "patchSHA256": "1043d7cf3b299b7aa4d03fa2d84bed7566f47720c3b2bfefd17d14b2da8f334b",
   "files": [
     "go.mod",
     "tools/go.mod",

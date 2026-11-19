@@ -5036,3 +5036,22 @@ issue. Exact clean-candidate checks are recorded in the linked report.
 **Gate:** Export helper only; gitleaks policy/Task/CI and final source/history
 scan evidence land separately. Go upgrade/RAM decisions remain pending.
 [What/Why and verification](reports/p01-source-snapshot-2026-11-19.md). No push.
+
+## 2026-11-19: P01.09 redacted secrets Task/CI gate
+
+**What:** Pin gitleaks8.30.1 in the isolated tool module; verify actual detection,
+full output redaction and no-inline-allow behavior. Add exact-path/full-literal-line
+policy with real canaries, history/staged/current-source Tasks and a full-clone CI
+step before source-writing jobs. Q-032 scopes only a test invocation lint diagnostic.
+**Why:** The existing security contract needed a real blocking scanner. Reviewed
+SHA256/UUID/env-expression/prose false positives must not become broad exclusions.
+**Verification:**68 findings classified with whitelisted metadata;62 source hashes
+recomputed. Real scanner tests/race, strict lint, tidy, source and CI checks pass.
+Actual local history/staged and1534-file final hardened source export scans pass.
+Exact clean-candidate proof/limits are in [the report](reports/p01-secrets-2026-11-19.md).
+Independent read-only reviews found no remaining policy/Linux boundary issue;
+cross-model review skipped in autonomous mode. Original staged entries preserved.
+**Gate:** Local secret gate verified; hosted CI/unseen remote refs not claimed.
+Go vulnerability acceptance still fails pending Go1.27.4 approval; OSV and RAM/full
+mixed acceptance stay open. Upgrade patch refreshed but unapplied. No push,
+production access, credential validation, container rebuild or history rewrite.
