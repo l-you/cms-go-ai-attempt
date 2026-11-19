@@ -13,7 +13,14 @@ with actual nested tool profiles and complete compiled-source validation. Missin
 nested profiles and zero-hit CLI records fail; exact isolated source passes race,
 strict lint/tidy/source/CI checks. [Evidence and limits](reports/p01-nested-coverage-2026-11-19.md).
 Earlier root83.8% remains root-only; hosted CI/clean-HEAD full collection are unverified.
-Next independent work: bounded P02 memory investigation under the unchanged16MiB gate.
+P01.11 independent correction is complete. Goal is blocked awaiting the existing
+owner decisions: exact Go1.27.4 upgrade (security acceptance cannot pass on the
+approved1.27.3 pin) and proposed phase-order change (P02 still holds dependent
+large features after measured RAM failures). Both have remained unanswered
+across preceding goal checkpoints; no additional independent implementation task
+is currently open. This does not prove16MiB impossible or relax any requirement.
+Resume after the owner resolves the documented proposals; keep production/push
+closed. No new approval request or inferred consent is recorded here.
 P02.06o rejected DB maximum1 (16.984375MiB) and list workers1 (17.21484375MiB),
 each7000 correct responses/701 samples. Exact ordinary policy/report/index restored.
 [Evidence](reports/p07-api-resource-controls-2026-11-19.md). Security has0 high,

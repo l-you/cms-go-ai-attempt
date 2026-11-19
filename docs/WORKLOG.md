@@ -5149,3 +5149,24 @@ unchanged. [Metadata, output and limits](reports/p01-nested-coverage-2026-11-19.
 **Gate:** P01.11 locally verified. Hosted CI and clean-HEAD full native coverage
 remain unverified; RAM still FAILED, full mixed acceptance incomplete. SDK and
 phase-order proposals remain unapproved. Continue bounded independent P02 work.
+
+## P01.11 completed: explicit owner-decision handoff
+
+**What:** Mark the overall goal blocked after completing the independent nested-
+module coverage correction. Preserve the prepared SDK-upgrade patch and phase-
+order proposal as unapproved. No source, runtime, compiler or container change.
+
+**Why:** Security still requires a compiler fix outside the exact approved pin;
+P02 still holds dependent large features after measured RAM failures. Those
+same owner decisions remained unanswered across preceding goal turns. The
+independent required coverage work is now complete; no further independent
+implementation task is open. This is not a claim that16MiB is impossible.
+
+**Verification:** Documentation-only status change; no workload rerun is needed.
+P01.11 native/race, exact ratios, missing-module/CLI negatives, isolated strict
+checks and final redacted secret checks remain the recorded factual evidence.
+The remaining goal, hosted CI, RAM and full-mix gates are incomplete.
+
+**Gate:** Blocked awaiting the two existing owner decisions; no duplicate question,
+production access, write enablement, deploy or push. Resume against STATUS and
+the owner's actual answer, never infer it from automatic continuation.
