@@ -335,3 +335,12 @@ No experimental policy was retained. Sys classes are not RSS; the live/limiter
 metrics can belong to an adjacent cycle. See
 reports/p07-api-runtime-classes-2026-11-19.md. The order proposal remains
 pending and final full-scope/16 MiB acceptance is not achieved.
+
+### P02.06i: typed JSON preflight experiment rejected
+
+Direct decoder allocations fell in a temporary candidate, but native API/Ory/PG
+VmHWM still FAILED at18,112,512 bytes with7000 correct responses and701 samples.
+Candidate also tightened nested extension duplicate-key rejection. Exact original
+decoder/contract restored; normal API rebuilt, transport race/strict lint pass.
+[Evidence and reproduction](reports/p07-api-typed-envelope-2026-11-19.md).
+The phase-order proposal remains unanswered; no requirement or gate changed.

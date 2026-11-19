@@ -4745,3 +4745,32 @@ Independent read-only audit review confirmed32 SEARCH/JOB/AI/MIG/OPS rows.
 Corrected AI image/SEO/call-retention task ownership to P11, retained the160-scalar
 absolute description cap/non-post version fences, and linked actual shared fan-out
 and withdrawal evidence for SEARCH-005. P08/P09 reconciliation was completed.
+
+## 2026-11-19 — P02.06i: rejected typed JSON preflight candidate
+
+**What.** Compared direct current envelope decoding with installed Go JSONv2
+under default and production compiler flags; provisionally exercised the typed
+candidate through actual native API/Ory/restricted PostgreSQL. Archived source,
+benchmark outputs and the unmodified failed resource report.
+
+**Why.** Reduce observed short-lived request allocation before changing any
+budget. A microbenchmark win must not substitute for the requested kernel gate.
+
+**Verification.** Production-flags decoder allocations: public626→80 bytes/op,
+viewer714→88, draft1243→240. Provisional rejection test was RED, then candidate
+transport race suite passed. Native warm-up1000+measured6000 responses all correct,
+701 samples, target100 req/s/concurrency20; VmHWM18,112,512 bytes FAILED. No paired
+statistical RSS causality or full-mix claim. Nested extension duplicate-key behavior
+also differed, so compatibility was not assumed. Candidate and owned provisional
+tests removed; envelope source exactly restored, default probe report preserved.
+Normal API rebuild, restored transport race and strict selected GraphQL lint passed;
+existing linter deprecation warnings were emitted without config changes.
+
+**Gate.** No optimization, wire behavior, dependency, compiler or runtime policy
+adopted. Phase-order decision remains unanswered;16 MiB and final full mix remain
+mandatory. No production action or push. See reports/p07-api-typed-envelope-2026-11-19.md.
+
+Named observations of the restored original confirm HTTP200 for duplicate
+variables, duplicate nested extensions and invalid UTF-8 variables; the candidate
+required400 for all three. Its protocol tightening is rejected with the candidate.
+The owned compatibility observation source was also removed.

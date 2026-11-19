@@ -1,0 +1,47 @@
+package graphql
+
+import (
+	"bytes"
+	jsonv2 "encoding/json/v2"
+	"testing"
+)
+
+var envelopeProbeResult requestEnvelope
+
+func BenchmarkEnvelopeProbe(b *testing.B) {
+	bodies := []struct {
+		name string
+		body []byte
+	}{
+		{"public", []byte(`{"query":"{publicLocales{code enabled}}"}`)},
+		{"viewer", []byte(`{"query":"{viewer{id role}}","variables":null,"operationName":null}`)},
+		{"draft", []byte(`{"query":"mutation Save($input:SavePostTranslationDraftInput!){savePostTranslationDraft(input:$input){__typename}}","variables":{"input":{"commandId":"019a0000-0000-7000-8000-000000000001","postId":"019a0000-0000-7000-8000-000000000002","locale":"EN_US","markdown":"some draft text"}}}`)},
+	}
+	for _, body := range bodies {
+		b.Run(body.name+"/existing", func(b *testing.B) {
+			b.ReportAllocs()
+			for b.Loop() {
+				envelope, valid := decodeEnvelope(body.body)
+				if !valid {
+					b.Fatal("invalid fixture")
+				}
+				envelopeProbeResult = envelope
+			}
+		})
+		b.Run(body.name+"/v2", func(b *testing.B) {
+			b.ReportAllocs()
+			for b.Loop() {
+				var envelope requestEnvelope
+				trimmed := bytes.TrimSpace(body.body)
+				if len(trimmed) == 0 || trimmed[0] != '{' {
+					b.Fatal("invalid fixture")
+				}
+				err := jsonv2.Unmarshal(trimmed, &envelope, jsonv2.RejectUnknownMembers(true))
+				if err != nil {
+					b.Fatal("invalid fixture")
+				}
+				envelopeProbeResult = envelope
+			}
+		})
+	}
+}

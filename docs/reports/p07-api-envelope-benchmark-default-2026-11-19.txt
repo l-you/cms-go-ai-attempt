@@ -1,0 +1,23 @@
+goos: linux
+goarch: arm64
+pkg: github.com/RevoTale/cms-go/internal/transport/graphql
+BenchmarkEnvelopeProbe/public/existing-15         	 1734460	       682.1 ns/op	     626 B/op	      10 allocs/op
+BenchmarkEnvelopeProbe/public/existing-15         	 1946798	       644.4 ns/op	     625 B/op	      10 allocs/op
+BenchmarkEnvelopeProbe/public/existing-15         	 1882350	       640.9 ns/op	     625 B/op	      10 allocs/op
+BenchmarkEnvelopeProbe/public/v2-15               	10365662	       128.7 ns/op	      80 B/op	       1 allocs/op
+BenchmarkEnvelopeProbe/public/v2-15               	 9601976	       128.1 ns/op	      80 B/op	       1 allocs/op
+BenchmarkEnvelopeProbe/public/v2-15               	 9460208	       120.1 ns/op	      80 B/op	       1 allocs/op
+BenchmarkEnvelopeProbe/viewer/existing-15         	 1279646	       952.8 ns/op	     714 B/op	      16 allocs/op
+BenchmarkEnvelopeProbe/viewer/existing-15         	 1208341	       994.8 ns/op	     713 B/op	      16 allocs/op
+BenchmarkEnvelopeProbe/viewer/existing-15         	 1209728	       973.2 ns/op	     713 B/op	      16 allocs/op
+BenchmarkEnvelopeProbe/viewer/v2-15               	 6558808	       185.8 ns/op	      88 B/op	       2 allocs/op
+BenchmarkEnvelopeProbe/viewer/v2-15               	 6159340	       182.8 ns/op	      88 B/op	       2 allocs/op
+BenchmarkEnvelopeProbe/viewer/v2-15               	 6131506	       186.0 ns/op	      88 B/op	       2 allocs/op
+BenchmarkEnvelopeProbe/draft/existing-15          	 1000000	      1524 ns/op	    1243 B/op	      18 allocs/op
+BenchmarkEnvelopeProbe/draft/existing-15          	  959682	      1515 ns/op	    1243 B/op	      18 allocs/op
+BenchmarkEnvelopeProbe/draft/existing-15          	 1000000	      1536 ns/op	    1243 B/op	      18 allocs/op
+BenchmarkEnvelopeProbe/draft/v2-15                	 3242906	       376.2 ns/op	     240 B/op	       2 allocs/op
+BenchmarkEnvelopeProbe/draft/v2-15                	 3358026	       365.3 ns/op	     240 B/op	       2 allocs/op
+BenchmarkEnvelopeProbe/draft/v2-15                	 3335653	       365.2 ns/op	     240 B/op	       2 allocs/op
+PASS
+ok  	github.com/RevoTale/cms-go/internal/transport/graphql	22.656s
