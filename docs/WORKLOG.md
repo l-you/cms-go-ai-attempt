@@ -5226,3 +5226,17 @@ race tests and unchanged strict lint pass. Both real native Task exits0;
 original report files restored byte-for-byte. Full mixed workload still open.
 [Actual fresh reports](reports/p02-20mib-2026-11-19.json).
 **Gate:** Current read subsets pass20MiB; no full CMS/production/push acceptance.
+
+## Frontend discovery: keep archived snapshots outside active source checks
+
+**What:** Stop Biome traversing generated coverage snapshots as nested project
+roots; exclude only coverage/** from Vitest discovery in Task and Woodpecker.
+**Why:** Actual source snapshots caused nested-root configuration errors and338
+Vitest workers with45 failures from archived copies. Existing explicit admin/src
+and tools/frontend scope remains intact; no actual source test is excluded.
+**Verification:** Pinned CLI documents --exclude. Complete actual admin suite
+passes118 tests; full lint has zero errors/warnings (existing infos remain),
+158 TypeScript files pass physical limits. Real full Chromium/native suite
+passes after tag labels and responsive table styling were fixed. No rule disabled,
+no coverage threshold changed. These are current-working-tree results.
+**Gate:** Discovery correction verified; tag edit/history implementation continues.

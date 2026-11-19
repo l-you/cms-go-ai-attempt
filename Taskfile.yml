@@ -386,7 +386,7 @@ tasks:
   test:admin:
     desc: Run current TypeScript unit tests; UI/browser tests are a later slice.
     cmds:
-      - pnpm exec vitest run admin/src tools/frontend {{.CLI_ARGS}}
+      - pnpm exec vitest run --exclude=coverage/** admin/src tools/frontend {{.CLI_ARGS}}
 
   typecheck:admin:
     desc: Strictly typecheck current admin and quality-tool TypeScript sources.

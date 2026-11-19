@@ -80,4 +80,4 @@ steps:
       - pnpm exec biome check --error-on-warnings .
       - node tools/frontend/check.ts
       - pnpm exec tsc --noEmit --project tsconfig.json
-      - pnpm exec vitest run admin/src tools/frontend
+      - pnpm exec vitest run --exclude=coverage/** admin/src tools/frontend
