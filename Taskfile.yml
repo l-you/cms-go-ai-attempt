@@ -17,6 +17,31 @@ tasks:
       - tar -xzf bin/kratos-{{OS}}-{{ARCH}}.tar.gz -C bin kratos
       - task: ory:check
 
+  rustfs:install:
+    desc: Install the checksum-pinned RustFS fixture binary without starting it.
+    vars:
+      RUSTFS_RELEASE_ARCH: '{{if eq ARCH "amd64"}}x86_64{{else}}aarch64{{end}}'
+    preconditions:
+      - sh: test "{{OS}}" = linux
+        msg: RustFS integration uses the existing Linux Dev Container.
+    cmds:
+      - mkdir -p bin
+      - curl --fail --silent --show-error --location --output bin/rustfs-{{OS}}-{{ARCH}}.zip https://github.com/rustfs/rustfs/releases/download/1.0.5/rustfs-linux-{{.RUSTFS_RELEASE_ARCH}}-gnu-v1.0.5.zip
+      - sha256sum --check tools/rustfs/{{OS}}-{{ARCH}}.sha256
+      - unzip -o -j bin/rustfs-{{OS}}-{{ARCH}}.zip rustfs -d bin
+
+  rustfs:check:
+    desc: Verify the archive and exact extracted RustFS fixture.
+    cmds:
+      - sha256sum --check tools/rustfs/{{OS}}-{{ARCH}}.sha256
+      - unzip -p bin/rustfs-{{OS}}-{{ARCH}}.zip rustfs | cmp -s - bin/rustfs
+
+  test:integration:s3-fixture:
+    desc: Verify isolated private S3 signing and storage against the pinned native server.
+    cmds:
+      - task: rustfs:check
+      - go test -tags=s3integration -race -count=1 ./internal/testfixture/rustfs
+
   ory:check:
     desc: Verify the exact Ory executable before private local integration.
     cmds:

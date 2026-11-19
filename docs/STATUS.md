@@ -26,6 +26,12 @@ selector/completeness source passes targeted clean-schema native verification.
 Full native Task/S3 integration and global CI wiring remain pending. See
 [native evidence and scope](reports/p01-native-coverage-2026-11-19.md).
 
+P01.07 S3 fixture foundation is independently verified on an isolated source
+snapshot: private signed I/O, versioning, foreign-credential refusal, store
+isolation, strict lint and module/source checks pass. RustFS1.0.5 is checksum-pinned;
+arm64 ran locally, amd64 runtime remains unverified. Global CI wiring is next.
+[Fixture evidence](reports/p01-s3-fixture-2026-11-19.md).
+
 Current source/evidence inventory: [all92 requirements](reports/requirements-audit-2026-11-19.md).
 39 CODE,35 PARTIAL,16 MISSING,1 UNKNOWN,1 FAILED; CODE means an implementation
 and targeted evidence were found, not a passed full requirement. This audit covers

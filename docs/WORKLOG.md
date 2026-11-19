@@ -4965,3 +4965,18 @@ isolation, without weakening the version check. Ordinary binary hashes match.
 **Gate:** P01.07b current-worktree verified; clean global/S3 integration and full CI
 wiring remain pending. RAM/full-mix and large-feature boundaries are unchanged.
 [Evidence and limits](reports/p01-native-coverage-2026-11-19.md). No push/production.
+
+## 2026-11-19: P01.07 native S3 fixture prerequisite
+
+**What:** Commit RustFS1.0.5 native test infrastructure, both archive checksum pins,
+fixture smoke Task, narrow SDK signer dependencies and strict import boundary.
+**Why:** Real S3 coverage must not depend on uncommitted application media source.
+Explicit random credentials prevent any default-chain or production access.
+**Verification:** Current and isolated snapshot native race cases pass signed
+PUT/HEAD/GET, versioning, anonymous/foreign-key403 and store isolation. Fixture
+strict lint0 issues; isolated tidy/source checks pass. Both archive digests match
+upstream release metadata; only arm64 ran locally. Go tidied historical checksum
+ordering/stale entries without changing dependency versions. No container rebuild,
+production operation, push or deployment.
+**Gate:** Foundation prerequisite verified; full native Task/CI integration remains
+pending; RAM/full-mix conditions unchanged. [Evidence](reports/p01-s3-fixture-2026-11-19.md).
