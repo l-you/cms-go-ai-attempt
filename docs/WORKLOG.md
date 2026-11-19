@@ -5086,3 +5086,21 @@ skipped in autonomous mode. [Actual scope/evidence](reports/p01-osv-gate-2026-11
 tool dependency fixes; no waiver or runtime dependency change. Go upgrade proposal
 refreshed to17 files but unapplied, no SDK/config/container change. RAM/full-mix,
 phase order, hosted CI and full rewrite acceptance remain open. No push/production.
+
+## 2026-11-19: P01.10b isolated tool library fixes
+
+**What:** Patch archive/crypto/network/image/module dependencies in security, SQL,
+coverage, Woodpecker and OSV tool graphs. Retain all primary tool versions, exact
+Go1.27.3, runtime/root manifests and scanner policy. Add a real gzip token control
+with full redaction; Q-032's existing owned-path evidence is renewed, scope unchanged.
+**Why:** Actual inventory found13 high/critical and51 unresolved tool/compiler
+groups. Resolve fixable library risks without disguising compiler or medium debt.
+**Verification:** Real scanner/race/lint, SQL diff, coverage reporter controls,
+Woodpecker config, OSV controls, all module tidy/source checks and actual secret
+scans pass. Root go.mod/go.sum/pnpm hashes match. [Proof/limits](reports/p01-tool-dependencies-2026-11-19.md).
+**Gate:** Same9 manifests/1133 package-source occurrences:0 high/critical,
+8 unresolved (all GO-2026-6859),5 lower groups retained. Native1/gate1/Task201
+correctly remains FAILED. Optional rardecode2.2 compile incompatibility was
+reverted to the existing2.1 medium finding; no test or policy was weakened.
+Go1.27.4 approval, RAM/full-mix, phase ordering and full CMS remain open.
+No runtime/DB/production/container lifecycle change or push occurred.

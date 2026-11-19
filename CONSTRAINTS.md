@@ -452,6 +452,8 @@ Q-032 covers gosec G204 for the exact secret-policy canary scanner invocation.
 - Evidence. assertPolicyScan selects only the pinned tool-module file and the
   repository policy; command.Dir is an owned t.TempDir with fixed generated
   nonfunctional canaries. No shell or external credential/provider lookup occurs.
+  The reviewed max-archive-depth=1 gzip canary uses the same owned directory
+  and config boundary; real detection/full-redaction tests pass after dependency updates.
 - Scope. Only the exact G204 diagnostic/file/source line in
   tools/security/secrets_policy_integration_test.go. No scanner rule, real finding,
   other command or source path is exempt.

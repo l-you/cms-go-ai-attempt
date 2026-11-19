@@ -25,3 +25,7 @@ generic-api-key allowances require an exact file AND full literal non-secret
 line, with real same-file/same-line canaries retained. Never export raw reports
 with match/source/commit-message fields. History and staged checks are distinct
 from current-source snapshots. CI scans sources before codegen/build writers.
+
+Archive dependency updates must retain the real one-layer gzip token canary and
+full redaction checks. Keep parser compatibility and lower-severity residuals
+explicit; never disable scanning or broaden policy allowances to pass an update.

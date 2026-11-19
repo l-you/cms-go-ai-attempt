@@ -1,0 +1,321 @@
+{
+  "goVersion": "go1.27.3",
+  "observedAt": "2026-11-19T07:32:29.819549478Z",
+  "manifests": [
+    "/workspaces/cms-go/go.mod",
+    "/workspaces/cms-go/pnpm-lock.yaml",
+    "/workspaces/cms-go/tools/ci/go.mod",
+    "/workspaces/cms-go/tools/coverage/go.mod",
+    "/workspaces/cms-go/tools/go.mod",
+    "/workspaces/cms-go/tools/graphql/go.mod",
+    "/workspaces/cms-go/tools/osv/go.mod",
+    "/workspaces/cms-go/tools/security/go.mod",
+    "/workspaces/cms-go/tools/sql/go.mod"
+  ],
+  "result": {
+    "scannerExit": 1,
+    "summary": {
+      "sources": 9,
+      "packages": 1133,
+      "groups": 13,
+      "highRisk": 0,
+      "unresolved": 8
+    }
+  },
+  "taskExit": 201,
+  "before": {
+    "sources": 9,
+    "packages": 1133,
+    "groups": 78,
+    "highRisk": 13,
+    "unresolved": 51
+  },
+  "sourceScope": "current unfinished worktree; only isolated tool dependency graphs changed",
+  "rawEnvelopeSHA256": "712d17cfd1f242921747e26aa416ce679ec4079bdac71554084d94d8fb4347e4",
+  "reducedReport": "docs/reports/p01-tool-dependencies-reduced-2026-11-19.json.gz",
+  "reducedReportSHA256": "91c85514400d9f7fc03ed38e828fefd385cae34103ce827b67d56130762f2c64",
+  "manifestSHA256": [
+    {
+      "path": "go.mod",
+      "sha256": "c3077e5019c65344ddcea7a314eff7558032820b53d4cb7aa06fb938e2f94ab1"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "c18f16fb3941d72e4344a67d36dc988324e44f426adf5d5fbade1c17fd5918dd"
+    },
+    {
+      "path": "tools/ci/go.mod",
+      "sha256": "644f94ca7f196deb2e5c40dbb56b6ea445db645f7e8cf88ae5de5a3c8e5c3009"
+    },
+    {
+      "path": "tools/coverage/go.mod",
+      "sha256": "dc7b1e4c0a22c5e85453fcb933e3c241e527f90d8f1914300920559b659ffc8c"
+    },
+    {
+      "path": "tools/go.mod",
+      "sha256": "0e12dda04e990aa099e20695406cfec3346fefe69bb5bcb9bafbe53ae63bef55"
+    },
+    {
+      "path": "tools/graphql/go.mod",
+      "sha256": "b1a3dd3855637b6d76c98dcf64a3d796c0526b1c22ff00439cd5090166ffcd27"
+    },
+    {
+      "path": "tools/osv/go.mod",
+      "sha256": "59debdc0600b3c2ab4cff32ffff1a6160ade20dc0390cca67ae775c7559de1cb"
+    },
+    {
+      "path": "tools/security/go.mod",
+      "sha256": "ae5e1a3c13c376fc19f1ba3cbd6e37e3d32782cd44e6c3c95721e64174cecb14"
+    },
+    {
+      "path": "tools/sql/go.mod",
+      "sha256": "781b6d9dff87c354107268942b431d460cb30e97585e69dc30e342faab2e2647"
+    }
+  ],
+  "remaining": [
+    {
+      "source": "/workspaces/cms-go/go.mod",
+      "package": {
+        "name": "stdlib",
+        "version": "1.27.3",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/stdlib@1.27.3"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GO-2026-6859"
+          ],
+          "maxSeverity": ""
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/pnpm-lock.yaml",
+      "package": {
+        "name": "minimatch",
+        "version": "10.2.6",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/minimatch@10.2.6"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GHSA-g3hv-75wg-m249"
+          ],
+          "maxSeverity": "6.9"
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/ci/go.mod",
+      "package": {
+        "name": "go.opentelemetry.io/otel/trace",
+        "version": "1.44.0",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.44.0"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GHSA-q7gw-24fr-5p69"
+          ],
+          "maxSeverity": "5.3"
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/ci/go.mod",
+      "package": {
+        "name": "stdlib",
+        "version": "1.27.3",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/stdlib@1.27.3"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GO-2026-6859"
+          ],
+          "maxSeverity": ""
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/coverage/go.mod",
+      "package": {
+        "name": "stdlib",
+        "version": "1.27.3",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/stdlib@1.27.3"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GO-2026-6859"
+          ],
+          "maxSeverity": ""
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/go.mod",
+      "package": {
+        "name": "stdlib",
+        "version": "1.27.3",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/stdlib@1.27.3"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GO-2026-6859"
+          ],
+          "maxSeverity": ""
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/graphql/go.mod",
+      "package": {
+        "name": "stdlib",
+        "version": "1.27.3",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/stdlib@1.27.3"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GO-2026-6859"
+          ],
+          "maxSeverity": ""
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/osv/go.mod",
+      "package": {
+        "name": "go.opentelemetry.io/otel/trace",
+        "version": "1.45.0",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.45.0"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GHSA-q7gw-24fr-5p69"
+          ],
+          "maxSeverity": "5.3"
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/osv/go.mod",
+      "package": {
+        "name": "stdlib",
+        "version": "1.27.3",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/stdlib@1.27.3"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GO-2026-6859"
+          ],
+          "maxSeverity": ""
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/security/go.mod",
+      "package": {
+        "name": "github.com/nwaples/rardecode/v2",
+        "version": "2.1.0",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/github.com/nwaples/rardecode/v2@2.1.0"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GO-2025-4020",
+            "GHSA-rwvp-r38j-9rgg"
+          ],
+          "maxSeverity": "5.3"
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/security/go.mod",
+      "package": {
+        "name": "stdlib",
+        "version": "1.27.3",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/stdlib@1.27.3"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GO-2026-6859"
+          ],
+          "maxSeverity": ""
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/sql/go.mod",
+      "package": {
+        "name": "github.com/google/cel-go",
+        "version": "0.28.0",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/github.com/google/cel-go@0.28.0"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GO-2026-6094",
+            "GHSA-gcjh-h69q-9w9g"
+          ],
+          "maxSeverity": "6.3"
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/cms-go/tools/sql/go.mod",
+      "package": {
+        "name": "stdlib",
+        "version": "1.27.3",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/stdlib@1.27.3"
+      },
+      "groups": [
+        {
+          "ids": [
+            "GO-2026-6859"
+          ],
+          "maxSeverity": ""
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "All eight unresolved groups are the same GO-2026-6859 compiler advisory, repeated across the root and isolated module pins.",
+    "Five lower-severity groups remain visible under the unchanged approved threshold; no ignores or exceptions were added.",
+    "Go compiler, primary tool versions, root Go module/sums and pnpm lockfile are unchanged.",
+    "Raw advisory descriptions/aliases omitted from the reduced replayable report; no single global online database timestamp is provided."
+  ],
+  "cleanCandidate": {
+    "sourceScope": "exact isolated auxiliary-index candidate with fresh owned temporary Git metadata",
+    "goVersion": "go1.27.3",
+    "observedAt": "2026-11-19T07:39:16.452054516Z",
+    "scannerExit": 1,
+    "summary": {
+      "sources": 9,
+      "packages": 816,
+      "groups": 12,
+      "highRisk": 0,
+      "unresolved": 8
+    },
+    "taskExit": 201,
+    "rawEnvelopeSHA256": "e23e015f1d81f6737bb3f925965c4132e1868f8ea1deaabc677740f827e9df65"
+  }
+}

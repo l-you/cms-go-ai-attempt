@@ -3,6 +3,8 @@
 package security_test
 
 import (
+	"bytes"
+	"compress/gzip"
 	"crypto/rand"
 	"encoding/json"
 	"errors"
@@ -49,6 +51,34 @@ func TestSecretPolicyRetainsDetectionInReviewedFiles(t *testing.T) {
 		path, known := reviewedFile(t, allowance.Condition, allowance.RegexTarget, allowance.Paths, allowance.Regexes)
 		checkReviewedFile(t, path, known)
 	}
+}
+
+func TestSecretPolicyDetectsRedactedTokenInsideGzip(t *testing.T) {
+	t.Parallel()
+
+	root := t.TempDir()
+	writeFixture(t, filepath.Join(root, "go.mod"), "module example.test/leaks-fixture\n")
+
+	var compressed bytes.Buffer
+
+	writer := gzip.NewWriter(&compressed)
+
+	_, err := writer.Write([]byte("access = \"ghp_" + (rand.Text() + rand.Text())[:36] + "\"\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	err = writer.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	err = os.WriteFile(filepath.Join(root, "candidate.txt.gz"), compressed.Bytes(), 0o600)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	assertPolicyScan(t, root, true)
 }
 
 func reviewedFile(t *testing.T, condition, target string, paths, expressions []string) (string, []string) {
@@ -110,10 +140,14 @@ func assertPolicyScan(t *testing.T, root string, wantFinding bool) {
 
 	command := exec.CommandContext(t.Context(), "go", "tool", "-modfile="+module, "gitleaks", "dir", ".",
 		"--config", policy, "--redact=100", "--no-banner", "--log-level=error", "--report-format=json",
-		"--report-path=-", "--ignore-gitleaks-allow", "--gitleaks-ignore-path=/dev/null")
+		"--report-path=-", "--ignore-gitleaks-allow", "--gitleaks-ignore-path=/dev/null", "--max-archive-depth=1")
 	command.Dir = root
 
 	output, err := command.CombinedOutput()
+	if bytes.Contains(output, []byte("ghp_")) {
+		t.Fatal("archive scanner emitted an unredacted fabricated token")
+	}
+
 	assertFindingState(t, output, err, wantFinding)
 }
 
