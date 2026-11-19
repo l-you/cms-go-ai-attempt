@@ -5055,3 +5055,15 @@ cross-model review skipped in autonomous mode. Original staged entries preserved
 Go vulnerability acceptance still fails pending Go1.27.4 approval; OSV and RAM/full
 mixed acceptance stay open. Upgrade patch refreshed but unapplied. No push,
 production access, credential validation, container rebuild or history rewrite.
+
+## 2026-11-19: P01.10a pinned OSV scanner
+
+**What:** Pin OSV-Scanner2.7.1 in its own development module; prove actual online
+x/text0.3.7 advisory/exit1 and0.44.0 clean/exit0 with exact nonempty inventories.
+Q-034 is limited to the fixed scanner's owned temporary manifest test invocation.
+**Why:** Enforce the existing dependency-risk contract without changing runtime
+or other tool graphs. No vulnerable fixture, package script or call analysis runs.
+**Verification:** Real scanner/race and strict lint pass; exact clean candidate
+checks and primary sources are [recorded](reports/p01-osv-tool-2026-11-19.md).
+**Gate:** Foundation only. Severity/inventory/Task/CI remains a separate checkpoint;
+Go upgrade/RAM decisions and overall rewrite acceptance remain open. No push.

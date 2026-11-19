@@ -1,0 +1,3 @@
+# Explicit global policy: no ignored vulnerabilities or package overrides.
+# Project Go module directives are exact compiler pins, not loose minimums.
+ScanGoModVersion = true

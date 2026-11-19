@@ -457,3 +457,13 @@ Q-032 covers gosec G204 for the exact secret-policy canary scanner invocation.
   other command or source path is exempt.
 - Authority. Owner's useful-lint-exception delegation recorded in Q-021.
 - Owner. Project maintainer. Expiry. 2027-02-04, or earlier on invocation/provenance change.
+
+Q-034 covers gosec G204 for the fixed OSV scanner regression invocation.
+
+- Evidence. The development-only test invokes the pinned Go tool with a fixed
+  policy and an owned temporary manifest; no shell, fixture execution or credential
+  query occurs. The path must vary to isolate real positive/fixed scanner fixtures.
+- Scope. Exact G204 file/message/source diagnostic in
+  tools/osv/scanner_integration_test.go; no other subprocess or finding is exempt.
+- Authority. Owner's useful-lint-exception delegation recorded in Q-021.
+- Owner. Project maintainer. Expiry. 2027-02-04, or earlier on invocation/provenance change.
