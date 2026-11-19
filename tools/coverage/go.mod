@@ -1,6 +1,6 @@
 module github.com/RevoTale/cms-go/tools/coverage
 
-go 1.27.3
+go 1.27.4
 
 require (
 	github.com/vladopajic/go-test-coverage/v2 v2.23.0

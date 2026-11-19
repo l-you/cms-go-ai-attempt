@@ -60,7 +60,7 @@ func reporterFixture(t *testing.T, path string, covered, total int) (string, str
 	t.Helper()
 
 	root := t.TempDir()
-	writeFixture(t, filepath.Join(root, "go.mod"), "module github.com/RevoTale/cms-go\n\ngo 1.27.3\n")
+	writeFixture(t, filepath.Join(root, "go.mod"), "module github.com/RevoTale/cms-go\n\ngo 1.27.4\n")
 
 	filename := path + "/example.go"
 	source := "package fixture\nfunc value() int {\n return 1\n}\nfunc other() int {\n return 2\n}\n"

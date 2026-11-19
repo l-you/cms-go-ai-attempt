@@ -1,6 +1,6 @@
 module github.com/RevoTale/cms-go/tools/sql
 
-go 1.27.3
+go 1.27.4
 
 tool github.com/sqlc-dev/sqlc/cmd/sqlc
 

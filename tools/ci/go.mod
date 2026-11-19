@@ -1,6 +1,6 @@
 module github.com/RevoTale/cms-go/tools/ci
 
-go 1.27.3
+go 1.27.4
 
 tool go.woodpecker-ci.org/woodpecker/v3/cmd/cli
 

@@ -1,0 +1,153 @@
+{
+  "scope": "P02 read-only feasibility: 25% live, 25% ready, 50% publicLocales; final CMS mix pending",
+  "goVersion": "go1.27.4",
+  "architecture": "arm64",
+  "startedUtc": "2026-11-19T09:11:28.216366268Z",
+  "targetRate": 100,
+  "concurrency": 20,
+  "peakLimitBytes": 16777216,
+  "maximumObserved": {
+    "peakBytes": 17989632,
+    "rssBytes": 17989632
+  },
+  "baseline": {
+    "kernel": {
+      "peakBytes": 13746176,
+      "rssBytes": 13746176
+    },
+    "runtime": {
+      "heapAllocBytes": 1384864,
+      "heapInuseBytes": 2154496,
+      "heapSysBytes": 7962624,
+      "heapReleasedBytes": 5595136,
+      "stackInuseBytes": 425984,
+      "stackSysBytes": 425984,
+      "spanSysBytes": 48960,
+      "cacheSysBytes": 48216,
+      "profileSysBytes": 1444529,
+      "heapProfileRate": 0,
+      "gcSysBytes": 2179824,
+      "otherSysBytes": 765903,
+      "heapLiveBytes": 1181160,
+      "gcLimiterLastCycle": 0,
+      "sysBytes": 12876040,
+      "runtimeUsedBytes": 7280904,
+      "totalAllocBytes": 1732656,
+      "gcCount": 1,
+      "forcedGcCount": 0,
+      "gcPauseTotalNs": 7457,
+      "goroutines": 7,
+      "gomaxprocs": 1,
+      "gogcPercent": 25,
+      "goMemoryLimitBytes": 9961472
+    }
+  },
+  "warm": {
+    "kernel": {
+      "peakBytes": 17580032,
+      "rssBytes": 17580032
+    },
+    "runtime": {
+      "heapAllocBytes": 1815584,
+      "heapInuseBytes": 2670592,
+      "heapSysBytes": 7864320,
+      "heapReleasedBytes": 4661248,
+      "stackInuseBytes": 524288,
+      "stackSysBytes": 524288,
+      "spanSysBytes": 65280,
+      "cacheSysBytes": 48216,
+      "profileSysBytes": 1444529,
+      "heapProfileRate": 0,
+      "gcSysBytes": 2992368,
+      "otherSysBytes": 789007,
+      "heapLiveBytes": 1799176,
+      "gcLimiterLastCycle": 0,
+      "sysBytes": 13728008,
+      "runtimeUsedBytes": 9066760,
+      "totalAllocBytes": 36327376,
+      "gcCount": 331,
+      "forcedGcCount": 0,
+      "gcPauseTotalNs": 7529105,
+      "goroutines": 8,
+      "gomaxprocs": 1,
+      "gogcPercent": 25,
+      "goMemoryLimitBytes": 9961472
+    }
+  },
+  "final": {
+    "kernel": {
+      "peakBytes": 17899520,
+      "rssBytes": 17899520
+    },
+    "runtime": {
+      "heapAllocBytes": 1588680,
+      "heapInuseBytes": 2703360,
+      "heapSysBytes": 7634944,
+      "heapReleasedBytes": 4472832,
+      "stackInuseBytes": 753664,
+      "stackSysBytes": 753664,
+      "spanSysBytes": 65280,
+      "cacheSysBytes": 48216,
+      "profileSysBytes": 1444529,
+      "heapProfileRate": 0,
+      "gcSysBytes": 2994416,
+      "otherSysBytes": 786959,
+      "heapLiveBytes": 1590376,
+      "gcLimiterLastCycle": 0,
+      "sysBytes": 13728008,
+      "runtimeUsedBytes": 9255176,
+      "totalAllocBytes": 251523280,
+      "gcCount": 3574,
+      "forcedGcCount": 0,
+      "gcPauseTotalNs": 58334025,
+      "goroutines": 8,
+      "gomaxprocs": 1,
+      "gogcPercent": 25,
+      "goMemoryLimitBytes": 9961472
+    }
+  },
+  "sampling": {
+    "count": 701,
+    "maximum": {
+      "peakBytes": 17989632,
+      "rssBytes": 17989632
+    }
+  },
+  "warmup": {
+    "requests": 1000,
+    "successful": 1000,
+    "failures": 0,
+    "completedInWindow": 1000,
+    "maximumConcurrent": 20,
+    "windowSeconds": 10,
+    "elapsedNs": 10002558922,
+    "achievedPerSecond": 99.97441732640662,
+    "latency": {
+      "count": 1000,
+      "minimumNs": 394168,
+      "p50Ns": 9702117,
+      "p95Ns": 23864209,
+      "p99Ns": 27318138,
+      "maximumNs": 30364940
+    }
+  },
+  "measurement": {
+    "requests": 6000,
+    "successful": 6000,
+    "failures": 0,
+    "completedInWindow": 6000,
+    "maximumConcurrent": 20,
+    "windowSeconds": 60,
+    "elapsedNs": 60000073277,
+    "achievedPerSecond": 99.99987787181583,
+    "latency": {
+      "count": 6000,
+      "minimumNs": 219709,
+      "p50Ns": 12271835,
+      "p95Ns": 25011963,
+      "p99Ns": 34214037,
+      "maximumNs": 53930440
+    }
+  },
+  "passed": false
+}

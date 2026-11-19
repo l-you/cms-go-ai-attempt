@@ -15,11 +15,12 @@ strict lint/tidy/source/CI checks. [Evidence and limits](reports/p01-nested-cove
 Earlier root83.8% remains root-only; hosted CI/clean-HEAD full collection are unverified.
 Owner approval2026-11-19 resumes autonomous implementation: dedicated Go1.27.4
 upgrade and P04-P13 continuation with open RAM acceptance are approved. P01.11
-is complete; P01.12 now applies/verifies the prepared security upgrade inside
-the existing container, without rebuilding/replacing it. The plan reflects
+is complete; P01.12 security/toolchain checks are locally verified onGo1.27.4
+in the existing container, without rebuilding/replacing it. The plan reflects
 the accepted phase-order decision.16MiB/full mixed workload and all final
-checks remain mandatory. RAM acceptance is still FAILED; SDK verification is
-in progress, not yet a security pass. Production/push remain closed.
+checks remain mandatory. SDK scanners/strict/native checks pass; RAM probes remain
+FAILED at17,989,632 public /18,186,240 protected bytes. [Actual evidence](reports/p01-go1274-2026-11-19.md).
+Next: P04.04f metadata tag administration. Production/push remain closed.
 
 P01.07 reporter checkpoint: pinned v2.23.0 with exact nonempty90/80 gates;
 core collection passes907/971. Tool fixtures/race and strict lint pass. Unit-only

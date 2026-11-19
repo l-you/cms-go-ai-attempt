@@ -4,7 +4,7 @@ The API serves public locales and health, nullable CMS viewer, the bounded Ory b
 and OWNER identity provisioning. The private worker completes the Ory identity and CMS mapping.
 Static administration, credential import and content operations remain pending.
 
-Run `task build:api` inside the existing Dev Container. It builds `bin/cms-api` with Go 1.27.3,
+Run `task build:api` inside the existing Dev Container. It builds `bin/cms-api` with Go 1.27.4,
 CGO disabled, trimmed paths and stripped debug/symbol tables. Supply the required `CMS_` settings
 from the configuration runbook. Database values stay in environment/mounted secrets, never CLI
 arguments. Supply a restricted API login created from db/roles/api.sql. The process checks

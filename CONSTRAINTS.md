@@ -33,7 +33,7 @@ requires an isolated owner-approved change with measurements or concrete diagnos
 
 | Dimension | Rule | Command |
 | --- | --- | --- |
-| Toolchain | Go 1.27.3 exactly until a dedicated upgrade | `go version` plus `go.mod`/CI check |
+| Toolchain | Go 1.27.4 exactly until a dedicated upgrade | `go version` plus `go.mod`/CI check |
 | Format | zero drift | `gofmt`/`goimports` check through Taskfile |
 | Lint | golangci-lint `default: all`, zero findings | `task lint:go` |
 | Line length | maximum 120, generated/vendor excluded | golangci configuration |

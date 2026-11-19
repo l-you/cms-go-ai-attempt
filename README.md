@@ -8,7 +8,7 @@ stage; a read-only locale/health API probe runs, while the production admin and 
 Open this repository in its VS Code Dev Container. The user controls container startup/rebuild.
 Run commands from `/workspaces/cms-go` inside the already-running container.
 
-The container provides Go 1.27.3, Node, pnpm, Task, Atlas, and PostgreSQL databases `cms` and
+The container provides Go 1.27.4, Node, pnpm, Task, Atlas, and PostgreSQL databases `cms` and
 `atlas_dev`. Exact versions are recorded in `.devcontainer/` and `docs/STATUS.md`.
 
 ## Available checks
@@ -73,3 +73,14 @@ experiments. Short subset results do not prove the complete-duration or final CM
 Read [AGENTS.md](AGENTS.md), [constraints](CONSTRAINTS.md), [status](docs/STATUS.md), and the
 [task ledger](docs/tasks/README.md) before changing code. [Specifications](docs/specs/README.md)
 and [ADRs](docs/adr/README.md) own the accepted design. `cms/` is pinned read-only legacy evidence.
+
+An existing container created before the Go1.27.4 upgrade may still set
+`GOTOOLCHAIN=local` with Go1.27.3 installed. Inside that existing container,
+run project commands with `GOTOOLCHAIN=go1.27.4`, for example:
+
+```sh
+GOTOOLCHAIN=go1.27.4 task test
+```
+
+The official Go toolchain downloads to container-managed storage. This does
+not require replacing/rebuilding the container or changing host tools.

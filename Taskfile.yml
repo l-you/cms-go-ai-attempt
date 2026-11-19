@@ -163,8 +163,8 @@ tasks:
   go:version:
     internal: true
     preconditions:
-      - sh: test "$(go env GOVERSION)" = go1.27.3
-        msg: Use the project's Go 1.27.3 Dev Container.
+      - sh: test "$(go env GOVERSION)" = go1.27.4
+        msg: Use the project's Go 1.27.4 Dev Container.
     cmds:
       - go version
 
@@ -267,7 +267,7 @@ tasks:
   security:dependencies:
     desc: Scan complete Go/tool/pnpm dependency inventory and reject high/critical or unresolved severity.
     preconditions:
-      - sh: test "$(go env GOVERSION)" = go1.27.3
+      - sh: test "$(go env GOVERSION)" = go1.27.4
         msg: Dependency acceptance requires the approved exact compiler pin.
     cmds:
       - go -C tools/osv run ./cmd/check -source ../..

@@ -5,7 +5,7 @@ production readiness.
 
 ## Development environment
 
-The Dev Container is based on Debian Trixie and pins Go 1.27.3, Node 26.8.1, pnpm 11.22.0,
+The Dev Container is based on Debian Trixie and pins Go 1.27.4, Node 26.8.1, pnpm 11.22.0,
 Task 3.54.0, Atlas 1.3.0, and PostgreSQL 18.6 for development. Project commands run only inside the
 matching container.
 

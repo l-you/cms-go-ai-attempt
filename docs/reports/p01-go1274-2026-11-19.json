@@ -1,0 +1,135 @@
+{
+  "date": "2026-11-19",
+  "owner_approval": "Explicit approval for Go1.27.4 and functional continuation with open RAM gate;16MiB/full final checks unchanged.",
+  "base_head": "43cc815",
+  "compiler": "go1.27.4 linux/arm64",
+  "container": "cms-go_devcontainer-app-1 reused; no rebuild/replacement",
+  "selector": "GOTOOLCHAIN=go1.27.4",
+  "ci_index_digest": "sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d",
+  "security": {
+    "govulncheck_root": "PASS no vulnerabilities found",
+    "govulncheck_native_test": "PASS no vulnerabilities found",
+    "real_scanner_controls": "PASS vulnerable/fixed and redaction controls",
+    "osv_gate_exit": 0,
+    "osv_native_exit": 1,
+    "osv_summary": {
+      "sources": 9,
+      "packages": 1133,
+      "groups": 5,
+      "highRisk": 0,
+      "unresolved": 0
+    },
+    "full_osv_report": {
+      "file": "coverage/p01-12-osv-full.json",
+      "sha256": "14c2419a6e8022eef793c98acd7f68520eca5f3bfd6d7e55ee1e0ea6b88300f5"
+    },
+    "published_report": "All five finding groups retained; zero-finding package inventory omitted. Not gate input."
+  },
+  "native_coverage": {
+    "task_exit": 0,
+    "core": {
+      "covered": 943,
+      "total": 971
+    },
+    "all_handwritten": {
+      "covered": 8931,
+      "total": 10668
+    },
+    "complete": true,
+    "profiles": [
+      {
+        "file": "tests.out",
+        "sha256": "407a3549b80fb10b6878e9e3519174dcf90c760ae827961c246a466b4b78acc0"
+      },
+      {
+        "file": "processes.out",
+        "sha256": "22beff405a4838f8506a144200b7e93798909c65774e1b0a9b40828f72c6c3a3"
+      },
+      {
+        "file": "tool-coverage.out",
+        "sha256": "eba5db1845ff142e809e2ffdc33887f66da39601036e5f50ac11b8a003e12a12"
+      },
+      {
+        "file": "tool-security.out",
+        "sha256": "a52120b33146893503555bfbd9e1155e402f3aa5e6b3a71021c8f31e481f4051"
+      },
+      {
+        "file": "tool-osv.out",
+        "sha256": "94c51e210d276d76c8c305b8a19ac05fb81d789813af5637410bc7f83f2367b0"
+      }
+    ],
+    "counter_files": {
+      "api": 56,
+      "worker": 19
+    }
+  },
+  "isolated_candidate": {
+    "generation": "PASS SQL/gqlgen/Atlas",
+    "unit_race": "PASS all root packages",
+    "strict_lint": "PASS zero findings",
+    "all_modules_tidy": "PASS eight modules after67 additive tool checksums"
+  },
+  "working_tree": {
+    "strict_lint": "PASS all configured scopes",
+    "source_limits": "PASS",
+    "woodpecker": "PASS",
+    "admin_codegen": "PASS",
+    "atlas_validate": "PASS",
+    "generate_task": "FAIL pre-existing generated/index difference; output byte-identical to pre-upgrade snapshot"
+  },
+  "generated": [
+    {
+      "name": "executable.go",
+      "sha256": "0294a686e9bd8eda3734ed2acbdc267bebb3572385e46648e837607da79d575d",
+      "index_blob": "bd12ea9350391d92b6e2aa56cc6d204ceae68cb5"
+    },
+    {
+      "name": "models_gen.go",
+      "sha256": "d052ce47903d8b2ec21cc0abeed3c714e4842e3f473fb6436c05b2c2234967c4",
+      "index_blob": "905100d541c8370a6cdfaf8b9c37418d324f9c41"
+    }
+  ],
+  "ordinary_binaries": [
+    {
+      "name": "cms-api",
+      "sha256": "b5fdc38417fcdef700d1165af5ed11b8688c2ec297c47812e877762bd712ebd7"
+    },
+    {
+      "name": "cms-worker",
+      "sha256": "a27ab297cd996ac36e261d2928969435d9800549cb3bfb126bc9e11026bb087e"
+    }
+  ],
+  "resources": [
+    {
+      "kind": "public",
+      "file": "p01-go1274-public-resource-2026-11-19.json",
+      "sha256": "30370eac2053d686772a90388e67a8b695291ecb1a7555bbfc7c19be3c12d3be",
+      "task_exit": 201,
+      "passed": false,
+      "peak_bytes": 17989632,
+      "samples": 701,
+      "warmup_correct": 1000,
+      "measured_correct": 6000,
+      "measurement_failures": 0,
+      "achieved_rate": 99.99987787181583
+    },
+    {
+      "kind": "protected",
+      "file": "p01-go1274-protected-resource-2026-11-19.json",
+      "sha256": "b120c3aa5cb3b9b7b57435eca7f790834406ee5c20d7330169a5768e5b6e48d6",
+      "task_exit": 201,
+      "passed": false,
+      "peak_bytes": 18186240,
+      "samples": 701,
+      "warmup_correct": 1000,
+      "measured_correct": 6000,
+      "measurement_failures": 0,
+      "achieved_rate": 99.99864946157312
+    }
+  ],
+  "limits": [
+    "Both memory gates remain FAILED.",
+    "Full final mixed workload, hosted CI, production release/deploy remain unverified/unauthorized.",
+    "Clean candidate checks do not certify the broader dirty feature implementation."
+  ]
+}

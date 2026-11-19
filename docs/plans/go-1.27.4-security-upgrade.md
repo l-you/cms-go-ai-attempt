@@ -1,6 +1,6 @@
-# Proposed Go1.27.4 security upgrade
+# Go1.27.4 security upgrade
 
-Status: Accepted by the owner on2026-11-19; implementation/verification in progress.
+Status: Accepted by the owner on2026-11-19; toolchain/security checks locally verified.
 The prepared patch is applied, including the Dev Container feature pin.
 No existing container rebuild/replacement is authorized or performed.
 
@@ -69,3 +69,7 @@ permission is requested here.
 
 Owner approval resolves the permission requirement described above. Historical
 pre-approval evidence remains unchanged; acceptance requires actual checks below.
+
+Actual verification, failures and preserved boundaries are in
+[the upgrade report](../reports/p01-go1274-2026-11-19.md). Both RAM gates remain
+failed; this accepted upgrade does not establish full CMS/resource completion.

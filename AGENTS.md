@@ -89,6 +89,7 @@ change the Go feature pin but does not authorize rebuilding/replacing this conta
 ## Development and checks
 
 - Run project commands inside the matching `cms-go` Dev Container.
+- In the existing pre-upgrade container use `GOTOOLCHAIN=go1.27.4` explicitly for workloads; its installed default remains1.27.3 until a separately authorized rebuild.
 - Reuse the matching running Dev Container. If stopped or missing, run `devcontainer up --workspace-folder <project-path>` with the installed CLI and existing configuration. The owner authorized this workflow for the cms-go goal on 2026-11-13, including configured dependencies and lifecycle commands.
 - Ask before rebuilding or replacing an existing container, deleting containers or volumes, or changing the Dev Container configuration, unless the task already authorizes the action.
 - Use Taskfile commands once they exist. Until then, report unavailable checks precisely.

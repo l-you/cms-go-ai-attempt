@@ -48,7 +48,7 @@ func scannerFixture(t *testing.T, version string) string {
 	t.Helper()
 
 	root := t.TempDir()
-	module := "module example.test/cms-security-fixture\n\ngo 1.27.3\n\nrequire golang.org/x/text " + version + "\n"
+	module := "module example.test/cms-security-fixture\n\ngo 1.27.4\n\nrequire golang.org/x/text " + version + "\n"
 	source := "package main\nimport \"golang.org/x/text/language\"\n" +
 		"func main() { _, _, _ = language.ParseAcceptLanguage(\"en\") }\n"
 

@@ -5183,3 +5183,21 @@ with the official toolchain download avoids an unapproved rebuild/replacement.
 security/native/drift/resource verification remains in progress. Prior failed
 RAM results are preserved and are not acceptance for the upgraded compiler.
 **Gate:** Implementation resumed by explicit owner instruction; not complete.
+
+## P01.12: approved compiler upgrade verified locally
+
+**What:** Pin Go1.27.4 in root/tool modules, Task, official CI images, feature
+configuration and fixtures. Document the explicit selector for the reused
+container. Add67 missing tool checksum lines; no selected dependency changes.
+**Why:** Remove the known compiler advisory under the owner's dedicated upgrade
+approval. Keep runtime/tool graphs isolated and all thresholds/final gates intact.
+**Verification:** Real scanner controls and root/native govulncheck pass; OSV9
+sources/1133 packages/5 lower groups/0 high/0 unresolved passes. Full native/race
+coverage943/971 core and8931/10668 all Go passes COMPLETE. Exact isolated source
+passes generation/race/lint/tidy; working tree strict/source/CI/admin/Atlas pass.
+Pre-existing GraphQL/index drift remains explicit, with unchanged source bytes
+and both staged blobs. Both real7000-response resource probes fail16MiB; maxima
+17,989,632 public and18,186,240 protected bytes. Original report bytes restored.
+[Actual evidence and scope](reports/p01-go1274-2026-11-19.md).
+**Gate:** Security/toolchain verified, RAM/full mixed/hosted CI still open. No
+existing-container rebuild, push or production. Continue approved tag admin.
