@@ -28,20 +28,80 @@ type CreateAuthorResult interface {
 	IsCreateAuthorResult()
 }
 
+type CreateExternalLinkResult interface {
+	IsCreateExternalLinkResult()
+}
+
+type CreateMediaUploadResult interface {
+	IsCreateMediaUploadResult()
+}
+
+type CreatePostResult interface {
+	IsCreatePostResult()
+}
+
 type CreateTagResult interface {
 	IsCreateTagResult()
+}
+
+type DeleteMediaResult interface {
+	IsDeleteMediaResult()
+}
+
+type DeletePostResult interface {
+	IsDeletePostResult()
 }
 
 type DisableUserResult interface {
 	IsDisableUserResult()
 }
 
+type ExternalLinkRestoreResult interface {
+	IsExternalLinkRestoreResult()
+}
+
+type ExternalLinkWriteResult interface {
+	IsExternalLinkWriteResult()
+}
+
+type FinalizeMediaUploadResult interface {
+	IsFinalizeMediaUploadResult()
+}
+
+type MediaTranslationResult interface {
+	IsMediaTranslationResult()
+}
+
 type ProvisionIdentityResult interface {
 	IsProvisionIdentityResult()
 }
 
+type PublishPostResult interface {
+	IsPublishPostResult()
+}
+
+type RestorePostResult interface {
+	IsRestorePostResult()
+}
+
+type SavePostSharedDraftResult interface {
+	IsSavePostSharedDraftResult()
+}
+
+type SavePostTranslationDraftResult interface {
+	IsSavePostTranslationDraftResult()
+}
+
 type TagWriteResult interface {
 	IsTagWriteResult()
+}
+
+type UnpublishAllPostLocalesResult interface {
+	IsUnpublishAllPostLocalesResult()
+}
+
+type UnpublishPostResult interface {
+	IsUnpublishPostResult()
 }
 
 type AddAuthorTranslationInput struct {
@@ -50,6 +110,19 @@ type AddAuthorTranslationInput struct {
 	Locale    Locale    `json:"locale"`
 	Name      string    `json:"name"`
 	Bio       *string   `json:"bio,omitempty"`
+}
+
+type AddExternalLinkLocaleInput struct {
+	CommandID uuid.UUID `json:"commandId"`
+	LinkID    uuid.UUID `json:"linkId"`
+	Locale    Locale    `json:"locale"`
+	Title     string    `json:"title"`
+}
+
+type AddMediaLocaleInput struct {
+	CommandID uuid.UUID             `json:"commandId"`
+	Scope     *MediaTextScope       `json:"scope"`
+	Text      *MediaTranslationText `json:"text"`
 }
 
 type AddTagLocaleInput struct {
@@ -99,6 +172,162 @@ type AdminAuthorTranslation struct {
 	Name   string      `json:"name"`
 	Bio    *string     `json:"bio,omitempty"`
 	Head   *AuthorHead `json:"head"`
+}
+
+type AdminExternalLink struct {
+	ID          uuid.UUID                     `json:"id"`
+	TargetURL   string                        `json:"targetUrl"`
+	Retired     bool                          `json:"retired"`
+	Head        *ExternalLinkHead             `json:"head"`
+	Translation *AdminExternalLinkTranslation `json:"translation,omitempty"`
+}
+
+type AdminExternalLinkListEntry struct {
+	ID        uuid.UUID `json:"id"`
+	TargetURL string    `json:"targetUrl"`
+	Title     *string   `json:"title,omitempty"`
+	Retired   bool      `json:"retired"`
+}
+
+type AdminExternalLinkListPage struct {
+	Entries     []AdminExternalLinkListEntry `json:"entries"`
+	EndCursor   *string                      `json:"endCursor,omitempty"`
+	HasNextPage bool                         `json:"hasNextPage"`
+}
+
+type AdminExternalLinkRevision struct {
+	Summary      *ExternalLinkHistoryEntry        `json:"summary"`
+	RestoredFrom *ExternalLinkHead                `json:"restoredFrom,omitempty"`
+	Shared       *ExternalLinkSharedSnapshot      `json:"shared,omitempty"`
+	Translation  *ExternalLinkTranslationSnapshot `json:"translation,omitempty"`
+}
+
+type AdminExternalLinkSelector struct {
+	ID     uuid.UUID `json:"id"`
+	Locale Locale    `json:"locale"`
+}
+
+type AdminExternalLinkTranslation struct {
+	Locale Locale            `json:"locale"`
+	Title  string            `json:"title"`
+	Head   *ExternalLinkHead `json:"head"`
+}
+
+type AdminMediaFileSelector struct {
+	ID     uuid.UUID `json:"id"`
+	Locale Locale    `json:"locale"`
+}
+
+type AdminMediaListEntry struct {
+	ID          uuid.UUID `json:"id"`
+	Filename    string    `json:"filename"`
+	Alt         *string   `json:"alt,omitempty"`
+	ContentType string    `json:"contentType"`
+	ByteLength  string    `json:"byteLength"`
+	Width       int       `json:"width"`
+	Height      int       `json:"height"`
+}
+
+type AdminMediaListPage struct {
+	Entries     []AdminMediaListEntry `json:"entries"`
+	EndCursor   *string               `json:"endCursor,omitempty"`
+	HasNextPage bool                  `json:"hasNextPage"`
+}
+
+type AdminMediaRevision struct {
+	Summary      *MediaTextHistoryEntry `json:"summary"`
+	RestoredFrom *MediaTextHead         `json:"restoredFrom,omitempty"`
+	Alt          string                 `json:"alt"`
+	Description  *string                `json:"description,omitempty"`
+	Caption      *string                `json:"caption,omitempty"`
+}
+
+type AdminMediaText struct {
+	Head        *MediaTextHead `json:"head"`
+	Alt         string         `json:"alt"`
+	Description *string        `json:"description,omitempty"`
+	Caption     *string        `json:"caption,omitempty"`
+}
+
+type AdminPostDeletion struct {
+	PostID     uuid.UUID `json:"postId"`
+	StateToken string    `json:"stateToken"`
+}
+
+type AdminPostDeletionSelector struct {
+	PostID uuid.UUID `json:"postId"`
+}
+
+type AdminPostDraft struct {
+	PostID                    uuid.UUID   `json:"postId"`
+	Locale                    Locale      `json:"locale"`
+	SharedDraftRevisionID     uuid.UUID   `json:"sharedDraftRevisionId"`
+	SharedDraftVersion        string      `json:"sharedDraftVersion"`
+	AuthorIds                 []uuid.UUID `json:"authorIds"`
+	TagIds                    []uuid.UUID `json:"tagIds"`
+	AttachmentID              *uuid.UUID  `json:"attachmentId,omitempty"`
+	SharedPublishedRevisionID *uuid.UUID  `json:"sharedPublishedRevisionId,omitempty"`
+	DraftRevisionID           uuid.UUID   `json:"draftRevisionId"`
+	DraftVersion              string      `json:"draftVersion"`
+	PublishedRevisionID       *uuid.UUID  `json:"publishedRevisionId,omitempty"`
+	Title                     string      `json:"title"`
+	Markdown                  string      `json:"markdown"`
+	Slug                      string      `json:"slug"`
+	SeoTitle                  *string     `json:"seoTitle,omitempty"`
+	SeoDescription            *string     `json:"seoDescription,omitempty"`
+	SeoMediaID                *uuid.UUID  `json:"seoMediaId,omitempty"`
+}
+
+type AdminPostDraftSelector struct {
+	PostID uuid.UUID `json:"postId"`
+	Locale Locale    `json:"locale"`
+}
+
+type AdminPostFilter struct {
+	Locale    Locale     `json:"locale"`
+	Search    *string    `json:"search,omitempty"`
+	Kind      *PostKind  `json:"kind,omitempty"`
+	Published *bool      `json:"published,omitempty"`
+	AuthorID  *uuid.UUID `json:"authorId,omitempty"`
+	TagID     *uuid.UUID `json:"tagId,omitempty"`
+}
+
+type AdminPostListEntry struct {
+	ID        uuid.UUID `json:"id"`
+	UpdatedAt time.Time `json:"updatedAt"`
+	Title     string    `json:"title"`
+	Slug      string    `json:"slug"`
+	Kind      PostKind  `json:"kind"`
+	Published bool      `json:"published"`
+}
+
+type AdminPostListPage struct {
+	Entries     []AdminPostListEntry `json:"entries"`
+	EndCursor   *string              `json:"endCursor,omitempty"`
+	HasNextPage bool                 `json:"hasNextPage"`
+}
+
+type AdminPostPublication struct {
+	PostID           uuid.UUID                    `json:"postId"`
+	SharedRevisionID uuid.UUID                    `json:"sharedRevisionId"`
+	Locales          []AdminPostPublicationLocale `json:"locales"`
+}
+
+type AdminPostPublicationLocale struct {
+	Locale           Locale    `json:"locale"`
+	LocaleRevisionID uuid.UUID `json:"localeRevisionId"`
+	Enabled          bool      `json:"enabled"`
+}
+
+type AdminPostPublicationSelector struct {
+	PostID uuid.UUID `json:"postId"`
+}
+
+type AdminPostRevision struct {
+	RevisionID uuid.UUID                     `json:"revisionId"`
+	Sequence   string                        `json:"sequence"`
+	Shared     *PostSharedHistorySnapshot    `json:"shared,omitempty"`
+	Localized  *PostLocalizedHistorySnapshot `json:"localized,omitempty"`
 }
 
 type AdminTag struct {
@@ -296,6 +525,32 @@ type CommandConflict struct {
 	Code CommandConflictCode `json:"code"`
 }
 
+func (CommandConflict) IsMediaTranslationResult() {}
+
+func (CommandConflict) IsExternalLinkRestoreResult() {}
+
+func (CommandConflict) IsExternalLinkWriteResult() {}
+
+func (CommandConflict) IsDeleteMediaResult() {}
+
+func (CommandConflict) IsCreateMediaUploadResult() {}
+
+func (CommandConflict) IsCreatePostResult() {}
+
+func (CommandConflict) IsDeletePostResult() {}
+
+func (CommandConflict) IsSavePostTranslationDraftResult() {}
+
+func (CommandConflict) IsPublishPostResult() {}
+
+func (CommandConflict) IsRestorePostResult() {}
+
+func (CommandConflict) IsSavePostSharedDraftResult() {}
+
+func (CommandConflict) IsUnpublishPostResult() {}
+
+func (CommandConflict) IsUnpublishAllPostLocalesResult() {}
+
 func (CommandConflict) IsProvisionIdentityResult() {}
 
 func (CommandConflict) IsDisableUserResult() {}
@@ -310,6 +565,8 @@ func (CommandConflict) IsAuthorSharedResult() {}
 
 func (CommandConflict) IsCreateTagResult() {}
 
+func (CommandConflict) IsCreateExternalLinkResult() {}
+
 func (CommandConflict) IsTagWriteResult() {}
 
 type CreateAuthorInput struct {
@@ -322,11 +579,52 @@ type CreateAuthorInput struct {
 	Bio       *string    `json:"bio,omitempty"`
 }
 
+type CreateExternalLinkInput struct {
+	CommandID uuid.UUID `json:"commandId"`
+	TargetURL string    `json:"targetUrl"`
+	Locale    Locale    `json:"locale"`
+	Title     string    `json:"title"`
+}
+
+type CreateMediaUploadInput struct {
+	CommandID      uuid.UUID                    `json:"commandId"`
+	Filename       string                       `json:"filename"`
+	ContentType    string                       `json:"contentType"`
+	ByteLength     int                          `json:"byteLength"`
+	ChecksumSha256 *string                      `json:"checksumSha256,omitempty"`
+	InitialText    *MediaUploadInitialTextInput `json:"initialText"`
+}
+
+type CreatePostInput struct {
+	CommandID      uuid.UUID   `json:"commandId"`
+	Locale         Locale      `json:"locale"`
+	Title          string      `json:"title"`
+	Markdown       string      `json:"markdown"`
+	Slug           string      `json:"slug"`
+	AuthorIds      []uuid.UUID `json:"authorIds"`
+	TagIds         []uuid.UUID `json:"tagIds"`
+	AttachmentID   *uuid.UUID  `json:"attachmentId,omitempty"`
+	SeoTitle       *string     `json:"seoTitle,omitempty"`
+	SeoDescription *string     `json:"seoDescription,omitempty"`
+	SeoMediaID     *uuid.UUID  `json:"seoMediaId,omitempty"`
+}
+
 type CreateTagInput struct {
 	CommandID  uuid.UUID `json:"commandId"`
 	Identifier string    `json:"identifier"`
 	Locale     Locale    `json:"locale"`
 	Title      string    `json:"title"`
+}
+
+type DeleteMediaInput struct {
+	CommandID uuid.UUID `json:"commandId"`
+	MediaID   uuid.UUID `json:"mediaId"`
+}
+
+type DeletePostInput struct {
+	CommandID     uuid.UUID `json:"commandId"`
+	PostID        uuid.UUID `json:"postId"`
+	ExpectedState string    `json:"expectedState"`
 }
 
 type DisableUserInput struct {
@@ -349,6 +647,24 @@ type EditAuthorTranslationInput struct {
 	Bio       *string                  `json:"bio,omitempty"`
 }
 
+type EditExternalLinkTargetInput struct {
+	CommandID uuid.UUID                  `json:"commandId"`
+	Target    *ExternalLinkRestoreTarget `json:"target"`
+	TargetURL string                     `json:"targetUrl"`
+}
+
+type EditExternalLinkTitleInput struct {
+	CommandID uuid.UUID                  `json:"commandId"`
+	Target    *ExternalLinkRestoreTarget `json:"target"`
+	Title     string                     `json:"title"`
+}
+
+type EditMediaTranslationInput struct {
+	CommandID uuid.UUID               `json:"commandId"`
+	Target    *MediaTranslationTarget `json:"target"`
+	Text      *MediaTranslationText   `json:"text"`
+}
+
 type EditTagIdentifierInput struct {
 	CommandID  uuid.UUID        `json:"commandId"`
 	Target     *TagSharedTarget `json:"target"`
@@ -361,11 +677,423 @@ type EditTagTitleInput struct {
 	Title     string                `json:"title"`
 }
 
+type ExternalLinkCreated struct {
+	ExternalLinkID   uuid.UUID `json:"externalLinkId"`
+	GlobalRevisionID uuid.UUID `json:"globalRevisionId"`
+	LocaleRevisionID uuid.UUID `json:"localeRevisionId"`
+}
+
+func (ExternalLinkCreated) IsCreateExternalLinkResult() {}
+
+type ExternalLinkCreationInvalidInput struct {
+	Field ExternalLinkCreationInputField `json:"field"`
+}
+
+func (ExternalLinkCreationInvalidInput) IsCreateExternalLinkResult() {}
+
+type ExternalLinkCreationRejected struct {
+	Code ExternalLinkCreationRejectionCode `json:"code"`
+}
+
+func (ExternalLinkCreationRejected) IsCreateExternalLinkResult() {}
+
+type ExternalLinkHead struct {
+	RevisionID uuid.UUID `json:"revisionId"`
+	Version    string    `json:"version"`
+}
+
+type ExternalLinkHistoryEntry struct {
+	Head      *ExternalLinkHead `json:"head"`
+	Action    MetadataAction    `json:"action"`
+	CreatedAt time.Time         `json:"createdAt"`
+}
+
+type ExternalLinkHistoryPage struct {
+	Entries     []ExternalLinkHistoryEntry `json:"entries"`
+	EndCursor   *string                    `json:"endCursor,omitempty"`
+	HasNextPage bool                       `json:"hasNextPage"`
+}
+
+type ExternalLinkHistoryScope struct {
+	ID uuid.UUID `json:"id"`
+	// Omit the locale to read shared link history.
+	Locale *Locale `json:"locale,omitempty"`
+}
+
+type ExternalLinkRestoreInvalidInput struct {
+	Field ExternalLinkRestoreInputField `json:"field"`
+}
+
+func (ExternalLinkRestoreInvalidInput) IsExternalLinkRestoreResult() {}
+
+type ExternalLinkRestoreRejected struct {
+	Code ExternalLinkRestoreRejectionCode `json:"code"`
+}
+
+func (ExternalLinkRestoreRejected) IsExternalLinkRestoreResult() {}
+
+type ExternalLinkRestoreStale struct {
+	Current *ExternalLinkHead `json:"current"`
+	Retired bool              `json:"retired"`
+}
+
+func (ExternalLinkRestoreStale) IsExternalLinkRestoreResult() {}
+
+type ExternalLinkRestoreTarget struct {
+	LinkID uuid.UUID `json:"linkId"`
+	// Omit the locale to restore shared metadata.
+	Locale             *Locale   `json:"locale,omitempty"`
+	ExpectedRevisionID uuid.UUID `json:"expectedRevisionId"`
+	ExpectedVersion    string    `json:"expectedVersion"`
+}
+
+type ExternalLinkRestored struct {
+	LinkID  uuid.UUID         `json:"linkId"`
+	Locale  *Locale           `json:"locale,omitempty"`
+	Head    *ExternalLinkHead `json:"head"`
+	Retired bool              `json:"retired"`
+}
+
+func (ExternalLinkRestored) IsExternalLinkRestoreResult() {}
+
+type ExternalLinkRevisionSelector struct {
+	Scope      *ExternalLinkHistoryScope `json:"scope"`
+	RevisionID uuid.UUID                 `json:"revisionId"`
+}
+
+type ExternalLinkSharedSnapshot struct {
+	TargetURL string `json:"targetUrl"`
+	Retired   bool   `json:"retired"`
+}
+
+type ExternalLinkTranslationSnapshot struct {
+	Locale Locale `json:"locale"`
+	Title  string `json:"title"`
+}
+
+type ExternalLinkWriteInvalidInput struct {
+	Field ExternalLinkWriteInputField `json:"field"`
+}
+
+func (ExternalLinkWriteInvalidInput) IsExternalLinkWriteResult() {}
+
+type ExternalLinkWriteRejected struct {
+	Code ExternalLinkWriteRejectionCode `json:"code"`
+}
+
+func (ExternalLinkWriteRejected) IsExternalLinkWriteResult() {}
+
+type ExternalLinkWriteStale struct {
+	Current *ExternalLinkHead `json:"current"`
+}
+
+func (ExternalLinkWriteStale) IsExternalLinkWriteResult() {}
+
+type ExternalLinkWritten struct {
+	LinkID  uuid.UUID         `json:"linkId"`
+	Locale  *Locale           `json:"locale,omitempty"`
+	Head    *ExternalLinkHead `json:"head"`
+	Retired bool              `json:"retired"`
+}
+
+func (ExternalLinkWritten) IsExternalLinkWriteResult() {}
+
+type FinalizeMediaUploadInput struct {
+	CommandID uuid.UUID `json:"commandId"`
+}
+
 type LocaleDefinition struct {
 	Code        Locale `json:"code"`
 	DisplayName string `json:"displayName"`
 	IsDefault   bool   `json:"isDefault"`
 }
+
+type MediaDeleteRejected struct {
+	Code MediaDeleteRejectionCode `json:"code"`
+}
+
+func (MediaDeleteRejected) IsDeleteMediaResult() {}
+
+type MediaDeleted struct {
+	MediaID   uuid.UUID `json:"mediaId"`
+	DeletedAt time.Time `json:"deletedAt"`
+}
+
+func (MediaDeleted) IsDeleteMediaResult() {}
+
+type MediaDownloadGrant struct {
+	URL       string    `json:"url"`
+	ExpiresAt time.Time `json:"expiresAt"`
+}
+
+type MediaDownloadSelector struct {
+	ID uuid.UUID `json:"id"`
+}
+
+type MediaRevisionSelector struct {
+	Scope      *MediaTextScope `json:"scope"`
+	RevisionID uuid.UUID       `json:"revisionId"`
+}
+
+type MediaTextHead struct {
+	RevisionID uuid.UUID `json:"revisionId"`
+	Version    string    `json:"version"`
+}
+
+type MediaTextHistoryEntry struct {
+	Head      *MediaTextHead `json:"head"`
+	Action    MetadataAction `json:"action"`
+	CreatedAt time.Time      `json:"createdAt"`
+}
+
+type MediaTextHistoryPage struct {
+	Entries     []MediaTextHistoryEntry `json:"entries"`
+	EndCursor   *string                 `json:"endCursor,omitempty"`
+	HasNextPage bool                    `json:"hasNextPage"`
+}
+
+type MediaTextScope struct {
+	ID     uuid.UUID `json:"id"`
+	Locale Locale    `json:"locale"`
+}
+
+type MediaTranslationAccepted struct {
+	MediaID   uuid.UUID      `json:"mediaId"`
+	Locale    Locale         `json:"locale"`
+	Head      *MediaTextHead `json:"head"`
+	Unchanged bool           `json:"unchanged"`
+}
+
+func (MediaTranslationAccepted) IsMediaTranslationResult() {}
+
+type MediaTranslationInvalid struct {
+	Code MediaTranslationInvalidCode `json:"code"`
+}
+
+func (MediaTranslationInvalid) IsMediaTranslationResult() {}
+
+type MediaTranslationRejected struct {
+	Code MediaTranslationRejectionCode `json:"code"`
+}
+
+func (MediaTranslationRejected) IsMediaTranslationResult() {}
+
+type MediaTranslationTarget struct {
+	Scope              *MediaTextScope `json:"scope"`
+	ExpectedRevisionID uuid.UUID       `json:"expectedRevisionId"`
+	// Canonical positive decimal row version.
+	ExpectedVersion string `json:"expectedVersion"`
+}
+
+type MediaTranslationText struct {
+	Alt         string  `json:"alt"`
+	Description *string `json:"description,omitempty"`
+	Caption     *string `json:"caption,omitempty"`
+}
+
+type MediaUploadCreated struct {
+	UploadID       uuid.UUID `json:"uploadId"`
+	PutURL         string    `json:"putUrl"`
+	ContentType    string    `json:"contentType"`
+	ChecksumSha256 *string   `json:"checksumSha256,omitempty"`
+	ExpiresAt      time.Time `json:"expiresAt"`
+}
+
+func (MediaUploadCreated) IsCreateMediaUploadResult() {}
+
+type MediaUploadFinalized struct {
+	UploadID uuid.UUID `json:"uploadId"`
+	JobID    uuid.UUID `json:"jobId"`
+}
+
+func (MediaUploadFinalized) IsFinalizeMediaUploadResult() {}
+
+type MediaUploadInitialTextInput struct {
+	Locale      Locale  `json:"locale"`
+	Alt         string  `json:"alt"`
+	Description *string `json:"description,omitempty"`
+	Caption     *string `json:"caption,omitempty"`
+}
+
+type MediaUploadRejected struct {
+	Code MediaUploadRejectionCode `json:"code"`
+}
+
+func (MediaUploadRejected) IsCreateMediaUploadResult() {}
+
+func (MediaUploadRejected) IsFinalizeMediaUploadResult() {}
+
+type MediaUploadStatus struct {
+	UploadID  uuid.UUID        `json:"uploadId"`
+	State     MediaUploadPhase `json:"state"`
+	ExpiresAt time.Time        `json:"expiresAt"`
+	JobID     *uuid.UUID       `json:"jobId,omitempty"`
+	MediaID   *uuid.UUID       `json:"mediaId,omitempty"`
+}
+
+type ObservedPostLocaleInput struct {
+	Locale           Locale    `json:"locale"`
+	LocaleRevisionID uuid.UUID `json:"localeRevisionId"`
+}
+
+type PostCreated struct {
+	PostID           uuid.UUID `json:"postId"`
+	Locale           Locale    `json:"locale"`
+	GlobalRevisionID uuid.UUID `json:"globalRevisionId"`
+	RevisionID       uuid.UUID `json:"revisionId"`
+}
+
+func (PostCreated) IsCreatePostResult() {}
+
+type PostCreationRejected struct {
+	Code      PostDraftRejectionCode `json:"code"`
+	LinkIndex *int                   `json:"linkIndex,omitempty"`
+}
+
+func (PostCreationRejected) IsCreatePostResult() {}
+
+type PostDeleteRejected struct {
+	Code PostDeleteRejectionCode `json:"code"`
+}
+
+func (PostDeleteRejected) IsDeletePostResult() {}
+
+type PostDeleted struct {
+	PostID    uuid.UUID `json:"postId"`
+	DeletedAt time.Time `json:"deletedAt"`
+}
+
+func (PostDeleted) IsDeletePostResult() {}
+
+type PostDraftRejected struct {
+	Code      PostDraftRejectionCode `json:"code"`
+	LinkIndex *int                   `json:"linkIndex,omitempty"`
+}
+
+func (PostDraftRejected) IsSavePostTranslationDraftResult() {}
+
+func (PostDraftRejected) IsSavePostSharedDraftResult() {}
+
+type PostDraftSaved struct {
+	PostID     uuid.UUID `json:"postId"`
+	Locale     Locale    `json:"locale"`
+	RevisionID uuid.UUID `json:"revisionId"`
+	Version    string    `json:"version"`
+}
+
+func (PostDraftSaved) IsSavePostTranslationDraftResult() {}
+
+type PostHistoryEntry struct {
+	RevisionID         uuid.UUID            `json:"revisionId"`
+	Sequence           string               `json:"sequence"`
+	CreatedAt          time.Time            `json:"createdAt"`
+	Origin             PostRevisionOrigin   `json:"origin"`
+	SaveKind           PostRevisionSaveKind `json:"saveKind"`
+	SourceRevisionID   *uuid.UUID           `json:"sourceRevisionId,omitempty"`
+	SourceChangeID     *uuid.UUID           `json:"sourceChangeId,omitempty"`
+	IsCurrentDraft     bool                 `json:"isCurrentDraft"`
+	IsCurrentPublished bool                 `json:"isCurrentPublished"`
+}
+
+type PostHistoryPage struct {
+	Entries     []PostHistoryEntry `json:"entries"`
+	EndCursor   *string            `json:"endCursor,omitempty"`
+	HasNextPage bool               `json:"hasNextPage"`
+}
+
+type PostHistoryRevisionSelector struct {
+	Scope      *PostHistoryScope `json:"scope"`
+	RevisionID uuid.UUID         `json:"revisionId"`
+}
+
+type PostHistoryScope struct {
+	PostID uuid.UUID `json:"postId"`
+	Locale *Locale   `json:"locale,omitempty"`
+}
+
+type PostLocalizedHistorySnapshot struct {
+	Locale           Locale     `json:"locale"`
+	Title            string     `json:"title"`
+	Markdown         string     `json:"markdown"`
+	Slug             string     `json:"slug"`
+	SeoTitle         *string    `json:"seoTitle,omitempty"`
+	SeoDescription   *string    `json:"seoDescription,omitempty"`
+	SeoMediaID       *uuid.UUID `json:"seoMediaId,omitempty"`
+	SourceRevisionID *uuid.UUID `json:"sourceRevisionId,omitempty"`
+}
+
+type PostPublishRejected struct {
+	Code PostPublishRejectionCode `json:"code"`
+}
+
+func (PostPublishRejected) IsPublishPostResult() {}
+
+type PostPublished struct {
+	PostID           uuid.UUID `json:"postId"`
+	Locale           Locale    `json:"locale"`
+	SharedRevisionID uuid.UUID `json:"sharedRevisionId"`
+	LocaleRevisionID uuid.UUID `json:"localeRevisionId"`
+	FirstPublishedAt time.Time `json:"firstPublishedAt"`
+}
+
+func (PostPublished) IsPublishPostResult() {}
+
+type PostRestoreRejected struct {
+	Code PostRestoreRejectionCode `json:"code"`
+}
+
+func (PostRestoreRejected) IsRestorePostResult() {}
+
+type PostRestored struct {
+	PostID           uuid.UUID `json:"postId"`
+	Locale           *Locale   `json:"locale,omitempty"`
+	SourceRevisionID uuid.UUID `json:"sourceRevisionId"`
+	RevisionID       uuid.UUID `json:"revisionId"`
+	Version          string    `json:"version"`
+}
+
+func (PostRestored) IsRestorePostResult() {}
+
+type PostSharedDraftSaved struct {
+	PostID     uuid.UUID `json:"postId"`
+	RevisionID uuid.UUID `json:"revisionId"`
+	Version    string    `json:"version"`
+}
+
+func (PostSharedDraftSaved) IsSavePostSharedDraftResult() {}
+
+type PostSharedHistorySnapshot struct {
+	AuthorIds    []uuid.UUID `json:"authorIds"`
+	TagIds       []uuid.UUID `json:"tagIds"`
+	AttachmentID *uuid.UUID  `json:"attachmentId,omitempty"`
+}
+
+type PostUnpublishRejected struct {
+	Code PostUnpublishRejectionCode `json:"code"`
+}
+
+func (PostUnpublishRejected) IsUnpublishPostResult() {}
+
+func (PostUnpublishRejected) IsUnpublishAllPostLocalesResult() {}
+
+type PostUnpublished struct {
+	PostID           uuid.UUID `json:"postId"`
+	Locale           Locale    `json:"locale"`
+	SharedRevisionID uuid.UUID `json:"sharedRevisionId"`
+	LocaleRevisionID uuid.UUID `json:"localeRevisionId"`
+	FirstPublishedAt time.Time `json:"firstPublishedAt"`
+}
+
+func (PostUnpublished) IsUnpublishPostResult() {}
+
+type PostWideUnpublished struct {
+	PostID           uuid.UUID             `json:"postId"`
+	SharedRevisionID uuid.UUID             `json:"sharedRevisionId"`
+	FirstPublishedAt time.Time             `json:"firstPublishedAt"`
+	Locales          []WithdrawnPostLocale `json:"locales"`
+}
+
+func (PostWideUnpublished) IsUnpublishAllPostLocalesResult() {}
 
 type ProvisionAccepted struct {
 	JobID uuid.UUID `json:"jobId"`
@@ -404,11 +1132,73 @@ type PublicAuthorAvatar struct {
 	ID uuid.UUID `json:"id"`
 }
 
+type PublicExternalLink struct {
+	ID        uuid.UUID `json:"id"`
+	TargetURL string    `json:"targetUrl"`
+	Locale    Locale    `json:"locale"`
+	Title     string    `json:"title"`
+}
+
+type PublicExternalLinkSelector struct {
+	ID     uuid.UUID `json:"id"`
+	Locale Locale    `json:"locale"`
+}
+
+type PublicMedia struct {
+	ID          uuid.UUID `json:"id"`
+	Locale      Locale    `json:"locale"`
+	Alt         string    `json:"alt"`
+	Description *string   `json:"description,omitempty"`
+	Caption     *string   `json:"caption,omitempty"`
+	ContentType string    `json:"contentType"`
+	ByteLength  int       `json:"byteLength"`
+	Width       int       `json:"width"`
+	Height      int       `json:"height"`
+}
+
+type PublicMediaInput struct {
+	ID     uuid.UUID `json:"id"`
+	Locale Locale    `json:"locale"`
+}
+
+type PublicPost struct {
+	ID               uuid.UUID  `json:"id"`
+	Locale           Locale     `json:"locale"`
+	Slug             string     `json:"slug"`
+	Title            string     `json:"title"`
+	Markdown         string     `json:"markdown"`
+	Kind             PostKind   `json:"kind"`
+	FirstPublishedAt time.Time  `json:"firstPublishedAt"`
+	SeoTitle         *string    `json:"seoTitle,omitempty"`
+	SeoDescription   *string    `json:"seoDescription,omitempty"`
+	SeoMediaID       *uuid.UUID `json:"seoMediaId,omitempty"`
+	AttachmentID     *uuid.UUID `json:"attachmentId,omitempty"`
+}
+
+type PublicPostRedirect struct {
+	Slug   string `json:"slug"`
+	Locale Locale `json:"locale"`
+}
+
+type PublicPostRoute struct {
+	Post     *PublicPost         `json:"post,omitempty"`
+	Redirect *PublicPostRedirect `json:"redirect,omitempty"`
+}
+
 type PublicTag struct {
 	ID         uuid.UUID `json:"id"`
 	Identifier string    `json:"identifier"`
 	Locale     Locale    `json:"locale"`
 	Title      string    `json:"title"`
+}
+
+type PublishPostInput struct {
+	CommandID                uuid.UUID       `json:"commandId"`
+	PostID                   uuid.UUID       `json:"postId"`
+	Locale                   Locale          `json:"locale"`
+	ExpectedSharedRevisionID uuid.UUID       `json:"expectedSharedRevisionId"`
+	ExpectedLocaleRevisionID uuid.UUID       `json:"expectedLocaleRevisionId"`
+	Mode                     PostPublishMode `json:"mode"`
 }
 
 type RestoreAuthorSharedInput struct {
@@ -421,6 +1211,26 @@ type RestoreAuthorTranslationInput struct {
 	CommandID        uuid.UUID                `json:"commandId"`
 	Target           *AuthorTranslationTarget `json:"target"`
 	SourceRevisionID uuid.UUID                `json:"sourceRevisionId"`
+}
+
+type RestoreExternalLinkInput struct {
+	CommandID        uuid.UUID                  `json:"commandId"`
+	Target           *ExternalLinkRestoreTarget `json:"target"`
+	SourceRevisionID uuid.UUID                  `json:"sourceRevisionId"`
+}
+
+type RestoreMediaTranslationInput struct {
+	CommandID        uuid.UUID               `json:"commandId"`
+	Target           *MediaTranslationTarget `json:"target"`
+	SourceRevisionID uuid.UUID               `json:"sourceRevisionId"`
+}
+
+type RestorePostInput struct {
+	CommandID          uuid.UUID `json:"commandId"`
+	PostID             uuid.UUID `json:"postId"`
+	Locale             *Locale   `json:"locale,omitempty"`
+	ExpectedRevisionID uuid.UUID `json:"expectedRevisionId"`
+	SourceRevisionID   uuid.UUID `json:"sourceRevisionId"`
 }
 
 type RestoreTagSharedInput struct {
@@ -440,9 +1250,37 @@ type RetireAuthorInput struct {
 	Target    *AuthorSharedTarget `json:"target"`
 }
 
+type RetireExternalLinkInput struct {
+	CommandID uuid.UUID                  `json:"commandId"`
+	Target    *ExternalLinkRestoreTarget `json:"target"`
+}
+
 type RetireTagInput struct {
 	CommandID uuid.UUID        `json:"commandId"`
 	Target    *TagSharedTarget `json:"target"`
+}
+
+type SavePostSharedDraftInput struct {
+	CommandID          uuid.UUID   `json:"commandId"`
+	PostID             uuid.UUID   `json:"postId"`
+	ExpectedRevisionID uuid.UUID   `json:"expectedRevisionId"`
+	AuthorIds          []uuid.UUID `json:"authorIds"`
+	TagIds             []uuid.UUID `json:"tagIds"`
+	AttachmentID       *uuid.UUID  `json:"attachmentId,omitempty"`
+}
+
+type SavePostTranslationDraftInput struct {
+	CommandID          uuid.UUID         `json:"commandId"`
+	PostID             uuid.UUID         `json:"postId"`
+	ExpectedRevisionID uuid.UUID         `json:"expectedRevisionId"`
+	Locale             Locale            `json:"locale"`
+	Title              string            `json:"title"`
+	Markdown           string            `json:"markdown"`
+	Slug               string            `json:"slug"`
+	SaveKind           PostDraftSaveKind `json:"saveKind"`
+	SeoTitle           *string           `json:"seoTitle,omitempty"`
+	SeoDescription     *string           `json:"seoDescription,omitempty"`
+	SeoMediaID         *uuid.UUID        `json:"seoMediaId,omitempty"`
 }
 
 type TagCreated struct {
@@ -547,6 +1385,21 @@ type TagWriteStale struct {
 
 func (TagWriteStale) IsTagWriteResult() {}
 
+type UnpublishAllPostLocalesInput struct {
+	CommandID                uuid.UUID                 `json:"commandId"`
+	PostID                   uuid.UUID                 `json:"postId"`
+	ExpectedSharedRevisionID uuid.UUID                 `json:"expectedSharedRevisionId"`
+	ExpectedLocales          []ObservedPostLocaleInput `json:"expectedLocales"`
+}
+
+type UnpublishPostInput struct {
+	CommandID                uuid.UUID `json:"commandId"`
+	PostID                   uuid.UUID `json:"postId"`
+	Locale                   Locale    `json:"locale"`
+	ExpectedSharedRevisionID uuid.UUID `json:"expectedSharedRevisionId"`
+	ExpectedLocaleRevisionID uuid.UUID `json:"expectedLocaleRevisionId"`
+}
+
 type UserDisabled struct {
 	UserID uuid.UUID `json:"userId"`
 	JobID  uuid.UUID `json:"jobId"`
@@ -563,6 +1416,11 @@ func (UserRoleChanged) IsChangeUserRoleResult() {}
 type Viewer struct {
 	ID   uuid.UUID `json:"id"`
 	Role UserRole  `json:"role"`
+}
+
+type WithdrawnPostLocale struct {
+	Locale           Locale    `json:"locale"`
+	LocaleRevisionID uuid.UUID `json:"localeRevisionId"`
 }
 
 type AuthorCreationInputField string
@@ -766,6 +1624,7 @@ const (
 	AuthorSharedRejectionCodeAuthorRetired        AuthorSharedRejectionCode = "AUTHOR_RETIRED"
 	AuthorSharedRejectionCodeSlugTaken            AuthorSharedRejectionCode = "SLUG_TAKEN"
 	AuthorSharedRejectionCodeReferenceUnavailable AuthorSharedRejectionCode = "REFERENCE_UNAVAILABLE"
+	AuthorSharedRejectionCodeReferenced           AuthorSharedRejectionCode = "REFERENCED"
 )
 
 var AllAuthorSharedRejectionCode = []AuthorSharedRejectionCode{
@@ -776,11 +1635,12 @@ var AllAuthorSharedRejectionCode = []AuthorSharedRejectionCode{
 	AuthorSharedRejectionCodeAuthorRetired,
 	AuthorSharedRejectionCodeSlugTaken,
 	AuthorSharedRejectionCodeReferenceUnavailable,
+	AuthorSharedRejectionCodeReferenced,
 }
 
 func (e AuthorSharedRejectionCode) IsValid() bool {
 	switch e {
-	case AuthorSharedRejectionCodeUnauthenticated, AuthorSharedRejectionCodeForbidden, AuthorSharedRejectionCodeAuthorNotFound, AuthorSharedRejectionCodeSourceNotFound, AuthorSharedRejectionCodeAuthorRetired, AuthorSharedRejectionCodeSlugTaken, AuthorSharedRejectionCodeReferenceUnavailable:
+	case AuthorSharedRejectionCodeUnauthenticated, AuthorSharedRejectionCodeForbidden, AuthorSharedRejectionCodeAuthorNotFound, AuthorSharedRejectionCodeSourceNotFound, AuthorSharedRejectionCodeAuthorRetired, AuthorSharedRejectionCodeSlugTaken, AuthorSharedRejectionCodeReferenceUnavailable, AuthorSharedRejectionCodeReferenced:
 		return true
 	}
 	return false
@@ -1120,6 +1980,380 @@ func (e CommandConflictCode) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+type ExternalLinkCreationInputField string
+
+const (
+	ExternalLinkCreationInputFieldCommandID ExternalLinkCreationInputField = "COMMAND_ID"
+	ExternalLinkCreationInputFieldTargetURL ExternalLinkCreationInputField = "TARGET_URL"
+	ExternalLinkCreationInputFieldLocale    ExternalLinkCreationInputField = "LOCALE"
+	ExternalLinkCreationInputFieldTitle     ExternalLinkCreationInputField = "TITLE"
+)
+
+var AllExternalLinkCreationInputField = []ExternalLinkCreationInputField{
+	ExternalLinkCreationInputFieldCommandID,
+	ExternalLinkCreationInputFieldTargetURL,
+	ExternalLinkCreationInputFieldLocale,
+	ExternalLinkCreationInputFieldTitle,
+}
+
+func (e ExternalLinkCreationInputField) IsValid() bool {
+	switch e {
+	case ExternalLinkCreationInputFieldCommandID, ExternalLinkCreationInputFieldTargetURL, ExternalLinkCreationInputFieldLocale, ExternalLinkCreationInputFieldTitle:
+		return true
+	}
+	return false
+}
+
+func (e ExternalLinkCreationInputField) String() string {
+	return string(e)
+}
+
+func (e *ExternalLinkCreationInputField) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = ExternalLinkCreationInputField(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid ExternalLinkCreationInputField", str)
+	}
+	return nil
+}
+
+func (e ExternalLinkCreationInputField) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *ExternalLinkCreationInputField) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e ExternalLinkCreationInputField) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type ExternalLinkCreationRejectionCode string
+
+const (
+	ExternalLinkCreationRejectionCodeUnauthenticated ExternalLinkCreationRejectionCode = "UNAUTHENTICATED"
+	ExternalLinkCreationRejectionCodeForbidden       ExternalLinkCreationRejectionCode = "FORBIDDEN"
+	ExternalLinkCreationRejectionCodeTargetURLTaken  ExternalLinkCreationRejectionCode = "TARGET_URL_TAKEN"
+)
+
+var AllExternalLinkCreationRejectionCode = []ExternalLinkCreationRejectionCode{
+	ExternalLinkCreationRejectionCodeUnauthenticated,
+	ExternalLinkCreationRejectionCodeForbidden,
+	ExternalLinkCreationRejectionCodeTargetURLTaken,
+}
+
+func (e ExternalLinkCreationRejectionCode) IsValid() bool {
+	switch e {
+	case ExternalLinkCreationRejectionCodeUnauthenticated, ExternalLinkCreationRejectionCodeForbidden, ExternalLinkCreationRejectionCodeTargetURLTaken:
+		return true
+	}
+	return false
+}
+
+func (e ExternalLinkCreationRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *ExternalLinkCreationRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = ExternalLinkCreationRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid ExternalLinkCreationRejectionCode", str)
+	}
+	return nil
+}
+
+func (e ExternalLinkCreationRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *ExternalLinkCreationRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e ExternalLinkCreationRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type ExternalLinkRestoreInputField string
+
+const (
+	ExternalLinkRestoreInputFieldCommandID          ExternalLinkRestoreInputField = "COMMAND_ID"
+	ExternalLinkRestoreInputFieldLinkID             ExternalLinkRestoreInputField = "LINK_ID"
+	ExternalLinkRestoreInputFieldLocale             ExternalLinkRestoreInputField = "LOCALE"
+	ExternalLinkRestoreInputFieldExpectedRevisionID ExternalLinkRestoreInputField = "EXPECTED_REVISION_ID"
+	ExternalLinkRestoreInputFieldExpectedVersion    ExternalLinkRestoreInputField = "EXPECTED_VERSION"
+	ExternalLinkRestoreInputFieldSourceRevisionID   ExternalLinkRestoreInputField = "SOURCE_REVISION_ID"
+)
+
+var AllExternalLinkRestoreInputField = []ExternalLinkRestoreInputField{
+	ExternalLinkRestoreInputFieldCommandID,
+	ExternalLinkRestoreInputFieldLinkID,
+	ExternalLinkRestoreInputFieldLocale,
+	ExternalLinkRestoreInputFieldExpectedRevisionID,
+	ExternalLinkRestoreInputFieldExpectedVersion,
+	ExternalLinkRestoreInputFieldSourceRevisionID,
+}
+
+func (e ExternalLinkRestoreInputField) IsValid() bool {
+	switch e {
+	case ExternalLinkRestoreInputFieldCommandID, ExternalLinkRestoreInputFieldLinkID, ExternalLinkRestoreInputFieldLocale, ExternalLinkRestoreInputFieldExpectedRevisionID, ExternalLinkRestoreInputFieldExpectedVersion, ExternalLinkRestoreInputFieldSourceRevisionID:
+		return true
+	}
+	return false
+}
+
+func (e ExternalLinkRestoreInputField) String() string {
+	return string(e)
+}
+
+func (e *ExternalLinkRestoreInputField) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = ExternalLinkRestoreInputField(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid ExternalLinkRestoreInputField", str)
+	}
+	return nil
+}
+
+func (e ExternalLinkRestoreInputField) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *ExternalLinkRestoreInputField) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e ExternalLinkRestoreInputField) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type ExternalLinkRestoreRejectionCode string
+
+const (
+	ExternalLinkRestoreRejectionCodeUnauthenticated ExternalLinkRestoreRejectionCode = "UNAUTHENTICATED"
+	ExternalLinkRestoreRejectionCodeForbidden       ExternalLinkRestoreRejectionCode = "FORBIDDEN"
+	ExternalLinkRestoreRejectionCodeScopeNotFound   ExternalLinkRestoreRejectionCode = "SCOPE_NOT_FOUND"
+	ExternalLinkRestoreRejectionCodeSourceNotFound  ExternalLinkRestoreRejectionCode = "SOURCE_NOT_FOUND"
+	ExternalLinkRestoreRejectionCodeLinkRetired     ExternalLinkRestoreRejectionCode = "LINK_RETIRED"
+	ExternalLinkRestoreRejectionCodeTargetURLTaken  ExternalLinkRestoreRejectionCode = "TARGET_URL_TAKEN"
+	ExternalLinkRestoreRejectionCodeReferenced      ExternalLinkRestoreRejectionCode = "REFERENCED"
+)
+
+var AllExternalLinkRestoreRejectionCode = []ExternalLinkRestoreRejectionCode{
+	ExternalLinkRestoreRejectionCodeUnauthenticated,
+	ExternalLinkRestoreRejectionCodeForbidden,
+	ExternalLinkRestoreRejectionCodeScopeNotFound,
+	ExternalLinkRestoreRejectionCodeSourceNotFound,
+	ExternalLinkRestoreRejectionCodeLinkRetired,
+	ExternalLinkRestoreRejectionCodeTargetURLTaken,
+	ExternalLinkRestoreRejectionCodeReferenced,
+}
+
+func (e ExternalLinkRestoreRejectionCode) IsValid() bool {
+	switch e {
+	case ExternalLinkRestoreRejectionCodeUnauthenticated, ExternalLinkRestoreRejectionCodeForbidden, ExternalLinkRestoreRejectionCodeScopeNotFound, ExternalLinkRestoreRejectionCodeSourceNotFound, ExternalLinkRestoreRejectionCodeLinkRetired, ExternalLinkRestoreRejectionCodeTargetURLTaken, ExternalLinkRestoreRejectionCodeReferenced:
+		return true
+	}
+	return false
+}
+
+func (e ExternalLinkRestoreRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *ExternalLinkRestoreRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = ExternalLinkRestoreRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid ExternalLinkRestoreRejectionCode", str)
+	}
+	return nil
+}
+
+func (e ExternalLinkRestoreRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *ExternalLinkRestoreRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e ExternalLinkRestoreRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type ExternalLinkWriteInputField string
+
+const (
+	ExternalLinkWriteInputFieldCommandID          ExternalLinkWriteInputField = "COMMAND_ID"
+	ExternalLinkWriteInputFieldLinkID             ExternalLinkWriteInputField = "LINK_ID"
+	ExternalLinkWriteInputFieldLocale             ExternalLinkWriteInputField = "LOCALE"
+	ExternalLinkWriteInputFieldExpectedRevisionID ExternalLinkWriteInputField = "EXPECTED_REVISION_ID"
+	ExternalLinkWriteInputFieldExpectedVersion    ExternalLinkWriteInputField = "EXPECTED_VERSION"
+	ExternalLinkWriteInputFieldTargetURL          ExternalLinkWriteInputField = "TARGET_URL"
+	ExternalLinkWriteInputFieldTitle              ExternalLinkWriteInputField = "TITLE"
+)
+
+var AllExternalLinkWriteInputField = []ExternalLinkWriteInputField{
+	ExternalLinkWriteInputFieldCommandID,
+	ExternalLinkWriteInputFieldLinkID,
+	ExternalLinkWriteInputFieldLocale,
+	ExternalLinkWriteInputFieldExpectedRevisionID,
+	ExternalLinkWriteInputFieldExpectedVersion,
+	ExternalLinkWriteInputFieldTargetURL,
+	ExternalLinkWriteInputFieldTitle,
+}
+
+func (e ExternalLinkWriteInputField) IsValid() bool {
+	switch e {
+	case ExternalLinkWriteInputFieldCommandID, ExternalLinkWriteInputFieldLinkID, ExternalLinkWriteInputFieldLocale, ExternalLinkWriteInputFieldExpectedRevisionID, ExternalLinkWriteInputFieldExpectedVersion, ExternalLinkWriteInputFieldTargetURL, ExternalLinkWriteInputFieldTitle:
+		return true
+	}
+	return false
+}
+
+func (e ExternalLinkWriteInputField) String() string {
+	return string(e)
+}
+
+func (e *ExternalLinkWriteInputField) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = ExternalLinkWriteInputField(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid ExternalLinkWriteInputField", str)
+	}
+	return nil
+}
+
+func (e ExternalLinkWriteInputField) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *ExternalLinkWriteInputField) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e ExternalLinkWriteInputField) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type ExternalLinkWriteRejectionCode string
+
+const (
+	ExternalLinkWriteRejectionCodeUnauthenticated ExternalLinkWriteRejectionCode = "UNAUTHENTICATED"
+	ExternalLinkWriteRejectionCodeForbidden       ExternalLinkWriteRejectionCode = "FORBIDDEN"
+	ExternalLinkWriteRejectionCodeScopeNotFound   ExternalLinkWriteRejectionCode = "SCOPE_NOT_FOUND"
+	ExternalLinkWriteRejectionCodeLinkRetired     ExternalLinkWriteRejectionCode = "LINK_RETIRED"
+	ExternalLinkWriteRejectionCodeLocaleDisabled  ExternalLinkWriteRejectionCode = "LOCALE_DISABLED"
+	ExternalLinkWriteRejectionCodeTargetURLTaken  ExternalLinkWriteRejectionCode = "TARGET_URL_TAKEN"
+	ExternalLinkWriteRejectionCodeReferenced      ExternalLinkWriteRejectionCode = "REFERENCED"
+)
+
+var AllExternalLinkWriteRejectionCode = []ExternalLinkWriteRejectionCode{
+	ExternalLinkWriteRejectionCodeUnauthenticated,
+	ExternalLinkWriteRejectionCodeForbidden,
+	ExternalLinkWriteRejectionCodeScopeNotFound,
+	ExternalLinkWriteRejectionCodeLinkRetired,
+	ExternalLinkWriteRejectionCodeLocaleDisabled,
+	ExternalLinkWriteRejectionCodeTargetURLTaken,
+	ExternalLinkWriteRejectionCodeReferenced,
+}
+
+func (e ExternalLinkWriteRejectionCode) IsValid() bool {
+	switch e {
+	case ExternalLinkWriteRejectionCodeUnauthenticated, ExternalLinkWriteRejectionCodeForbidden, ExternalLinkWriteRejectionCodeScopeNotFound, ExternalLinkWriteRejectionCodeLinkRetired, ExternalLinkWriteRejectionCodeLocaleDisabled, ExternalLinkWriteRejectionCodeTargetURLTaken, ExternalLinkWriteRejectionCodeReferenced:
+		return true
+	}
+	return false
+}
+
+func (e ExternalLinkWriteRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *ExternalLinkWriteRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = ExternalLinkWriteRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid ExternalLinkWriteRejectionCode", str)
+	}
+	return nil
+}
+
+func (e ExternalLinkWriteRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *ExternalLinkWriteRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e ExternalLinkWriteRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
 type Locale string
 
 const (
@@ -1187,6 +2421,311 @@ func (e Locale) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+type MediaDeleteRejectionCode string
+
+const (
+	MediaDeleteRejectionCodeInvalidInput    MediaDeleteRejectionCode = "INVALID_INPUT"
+	MediaDeleteRejectionCodeUnauthenticated MediaDeleteRejectionCode = "UNAUTHENTICATED"
+	MediaDeleteRejectionCodeForbidden       MediaDeleteRejectionCode = "FORBIDDEN"
+	MediaDeleteRejectionCodeMediaNotFound   MediaDeleteRejectionCode = "MEDIA_NOT_FOUND"
+	MediaDeleteRejectionCodeMediaReferenced MediaDeleteRejectionCode = "MEDIA_REFERENCED"
+)
+
+var AllMediaDeleteRejectionCode = []MediaDeleteRejectionCode{
+	MediaDeleteRejectionCodeInvalidInput,
+	MediaDeleteRejectionCodeUnauthenticated,
+	MediaDeleteRejectionCodeForbidden,
+	MediaDeleteRejectionCodeMediaNotFound,
+	MediaDeleteRejectionCodeMediaReferenced,
+}
+
+func (e MediaDeleteRejectionCode) IsValid() bool {
+	switch e {
+	case MediaDeleteRejectionCodeInvalidInput, MediaDeleteRejectionCodeUnauthenticated, MediaDeleteRejectionCodeForbidden, MediaDeleteRejectionCodeMediaNotFound, MediaDeleteRejectionCodeMediaReferenced:
+		return true
+	}
+	return false
+}
+
+func (e MediaDeleteRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *MediaDeleteRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = MediaDeleteRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid MediaDeleteRejectionCode", str)
+	}
+	return nil
+}
+
+func (e MediaDeleteRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *MediaDeleteRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e MediaDeleteRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type MediaTranslationInvalidCode string
+
+const (
+	MediaTranslationInvalidCodeInvalidInput MediaTranslationInvalidCode = "INVALID_INPUT"
+)
+
+var AllMediaTranslationInvalidCode = []MediaTranslationInvalidCode{
+	MediaTranslationInvalidCodeInvalidInput,
+}
+
+func (e MediaTranslationInvalidCode) IsValid() bool {
+	switch e {
+	case MediaTranslationInvalidCodeInvalidInput:
+		return true
+	}
+	return false
+}
+
+func (e MediaTranslationInvalidCode) String() string {
+	return string(e)
+}
+
+func (e *MediaTranslationInvalidCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = MediaTranslationInvalidCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid MediaTranslationInvalidCode", str)
+	}
+	return nil
+}
+
+func (e MediaTranslationInvalidCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *MediaTranslationInvalidCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e MediaTranslationInvalidCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type MediaTranslationRejectionCode string
+
+const (
+	MediaTranslationRejectionCodeUnauthenticated   MediaTranslationRejectionCode = "UNAUTHENTICATED"
+	MediaTranslationRejectionCodeForbidden         MediaTranslationRejectionCode = "FORBIDDEN"
+	MediaTranslationRejectionCodeMediaNotFound     MediaTranslationRejectionCode = "MEDIA_NOT_FOUND"
+	MediaTranslationRejectionCodeLocaleUnavailable MediaTranslationRejectionCode = "LOCALE_UNAVAILABLE"
+	MediaTranslationRejectionCodeStaleRevision     MediaTranslationRejectionCode = "STALE_REVISION"
+	MediaTranslationRejectionCodeSourceNotFound    MediaTranslationRejectionCode = "SOURCE_NOT_FOUND"
+)
+
+var AllMediaTranslationRejectionCode = []MediaTranslationRejectionCode{
+	MediaTranslationRejectionCodeUnauthenticated,
+	MediaTranslationRejectionCodeForbidden,
+	MediaTranslationRejectionCodeMediaNotFound,
+	MediaTranslationRejectionCodeLocaleUnavailable,
+	MediaTranslationRejectionCodeStaleRevision,
+	MediaTranslationRejectionCodeSourceNotFound,
+}
+
+func (e MediaTranslationRejectionCode) IsValid() bool {
+	switch e {
+	case MediaTranslationRejectionCodeUnauthenticated, MediaTranslationRejectionCodeForbidden, MediaTranslationRejectionCodeMediaNotFound, MediaTranslationRejectionCodeLocaleUnavailable, MediaTranslationRejectionCodeStaleRevision, MediaTranslationRejectionCodeSourceNotFound:
+		return true
+	}
+	return false
+}
+
+func (e MediaTranslationRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *MediaTranslationRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = MediaTranslationRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid MediaTranslationRejectionCode", str)
+	}
+	return nil
+}
+
+func (e MediaTranslationRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *MediaTranslationRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e MediaTranslationRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type MediaUploadPhase string
+
+const (
+	MediaUploadPhaseWaitingForUpload MediaUploadPhase = "WAITING_FOR_UPLOAD"
+	MediaUploadPhaseVerifying        MediaUploadPhase = "VERIFYING"
+	MediaUploadPhaseReady            MediaUploadPhase = "READY"
+	MediaUploadPhaseFailed           MediaUploadPhase = "FAILED"
+	MediaUploadPhaseExpired          MediaUploadPhase = "EXPIRED"
+)
+
+var AllMediaUploadPhase = []MediaUploadPhase{
+	MediaUploadPhaseWaitingForUpload,
+	MediaUploadPhaseVerifying,
+	MediaUploadPhaseReady,
+	MediaUploadPhaseFailed,
+	MediaUploadPhaseExpired,
+}
+
+func (e MediaUploadPhase) IsValid() bool {
+	switch e {
+	case MediaUploadPhaseWaitingForUpload, MediaUploadPhaseVerifying, MediaUploadPhaseReady, MediaUploadPhaseFailed, MediaUploadPhaseExpired:
+		return true
+	}
+	return false
+}
+
+func (e MediaUploadPhase) String() string {
+	return string(e)
+}
+
+func (e *MediaUploadPhase) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = MediaUploadPhase(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid MediaUploadPhase", str)
+	}
+	return nil
+}
+
+func (e MediaUploadPhase) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *MediaUploadPhase) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e MediaUploadPhase) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type MediaUploadRejectionCode string
+
+const (
+	MediaUploadRejectionCodeInvalidInput    MediaUploadRejectionCode = "INVALID_INPUT"
+	MediaUploadRejectionCodeUnauthenticated MediaUploadRejectionCode = "UNAUTHENTICATED"
+	MediaUploadRejectionCodeForbidden       MediaUploadRejectionCode = "FORBIDDEN"
+	MediaUploadRejectionCodeScopeNotFound   MediaUploadRejectionCode = "SCOPE_NOT_FOUND"
+	MediaUploadRejectionCodeExpired         MediaUploadRejectionCode = "EXPIRED"
+	MediaUploadRejectionCodeObjectMissing   MediaUploadRejectionCode = "OBJECT_MISSING"
+	MediaUploadRejectionCodeObjectMismatch  MediaUploadRejectionCode = "OBJECT_MISMATCH"
+	MediaUploadRejectionCodeUnavailable     MediaUploadRejectionCode = "UNAVAILABLE"
+)
+
+var AllMediaUploadRejectionCode = []MediaUploadRejectionCode{
+	MediaUploadRejectionCodeInvalidInput,
+	MediaUploadRejectionCodeUnauthenticated,
+	MediaUploadRejectionCodeForbidden,
+	MediaUploadRejectionCodeScopeNotFound,
+	MediaUploadRejectionCodeExpired,
+	MediaUploadRejectionCodeObjectMissing,
+	MediaUploadRejectionCodeObjectMismatch,
+	MediaUploadRejectionCodeUnavailable,
+}
+
+func (e MediaUploadRejectionCode) IsValid() bool {
+	switch e {
+	case MediaUploadRejectionCodeInvalidInput, MediaUploadRejectionCodeUnauthenticated, MediaUploadRejectionCodeForbidden, MediaUploadRejectionCodeScopeNotFound, MediaUploadRejectionCodeExpired, MediaUploadRejectionCodeObjectMissing, MediaUploadRejectionCodeObjectMismatch, MediaUploadRejectionCodeUnavailable:
+		return true
+	}
+	return false
+}
+
+func (e MediaUploadRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *MediaUploadRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = MediaUploadRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid MediaUploadRejectionCode", str)
+	}
+	return nil
+}
+
+func (e MediaUploadRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *MediaUploadRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e MediaUploadRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
 type MetadataAction string
 
 const (
@@ -1241,6 +2780,606 @@ func (e *MetadataAction) UnmarshalJSON(b []byte) error {
 }
 
 func (e MetadataAction) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type PostDeleteRejectionCode string
+
+const (
+	PostDeleteRejectionCodeInvalidInput     PostDeleteRejectionCode = "INVALID_INPUT"
+	PostDeleteRejectionCodeUnauthenticated  PostDeleteRejectionCode = "UNAUTHENTICATED"
+	PostDeleteRejectionCodeForbidden        PostDeleteRejectionCode = "FORBIDDEN"
+	PostDeleteRejectionCodeScopeUnavailable PostDeleteRejectionCode = "SCOPE_UNAVAILABLE"
+	PostDeleteRejectionCodeStaleRevision    PostDeleteRejectionCode = "STALE_REVISION"
+	PostDeleteRejectionCodeReferenced       PostDeleteRejectionCode = "REFERENCED"
+)
+
+var AllPostDeleteRejectionCode = []PostDeleteRejectionCode{
+	PostDeleteRejectionCodeInvalidInput,
+	PostDeleteRejectionCodeUnauthenticated,
+	PostDeleteRejectionCodeForbidden,
+	PostDeleteRejectionCodeScopeUnavailable,
+	PostDeleteRejectionCodeStaleRevision,
+	PostDeleteRejectionCodeReferenced,
+}
+
+func (e PostDeleteRejectionCode) IsValid() bool {
+	switch e {
+	case PostDeleteRejectionCodeInvalidInput, PostDeleteRejectionCodeUnauthenticated, PostDeleteRejectionCodeForbidden, PostDeleteRejectionCodeScopeUnavailable, PostDeleteRejectionCodeStaleRevision, PostDeleteRejectionCodeReferenced:
+		return true
+	}
+	return false
+}
+
+func (e PostDeleteRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *PostDeleteRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostDeleteRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid PostDeleteRejectionCode", str)
+	}
+	return nil
+}
+
+func (e PostDeleteRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostDeleteRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostDeleteRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type PostDraftRejectionCode string
+
+const (
+	PostDraftRejectionCodeInvalidInput             PostDraftRejectionCode = "INVALID_INPUT"
+	PostDraftRejectionCodeInvalidMarkdownReference PostDraftRejectionCode = "INVALID_MARKDOWN_REFERENCE"
+	PostDraftRejectionCodeUnauthenticated          PostDraftRejectionCode = "UNAUTHENTICATED"
+	PostDraftRejectionCodeForbidden                PostDraftRejectionCode = "FORBIDDEN"
+	PostDraftRejectionCodeStaleRevision            PostDraftRejectionCode = "STALE_REVISION"
+	PostDraftRejectionCodeScopeUnavailable         PostDraftRejectionCode = "SCOPE_UNAVAILABLE"
+	PostDraftRejectionCodeSlugTaken                PostDraftRejectionCode = "SLUG_TAKEN"
+)
+
+var AllPostDraftRejectionCode = []PostDraftRejectionCode{
+	PostDraftRejectionCodeInvalidInput,
+	PostDraftRejectionCodeInvalidMarkdownReference,
+	PostDraftRejectionCodeUnauthenticated,
+	PostDraftRejectionCodeForbidden,
+	PostDraftRejectionCodeStaleRevision,
+	PostDraftRejectionCodeScopeUnavailable,
+	PostDraftRejectionCodeSlugTaken,
+}
+
+func (e PostDraftRejectionCode) IsValid() bool {
+	switch e {
+	case PostDraftRejectionCodeInvalidInput, PostDraftRejectionCodeInvalidMarkdownReference, PostDraftRejectionCodeUnauthenticated, PostDraftRejectionCodeForbidden, PostDraftRejectionCodeStaleRevision, PostDraftRejectionCodeScopeUnavailable, PostDraftRejectionCodeSlugTaken:
+		return true
+	}
+	return false
+}
+
+func (e PostDraftRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *PostDraftRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostDraftRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid PostDraftRejectionCode", str)
+	}
+	return nil
+}
+
+func (e PostDraftRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostDraftRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostDraftRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type PostDraftSaveKind string
+
+const (
+	PostDraftSaveKindAutosave PostDraftSaveKind = "AUTOSAVE"
+	PostDraftSaveKindManual   PostDraftSaveKind = "MANUAL"
+)
+
+var AllPostDraftSaveKind = []PostDraftSaveKind{
+	PostDraftSaveKindAutosave,
+	PostDraftSaveKindManual,
+}
+
+func (e PostDraftSaveKind) IsValid() bool {
+	switch e {
+	case PostDraftSaveKindAutosave, PostDraftSaveKindManual:
+		return true
+	}
+	return false
+}
+
+func (e PostDraftSaveKind) String() string {
+	return string(e)
+}
+
+func (e *PostDraftSaveKind) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostDraftSaveKind(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid PostDraftSaveKind", str)
+	}
+	return nil
+}
+
+func (e PostDraftSaveKind) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostDraftSaveKind) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostDraftSaveKind) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type PostKind string
+
+const (
+	PostKindShort PostKind = "SHORT"
+	PostKindLong  PostKind = "LONG"
+)
+
+var AllPostKind = []PostKind{
+	PostKindShort,
+	PostKindLong,
+}
+
+func (e PostKind) IsValid() bool {
+	switch e {
+	case PostKindShort, PostKindLong:
+		return true
+	}
+	return false
+}
+
+func (e PostKind) String() string {
+	return string(e)
+}
+
+func (e *PostKind) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostKind(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid PostKind", str)
+	}
+	return nil
+}
+
+func (e PostKind) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostKind) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostKind) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type PostPublishMode string
+
+const (
+	PostPublishModeLocaleOnly      PostPublishMode = "LOCALE_ONLY"
+	PostPublishModeLocaleAndShared PostPublishMode = "LOCALE_AND_SHARED"
+)
+
+var AllPostPublishMode = []PostPublishMode{
+	PostPublishModeLocaleOnly,
+	PostPublishModeLocaleAndShared,
+}
+
+func (e PostPublishMode) IsValid() bool {
+	switch e {
+	case PostPublishModeLocaleOnly, PostPublishModeLocaleAndShared:
+		return true
+	}
+	return false
+}
+
+func (e PostPublishMode) String() string {
+	return string(e)
+}
+
+func (e *PostPublishMode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostPublishMode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid PostPublishMode", str)
+	}
+	return nil
+}
+
+func (e PostPublishMode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostPublishMode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostPublishMode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type PostPublishRejectionCode string
+
+const (
+	PostPublishRejectionCodeInvalidInput            PostPublishRejectionCode = "INVALID_INPUT"
+	PostPublishRejectionCodeUnauthenticated         PostPublishRejectionCode = "UNAUTHENTICATED"
+	PostPublishRejectionCodeForbidden               PostPublishRejectionCode = "FORBIDDEN"
+	PostPublishRejectionCodeScopeUnavailable        PostPublishRejectionCode = "SCOPE_UNAVAILABLE"
+	PostPublishRejectionCodeStaleRevision           PostPublishRejectionCode = "STALE_REVISION"
+	PostPublishRejectionCodeSharedRevisionRequired  PostPublishRejectionCode = "SHARED_REVISION_REQUIRED"
+	PostPublishRejectionCodeExternalLinkUnavailable PostPublishRejectionCode = "EXTERNAL_LINK_UNAVAILABLE"
+)
+
+var AllPostPublishRejectionCode = []PostPublishRejectionCode{
+	PostPublishRejectionCodeInvalidInput,
+	PostPublishRejectionCodeUnauthenticated,
+	PostPublishRejectionCodeForbidden,
+	PostPublishRejectionCodeScopeUnavailable,
+	PostPublishRejectionCodeStaleRevision,
+	PostPublishRejectionCodeSharedRevisionRequired,
+	PostPublishRejectionCodeExternalLinkUnavailable,
+}
+
+func (e PostPublishRejectionCode) IsValid() bool {
+	switch e {
+	case PostPublishRejectionCodeInvalidInput, PostPublishRejectionCodeUnauthenticated, PostPublishRejectionCodeForbidden, PostPublishRejectionCodeScopeUnavailable, PostPublishRejectionCodeStaleRevision, PostPublishRejectionCodeSharedRevisionRequired, PostPublishRejectionCodeExternalLinkUnavailable:
+		return true
+	}
+	return false
+}
+
+func (e PostPublishRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *PostPublishRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostPublishRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid PostPublishRejectionCode", str)
+	}
+	return nil
+}
+
+func (e PostPublishRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostPublishRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostPublishRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type PostRestoreRejectionCode string
+
+const (
+	PostRestoreRejectionCodeInvalidInput      PostRestoreRejectionCode = "INVALID_INPUT"
+	PostRestoreRejectionCodeUnauthenticated   PostRestoreRejectionCode = "UNAUTHENTICATED"
+	PostRestoreRejectionCodeForbidden         PostRestoreRejectionCode = "FORBIDDEN"
+	PostRestoreRejectionCodeScopeUnavailable  PostRestoreRejectionCode = "SCOPE_UNAVAILABLE"
+	PostRestoreRejectionCodeStaleRevision     PostRestoreRejectionCode = "STALE_REVISION"
+	PostRestoreRejectionCodeSourceUnavailable PostRestoreRejectionCode = "SOURCE_UNAVAILABLE"
+	PostRestoreRejectionCodeSlugTaken         PostRestoreRejectionCode = "SLUG_TAKEN"
+)
+
+var AllPostRestoreRejectionCode = []PostRestoreRejectionCode{
+	PostRestoreRejectionCodeInvalidInput,
+	PostRestoreRejectionCodeUnauthenticated,
+	PostRestoreRejectionCodeForbidden,
+	PostRestoreRejectionCodeScopeUnavailable,
+	PostRestoreRejectionCodeStaleRevision,
+	PostRestoreRejectionCodeSourceUnavailable,
+	PostRestoreRejectionCodeSlugTaken,
+}
+
+func (e PostRestoreRejectionCode) IsValid() bool {
+	switch e {
+	case PostRestoreRejectionCodeInvalidInput, PostRestoreRejectionCodeUnauthenticated, PostRestoreRejectionCodeForbidden, PostRestoreRejectionCodeScopeUnavailable, PostRestoreRejectionCodeStaleRevision, PostRestoreRejectionCodeSourceUnavailable, PostRestoreRejectionCodeSlugTaken:
+		return true
+	}
+	return false
+}
+
+func (e PostRestoreRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *PostRestoreRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostRestoreRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid PostRestoreRejectionCode", str)
+	}
+	return nil
+}
+
+func (e PostRestoreRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostRestoreRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostRestoreRejectionCode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type PostRevisionOrigin string
+
+const (
+	PostRevisionOriginHuman  PostRevisionOrigin = "HUMAN"
+	PostRevisionOriginAi     PostRevisionOrigin = "AI"
+	PostRevisionOriginImport PostRevisionOrigin = "IMPORT"
+)
+
+var AllPostRevisionOrigin = []PostRevisionOrigin{
+	PostRevisionOriginHuman,
+	PostRevisionOriginAi,
+	PostRevisionOriginImport,
+}
+
+func (e PostRevisionOrigin) IsValid() bool {
+	switch e {
+	case PostRevisionOriginHuman, PostRevisionOriginAi, PostRevisionOriginImport:
+		return true
+	}
+	return false
+}
+
+func (e PostRevisionOrigin) String() string {
+	return string(e)
+}
+
+func (e *PostRevisionOrigin) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostRevisionOrigin(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid PostRevisionOrigin", str)
+	}
+	return nil
+}
+
+func (e PostRevisionOrigin) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostRevisionOrigin) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostRevisionOrigin) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type PostRevisionSaveKind string
+
+const (
+	PostRevisionSaveKindAutosave PostRevisionSaveKind = "AUTOSAVE"
+	PostRevisionSaveKindManual   PostRevisionSaveKind = "MANUAL"
+	PostRevisionSaveKindRestore  PostRevisionSaveKind = "RESTORE"
+	PostRevisionSaveKindPublish  PostRevisionSaveKind = "PUBLISH"
+)
+
+var AllPostRevisionSaveKind = []PostRevisionSaveKind{
+	PostRevisionSaveKindAutosave,
+	PostRevisionSaveKindManual,
+	PostRevisionSaveKindRestore,
+	PostRevisionSaveKindPublish,
+}
+
+func (e PostRevisionSaveKind) IsValid() bool {
+	switch e {
+	case PostRevisionSaveKindAutosave, PostRevisionSaveKindManual, PostRevisionSaveKindRestore, PostRevisionSaveKindPublish:
+		return true
+	}
+	return false
+}
+
+func (e PostRevisionSaveKind) String() string {
+	return string(e)
+}
+
+func (e *PostRevisionSaveKind) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostRevisionSaveKind(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid PostRevisionSaveKind", str)
+	}
+	return nil
+}
+
+func (e PostRevisionSaveKind) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostRevisionSaveKind) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostRevisionSaveKind) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type PostUnpublishRejectionCode string
+
+const (
+	PostUnpublishRejectionCodeInvalidInput     PostUnpublishRejectionCode = "INVALID_INPUT"
+	PostUnpublishRejectionCodeUnauthenticated  PostUnpublishRejectionCode = "UNAUTHENTICATED"
+	PostUnpublishRejectionCodeForbidden        PostUnpublishRejectionCode = "FORBIDDEN"
+	PostUnpublishRejectionCodeScopeUnavailable PostUnpublishRejectionCode = "SCOPE_UNAVAILABLE"
+	PostUnpublishRejectionCodeStaleRevision    PostUnpublishRejectionCode = "STALE_REVISION"
+)
+
+var AllPostUnpublishRejectionCode = []PostUnpublishRejectionCode{
+	PostUnpublishRejectionCodeInvalidInput,
+	PostUnpublishRejectionCodeUnauthenticated,
+	PostUnpublishRejectionCodeForbidden,
+	PostUnpublishRejectionCodeScopeUnavailable,
+	PostUnpublishRejectionCodeStaleRevision,
+}
+
+func (e PostUnpublishRejectionCode) IsValid() bool {
+	switch e {
+	case PostUnpublishRejectionCodeInvalidInput, PostUnpublishRejectionCodeUnauthenticated, PostUnpublishRejectionCodeForbidden, PostUnpublishRejectionCodeScopeUnavailable, PostUnpublishRejectionCodeStaleRevision:
+		return true
+	}
+	return false
+}
+
+func (e PostUnpublishRejectionCode) String() string {
+	return string(e)
+}
+
+func (e *PostUnpublishRejectionCode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = PostUnpublishRejectionCode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid PostUnpublishRejectionCode", str)
+	}
+	return nil
+}
+
+func (e PostUnpublishRejectionCode) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PostUnpublishRejectionCode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PostUnpublishRejectionCode) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

@@ -72,9 +72,17 @@ func localeGraphQLOptions(t *testing.T) graphql.Options {
 	require.NoError(t, err)
 
 	return graphql.Options{
+		MediaUploadStatus: nil,
+		PostEditor:        nil, PostHistory: nil, PublicPosts: nil,
 		Auth: nil, SessionBudget: nil, Authority: nil,
 		AuthorCreation: nil, AuthorTranslation: nil, AuthorShared: nil, TagCreation: nil, TagWrites: nil,
-		PublicAuthors: nil, PublicTags: nil, AdminAuthors: nil, AdminTags: nil, Provisioning: nil, JobBudget: nil,
+		LinkCreation: nil, LinkRestore: nil, LinkWrite: nil, LinkHostMapper: nil, PostDraft: nil, PostCreation: nil,
+		PostSharedDraft: nil, PostPublish: nil, PostRestore: nil, PostUnpublish: nil, PostWideUnpublish: nil,
+		PostDelete:   nil,
+		MediaUploads: graphql.MediaUploadServices{Create: nil, Finalize: nil}, MediaTranslation: nil, MediaDelete: nil,
+		PublicAuthors: nil, PublicTags: nil, AdminAuthors: nil, AdminTags: nil, AdminMedia: nil, AdminLinks: nil,
+		Provisioning: nil, JobBudget: nil,
+		MediaDownload: nil, PublicLinks: nil, PublicMedia: nil,
 		AllowedOrigins: configuration.AllowedOrigins,
 		Limits:         configuration.Limits, Introspection: true,
 		Logger: slog.New(slog.DiscardHandler),

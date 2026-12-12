@@ -17,6 +17,7 @@ tasks:
       - tar -xzf bin/kratos-{{OS}}-{{ARCH}}.tar.gz -C bin kratos
       - task: ory:check
 
+
   rustfs:install:
     desc: Install the checksum-pinned RustFS fixture binary without starting it.
     vars:
@@ -36,11 +37,39 @@ tasks:
       - sha256sum --check tools/rustfs/{{OS}}-{{ARCH}}.sha256
       - unzip -p bin/rustfs-{{OS}}-{{ARCH}}.zip rustfs | cmp -s - bin/rustfs
 
+  test:fuzz:gif:
+    desc: Exercise bounded GIF validation with real malformed-byte mutations.
+    cmds:
+      - go test -run=FuzzGIFValidation -fuzz=FuzzGIFValidation -fuzztime=5s -parallel=2 ./internal/adapters/raster
+
   test:integration:s3-fixture:
     desc: Verify isolated private S3 signing and storage against the pinned native server.
     cmds:
       - task: rustfs:check
       - go test -tags=s3integration -race -count=1 ./internal/testfixture/rustfs
+
+  test:integration:s3:
+    desc: Verify uploads against the checksum-pinned local S3 process.
+    cmds:
+      - task: rustfs:check
+      - go test -tags=s3integration -count=1 -race ./internal/adapters/s3 ./internal/adapters/raster
+
+  test:integration:media-worker:
+    desc: Verify compiled media-worker recovery against PostgreSQL and RustFS.
+    cmds:
+      - task: rustfs:check
+      - task: build:worker
+      - task: test:integration
+        vars:
+          CLI_ARGS: -tags=integration,s3integration -race -run ^TestNativeMediaWorker
+
+  test:integration:media-api:
+    desc: Verify media uploads and metadata commands against native Ory, PostgreSQL and RustFS.
+    cmds:
+      - task: rustfs:check
+      - task: test:integration:ory
+        vars:
+          CLI_ARGS: -tags=integration,s3integration -race -run '^TestNativeMedia(Upload|Translation)GraphQL$'
 
   ory:check:
     desc: Verify the exact Ory executable before private local integration.
@@ -70,6 +99,19 @@ tasks:
       - task: build:api
       - task: ory:check
       - go test -tags=integration,resource -count=1 -timeout=4m -run '^TestAPIProtectedResourceProbe$' ./internal/adapters/ory
+
+  test:load:admin-export:
+    desc: Measure protected API reads with the real Next export mounted.
+    preconditions:
+      - sh: test "$(go env GOOS)" = linux
+        msg: The memory gate requires Linux process counters inside the existing Dev Container.
+    env:
+      CMS_TEST_DATABASE_URL: '{{.DATABASE_URL}}'
+    cmds:
+      - task: build:admin
+      - task: build:api
+      - task: ory:check
+      - CMS_TEST_ADMIN_EXPORT=1 go test -tags=integration,resource -count=1 -timeout=4m -run '^TestAPIProtectedResourceProbe$' ./internal/adapters/ory
 
   test:load:worker:
     desc: Measure native identity worker separately with actual production-default configuration.
@@ -108,11 +150,22 @@ tasks:
     cmds:
       - go tool -modfile=tools/graphql/go.mod gqlgen generate
 
+  generate:admin:
+    desc: Generate strict admin operation types from the checked-in GraphQL schema.
+    cmds:
+      - pnpm --filter @revotale/cms-admin exec graphql-codegen --config codegen.json
+
+  generate:admin:check:
+    desc: Check admin operation type drift without updating generated files.
+    cmds:
+      - pnpm --filter @revotale/cms-admin exec graphql-codegen --config codegen.json --check
+
   generate:
     desc: Regenerate all current schema-derived artifacts.
     cmds:
       - task: generate:sql
       - task: generate:graphql
+      - task: generate:admin
 
   generate:check:
     desc: Check SQL drift and regenerate GraphQL against its Git index baseline.
@@ -122,6 +175,7 @@ tasks:
       - task: generate:graphql
       - git diff --exit-code -- internal/transport/graphql/generated internal/transport/graphql/model
       - test -z "$(git ls-files --others --exclude-standard -- internal/transport/graphql/generated internal/transport/graphql/model)"
+      - task: generate:admin:check
       - bin/atlas-community migrate validate --env local
 
   migration:apply:
@@ -177,11 +231,6 @@ tasks:
         vars:
           CLI_ARGS: ''
 
-  test:fuzz:gif:
-    desc: Exercise bounded GIF validation with real malformed-byte mutations.
-    cmds:
-      - go test -run=FuzzGIFValidation -fuzz=FuzzGIFValidation -fuzztime=5s -parallel=2 ./internal/adapters/raster
-
   test:race:
     desc: Run Go tests with the race detector.
     cmds:
@@ -194,8 +243,10 @@ tasks:
       - task: go:version
       - go tool -modfile=tools/go.mod golangci-lint config verify
       - go tool -modfile=tools/go.mod golangci-lint run ./...
-      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration ./internal/adapters/postgres/...
-      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration,resource ./internal/adapters/ory/...
+      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration,s3integration ./internal/adapters/postgres/...
+      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration,resource,s3integration ./internal/adapters/ory/...
+      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=integration,adminbrowser,s3integration ./internal/adapters/ory/...
+      - go tool -modfile=tools/go.mod golangci-lint run --build-tags=s3integration ./internal/adapters/s3/... ./internal/adapters/raster/... ./internal/testfixture/rustfs/...
 
   format:check:
     desc: Check Go formatting without changing files.
@@ -383,6 +434,31 @@ tasks:
     cmds:
       - go test -count=1 ./internal/quality -run TestRepositorySourceLimits
 
+  build:admin:
+    desc: Build the Next.js static administration export.
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    cmds:
+      - pnpm --filter @revotale/cms-admin exec next build
+      - node tools/frontend/check.ts admin-manifest
+
+  test:integration:admin-export:
+    desc: Build the real admin export and verify delivery through the standalone Go API.
+    cmds:
+      - task: build:admin
+      - task: test:integration:ory
+        vars:
+          CLI_ARGS: -race -tags=integration,adminexport -run ^TestStaticAdminExecutableServesNextExport$
+
+  test:browser:
+    desc: Verify the built admin in headless Chromium against the standalone Go API.
+    cmds:
+      - task: rustfs:check
+      - task: build:admin
+      - task: test:integration:ory
+        vars:
+          CLI_ARGS: -tags=integration,adminbrowser,s3integration -run ^TestStaticAdminBrowser$
+
   test:admin:
     desc: Run current TypeScript unit tests; UI/browser tests are a later slice.
     cmds:
@@ -392,6 +468,7 @@ tasks:
     desc: Strictly typecheck current admin and quality-tool TypeScript sources.
     cmds:
       - pnpm exec tsc --noEmit --project tsconfig.json
+      - pnpm exec tsc --noEmit --project admin/tsconfig.json
 
   lint:admin:
     desc: Check all stable Biome rules with warnings treated as errors.
@@ -433,7 +510,7 @@ tasks:
       - task: go:version
       - >-
         go build -trimpath -tags=nopgxregisterdefaulttypes,nethttpomithttp2
-        -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
+        -gcflags=all=-l -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
 
   validate:foundation:
     desc: Verify the implemented foundation only; full product acceptance remains pending.

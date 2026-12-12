@@ -1,0 +1,20 @@
+input SavePostSharedDraftInput {
+  commandId: UUID!
+  postId: UUID!
+  expectedRevisionId: UUID!
+  authorIds: [UUID!]!
+  tagIds: [UUID!]!
+  attachmentId: UUID
+}
+
+type PostSharedDraftSaved {
+  postId: UUID!
+  revisionId: UUID!
+  version: String!
+}
+
+union SavePostSharedDraftResult = PostSharedDraftSaved | PostDraftRejected | CommandConflict
+
+extend type Mutation {
+  savePostSharedDraft(input: SavePostSharedDraftInput!): SavePostSharedDraftResult!
+}

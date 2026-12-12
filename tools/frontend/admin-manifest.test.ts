@@ -115,14 +115,18 @@ describe("static admin manifest", () => {
     await expect(generateAdminManifest(["/"], [js], read)).rejects.toThrow("script type");
   });
 
-  it.each(["_next/static/../out.js", "public/main.js", "_next/static/index.html"])(
-    "rejects assets outside the Go allowlist (%s)",
-    async (asset) => {
-      await expect(generateAdminManifest(["/"], [asset], rootFixture(page))).rejects.toThrow(
-        "asset path",
-      );
-    },
-  );
+  it.each([
+    "_next/static/../out.js",
+    "public/main.js",
+    "_next/static/index.html",
+    "private.txt",
+    "unlisted/index.txt",
+    "404/index.txt",
+  ])("rejects assets outside the Go allowlist (%s)", async (asset) => {
+    await expect(generateAdminManifest(["/"], [asset], rootFixture(page))).rejects.toThrow(
+      "asset path",
+    );
+  });
 });
 
 describe("static admin manifest limits", () => {

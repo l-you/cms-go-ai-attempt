@@ -52,7 +52,7 @@ steps:
       - go test -parallel=2 -tags=integration -race -count=1 ./internal/adapters/postgres
       - >-
         CGO_ENABLED=0 go build -trimpath -tags=nopgxregisterdefaulttypes,nethttpomithttp2
-        -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
+        -gcflags=all=-l -ldflags='-s -w' -o bin/cms-api ./cmd/cms-api
 
   - name: ory-private-configuration
     image: golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d

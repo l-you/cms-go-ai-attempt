@@ -89,7 +89,21 @@ func applyProvisionFixtureSchema(t *testing.T, address string) {
 func startProvisionAPIProcess(t *testing.T, fixture *oryFixture, settings ...string) (string, *fixtureLogs) {
 	t.Helper()
 
-	address, _, release := fixtureAddresses(t)
+	return startProvisionAPI(t, fixture, "", settings...)
+}
+
+func startProvisionAPI(
+	t *testing.T, fixture *oryFixture, browserAddress string, settings ...string,
+) (string, *fixtureLogs) {
+	t.Helper()
+
+	address := browserAddress
+	release := func() {}
+
+	if address == "" {
+		address, _, release = fixtureAddresses(t)
+	}
+
 	defer release()
 
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(t.Context()), fixtureProcessDeadline)
@@ -98,6 +112,12 @@ func startProvisionAPIProcess(t *testing.T, fixture *oryFixture, settings ...str
 	command := exec.CommandContext(ctx, "../../../bin/cms-api")
 	command.Env = load.ProbeEnvironment(os.Environ(), fixture.database.apiURL, address)
 	command.Env = append(command.Env, "CMS_ORY_PUBLIC_ORIGIN="+fixture.publicURL)
+
+	if browserAddress != "" {
+		origin := "http://" + address
+		command.Env = append(command.Env, "CMS_ENV=test", "CMS_PUBLIC_ORIGIN="+origin, "CMS_ALLOWED_ORIGINS="+origin)
+	}
+
 	command.Env = append(command.Env, settings...)
 
 	require.NoError(t, processcoverage.Configure(command, "../../..", os.Getenv("CMS_TEST_COVERAGE_DIR")))

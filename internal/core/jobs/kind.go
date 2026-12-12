@@ -29,6 +29,8 @@ const (
 	DeactivateIdentity Kind = 10
 	// VerifyMediaUpload verifies bytes in the worker before media becomes visible.
 	VerifyMediaUpload Kind = 11
+	// PrunePostAutosaves removes old unreferenced autosave snapshots in one exact scope.
+	PrunePostAutosaves Kind = 12
 )
 
 var errKind = errors.New("unknown job kind")
@@ -45,5 +47,5 @@ func ParseKind(value int16) (Kind, error) {
 
 // Valid reports membership in the contiguous approved numeric kind registry.
 func (kind Kind) Valid() bool {
-	return kind >= Translate && kind <= VerifyMediaUpload
+	return kind >= Translate && kind <= PrunePostAutosaves
 }

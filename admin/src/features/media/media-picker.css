@@ -1,0 +1,19 @@
+[data-slot="media-picker"] {
+  min-inline-size: 0;
+}
+
+[data-slot="media-picker"] fieldset {
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+}
+
+[data-slot="media-picker"] select {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+[data-slot="media-reference"] {
+  overflow-wrap: anywhere;
+}

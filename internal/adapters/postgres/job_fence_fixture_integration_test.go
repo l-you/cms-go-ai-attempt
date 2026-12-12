@@ -309,9 +309,15 @@ func checkJobFenceCancellation(t *testing.T, factory jobFenceFactory) {
 func jobFenceBackendBlocked(t *testing.T, observer *pgx.Conn, pid int64) bool {
 	t.Helper()
 
+	return postgresBackendWaitingOnLock(t.Context(), t, observer, pid)
+}
+
+func postgresBackendWaitingOnLock(ctx context.Context, t *testing.T, observer *pgx.Conn, pid int64) bool {
+	t.Helper()
+
 	var blocked bool
 
-	err := observer.QueryRow(t.Context(),
+	err := observer.QueryRow(ctx,
 		"SELECT EXISTS (SELECT 1 FROM pg_stat_activity WHERE pid::bigint = $1 "+
 			"AND state = 'active' AND wait_event_type = 'Lock')", pid).Scan(&blocked)
 	require.NoError(t, err)

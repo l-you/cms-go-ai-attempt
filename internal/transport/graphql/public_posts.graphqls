@@ -1,0 +1,27 @@
+type PublicPost {
+  id: UUID!
+  locale: Locale!
+  slug: String!
+  title: String!
+  markdown: String!
+  kind: PostKind!
+  firstPublishedAt: Time!
+  seoTitle: String
+  seoDescription: String
+  seoMediaId: UUID
+  attachmentId: UUID
+}
+
+type PublicPostRedirect {
+  slug: String!
+  locale: Locale!
+}
+
+type PublicPostRoute {
+  post: PublicPost
+  redirect: PublicPostRedirect
+}
+
+extend type Query {
+  publicPostBySlug(slug: String!, locale: Locale!): PublicPostRoute
+}

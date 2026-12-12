@@ -60,31 +60,31 @@
         "enabled": false
       },
       "login": {
-        "ui_url": "https://cms.example.test/admin/login",
+        "ui_url": "https://cms.example.test/admin/login/",
         "lifespan": "10m"
       },
       "settings": {
-        "ui_url": "https://cms.example.test/admin/account",
+        "ui_url": "https://cms.example.test/admin/account/",
         "privileged_session_max_age": "15m",
         "required_aal": "aal1"
       },
       "logout": {
         "after": {
-          "default_browser_return_url": "https://cms.example.test/admin/login"
+          "default_browser_return_url": "https://cms.example.test/admin/login/"
         }
       },
       "recovery": {
         "enabled": true,
-        "ui_url": "https://cms.example.test/admin/recovery",
+        "ui_url": "https://cms.example.test/admin/recovery/",
         "use": "code"
       },
       "verification": {
         "enabled": true,
-        "ui_url": "https://cms.example.test/admin/verification",
+        "ui_url": "https://cms.example.test/admin/verification/",
         "use": "code"
       },
       "error": {
-        "ui_url": "https://cms.example.test/admin/auth-error"
+        "ui_url": "https://cms.example.test/admin/auth-error/"
       }
     }
   },

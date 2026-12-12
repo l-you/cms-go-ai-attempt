@@ -1,0 +1,115 @@
+input MediaTextScope {
+  id: UUID!
+  locale: Locale!
+}
+
+type MediaTextHead {
+  revisionId: UUID!
+  version: String!
+}
+
+type AdminMediaText {
+  head: MediaTextHead!
+  alt: String!
+  description: String
+  caption: String
+}
+
+type MediaTextHistoryEntry {
+  head: MediaTextHead!
+  action: MetadataAction!
+  createdAt: Time!
+}
+
+type MediaTextHistoryPage {
+  entries: [MediaTextHistoryEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+input MediaRevisionSelector {
+  scope: MediaTextScope!
+  revisionId: UUID!
+}
+
+type AdminMediaRevision {
+  summary: MediaTextHistoryEntry!
+  restoredFrom: MediaTextHead
+  alt: String!
+  description: String
+  caption: String
+}
+
+extend type Query {
+  adminMediaText(scope: MediaTextScope!): AdminMediaText
+  adminMediaHistory(scope: MediaTextScope!, first: Int! = 20, after: String): MediaTextHistoryPage
+  adminMediaRevision(selector: MediaRevisionSelector!): AdminMediaRevision
+}
+
+input MediaTranslationText {
+  alt: String!
+  description: String
+  caption: String
+}
+
+input MediaTranslationTarget {
+  scope: MediaTextScope!
+  expectedRevisionId: UUID!
+  """Canonical positive decimal row version."""
+  expectedVersion: String!
+}
+
+input AddMediaLocaleInput {
+  commandId: UUID!
+  scope: MediaTextScope!
+  text: MediaTranslationText!
+}
+
+input EditMediaTranslationInput {
+  commandId: UUID!
+  target: MediaTranslationTarget!
+  text: MediaTranslationText!
+}
+
+input RestoreMediaTranslationInput {
+  commandId: UUID!
+  target: MediaTranslationTarget!
+  sourceRevisionId: UUID!
+}
+
+type MediaTranslationAccepted {
+  mediaId: UUID!
+  locale: Locale!
+  head: MediaTextHead!
+  unchanged: Boolean!
+}
+
+enum MediaTranslationInvalidCode {
+  INVALID_INPUT
+}
+
+type MediaTranslationInvalid {
+  code: MediaTranslationInvalidCode!
+}
+
+enum MediaTranslationRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  MEDIA_NOT_FOUND
+  LOCALE_UNAVAILABLE
+  STALE_REVISION
+  SOURCE_NOT_FOUND
+}
+
+type MediaTranslationRejected {
+  code: MediaTranslationRejectionCode!
+}
+
+union MediaTranslationResult = MediaTranslationAccepted | MediaTranslationInvalid
+  | MediaTranslationRejected | CommandConflict
+
+extend type Mutation {
+  addMediaLocale(input: AddMediaLocaleInput!): MediaTranslationResult!
+  editMediaTranslation(input: EditMediaTranslationInput!): MediaTranslationResult!
+  restoreMediaTranslation(input: RestoreMediaTranslationInput!): MediaTranslationResult!
+}

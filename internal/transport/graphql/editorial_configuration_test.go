@@ -20,11 +20,36 @@ func TestEditorialServicesRequireAuthenticationConfiguration(t *testing.T) {
 		{name: "admin tag read", configure: func(options *graphql.Options) {
 			options.AdminTags = new(application.AdminTags)
 		}},
+		{name: "admin external link read", configure: func(options *graphql.Options) {
+			options.AdminLinks = new(application.AdminExternalLinks)
+		}},
 		{name: "tag writes", configure: func(options *graphql.Options) {
 			options.TagWrites = new(application.TagWriteService)
 		}},
 		{name: "tag creation", configure: func(options *graphql.Options) {
 			options.TagCreation = new(application.TagCreationService)
+		}},
+		{name: "link restore", configure: func(options *graphql.Options) {
+			options.LinkRestore = new(application.ExternalLinkRestoreService)
+		}},
+		{name: "link creation", configure: func(options *graphql.Options) {
+			options.LinkCreation = new(application.ExternalLinkCreationService)
+			options.LinkHostMapper = func(host string) (string, bool) { return host, true }
+		}},
+		{name: "link host mapper without service", configure: func(options *graphql.Options) {
+			options.LinkHostMapper = func(host string) (string, bool) { return host, true }
+		}},
+		{name: "post restore", configure: func(options *graphql.Options) {
+			options.PostRestore = new(application.PostRestoreService)
+		}},
+		{name: "post unpublish", configure: func(options *graphql.Options) {
+			options.PostUnpublish = new(application.PostUnpublishService)
+		}},
+		{name: "whole-post unpublish", configure: func(options *graphql.Options) {
+			options.PostWideUnpublish = new(application.PostWideUnpublishService)
+		}},
+		{name: "post deletion", configure: func(options *graphql.Options) {
+			options.PostDelete = new(application.PostDeleteService)
 		}},
 		{name: "shared author", configure: func(options *graphql.Options) {
 			options.AuthorShared = new(application.AuthorSharedService)

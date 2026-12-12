@@ -1,0 +1,42 @@
+input DeletePostInput {
+  commandId: UUID!
+  postId: UUID!
+  expectedState: String!
+}
+
+type PostDeleted {
+  postId: UUID!
+  deletedAt: Time!
+}
+
+enum PostDeleteRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_UNAVAILABLE
+  STALE_REVISION
+  REFERENCED
+}
+
+type PostDeleteRejected {
+  code: PostDeleteRejectionCode!
+}
+
+union DeletePostResult = PostDeleted | PostDeleteRejected | CommandConflict
+
+type AdminPostDeletion {
+  postId: UUID!
+  stateToken: String!
+}
+
+input AdminPostDeletionSelector {
+  postId: UUID!
+}
+
+extend type Mutation {
+  deletePost(input: DeletePostInput!): DeletePostResult!
+}
+
+extend type Query {
+  adminPostDeletion(selector: AdminPostDeletionSelector!): AdminPostDeletion
+}

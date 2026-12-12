@@ -60,6 +60,106 @@ The idempotency record is claimed in the same transaction as local effects. A re
 request returns the original stable result. Reusing a command ID with different normalized input
 returns `CommandConflict`.
 
+`savePostTranslationDraft` replaces the draft for one exact locale and requires
+its observed revision ID. It accepts manual save or autosave, validated Markdown,
+a normalized slug and optional SEO fields. Success returns the immutable revision
+ID and decimal sequence. A malformed reserved Markdown destination returns its
+zero-based link index. A stale expected revision returns `STALE_REVISION`.
+An identical retry returns the committed receipt after fresh editorial authorization.
+
+`createPost` accepts the first exact-locale draft and explicit ordered author
+and tag IDs, with optional attachment and SEO fields. Success returns the post
+ID and both initial revision IDs. A slug collision rejects the transaction.
+Repeating the same command returns the original IDs after fresh authorization.
+
+`savePostSharedDraft` replaces ordered authors, tags and optional attachment
+against the observed shared revision ID. It returns the new shared revision ID
+and decimal sequence. Locale draft heads and publication pointers are independent.
+
+`publishPost` binds the observed shared and localized draft revisions to
+the command ID and an exact locale. `LOCALE_ONLY` retains the currently
+published shared revision. `LOCALE_AND_SHARED` advances both pointers and
+refreshes search for all published locales. A first publish requires
+`LOCALE_AND_SHARED`. The typed union returns `PostPublished`,
+`PostPublishRejected` or `CommandConflict`. The committed receipt reports
+the effective shared and locale revisions and stable `firstPublishedAt`.
+The exact-origin policy and write timeout apply. A stale head returns
+`STALE_REVISION`. An absent or disabled scope returns `SCOPE_UNAVAILABLE`.
+
+`adminPostHistory(scope: {postId, locale}, first: 20, after)` requires
+`ReadDrafts`. Omitted locale selects shared history. An explicit locale
+selects its retained revisions, including after that locale is disabled.
+Results contain descending revision sequences, typed origin and save kind,
+source provenance, and markers for the current draft and published heads.
+The page limit is 100. The cursor is strict unpadded base64url over
+`posts:1|post UUID|locale or empty|decimal sequence|revision UUID`.
+A malformed cursor or a cursor from another post or scope returns
+`BAD_REQUEST`.
+
+`adminPostRevision(selector: {scope, revisionId})` requires the same
+permission. It returns an exact retained revision or null if the revision
+is absent from that scope. Shared snapshots contain ordered author and tag
+IDs and optional attachment. Localized snapshots contain Markdown, slug,
+SEO and optional source revision.
+
+`restorePost` takes a command UUID, post UUID, observed draft revision and
+retained source revision. Omitted locale selects the shared draft. An explicit
+locale selects the exact enabled translation. The receipt identifies the source
+and new revision, exact locale when applicable, and decimal draft version.
+Restore requires fresh editorial authority and produces a new draft with source
+provenance. Published heads retain their previous revisions.
+
+`PostRestoreRejected` distinguishes a stale head, absent draft scope, unavailable
+source and an occupied historical slug. A disabled locale cannot supply a
+restore source. Changing any input with a previously accepted command UUID
+returns `CommandConflict`. A failed transaction returns no receipt.
+
+`unpublishPost` takes a command UUID, post UUID, exact enabled locale and
+the observed published shared and locale revision IDs. It requires fresh
+editorial authority and the standard exact-origin and write deadline checks.
+The command clears the locale's public route and search row atomically.
+Other locales and revision history remain available. The locale's last
+public slug stays reserved until republication.
+
+`PostUnpublished` returns the withdrawn revisions and their stable
+`firstPublishedAt` after commit. Exact replay returns the same receipt
+even after a later publication. Changing the input for an accepted command
+returns `CommandConflict`. An unavailable publication returns
+`SCOPE_UNAVAILABLE`, and changed published heads return `STALE_REVISION`.
+
+`unpublishAllPostLocales` requires fresh editorial authority and the post's
+shared public revision plus every currently published locale/revision pair.
+Disabled locales are included when they still have a published head.
+The set contains one to eight distinct locales. Input order has no effect.
+A stale or incomplete set changes nothing. The accepted transaction removes
+all public locale routes and search projections, reserves the last public
+slugs, and preserves the shared revision and first publication timestamp.
+
+`PostWideUnpublished` returns the original shared revision and withdrawn
+locale set after commit. Exact replay returns that receipt even if someone
+has since republished the post. Reusing the same command UUID with a changed
+set returns `CommandConflict`.
+
+`adminPostPublication(selector: {postId})` requires editorial read authority.
+It returns the shared public revision and all published locale heads in one
+snapshot. Each locale includes its registry `enabled` state. It returns
+null when the live post has no published locales.
+
+`adminPostDeletion(selector: {postId})` requires editorial read authority.
+It returns the post UUID and an opaque unpadded base64url token for the
+shared draft and publication heads and both heads of every translation.
+It returns null once the post is deleted.
+
+`deletePost` takes a command UUID, post UUID and that observed token.
+It requires fresh editorial write authority. A changed token returns
+`STALE_REVISION`. A retained internal link returns `REFERENCED`.
+A successful receipt returns the post UUID and deletion time after commit.
+Exact retries return the same receipt. A changed input under the accepted
+command UUID returns `CommandConflict`. Deletion soft-deletes the post,
+clears published heads, releases its slugs and removes search projections
+in the same transaction. Revision snapshots and accepted history remain.
+
+
 Author creation requires `EditContent` and an active persisted actor. The application
 rechecks the locked actor before looking up a scoped receipt. It returns the original
 author and initial revision IDs for the same fingerprint, or `CommandConflict` if the
@@ -164,7 +264,9 @@ slug, required linked user UUID and optional avatar UUID. Restore selects one sh
 the same author and copies its shared fields and retirement state into a new revision. Retirement
 retains the author ID and history. Edit and retirement require a live author. Restore can use a
 retired current head. Any result that makes a live author retired must enforce the same reference
-checks. None of these operations modifies localized snapshots.
+checks. A retained canonical post revision with this author blocks retirement and restore
+to a retired snapshot. PostgreSQL serializes that check with concurrent membership writes.
+None of these operations modifies localized snapshots.
 
 The shared SHA-256 fingerprint starts with `cms.author.shared/v1` and a zero byte, followed
 by the action byte (1 edit, 2 restore, 3 retire), the raw author and expected revision UUIDs,
@@ -183,7 +285,8 @@ with the author ID, expected shared revision UUID and canonical decimal version.
 the same exact-origin rule, session budget and local write deadline as localized author writes.
 `AuthorSharedAccepted` returns the resulting shared head and retirement status. A stale target
 returns `AuthorSharedStale` with the locked head and retirement status. Missing scope or source,
-retirement, an occupied slug and unavailable references return typed rejection codes. Malformed
+retirement, an occupied slug and unavailable references return typed rejection codes.
+A retained membership returns `REFERENCED`. Malformed
 scalars use redacted `BAD_REQUEST`.
 
 Expected failures are data, not generic GraphQL errors:
@@ -214,6 +317,17 @@ Before resolver execution, the server enforces configurable hard limits with pro
 Long-running translation, image, search rebuild, and social work is always a job mutation that
 returns quickly.
 
+`adminPostDraft(selector: { postId, locale })` requires `ReadDrafts`. It returns
+one exact-locale draft with Markdown, slug, SEO fields, both draft versions and
+nullable published revision IDs. Ordered author/tag IDs and the optional attachment
+come from the same shared draft revision. A missing or disabled locale or deleted post
+returns null. Draft versions are decimal strings, as in other revision receipts.
+
+`adminPosts(filter, first, after)` requires `ReadDrafts`. It lists exact-locale
+draft summaries, ordered by update time and ID descending. Search is trimmed and
+limited to 100 Unicode scalars. `first` is 1–50 and participates in query
+complexity. Changing any filter invalidates the previous cursor.
+
 ## Resolver behavior
 
 Resolvers map inputs, call one application use case, and map results. They contain no SQL,
@@ -233,10 +347,22 @@ Public operations expose only published localized projections:
 - public media metadata;
 - sitemap/feed-oriented listing fields.
 
+`publicPostBySlug(slug, locale)` returns either `post` for a current published
+route or `redirect` with the canonical slug and requested locale for an old
+route. Exactly one field exists for a match. Missing routes, draft-only
+routes and unavailable locales return null. Redirect results contain no post
+content.
+
 `publicAuthorBySlug(slug, locale)` uses the canonical author slug and one exact enabled
 locale in a single query. It returns the author ID, slug, locale, name, nullable biography
 and optional avatar ID. A missing translation, disabled locale, retired author or invalid
 slug produces `null`. The avatar ID is a media reference for presentation.
+
+`publicMedia(input: { id, locale })` returns current alt text, nullable
+caption/description, MIME, byte length and dimensions for an exact enabled
+locale. Unknown or deleted media and missing or disabled locales return
+`null`. The projection exposes neither object credentials nor private
+storage metadata.
 
 No public response exposes draft pointers, user identities, job details, audit metadata, provider
 diagnostics, or raw object-storage credentials.
@@ -566,3 +692,217 @@ A native process test verifies the local access denial while the Ory token still
 A separate restricted worker completes the queued job and Ory subsequently refuses the token.
 The same test verifies that the next request sees the new role and that disable replay returns
 the original job ID.
+
+### External link public read
+
+`publicExternalLink(selector: { id, locale })` returns a live link's stable UUID,
+canonical HTTPS target, requested locale and exact title. The query uses one SQL
+statement under the API role. A missing link or translation, disabled locale,
+retired link or non-v7 UUID returns `null`. A malformed UUID is rejected as
+`BAD_REQUEST`. The public projection contains only those four fields.
+
+### External link editorial detail
+
+`adminExternalLink(selector: { id, locale })` requires `ReadDrafts` for OWNER and
+EDITOR. It returns the canonical target, retirement state and shared revision head.
+The optional exact stored translation has its own head and remains visible when
+the locale is disabled or the link is retired. Head versions are positive decimal
+strings. A missing or non-v7 link UUID returns `null` after authorization.
+
+### External link editorial index
+
+`adminExternalLinks(locale, first, after)` requires `ReadDrafts` for OWNER and
+EDITOR. Rows are ordered by stable UUIDv7 and include canonical target, retirement
+state and the exact stored title for the requested locale. Missing translations
+return a null title. Disabled locales and retired rows remain readable.
+The page defaults to 20 and accepts 1–100. The strict unpadded base64url cursor
+encodes `external-links:1:<locale>:<UUIDv7>`. Invalid sizes and cursors from other
+locales or indexes return `BAD_REQUEST`.
+
+### External link editorial history
+
+`adminExternalLinkHistory(scope: { id, locale }, first, after)` requires `ReadDrafts`.
+Omitting `locale` selects the shared history. An explicit locale selects only its
+stored history, even when disabled. Retired links remain readable. Entries carry
+revision ID, version, action and creation time in descending version order. The
+page size defaults to 20 and accepts 1–100. The cursor binds the link ID and scope.
+Invalid cursors or pagination return `BAD_REQUEST`.
+
+### External link revision detail
+
+`adminExternalLinkRevision(selector: { scope: { id, locale }, revisionId })` requires
+`ReadDrafts`. It returns the immutable summary and either the shared HTTPS target
+and retirement state or the exact localized title. A restored revision includes
+its source head from the same scope. A missing or mismatched link, locale or revision
+returns `null` after authorization. Disabled locales remain inspectable.
+
+### External link restore
+
+`restoreExternalLink` accepts a command UUID, source revision UUID and a target with
+link ID, expected revision ID and canonical positive decimal version. Omit the locale
+for shared restore or select one exact locale. A localized restore requires a live link.
+The result is a typed union for committed receipt, stale head, invalid input, rejection
+or command conflict. Exact retries return the original receipt. Target uniqueness is
+rechecked on shared restore. Restoring a retired snapshot returns `REFERENCED` when
+a current publication uses the link. The API applies the existing session and Origin rules.
+
+### External link edits and locale addition
+
+Editors and owners can call `editExternalLinkTarget`, `editExternalLinkTitle` and
+`addExternalLinkLocale`. The address edit uses the shared expected revision ID
+and version with the locale omitted. The title edit requires the expected revision
+and version of one exact locale. Adding a locale requires an enabled locale with
+no current title. Title text retains its original Unicode and whitespace.
+
+The typed result reports the committed head, stale head, invalid field, rejection
+or command conflict. Exact retries return the original committed head. The API
+uses the existing session and Origin rules.
+
+`retireExternalLink` accepts a command UUID and the shared expected head. Omit
+the target locale. A committed receipt returns the new head and `retired: true`.
+A current publication using the link returns `REFERENCED` and rolls back the
+command. After withdrawing those publications, the same command can be retried.
+If a selected translation references a retired external link, `publishPost`
+returns `EXTERNAL_LINK_UNAVAILABLE`; restore the link or remove the reference
+from the draft before retrying publication. Both failures return typed results
+with no database diagnostics.
+
+### External link creation
+
+Editors and owners use `createExternalLink` with a command UUID, HTTPS target, exact
+locale and title. The API maps international DNS hosts to ASCII and normalizes the
+target before fingerprinting. The title keeps its original Unicode and whitespace.
+Equivalent normalized inputs replay the original receipt. Changed input under the
+same command returns `CommandConflict`. A target held by another link returns
+`TARGET_URL_TAKEN`. A successful receipt includes the link ID and both initial
+revision IDs after PostgreSQL commits. Commit failure produces a redacted GraphQL error.
+
+### Direct media uploads
+
+Editors and owners use `createMediaUpload` with a command UUID, a basename,
+image MIME type, byte length, optional padded base64 SHA-256 and required
+`initialText`. Provide its locale and nonblank alt text, with optional
+description and caption. A new declaration requires an enabled locale.
+Locale and exact text participate in replay matching. A committed exact
+retry can replay its upload even if that locale was disabled later.
+The worker records that text as revision one when media registration commits.
+The grant returns the upload ID, PUT URL, required MIME, optional checksum and expiry.
+Send the file body directly to that URL with `Content-Type` and, when supplied,
+`x-amz-checksum-sha256`. An exact create retry retains the upload ID. A changed
+declaration under the same command ID returns `CommandConflict`.
+
+After storage accepts the PUT, call `finalizeMediaUpload` with the original
+command UUID. The API verifies the object and returns the upload and queued
+verification job IDs after PostgreSQL commits. A committed retry returns the
+same receipt even when the temporary object is gone. Rejections are typed,
+including `OBJECT_MISSING` before the PUT and `UNAVAILABLE` when storage is
+unconfigured. Both mutations use the existing session and Origin rules.
+
+### Media editorial reads
+
+`adminMediaText(scope: { id, locale })` returns the current localized
+text and a revision ID plus decimal version for optimistic editing.
+Deleted media and absent text return null. `adminMediaHistory` returns
+newest-first summaries for the same exact scope, with 1–50 entries.
+Cursors belong to one media ID and locale. `adminMediaRevision` takes
+that scope and a revision ID, and returns immutable text, action and
+timestamp plus `restoredFrom` for a restore. Historical reads can still
+serve retained snapshots after soft deletion or locale disablement.
+All three operations require ManageMedia authority.
+
+### Media editorial writes
+
+`addMediaLocale` creates the first text revision for one exact enabled
+locale on a live media record. `editMediaTranslation` replaces localized
+alt text, description and caption. `restoreMediaTranslation` copies an
+immutable text revision from the same media and locale. Edit and restore
+take the last observed revision ID and its canonical decimal row version.
+All three require ManageMedia.
+
+Use the same command ID for an exact retry. The union returns the
+original accepted head after a committed retry and `CommandConflict`
+if the command ID is reused with changed input, including an empty string
+in place of null. An identical edit keeps the observed head and sets
+`unchanged: true`. Restore appends a revision with source provenance.
+
+A `STALE_REVISION` rejection calls for reloading `adminMediaText` before
+submitting a new command. `SOURCE_NOT_FOUND` covers an absent source or
+one outside the exact scope. Accepted edits are visible through
+`publicMedia` immediately.
+
+### Media retirement
+
+`deleteMedia(input: { commandId, mediaId })` requires ManageMedia.
+An accepted command returns the media ID and the original deletion
+timestamp through `MediaDeleted`. Any retained author avatar, post
+attachment or localized SEO reference rejects the operation with
+`MEDIA_REFERENCED`. Missing or already retired media rejects a new
+command with `MEDIA_NOT_FOUND`.
+
+An exact retry returns the original result after current authority is
+checked again. Reusing its command ID for another media record returns
+`CommandConflict`. Public media reads return null after retirement.
+Authorized historical text queries continue to expose retained snapshots.
+Physical blob cleanup belongs to the delayed worker lifecycle.
+
+### Upload progress
+
+`mediaUploadStatus(uploadId: UUID!)` requires ManageMedia and exposes only
+the caller's own accepted upload. A missing upload or another actor's
+declaration returns null. Status includes the original expiry, optional
+verification job ID and optional verified media ID.
+
+WAITING_FOR_UPLOAD means a declaration awaiting successful finalization.
+VERIFYING covers queued and running verification. READY returns its
+committed media ID. FAILED includes exhausted, rejected or canceled
+verification. EXPIRED applies to an unfinalized declaration beyond its
+deadline. READY describes the completed upload, and the media ID can
+subsequently be retired through `deleteMedia`.
+
+### Editorial media library
+
+`adminMedia(locale, first, after)` requires ManageMedia and lists live,
+finalized media in stable ascending ID order. It defaults to 20 entries
+and permits at most 100. Each entry includes filename, nullable alt text
+in the requested locale, verified content type, byte length and dimensions.
+
+A missing translation leaves alt null, so the admin can use the filename
+while creating the requested localization. Cursors bind to the media
+index and locale. Deleted media is excluded. The response contains the
+stable IDs needed by attachment, avatar and SEO selectors.
+
+### Selected live media
+
+`adminMediaFile(selector: {id, locale})` uses the same editor/owner authority
+and live metadata projection as `adminMedia`. It resolves one stable ID
+independently of the library cursor, exposing filename, exact-locale nullable
+alt, verified MIME, byte count and dimensions. There is no text fallback.
+Missing/retired media returns null; malformed IDs return BAD_REQUEST and
+anonymous requests remain UNAUTHENTICATED before scope lookup. The query
+adds no schema migration or database grants. It does not return a signed URL
+or make file bytes public. Existing post write services still validate live
+references transactionally; displaying a choice does not reserve the file.
+
+### Direct private-bucket file grant
+
+`mediaDownload(selector: {id})` returns `{url, expiresAt}` for a live,
+verified shared file. It is public, preserving legacy Media.ts read:anyone;
+file bytes are independent of localized alt and metadata fallback. It returns
+null for missing/retired media and non-v7 IDs. Malformed scalar selectors
+return BAD_REQUEST. With no configured delivery storage it returns the safe
+MEDIA_UNAVAILABLE code rather than falling back to upload/worker credentials.
+
+The URL authorizes only GET on one final-bucket content identity and lasts
+at most 60 seconds, capped further by signing credentials. The lookup clock
+is captured before database eligibility, bounding an overlapping retirement
+by the original request's deadline. A lookup that observes retirement cannot
+issue a new grant. An in-flight live snapshot may still complete; grants
+already issued remain usable until expiry as approved by the owner. S3 checks
+expiry at request start, so an already-started transfer may finish later.
+
+No body is read or proxied by the API. The direct response is signed with
+private/no-store cache control. Grants are capabilities: do not log or persist
+them. Public metadata retains its exact-locale contract and does not gain raw
+digest/object-key fields. A grant URL necessarily carries its scoped S3 path.
+The restricted database role gains only the digest read needed to reconstruct
+the validated core blob key; it cannot read object_key or mutate blob rows.

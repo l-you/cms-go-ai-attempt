@@ -12,7 +12,7 @@ import (
 var errMetadataHistoryRow = errors.New("invalid metadata history row")
 
 func mapMetadataHistory[Row sqlgen.ListSharedAuthorHistoryRow | sqlgen.ListLocalizedAuthorHistoryRow |
-	sqlgen.ListTagHistoryRow](
+	sqlgen.ListTagHistoryRow | sqlgen.ListExternalLinkHistoryRow | sqlgen.ListMediaHistoryRow](
 	rows []Row,
 ) ([]application.MetadataHistoryEntry, error) {
 	entries := make([]application.MetadataHistoryEntry, 0, len(rows))

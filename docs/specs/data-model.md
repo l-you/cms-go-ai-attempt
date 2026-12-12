@@ -56,6 +56,7 @@ Values are stable once released:
 9. `PROVISION_IDENTITY`;
 10. `DEACTIVATE_IDENTITY`;
 11. `VERIFY_MEDIA_UPLOAD`.
+12. `PRUNE_POST_AUTOSAVES`.
 
 Database checks reject zero and unknown values. Adding a value requires a migration, domain code,
 GraphQL schema, tests, and documentation in the same change.
@@ -228,7 +229,19 @@ may create a global revision, a translation revision, or both.
 - created timestamp.
 
 `post_global_revision_authors` and `post_global_revision_tags` are explicit ordered snapshots.
-Their keys prevent duplicates; order is non-negative and unique within the revision.
+Their keys prevent duplicate positions and duplicate members. Each shared revision stores
+its author and tag counts. Positions are zero-based and bounded by the recorded count.
+A deferred check rejects incomplete relation sets at commit. Membership stays immutable
+for retained revisions. Whole-revision pruning can cascade to its relation rows.
+Author memberships require the live key `(id, referenceable)` with `referenceable = true`.
+This prevents retirement while drafts or retained history reference the author and prevents
+insertion of a membership to an already retired author. The foreign key also protects both
+operations when they compete across transactions.
+
+Atlas `20261113002500` installs and validates the new foreign key before removing the old
+identity-only key. Before applying it to populated data, check for memberships joined to
+authors with `deleted_at IS NOT NULL`. Any such row blocks the migration and requires a
+data decision. Atlas applies the migration as one transaction, including when validation fails.
 
 `post_translations` stores one row per `(post_id, locale)` with current draft and published
 translation-revision pointers plus a monotonic locale sequence. Both pointers must reference the
@@ -239,11 +252,26 @@ same post and locale.
 - revision ID, post ID, locale, and change ID;
 - monotonic sequence scoped to `(post_id, locale)`;
 - title and canonical Markdown content;
+  the Go value validates 2–10,000 Markdown scalars, up to 100 title scalars,
+  nonblank long titles, UTF-8 without NUL, and the exact closed locale code;
 - derived `post_kind`;
 - slug snapshot;
 - SEO title, description, and media ID;
 - source translation revision for translation/restore provenance;
 - created timestamp.
+
+`post_draft_receipts` records localized save results by actor and command. Its
+scope shares the post change ledger's actor/command uniqueness. A deferred check
+binds the receipt to its human save, post, locale, revision and sequence. Receipt
+rows keep revision IDs as immutable result values so autosave pruning preserves
+retry results.
+
+Autosave retention considers shared history and each exact locale independently.
+A transaction locks the owning post before deleting up to 100 unreferenced
+autosaves older than the latest 50 snapshots of that scope. It keeps current
+heads, historical publication, withdrawal and restore receipts, and provenance sources.
+The deletion removes only the revision and its dependent membership or link
+rows. It preserves accepted command receipts, audit and media records.
 
 Rows are never updated. Publishing moves global and/or locale pointers and inserts an audit event.
 Restoring creates new global/translation revisions; it never reuses historical rows. Public
@@ -256,12 +284,67 @@ published translation revision.
 routes, and redirects. It records post ID, lifecycle state, and replacement target when retained as
 a redirect. A post may reserve its current draft and published slugs simultaneously, but another
 post may use neither. Publish atomically activates the new route and preserves the previous route
-as a redirect according to retention policy.
+as a redirect according to retention policy. Earlier redirect rows for the same post
+and locale point directly to the new published slug. The published pointers and route
+change together.
 
-`translation_revision_internal_links` stores translation revision ID, target post ID, and
-occurrence order. `translation_revision_external_links` stores translation revision ID,
-external-link ID, and occurrence order. Both are derived from canonical Markdown during revision
-creation and committed atomically.
+Locale unpublication matches the observed public shared and localized
+revision IDs. It clears that locale’s published pointer and search document
+in the same transaction. The last public slug and its existing aliases stay
+reserved for the post while public lookups return no route for that locale.
+Republishing activates the chosen draft slug and points aliases directly to
+it. Shared data, other locales, and the first publication timestamp remain
+intact.
+
+Whole-post withdrawal compares the complete published locale set, including
+disabled locales, under the locale fence and the owning post lock. The
+transaction clears every locale head and public/search projection, reserves
+the last public slugs, and preserves the shared published revision and
+first publication timestamp. `post_wide_unpublish_receipts` stores the actor
+and command, fingerprint, shared revision and batch ID.
+`post_wide_unpublish_receipt_locales` stores each exact withdrawn head.
+Both tables are immutable, and their revision references are exempt from
+autosave pruning. Republication clears the live marker for that locale.
+
+An accepted publish stores an immutable receipt keyed by actor and command UUID.
+It records the exact locale, mode, requested shared draft, resulting shared and
+localized revisions, and first publication time. A deferred check binds that
+outcome to the committed post and translation heads. The receipt emits a
+redacted audit entry in the same transaction. Shared publication must use the
+observed shared revision. Locale-only publication may retain an earlier shared
+revision.
+
+The registry uses independent draft and published flags so both heads can reserve
+one row when their slugs agree. A deferred trigger on the draft head reserves its
+final slug in the same commit, releases the previous draft-only reservation, and
+preserves a reservation also used for publication. A collision raises `23505`
+under `post_slugs_pkey`. Slug normalization belongs to the command boundary.
+
+`translation_revision_links` stores each occurrence under a shared `(revision_id, position)`
+key with exactly one typed target. `translation_revision_internal_links` and
+`translation_revision_external_links` expose the respective target types as views.
+Revision writes derive occurrences from canonical Markdown and commit them atomically.
+CommonMark link nodes supply document order. Each revision declares the expected count,
+which PostgreSQL verifies at commit. Retained revision links are immutable.
+
+Internal link targets use the live post key `(id, referenceable)`.
+PostgreSQL derives `referenceable` from `deleted_at IS NULL`. Every retained
+canonical link requires a live target, including a self-link and links
+in histories. Soft deletion and reference insertion compete on the
+same key. If the reference commits first, deletion reports the named
+restrict violation. If deletion commits first, the referring revision
+cannot commit its link. External links keep their own target constraint.
+
+An accepted delete stores one immutable `post_delete_receipts` row
+per post. The receipt drives the soft deletion, clears shared and
+localized published heads and removes that post's slugs and search
+rows. The draft heads and original publication time remain. Receipt
+and redacted audit operation 19/action 31 must commit together.
+Atlas MF101 on the `(id, reference_count)` key is expected. The existing primary key already
+makes `id` unique, so an existing row cannot conflict when the composite key is added.
+Only exact `micro_post://<uuidv7>` and `external_link://<uuidv7>` destinations produce relations.
+Use lowercase canonical UUID spelling. Code, images and unused link definitions do not produce
+relations. Repeated links are separate occurrences.
 
 `external_links` stores stable ID, globally unique normalized HTTPS target URL, timestamps, and
 deletion state. `external_link_translations` stores required localized title.
@@ -341,6 +424,21 @@ prior restore sources. A URL claimed by another current row makes a restore fail
 rows retain their current URL reservation; historical URLs remain stored without becoming
 globally unique history keys.
 
+Atlas `20261113002600` backfills `published_post_external_links` from each current
+translation publication. One row per post, locale and link points to a live external
+link key. The existing immutable association retains draft and historical references.
+A published pointer still counts when a locale is disabled, because re-enabling the
+locale can expose that publication again. Withdrawal or normal post deletion clears the
+pointer and releases its memberships. PostgreSQL enforces retirement, restore and
+publication in either transaction order through the restrictive foreign key. The
+restricted API role updates the normal publication pointer and has no direct write grant
+on the membership table. See the [PostgreSQL foreign key rules](https://www.postgresql.org/docs/18/ddl-constraints.html#DDL-CONSTRAINTS-FK).
+
+Before migration on populated data, check current published pointers joined through
+`translation_revision_links` to retired external links. A matching row blocks the
+transactional backfill and needs a data decision. The migration takes a write lock on
+translation heads until the backfill and trigger installation commit.
+
 Exact current-target uniqueness uses a native HASH lookup index plus a fixed 256-row
 lock registry and full C-collated target equality. SHA-256 routes lock ownership only.
 Changed targets lock old/new buckets in sorted order. A real bucket tuple update fences
@@ -360,7 +458,15 @@ requested revision ID in its exact entity/locale before using that change as pro
 A change containing only a shared snapshot cannot restore a localized title.
 
 Localized history was introduced by 20261107000400. Current Atlas head/SchemaVersion is
-20261108000100. Upgrade preserves existing shared/localized rows and prior receipts.
+20261113000300. Upgrade preserves existing shared/localized rows and prior receipts.
+Restore operation 10 binds one current shared or localized snapshot to the restored link
+and an active editorial actor. Audit action 19 carries only the typed link target and
+empty metadata. PostgreSQL validates the receipt and audit together at commit.
+Write operation 11 uses a link ID and one scoped revision. Audit actions 20–23 distinguish
+address edit, title edit, locale addition and retirement. PostgreSQL checks the current head,
+matching metadata change and audit at commit. Localized writes require an enabled locale.
+The writer holds the shared transaction advisory lock (763002, 4) before reading eligibility.
+The locale registry takes the exclusive lock on the same key before any row changes.
 Previous binaries expecting 20261107000400 refuse readiness against this version; deploy a matching forward-fixed build. Additive tables
 are not permission to drop retained history or rewrite Atlas checksums. Restricted
 commands/grants and GraphQL remain pending; the receipt schema is described below.
@@ -428,6 +534,30 @@ retained ledger data or alter applied migration checksums.
 `media_uploads` stores upload ID, owner, state, expected byte length, declared MIME, temporary
 object key, expiry, verification job ID, checksum when available, and timestamps.
 
+Atlas `20261113002700` creates the declaration stage. PostgreSQL generates a fresh
+UUIDv7 and its derived temporary key, and records a fixed 15-minute lifetime. The
+unique pair `(actor_id, command_id)` scopes deduplication. The committed row stores the
+request fingerprint and metadata. A retry uses the original ID and expiry. The
+restricted API role can insert declarations and read receipt fields. It has no
+UPDATE or DELETE grant on this table. The initial state is `1 CREATED`.
+
+Atlas `20261113002800` adds an immutable `media_upload_finalizations` receipt.
+A receipt matches the original actor and command UUID and records observed
+length, MIME, optional SHA-256, ETag and optional object version. PostgreSQL
+checks the active actor, expiry and matching declaration before it advances
+the upload to `2 UPLOADED` and inserts job kind 11 in the same transaction.
+One upload permits one receipt and one verification job. The job payload
+contains only the upload UUID and uses that UUID as its semantic key. A
+deferred constraint rejects jobs that lack a matching committed receipt.
+
+The finalization service reads by actor and the original command UUID in a
+short transaction. It returns an existing job before consulting storage.
+For a new observation, it releases the transaction before signed S3 HEAD,
+then rechecks actor, receipt and expiry inside the acceptance transaction.
+HEAD records the exact byte length, Content-Type, optional SHA-256, strong
+ETag and optional object version. A declared digest must match a SHA-256
+returned by storage.
+
 `media_blobs` stores a content-addressed final object key, SHA-256 digest, byte length, verified
 MIME, width, height, and timestamps. `(sha256_digest, byte_length)` is unique. Worker validation
 streams bytes through fixed bounds before a blob becomes usable. PostgreSQL generates the key as
@@ -442,13 +572,39 @@ idempotency rather than relying on content deduplication. The original filename 
 for display. Blob and creator IDs use restrictive foreign keys. Soft deletion preserves the CMS
 media identity. Deferred object cleanup must coordinate S3 deletion separately from those rows.
 
+A successful verification records an immutable `media_upload_completions` row
+with the upload, stable media ID and settlement time. The private completion
+command derives creator, filename, byte length and MIME from the accepted
+upload and observation. It locks the kind-11 job and exact open attempt,
+reuses a matching content-addressed blob, and registers the media record,
+finalizes the upload and settles the job and attempt in one transaction.
+It rechecks lease expiry after potentially blocking on blob reuse. A late
+lease rolls back registration. An already settled attempt cannot register
+a second media record.
+
 `media_translations` stores `(media_id, locale)`, required alt text, optional description,
 optional caption, monotonic row version, origin, and optional AI call ID.
+
+Atlas 20261113003100 implements the current text and append-only snapshot
+schema for human and imported metadata. Limits are UTF-8 bytes: alt text
+1–1024 and nonblank, description up to 16384, and caption up to 4096.
+Null and empty optional text remain distinct. The current head and its
+snapshot agree on exact text and origin at commit. Restore must copy a prior
+snapshot from the same media ID and locale. Existing registered media keeps
+its identity and blob key. AI call provenance remains tied to the AI schema.
 
 Deleting media referenced by any retained post/author revision or current author avatar is rejected
 so history remains restorable. Media text history does not itself retain the binary. Blob deletion
 follows a recoverable delayed job only after no active media row or protected history reference
 needs it; the job rechecks this invariant immediately before S3 deletion.
+
+Post attachment and localized SEO media references share the available-media
+foreign key with retained author avatars. Insertion and soft deletion race
+on that key. If a reference commits first, PostgreSQL rejects the soft
+deletion. If deletion commits first, PostgreSQL rejects the new reference.
+The schema validates existing references when upgrading; operators must
+resolve any already-deleted media referenced by retained post revisions
+before applying this migration.
 
 ## Search projection
 
@@ -480,6 +636,10 @@ shared change refreshes all locales in one statement while the caller holds the 
 [Legacy search priorities](https://github.com/RevoTale/cms/blob/ee21e311dc38e5353cfb5ca1218b4613484cb687/src/payload/plugins/createSearchPlugin.ts)
 and [PostgreSQL stored search vectors](https://www.postgresql.org/docs/18/textsearch-tables.html).
 
+POST (1) uses legacy priority 10. Its keys bind the post, its shared revision
+and its exact-locale translation revision. POST, AUTHOR and TAG ownership
+shapes are mutually exclusive. Only POST rows store SEO text. The writer
+selects canonical published pointers while holding the owning post lock.
 Post text indexes only its own title/content/SEO fields. Author/tag names are searchable through
 their separate typed results; related-post filtering uses current published relation IDs. Do not
 copy author/tag text into every post row: that creates unbounded rename fan-out without a legacy
@@ -528,7 +688,7 @@ more than one queued/running job for the same `(kind, semantic_key)`.
 outcome, retry classification, and bounded diagnostics. A dispatched attempt without a recorded
 response becomes `OUTCOME_UNKNOWN` when the lease expires for a paid non-idempotent effect.
 
-Current identity persistence (P03.03b1) accepts kinds 9/10 only, with exact immutable JSON shapes:
+Identity persistence (P03.03b1) defines kinds 9/10, with exact immutable JSON shapes:
 provision has canonical commandId UUID/email and numeric role 1/2; deactivate has canonical
 external identityId UUID. Unknown keys/types and unsupported kinds fail closed. The serialized
 cap is 16 KiB. Semantic keys are canonical email/external UUID, not caller-chosen aliases.
@@ -654,6 +814,39 @@ commits the scoped snapshot, search and audit together. The tag-write API remain
 `audit_events` is append-only and records actor, action code, target type/ID, command ID, request
 ID, timestamp, and a bounded redacted metadata object. It records security and state transitions,
 not every read and not full content bodies.
+
+Localized draft saves use operation `12 SAVE_POST_DRAFT`, action `24 POST_DRAFT_SAVED`
+and target type `6 POST`. Inserting the receipt writes one event with the same actor,
+command, post and request ID and empty metadata. The deferred audit check rejects
+rows without a matching receipt. Atlas MF101 on the partial unique audit index is
+expected: operation 12 is forbidden by the previous check until the index exists.
+
+Post creation uses operation `13 CREATE_POST`, action `25 POST_CREATED`, and target
+`6 POST`. Its actor/command receipt binds the fingerprint to the first shared and
+exact-locale revisions of one manual change. Both must still be the draft heads
+when PostgreSQL accepts the receipt. The partial audit index has the same MF101
+advisory because operation 13 is forbidden before the migration changes the check.
+
+Shared draft saves use operation `14 SAVE_POST_SHARED_DRAFT` and action
+`26 POST_SHARED_DRAFT_SAVED`. The immutable receipt points to the retained manual
+revision. At commit, the receipt must match the exact post, sequence, change,
+actor and command, and the revision must be the current shared draft head.
+Operation 14 is forbidden while its partial audit index is built (Atlas MF101).
+
+Post restore uses operation `16 RESTORE_POST`, action `28 POST_RESTORED`,
+and target type `6 POST`. Its immutable actor/command receipt records the
+exact source and resulting revision in one shared or localized scope.
+The deferred check binds both to the restore change and current draft at
+commit. The receipt emits an audit event with empty metadata. The audit
+trigger rejects events without the matching receipt. The prior audit check
+forbids operation 16 while the partial unique index is built (Atlas MF101).
+
+Locale withdrawal uses operation 17 and action 29. Whole-post withdrawal
+uses operation 18 and action 30. Each accepted receipt emits one redacted
+event. PostgreSQL ties it to the receipt and rolls it back if the recorded
+withdrawal is incomplete. Operation 18 was excluded by the previous
+audit constraint while its partial unique index was built.
+
 
 ## Atlas migration rules
 

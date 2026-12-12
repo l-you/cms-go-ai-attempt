@@ -1,0 +1,20 @@
+type PublicMedia {
+  id: UUID!
+  locale: Locale!
+  alt: String!
+  description: String
+  caption: String
+  contentType: String!
+  byteLength: Int!
+  width: Int!
+  height: Int!
+}
+
+input PublicMediaInput {
+  id: UUID!
+  locale: Locale!
+}
+
+extend type Query {
+  publicMedia(input: PublicMediaInput!): PublicMedia
+}

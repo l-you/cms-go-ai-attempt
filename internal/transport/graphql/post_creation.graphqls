@@ -1,0 +1,31 @@
+input CreatePostInput {
+  commandId: UUID!
+  locale: Locale!
+  title: String!
+  markdown: String!
+  slug: String!
+  authorIds: [UUID!]!
+  tagIds: [UUID!]!
+  attachmentId: UUID
+  seoTitle: String
+  seoDescription: String
+  seoMediaId: UUID
+}
+
+type PostCreated {
+  postId: UUID!
+  locale: Locale!
+  globalRevisionId: UUID!
+  revisionId: UUID!
+}
+
+type PostCreationRejected {
+  code: PostDraftRejectionCode!
+  linkIndex: Int
+}
+
+union CreatePostResult = PostCreated | PostCreationRejected | CommandConflict
+
+extend type Mutation {
+  createPost(input: CreatePostInput!): CreatePostResult!
+}

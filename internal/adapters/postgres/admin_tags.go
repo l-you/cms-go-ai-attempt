@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/RevoTale/cms-go/internal/adapters/postgres/sqlgen"
 	"github.com/RevoTale/cms-go/internal/application"
@@ -14,7 +15,10 @@ import (
 	"github.com/RevoTale/cms-go/internal/core/locale"
 )
 
-var errAdminTagRow = errors.New("invalid editorial tag row")
+var (
+	errAdminTagRow       = errors.New("invalid editorial tag row")
+	errEditorialTitleRow = errors.New("incomplete editorial title projection")
+)
 
 // AdminTagReader maps the protected tag edit projection.
 type AdminTagReader struct{ queries *sqlgen.Queries }
@@ -70,19 +74,15 @@ func adminTagFromRow(
 }
 
 func adminTagTranslation(row sqlgen.FindAdminTagRow, code locale.Code) (*application.AdminTagTranslation, error) {
-	if !row.LocaleRevisionID.Valid {
+	head, found, err := optionalTitleHead(row.LocaleRevisionID, row.LocaleVersion, row.Title)
+	if err != nil {
+		return nil, err
+	}
+
+	if !found {
 		var absent *application.AdminTagTranslation
 
 		return absent, nil
-	}
-
-	if !row.LocaleVersion.Valid || !row.Title.Valid {
-		return nil, errAdminTagRow
-	}
-
-	head, err := authorReadHead(row.LocaleRevisionID, row.LocaleVersion.Int64)
-	if err != nil {
-		return nil, err
 	}
 
 	text, err := content.NewTagTranslation(code, row.Title.String)
@@ -91,4 +91,22 @@ func adminTagTranslation(row sqlgen.FindAdminTagRow, code locale.Code) (*applica
 	}
 
 	return &application.AdminTagTranslation{Text: text, Head: head}, nil
+}
+
+func optionalTitleHead(
+	revision pgtype.UUID, version pgtype.Int8, title pgtype.Text,
+) (application.MetadataHead, bool, error) {
+	if !revision.Valid {
+		var absent application.MetadataHead
+
+		return absent, false, nil
+	}
+
+	if !version.Valid || !title.Valid {
+		return application.MetadataHead{}, false, errEditorialTitleRow
+	}
+
+	head, err := authorReadHead(revision, version.Int64)
+
+	return head, err == nil, err
 }

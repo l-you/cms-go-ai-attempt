@@ -113,6 +113,8 @@ func authorWriteError(operation string, cause error) error {
 	databaseError, found := errors.AsType[*pgconn.PgError](cause)
 	if found {
 		switch databaseError.ConstraintName {
+		case "post_global_revision_authors_live_target_fk":
+			return errors.Join(application.ErrAuthorSharedReferenced, connectionError{cause: cause})
 		case "authors_slug_key":
 			return errors.Join(application.ErrAuthorSlugTaken, connectionError{cause: cause})
 		case "authors_user_id_fkey", "authors_avatar_available_fk",

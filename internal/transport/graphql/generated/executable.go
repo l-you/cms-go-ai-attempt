@@ -75,6 +75,130 @@ type ComplexityRoot struct {
 		Name   func(childComplexity int) int
 	}
 
+	AdminExternalLink struct {
+		Head        func(childComplexity int) int
+		ID          func(childComplexity int) int
+		Retired     func(childComplexity int) int
+		TargetURL   func(childComplexity int) int
+		Translation func(childComplexity int) int
+	}
+
+	AdminExternalLinkListEntry struct {
+		ID        func(childComplexity int) int
+		Retired   func(childComplexity int) int
+		TargetURL func(childComplexity int) int
+		Title     func(childComplexity int) int
+	}
+
+	AdminExternalLinkListPage struct {
+		EndCursor   func(childComplexity int) int
+		Entries     func(childComplexity int) int
+		HasNextPage func(childComplexity int) int
+	}
+
+	AdminExternalLinkRevision struct {
+		RestoredFrom func(childComplexity int) int
+		Shared       func(childComplexity int) int
+		Summary      func(childComplexity int) int
+		Translation  func(childComplexity int) int
+	}
+
+	AdminExternalLinkTranslation struct {
+		Head   func(childComplexity int) int
+		Locale func(childComplexity int) int
+		Title  func(childComplexity int) int
+	}
+
+	AdminMediaListEntry struct {
+		Alt         func(childComplexity int) int
+		ByteLength  func(childComplexity int) int
+		ContentType func(childComplexity int) int
+		Filename    func(childComplexity int) int
+		Height      func(childComplexity int) int
+		ID          func(childComplexity int) int
+		Width       func(childComplexity int) int
+	}
+
+	AdminMediaListPage struct {
+		EndCursor   func(childComplexity int) int
+		Entries     func(childComplexity int) int
+		HasNextPage func(childComplexity int) int
+	}
+
+	AdminMediaRevision struct {
+		Alt          func(childComplexity int) int
+		Caption      func(childComplexity int) int
+		Description  func(childComplexity int) int
+		RestoredFrom func(childComplexity int) int
+		Summary      func(childComplexity int) int
+	}
+
+	AdminMediaText struct {
+		Alt         func(childComplexity int) int
+		Caption     func(childComplexity int) int
+		Description func(childComplexity int) int
+		Head        func(childComplexity int) int
+	}
+
+	AdminPostDeletion struct {
+		PostID     func(childComplexity int) int
+		StateToken func(childComplexity int) int
+	}
+
+	AdminPostDraft struct {
+		AttachmentID              func(childComplexity int) int
+		AuthorIds                 func(childComplexity int) int
+		DraftRevisionID           func(childComplexity int) int
+		DraftVersion              func(childComplexity int) int
+		Locale                    func(childComplexity int) int
+		Markdown                  func(childComplexity int) int
+		PostID                    func(childComplexity int) int
+		PublishedRevisionID       func(childComplexity int) int
+		SeoDescription            func(childComplexity int) int
+		SeoMediaID                func(childComplexity int) int
+		SeoTitle                  func(childComplexity int) int
+		SharedDraftRevisionID     func(childComplexity int) int
+		SharedDraftVersion        func(childComplexity int) int
+		SharedPublishedRevisionID func(childComplexity int) int
+		Slug                      func(childComplexity int) int
+		TagIds                    func(childComplexity int) int
+		Title                     func(childComplexity int) int
+	}
+
+	AdminPostListEntry struct {
+		ID        func(childComplexity int) int
+		Kind      func(childComplexity int) int
+		Published func(childComplexity int) int
+		Slug      func(childComplexity int) int
+		Title     func(childComplexity int) int
+		UpdatedAt func(childComplexity int) int
+	}
+
+	AdminPostListPage struct {
+		EndCursor   func(childComplexity int) int
+		Entries     func(childComplexity int) int
+		HasNextPage func(childComplexity int) int
+	}
+
+	AdminPostPublication struct {
+		Locales          func(childComplexity int) int
+		PostID           func(childComplexity int) int
+		SharedRevisionID func(childComplexity int) int
+	}
+
+	AdminPostPublicationLocale struct {
+		Enabled          func(childComplexity int) int
+		Locale           func(childComplexity int) int
+		LocaleRevisionID func(childComplexity int) int
+	}
+
+	AdminPostRevision struct {
+		Localized  func(childComplexity int) int
+		RevisionID func(childComplexity int) int
+		Sequence   func(childComplexity int) int
+		Shared     func(childComplexity int) int
+	}
+
 	AdminTag struct {
 		Head        func(childComplexity int) int
 		ID          func(childComplexity int) int
@@ -202,30 +326,318 @@ type ComplexityRoot struct {
 		Code func(childComplexity int) int
 	}
 
+	ExternalLinkCreated struct {
+		ExternalLinkID   func(childComplexity int) int
+		GlobalRevisionID func(childComplexity int) int
+		LocaleRevisionID func(childComplexity int) int
+	}
+
+	ExternalLinkCreationInvalidInput struct {
+		Field func(childComplexity int) int
+	}
+
+	ExternalLinkCreationRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	ExternalLinkHead struct {
+		RevisionID func(childComplexity int) int
+		Version    func(childComplexity int) int
+	}
+
+	ExternalLinkHistoryEntry struct {
+		Action    func(childComplexity int) int
+		CreatedAt func(childComplexity int) int
+		Head      func(childComplexity int) int
+	}
+
+	ExternalLinkHistoryPage struct {
+		EndCursor   func(childComplexity int) int
+		Entries     func(childComplexity int) int
+		HasNextPage func(childComplexity int) int
+	}
+
+	ExternalLinkRestoreInvalidInput struct {
+		Field func(childComplexity int) int
+	}
+
+	ExternalLinkRestoreRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	ExternalLinkRestoreStale struct {
+		Current func(childComplexity int) int
+		Retired func(childComplexity int) int
+	}
+
+	ExternalLinkRestored struct {
+		Head    func(childComplexity int) int
+		LinkID  func(childComplexity int) int
+		Locale  func(childComplexity int) int
+		Retired func(childComplexity int) int
+	}
+
+	ExternalLinkSharedSnapshot struct {
+		Retired   func(childComplexity int) int
+		TargetURL func(childComplexity int) int
+	}
+
+	ExternalLinkTranslationSnapshot struct {
+		Locale func(childComplexity int) int
+		Title  func(childComplexity int) int
+	}
+
+	ExternalLinkWriteInvalidInput struct {
+		Field func(childComplexity int) int
+	}
+
+	ExternalLinkWriteRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	ExternalLinkWriteStale struct {
+		Current func(childComplexity int) int
+	}
+
+	ExternalLinkWritten struct {
+		Head    func(childComplexity int) int
+		LinkID  func(childComplexity int) int
+		Locale  func(childComplexity int) int
+		Retired func(childComplexity int) int
+	}
+
 	LocaleDefinition struct {
 		Code        func(childComplexity int) int
 		DisplayName func(childComplexity int) int
 		IsDefault   func(childComplexity int) int
 	}
 
+	MediaDeleteRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	MediaDeleted struct {
+		DeletedAt func(childComplexity int) int
+		MediaID   func(childComplexity int) int
+	}
+
+	MediaDownloadGrant struct {
+		ExpiresAt func(childComplexity int) int
+		URL       func(childComplexity int) int
+	}
+
+	MediaTextHead struct {
+		RevisionID func(childComplexity int) int
+		Version    func(childComplexity int) int
+	}
+
+	MediaTextHistoryEntry struct {
+		Action    func(childComplexity int) int
+		CreatedAt func(childComplexity int) int
+		Head      func(childComplexity int) int
+	}
+
+	MediaTextHistoryPage struct {
+		EndCursor   func(childComplexity int) int
+		Entries     func(childComplexity int) int
+		HasNextPage func(childComplexity int) int
+	}
+
+	MediaTranslationAccepted struct {
+		Head      func(childComplexity int) int
+		Locale    func(childComplexity int) int
+		MediaID   func(childComplexity int) int
+		Unchanged func(childComplexity int) int
+	}
+
+	MediaTranslationInvalid struct {
+		Code func(childComplexity int) int
+	}
+
+	MediaTranslationRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	MediaUploadCreated struct {
+		ChecksumSha256 func(childComplexity int) int
+		ContentType    func(childComplexity int) int
+		ExpiresAt      func(childComplexity int) int
+		PutURL         func(childComplexity int) int
+		UploadID       func(childComplexity int) int
+	}
+
+	MediaUploadFinalized struct {
+		JobID    func(childComplexity int) int
+		UploadID func(childComplexity int) int
+	}
+
+	MediaUploadRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	MediaUploadStatus struct {
+		ExpiresAt func(childComplexity int) int
+		JobID     func(childComplexity int) int
+		MediaID   func(childComplexity int) int
+		State     func(childComplexity int) int
+		UploadID  func(childComplexity int) int
+	}
+
 	Mutation struct {
 		AddAuthorTranslation     func(childComplexity int, input model.AddAuthorTranslationInput) int
+		AddExternalLinkLocale    func(childComplexity int, input model.AddExternalLinkLocaleInput) int
+		AddMediaLocale           func(childComplexity int, input model.AddMediaLocaleInput) int
 		AddTagLocale             func(childComplexity int, input model.AddTagLocaleInput) int
 		ChangeUserRole           func(childComplexity int, input model.ChangeUserRoleInput) int
 		CreateAuthor             func(childComplexity int, input model.CreateAuthorInput) int
+		CreateExternalLink       func(childComplexity int, input model.CreateExternalLinkInput) int
+		CreateMediaUpload        func(childComplexity int, input model.CreateMediaUploadInput) int
+		CreatePost               func(childComplexity int, input model.CreatePostInput) int
 		CreateTag                func(childComplexity int, input model.CreateTagInput) int
+		DeleteMedia              func(childComplexity int, input model.DeleteMediaInput) int
+		DeletePost               func(childComplexity int, input model.DeletePostInput) int
 		DisableUser              func(childComplexity int, input model.DisableUserInput) int
 		EditAuthorShared         func(childComplexity int, input model.EditAuthorSharedInput) int
 		EditAuthorTranslation    func(childComplexity int, input model.EditAuthorTranslationInput) int
+		EditExternalLinkTarget   func(childComplexity int, input model.EditExternalLinkTargetInput) int
+		EditExternalLinkTitle    func(childComplexity int, input model.EditExternalLinkTitleInput) int
+		EditMediaTranslation     func(childComplexity int, input model.EditMediaTranslationInput) int
 		EditTagIdentifier        func(childComplexity int, input model.EditTagIdentifierInput) int
 		EditTagTitle             func(childComplexity int, input model.EditTagTitleInput) int
+		FinalizeMediaUpload      func(childComplexity int, input model.FinalizeMediaUploadInput) int
 		ProvisionIdentity        func(childComplexity int, input model.ProvisionIdentityInput) int
+		PublishPost              func(childComplexity int, input model.PublishPostInput) int
 		RestoreAuthorShared      func(childComplexity int, input model.RestoreAuthorSharedInput) int
 		RestoreAuthorTranslation func(childComplexity int, input model.RestoreAuthorTranslationInput) int
+		RestoreExternalLink      func(childComplexity int, input model.RestoreExternalLinkInput) int
+		RestoreMediaTranslation  func(childComplexity int, input model.RestoreMediaTranslationInput) int
+		RestorePost              func(childComplexity int, input model.RestorePostInput) int
 		RestoreTagShared         func(childComplexity int, input model.RestoreTagSharedInput) int
 		RestoreTagTranslation    func(childComplexity int, input model.RestoreTagTranslationInput) int
 		RetireAuthor             func(childComplexity int, input model.RetireAuthorInput) int
+		RetireExternalLink       func(childComplexity int, input model.RetireExternalLinkInput) int
 		RetireTag                func(childComplexity int, input model.RetireTagInput) int
+		SavePostSharedDraft      func(childComplexity int, input model.SavePostSharedDraftInput) int
+		SavePostTranslationDraft func(childComplexity int, input model.SavePostTranslationDraftInput) int
+		UnpublishAllPostLocales  func(childComplexity int, input model.UnpublishAllPostLocalesInput) int
+		UnpublishPost            func(childComplexity int, input model.UnpublishPostInput) int
+	}
+
+	PostCreated struct {
+		GlobalRevisionID func(childComplexity int) int
+		Locale           func(childComplexity int) int
+		PostID           func(childComplexity int) int
+		RevisionID       func(childComplexity int) int
+	}
+
+	PostCreationRejected struct {
+		Code      func(childComplexity int) int
+		LinkIndex func(childComplexity int) int
+	}
+
+	PostDeleteRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	PostDeleted struct {
+		DeletedAt func(childComplexity int) int
+		PostID    func(childComplexity int) int
+	}
+
+	PostDraftRejected struct {
+		Code      func(childComplexity int) int
+		LinkIndex func(childComplexity int) int
+	}
+
+	PostDraftSaved struct {
+		Locale     func(childComplexity int) int
+		PostID     func(childComplexity int) int
+		RevisionID func(childComplexity int) int
+		Version    func(childComplexity int) int
+	}
+
+	PostHistoryEntry struct {
+		CreatedAt          func(childComplexity int) int
+		IsCurrentDraft     func(childComplexity int) int
+		IsCurrentPublished func(childComplexity int) int
+		Origin             func(childComplexity int) int
+		RevisionID         func(childComplexity int) int
+		SaveKind           func(childComplexity int) int
+		Sequence           func(childComplexity int) int
+		SourceChangeID     func(childComplexity int) int
+		SourceRevisionID   func(childComplexity int) int
+	}
+
+	PostHistoryPage struct {
+		EndCursor   func(childComplexity int) int
+		Entries     func(childComplexity int) int
+		HasNextPage func(childComplexity int) int
+	}
+
+	PostLocalizedHistorySnapshot struct {
+		Locale           func(childComplexity int) int
+		Markdown         func(childComplexity int) int
+		SeoDescription   func(childComplexity int) int
+		SeoMediaID       func(childComplexity int) int
+		SeoTitle         func(childComplexity int) int
+		Slug             func(childComplexity int) int
+		SourceRevisionID func(childComplexity int) int
+		Title            func(childComplexity int) int
+	}
+
+	PostPublishRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	PostPublished struct {
+		FirstPublishedAt func(childComplexity int) int
+		Locale           func(childComplexity int) int
+		LocaleRevisionID func(childComplexity int) int
+		PostID           func(childComplexity int) int
+		SharedRevisionID func(childComplexity int) int
+	}
+
+	PostRestoreRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	PostRestored struct {
+		Locale           func(childComplexity int) int
+		PostID           func(childComplexity int) int
+		RevisionID       func(childComplexity int) int
+		SourceRevisionID func(childComplexity int) int
+		Version          func(childComplexity int) int
+	}
+
+	PostSharedDraftSaved struct {
+		PostID     func(childComplexity int) int
+		RevisionID func(childComplexity int) int
+		Version    func(childComplexity int) int
+	}
+
+	PostSharedHistorySnapshot struct {
+		AttachmentID func(childComplexity int) int
+		AuthorIds    func(childComplexity int) int
+		TagIds       func(childComplexity int) int
+	}
+
+	PostUnpublishRejected struct {
+		Code func(childComplexity int) int
+	}
+
+	PostUnpublished struct {
+		FirstPublishedAt func(childComplexity int) int
+		Locale           func(childComplexity int) int
+		LocaleRevisionID func(childComplexity int) int
+		PostID           func(childComplexity int) int
+		SharedRevisionID func(childComplexity int) int
+	}
+
+	PostWideUnpublished struct {
+		FirstPublishedAt func(childComplexity int) int
+		Locales          func(childComplexity int) int
+		PostID           func(childComplexity int) int
+		SharedRevisionID func(childComplexity int) int
 	}
 
 	ProvisionAccepted struct {
@@ -253,6 +665,49 @@ type ComplexityRoot struct {
 		ID func(childComplexity int) int
 	}
 
+	PublicExternalLink struct {
+		ID        func(childComplexity int) int
+		Locale    func(childComplexity int) int
+		TargetURL func(childComplexity int) int
+		Title     func(childComplexity int) int
+	}
+
+	PublicMedia struct {
+		Alt         func(childComplexity int) int
+		ByteLength  func(childComplexity int) int
+		Caption     func(childComplexity int) int
+		ContentType func(childComplexity int) int
+		Description func(childComplexity int) int
+		Height      func(childComplexity int) int
+		ID          func(childComplexity int) int
+		Locale      func(childComplexity int) int
+		Width       func(childComplexity int) int
+	}
+
+	PublicPost struct {
+		AttachmentID     func(childComplexity int) int
+		FirstPublishedAt func(childComplexity int) int
+		ID               func(childComplexity int) int
+		Kind             func(childComplexity int) int
+		Locale           func(childComplexity int) int
+		Markdown         func(childComplexity int) int
+		SeoDescription   func(childComplexity int) int
+		SeoMediaID       func(childComplexity int) int
+		SeoTitle         func(childComplexity int) int
+		Slug             func(childComplexity int) int
+		Title            func(childComplexity int) int
+	}
+
+	PublicPostRedirect struct {
+		Locale func(childComplexity int) int
+		Slug   func(childComplexity int) int
+	}
+
+	PublicPostRoute struct {
+		Post     func(childComplexity int) int
+		Redirect func(childComplexity int) int
+	}
+
 	PublicTag struct {
 		ID         func(childComplexity int) int
 		Identifier func(childComplexity int) int
@@ -261,18 +716,38 @@ type ComplexityRoot struct {
 	}
 
 	Query struct {
-		AdminAuthor           func(childComplexity int, selector model.AdminAuthorSelector) int
-		AdminAuthorHistory    func(childComplexity int, scope model.AuthorHistoryScope, first int, after *string) int
-		AdminAuthorRevision   func(childComplexity int, selector model.AuthorRevisionSelector) int
-		AdminAuthors          func(childComplexity int, locale model.Locale, first int, after *string) int
-		AdminTag              func(childComplexity int, selector model.AdminTagSelector) int
-		AdminTagHistory       func(childComplexity int, scope model.TagHistoryScope, first int, after *string) int
-		AdminTagRevision      func(childComplexity int, selector model.TagRevisionSelector) int
-		AdminTags             func(childComplexity int, locale model.Locale, first int, after *string) int
-		PublicAuthorBySlug    func(childComplexity int, slug string, locale model.Locale) int
-		PublicLocales         func(childComplexity int) int
-		PublicTagByIdentifier func(childComplexity int, identifier string, locale model.Locale) int
-		Viewer                func(childComplexity int) int
+		AdminAuthor               func(childComplexity int, selector model.AdminAuthorSelector) int
+		AdminAuthorHistory        func(childComplexity int, scope model.AuthorHistoryScope, first int, after *string) int
+		AdminAuthorRevision       func(childComplexity int, selector model.AuthorRevisionSelector) int
+		AdminAuthors              func(childComplexity int, locale model.Locale, first int, after *string) int
+		AdminExternalLink         func(childComplexity int, selector model.AdminExternalLinkSelector) int
+		AdminExternalLinkHistory  func(childComplexity int, scope model.ExternalLinkHistoryScope, first int, after *string) int
+		AdminExternalLinkRevision func(childComplexity int, selector model.ExternalLinkRevisionSelector) int
+		AdminExternalLinks        func(childComplexity int, locale model.Locale, first int, after *string) int
+		AdminMedia                func(childComplexity int, locale model.Locale, first int, after *string) int
+		AdminMediaFile            func(childComplexity int, selector model.AdminMediaFileSelector) int
+		AdminMediaHistory         func(childComplexity int, scope model.MediaTextScope, first int, after *string) int
+		AdminMediaRevision        func(childComplexity int, selector model.MediaRevisionSelector) int
+		AdminMediaText            func(childComplexity int, scope model.MediaTextScope) int
+		AdminPostDeletion         func(childComplexity int, selector model.AdminPostDeletionSelector) int
+		AdminPostDraft            func(childComplexity int, selector model.AdminPostDraftSelector) int
+		AdminPostHistory          func(childComplexity int, scope model.PostHistoryScope, first int, after *string) int
+		AdminPostPublication      func(childComplexity int, selector model.AdminPostPublicationSelector) int
+		AdminPostRevision         func(childComplexity int, selector model.PostHistoryRevisionSelector) int
+		AdminPosts                func(childComplexity int, filter model.AdminPostFilter, first int, after *string) int
+		AdminTag                  func(childComplexity int, selector model.AdminTagSelector) int
+		AdminTagHistory           func(childComplexity int, scope model.TagHistoryScope, first int, after *string) int
+		AdminTagRevision          func(childComplexity int, selector model.TagRevisionSelector) int
+		AdminTags                 func(childComplexity int, locale model.Locale, first int, after *string) int
+		MediaDownload             func(childComplexity int, selector model.MediaDownloadSelector) int
+		MediaUploadStatus         func(childComplexity int, uploadID uuid.UUID) int
+		PublicAuthorBySlug        func(childComplexity int, slug string, locale model.Locale) int
+		PublicExternalLink        func(childComplexity int, selector model.PublicExternalLinkSelector) int
+		PublicLocales             func(childComplexity int) int
+		PublicMedia               func(childComplexity int, input model.PublicMediaInput) int
+		PublicPostBySlug          func(childComplexity int, slug string, locale model.Locale) int
+		PublicTagByIdentifier     func(childComplexity int, identifier string, locale model.Locale) int
+		Viewer                    func(childComplexity int) int
 	}
 
 	TagCreated struct {
@@ -349,6 +824,11 @@ type ComplexityRoot struct {
 		ID   func(childComplexity int) int
 		Role func(childComplexity int) int
 	}
+
+	WithdrawnPostLocale struct {
+		Locale           func(childComplexity int) int
+		LocaleRevisionID func(childComplexity int) int
+	}
 }
 
 // endregion ***************************** api!.gotpl *****************************
@@ -356,6 +836,7 @@ type ComplexityRoot struct {
 // region    ************************** generated!.gotpl **************************
 
 type MutationResolver interface {
+	CreateExternalLink(ctx context.Context, input model.CreateExternalLinkInput) (model.CreateExternalLinkResult, error)
 	CreateTag(ctx context.Context, input model.CreateTagInput) (model.CreateTagResult, error)
 	EditAuthorShared(ctx context.Context, input model.EditAuthorSharedInput) (model.AuthorSharedResult, error)
 	RestoreAuthorShared(ctx context.Context, input model.RestoreAuthorSharedInput) (model.AuthorSharedResult, error)
@@ -367,6 +848,25 @@ type MutationResolver interface {
 	DisableUser(ctx context.Context, input model.DisableUserInput) (model.DisableUserResult, error)
 	ChangeUserRole(ctx context.Context, input model.ChangeUserRoleInput) (model.ChangeUserRoleResult, error)
 	ProvisionIdentity(ctx context.Context, input model.ProvisionIdentityInput) (model.ProvisionIdentityResult, error)
+	AddMediaLocale(ctx context.Context, input model.AddMediaLocaleInput) (model.MediaTranslationResult, error)
+	EditMediaTranslation(ctx context.Context, input model.EditMediaTranslationInput) (model.MediaTranslationResult, error)
+	RestoreMediaTranslation(ctx context.Context, input model.RestoreMediaTranslationInput) (model.MediaTranslationResult, error)
+	RestoreExternalLink(ctx context.Context, input model.RestoreExternalLinkInput) (model.ExternalLinkRestoreResult, error)
+	RetireExternalLink(ctx context.Context, input model.RetireExternalLinkInput) (model.ExternalLinkWriteResult, error)
+	EditExternalLinkTarget(ctx context.Context, input model.EditExternalLinkTargetInput) (model.ExternalLinkWriteResult, error)
+	EditExternalLinkTitle(ctx context.Context, input model.EditExternalLinkTitleInput) (model.ExternalLinkWriteResult, error)
+	AddExternalLinkLocale(ctx context.Context, input model.AddExternalLinkLocaleInput) (model.ExternalLinkWriteResult, error)
+	DeleteMedia(ctx context.Context, input model.DeleteMediaInput) (model.DeleteMediaResult, error)
+	CreateMediaUpload(ctx context.Context, input model.CreateMediaUploadInput) (model.CreateMediaUploadResult, error)
+	FinalizeMediaUpload(ctx context.Context, input model.FinalizeMediaUploadInput) (model.FinalizeMediaUploadResult, error)
+	CreatePost(ctx context.Context, input model.CreatePostInput) (model.CreatePostResult, error)
+	DeletePost(ctx context.Context, input model.DeletePostInput) (model.DeletePostResult, error)
+	SavePostTranslationDraft(ctx context.Context, input model.SavePostTranslationDraftInput) (model.SavePostTranslationDraftResult, error)
+	PublishPost(ctx context.Context, input model.PublishPostInput) (model.PublishPostResult, error)
+	RestorePost(ctx context.Context, input model.RestorePostInput) (model.RestorePostResult, error)
+	SavePostSharedDraft(ctx context.Context, input model.SavePostSharedDraftInput) (model.SavePostSharedDraftResult, error)
+	UnpublishPost(ctx context.Context, input model.UnpublishPostInput) (model.UnpublishPostResult, error)
+	UnpublishAllPostLocales(ctx context.Context, input model.UnpublishAllPostLocalesInput) (model.UnpublishAllPostLocalesResult, error)
 	EditTagIdentifier(ctx context.Context, input model.EditTagIdentifierInput) (model.TagWriteResult, error)
 	EditTagTitle(ctx context.Context, input model.EditTagTitleInput) (model.TagWriteResult, error)
 	AddTagLocale(ctx context.Context, input model.AddTagLocaleInput) (model.TagWriteResult, error)
@@ -382,6 +882,26 @@ type QueryResolver interface {
 	PublicAuthorBySlug(ctx context.Context, slug string, locale model.Locale) (*model.PublicAuthor, error)
 	Viewer(ctx context.Context) (*model.Viewer, error)
 	PublicLocales(ctx context.Context) ([]model.LocaleDefinition, error)
+	AdminMediaText(ctx context.Context, scope model.MediaTextScope) (*model.AdminMediaText, error)
+	AdminMediaHistory(ctx context.Context, scope model.MediaTextScope, first int, after *string) (*model.MediaTextHistoryPage, error)
+	AdminMediaRevision(ctx context.Context, selector model.MediaRevisionSelector) (*model.AdminMediaRevision, error)
+	AdminExternalLinks(ctx context.Context, locale model.Locale, first int, after *string) (*model.AdminExternalLinkListPage, error)
+	PublicExternalLink(ctx context.Context, selector model.PublicExternalLinkSelector) (*model.PublicExternalLink, error)
+	AdminExternalLink(ctx context.Context, selector model.AdminExternalLinkSelector) (*model.AdminExternalLink, error)
+	AdminExternalLinkHistory(ctx context.Context, scope model.ExternalLinkHistoryScope, first int, after *string) (*model.ExternalLinkHistoryPage, error)
+	AdminExternalLinkRevision(ctx context.Context, selector model.ExternalLinkRevisionSelector) (*model.AdminExternalLinkRevision, error)
+	MediaDownload(ctx context.Context, selector model.MediaDownloadSelector) (*model.MediaDownloadGrant, error)
+	AdminMediaFile(ctx context.Context, selector model.AdminMediaFileSelector) (*model.AdminMediaListEntry, error)
+	AdminMedia(ctx context.Context, locale model.Locale, first int, after *string) (*model.AdminMediaListPage, error)
+	MediaUploadStatus(ctx context.Context, uploadID uuid.UUID) (*model.MediaUploadStatus, error)
+	AdminPostDeletion(ctx context.Context, selector model.AdminPostDeletionSelector) (*model.AdminPostDeletion, error)
+	AdminPostDraft(ctx context.Context, selector model.AdminPostDraftSelector) (*model.AdminPostDraft, error)
+	AdminPostHistory(ctx context.Context, scope model.PostHistoryScope, first int, after *string) (*model.PostHistoryPage, error)
+	AdminPostRevision(ctx context.Context, selector model.PostHistoryRevisionSelector) (*model.AdminPostRevision, error)
+	AdminPosts(ctx context.Context, filter model.AdminPostFilter, first int, after *string) (*model.AdminPostListPage, error)
+	AdminPostPublication(ctx context.Context, selector model.AdminPostPublicationSelector) (*model.AdminPostPublication, error)
+	PublicMedia(ctx context.Context, input model.PublicMediaInput) (*model.PublicMedia, error)
+	PublicPostBySlug(ctx context.Context, slug string, locale model.Locale) (*model.PublicPostRoute, error)
 	PublicTagByIdentifier(ctx context.Context, identifier string, locale model.Locale) (*model.PublicTag, error)
 	AdminTag(ctx context.Context, selector model.AdminTagSelector) (*model.AdminTag, error)
 	AdminTags(ctx context.Context, locale model.Locale, first int, after *string) (*model.AdminTagListPage, error)
@@ -543,6 +1063,478 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.AdminAuthorTranslation.Name(childComplexity), true
+
+	case "AdminExternalLink.head":
+		if e.ComplexityRoot.AdminExternalLink.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLink.Head(childComplexity), true
+	case "AdminExternalLink.id":
+		if e.ComplexityRoot.AdminExternalLink.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLink.ID(childComplexity), true
+	case "AdminExternalLink.retired":
+		if e.ComplexityRoot.AdminExternalLink.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLink.Retired(childComplexity), true
+	case "AdminExternalLink.targetUrl":
+		if e.ComplexityRoot.AdminExternalLink.TargetURL == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLink.TargetURL(childComplexity), true
+	case "AdminExternalLink.translation":
+		if e.ComplexityRoot.AdminExternalLink.Translation == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLink.Translation(childComplexity), true
+
+	case "AdminExternalLinkListEntry.id":
+		if e.ComplexityRoot.AdminExternalLinkListEntry.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkListEntry.ID(childComplexity), true
+	case "AdminExternalLinkListEntry.retired":
+		if e.ComplexityRoot.AdminExternalLinkListEntry.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkListEntry.Retired(childComplexity), true
+	case "AdminExternalLinkListEntry.targetUrl":
+		if e.ComplexityRoot.AdminExternalLinkListEntry.TargetURL == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkListEntry.TargetURL(childComplexity), true
+	case "AdminExternalLinkListEntry.title":
+		if e.ComplexityRoot.AdminExternalLinkListEntry.Title == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkListEntry.Title(childComplexity), true
+
+	case "AdminExternalLinkListPage.endCursor":
+		if e.ComplexityRoot.AdminExternalLinkListPage.EndCursor == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkListPage.EndCursor(childComplexity), true
+	case "AdminExternalLinkListPage.entries":
+		if e.ComplexityRoot.AdminExternalLinkListPage.Entries == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkListPage.Entries(childComplexity), true
+	case "AdminExternalLinkListPage.hasNextPage":
+		if e.ComplexityRoot.AdminExternalLinkListPage.HasNextPage == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkListPage.HasNextPage(childComplexity), true
+
+	case "AdminExternalLinkRevision.restoredFrom":
+		if e.ComplexityRoot.AdminExternalLinkRevision.RestoredFrom == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkRevision.RestoredFrom(childComplexity), true
+	case "AdminExternalLinkRevision.shared":
+		if e.ComplexityRoot.AdminExternalLinkRevision.Shared == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkRevision.Shared(childComplexity), true
+	case "AdminExternalLinkRevision.summary":
+		if e.ComplexityRoot.AdminExternalLinkRevision.Summary == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkRevision.Summary(childComplexity), true
+	case "AdminExternalLinkRevision.translation":
+		if e.ComplexityRoot.AdminExternalLinkRevision.Translation == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkRevision.Translation(childComplexity), true
+
+	case "AdminExternalLinkTranslation.head":
+		if e.ComplexityRoot.AdminExternalLinkTranslation.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkTranslation.Head(childComplexity), true
+	case "AdminExternalLinkTranslation.locale":
+		if e.ComplexityRoot.AdminExternalLinkTranslation.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkTranslation.Locale(childComplexity), true
+	case "AdminExternalLinkTranslation.title":
+		if e.ComplexityRoot.AdminExternalLinkTranslation.Title == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminExternalLinkTranslation.Title(childComplexity), true
+
+	case "AdminMediaListEntry.alt":
+		if e.ComplexityRoot.AdminMediaListEntry.Alt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaListEntry.Alt(childComplexity), true
+	case "AdminMediaListEntry.byteLength":
+		if e.ComplexityRoot.AdminMediaListEntry.ByteLength == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaListEntry.ByteLength(childComplexity), true
+	case "AdminMediaListEntry.contentType":
+		if e.ComplexityRoot.AdminMediaListEntry.ContentType == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaListEntry.ContentType(childComplexity), true
+	case "AdminMediaListEntry.filename":
+		if e.ComplexityRoot.AdminMediaListEntry.Filename == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaListEntry.Filename(childComplexity), true
+	case "AdminMediaListEntry.height":
+		if e.ComplexityRoot.AdminMediaListEntry.Height == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaListEntry.Height(childComplexity), true
+	case "AdminMediaListEntry.id":
+		if e.ComplexityRoot.AdminMediaListEntry.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaListEntry.ID(childComplexity), true
+	case "AdminMediaListEntry.width":
+		if e.ComplexityRoot.AdminMediaListEntry.Width == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaListEntry.Width(childComplexity), true
+
+	case "AdminMediaListPage.endCursor":
+		if e.ComplexityRoot.AdminMediaListPage.EndCursor == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaListPage.EndCursor(childComplexity), true
+	case "AdminMediaListPage.entries":
+		if e.ComplexityRoot.AdminMediaListPage.Entries == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaListPage.Entries(childComplexity), true
+	case "AdminMediaListPage.hasNextPage":
+		if e.ComplexityRoot.AdminMediaListPage.HasNextPage == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaListPage.HasNextPage(childComplexity), true
+
+	case "AdminMediaRevision.alt":
+		if e.ComplexityRoot.AdminMediaRevision.Alt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaRevision.Alt(childComplexity), true
+	case "AdminMediaRevision.caption":
+		if e.ComplexityRoot.AdminMediaRevision.Caption == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaRevision.Caption(childComplexity), true
+	case "AdminMediaRevision.description":
+		if e.ComplexityRoot.AdminMediaRevision.Description == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaRevision.Description(childComplexity), true
+	case "AdminMediaRevision.restoredFrom":
+		if e.ComplexityRoot.AdminMediaRevision.RestoredFrom == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaRevision.RestoredFrom(childComplexity), true
+	case "AdminMediaRevision.summary":
+		if e.ComplexityRoot.AdminMediaRevision.Summary == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaRevision.Summary(childComplexity), true
+
+	case "AdminMediaText.alt":
+		if e.ComplexityRoot.AdminMediaText.Alt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaText.Alt(childComplexity), true
+	case "AdminMediaText.caption":
+		if e.ComplexityRoot.AdminMediaText.Caption == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaText.Caption(childComplexity), true
+	case "AdminMediaText.description":
+		if e.ComplexityRoot.AdminMediaText.Description == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaText.Description(childComplexity), true
+	case "AdminMediaText.head":
+		if e.ComplexityRoot.AdminMediaText.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminMediaText.Head(childComplexity), true
+
+	case "AdminPostDeletion.postId":
+		if e.ComplexityRoot.AdminPostDeletion.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDeletion.PostID(childComplexity), true
+	case "AdminPostDeletion.stateToken":
+		if e.ComplexityRoot.AdminPostDeletion.StateToken == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDeletion.StateToken(childComplexity), true
+
+	case "AdminPostDraft.attachmentId":
+		if e.ComplexityRoot.AdminPostDraft.AttachmentID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.AttachmentID(childComplexity), true
+	case "AdminPostDraft.authorIds":
+		if e.ComplexityRoot.AdminPostDraft.AuthorIds == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.AuthorIds(childComplexity), true
+	case "AdminPostDraft.draftRevisionId":
+		if e.ComplexityRoot.AdminPostDraft.DraftRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.DraftRevisionID(childComplexity), true
+	case "AdminPostDraft.draftVersion":
+		if e.ComplexityRoot.AdminPostDraft.DraftVersion == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.DraftVersion(childComplexity), true
+	case "AdminPostDraft.locale":
+		if e.ComplexityRoot.AdminPostDraft.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.Locale(childComplexity), true
+	case "AdminPostDraft.markdown":
+		if e.ComplexityRoot.AdminPostDraft.Markdown == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.Markdown(childComplexity), true
+	case "AdminPostDraft.postId":
+		if e.ComplexityRoot.AdminPostDraft.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.PostID(childComplexity), true
+	case "AdminPostDraft.publishedRevisionId":
+		if e.ComplexityRoot.AdminPostDraft.PublishedRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.PublishedRevisionID(childComplexity), true
+	case "AdminPostDraft.seoDescription":
+		if e.ComplexityRoot.AdminPostDraft.SeoDescription == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.SeoDescription(childComplexity), true
+	case "AdminPostDraft.seoMediaId":
+		if e.ComplexityRoot.AdminPostDraft.SeoMediaID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.SeoMediaID(childComplexity), true
+	case "AdminPostDraft.seoTitle":
+		if e.ComplexityRoot.AdminPostDraft.SeoTitle == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.SeoTitle(childComplexity), true
+	case "AdminPostDraft.sharedDraftRevisionId":
+		if e.ComplexityRoot.AdminPostDraft.SharedDraftRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.SharedDraftRevisionID(childComplexity), true
+	case "AdminPostDraft.sharedDraftVersion":
+		if e.ComplexityRoot.AdminPostDraft.SharedDraftVersion == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.SharedDraftVersion(childComplexity), true
+	case "AdminPostDraft.sharedPublishedRevisionId":
+		if e.ComplexityRoot.AdminPostDraft.SharedPublishedRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.SharedPublishedRevisionID(childComplexity), true
+	case "AdminPostDraft.slug":
+		if e.ComplexityRoot.AdminPostDraft.Slug == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.Slug(childComplexity), true
+	case "AdminPostDraft.tagIds":
+		if e.ComplexityRoot.AdminPostDraft.TagIds == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.TagIds(childComplexity), true
+	case "AdminPostDraft.title":
+		if e.ComplexityRoot.AdminPostDraft.Title == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostDraft.Title(childComplexity), true
+
+	case "AdminPostListEntry.id":
+		if e.ComplexityRoot.AdminPostListEntry.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostListEntry.ID(childComplexity), true
+	case "AdminPostListEntry.kind":
+		if e.ComplexityRoot.AdminPostListEntry.Kind == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostListEntry.Kind(childComplexity), true
+	case "AdminPostListEntry.published":
+		if e.ComplexityRoot.AdminPostListEntry.Published == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostListEntry.Published(childComplexity), true
+	case "AdminPostListEntry.slug":
+		if e.ComplexityRoot.AdminPostListEntry.Slug == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostListEntry.Slug(childComplexity), true
+	case "AdminPostListEntry.title":
+		if e.ComplexityRoot.AdminPostListEntry.Title == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostListEntry.Title(childComplexity), true
+	case "AdminPostListEntry.updatedAt":
+		if e.ComplexityRoot.AdminPostListEntry.UpdatedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostListEntry.UpdatedAt(childComplexity), true
+
+	case "AdminPostListPage.endCursor":
+		if e.ComplexityRoot.AdminPostListPage.EndCursor == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostListPage.EndCursor(childComplexity), true
+	case "AdminPostListPage.entries":
+		if e.ComplexityRoot.AdminPostListPage.Entries == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostListPage.Entries(childComplexity), true
+	case "AdminPostListPage.hasNextPage":
+		if e.ComplexityRoot.AdminPostListPage.HasNextPage == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostListPage.HasNextPage(childComplexity), true
+
+	case "AdminPostPublication.locales":
+		if e.ComplexityRoot.AdminPostPublication.Locales == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostPublication.Locales(childComplexity), true
+	case "AdminPostPublication.postId":
+		if e.ComplexityRoot.AdminPostPublication.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostPublication.PostID(childComplexity), true
+	case "AdminPostPublication.sharedRevisionId":
+		if e.ComplexityRoot.AdminPostPublication.SharedRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostPublication.SharedRevisionID(childComplexity), true
+
+	case "AdminPostPublicationLocale.enabled":
+		if e.ComplexityRoot.AdminPostPublicationLocale.Enabled == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostPublicationLocale.Enabled(childComplexity), true
+	case "AdminPostPublicationLocale.locale":
+		if e.ComplexityRoot.AdminPostPublicationLocale.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostPublicationLocale.Locale(childComplexity), true
+	case "AdminPostPublicationLocale.localeRevisionId":
+		if e.ComplexityRoot.AdminPostPublicationLocale.LocaleRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostPublicationLocale.LocaleRevisionID(childComplexity), true
+
+	case "AdminPostRevision.localized":
+		if e.ComplexityRoot.AdminPostRevision.Localized == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostRevision.Localized(childComplexity), true
+	case "AdminPostRevision.revisionId":
+		if e.ComplexityRoot.AdminPostRevision.RevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostRevision.RevisionID(childComplexity), true
+	case "AdminPostRevision.sequence":
+		if e.ComplexityRoot.AdminPostRevision.Sequence == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostRevision.Sequence(childComplexity), true
+	case "AdminPostRevision.shared":
+		if e.ComplexityRoot.AdminPostRevision.Shared == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AdminPostRevision.Shared(childComplexity), true
 
 	case "AdminTag.head":
 		if e.ComplexityRoot.AdminTag.Head == nil {
@@ -898,6 +1890,214 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.CommandConflict.Code(childComplexity), true
 
+	case "ExternalLinkCreated.externalLinkId":
+		if e.ComplexityRoot.ExternalLinkCreated.ExternalLinkID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkCreated.ExternalLinkID(childComplexity), true
+	case "ExternalLinkCreated.globalRevisionId":
+		if e.ComplexityRoot.ExternalLinkCreated.GlobalRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkCreated.GlobalRevisionID(childComplexity), true
+	case "ExternalLinkCreated.localeRevisionId":
+		if e.ComplexityRoot.ExternalLinkCreated.LocaleRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkCreated.LocaleRevisionID(childComplexity), true
+
+	case "ExternalLinkCreationInvalidInput.field":
+		if e.ComplexityRoot.ExternalLinkCreationInvalidInput.Field == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkCreationInvalidInput.Field(childComplexity), true
+
+	case "ExternalLinkCreationRejected.code":
+		if e.ComplexityRoot.ExternalLinkCreationRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkCreationRejected.Code(childComplexity), true
+
+	case "ExternalLinkHead.revisionId":
+		if e.ComplexityRoot.ExternalLinkHead.RevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkHead.RevisionID(childComplexity), true
+	case "ExternalLinkHead.version":
+		if e.ComplexityRoot.ExternalLinkHead.Version == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkHead.Version(childComplexity), true
+
+	case "ExternalLinkHistoryEntry.action":
+		if e.ComplexityRoot.ExternalLinkHistoryEntry.Action == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkHistoryEntry.Action(childComplexity), true
+	case "ExternalLinkHistoryEntry.createdAt":
+		if e.ComplexityRoot.ExternalLinkHistoryEntry.CreatedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkHistoryEntry.CreatedAt(childComplexity), true
+	case "ExternalLinkHistoryEntry.head":
+		if e.ComplexityRoot.ExternalLinkHistoryEntry.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkHistoryEntry.Head(childComplexity), true
+
+	case "ExternalLinkHistoryPage.endCursor":
+		if e.ComplexityRoot.ExternalLinkHistoryPage.EndCursor == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkHistoryPage.EndCursor(childComplexity), true
+	case "ExternalLinkHistoryPage.entries":
+		if e.ComplexityRoot.ExternalLinkHistoryPage.Entries == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkHistoryPage.Entries(childComplexity), true
+	case "ExternalLinkHistoryPage.hasNextPage":
+		if e.ComplexityRoot.ExternalLinkHistoryPage.HasNextPage == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkHistoryPage.HasNextPage(childComplexity), true
+
+	case "ExternalLinkRestoreInvalidInput.field":
+		if e.ComplexityRoot.ExternalLinkRestoreInvalidInput.Field == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkRestoreInvalidInput.Field(childComplexity), true
+
+	case "ExternalLinkRestoreRejected.code":
+		if e.ComplexityRoot.ExternalLinkRestoreRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkRestoreRejected.Code(childComplexity), true
+
+	case "ExternalLinkRestoreStale.current":
+		if e.ComplexityRoot.ExternalLinkRestoreStale.Current == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkRestoreStale.Current(childComplexity), true
+	case "ExternalLinkRestoreStale.retired":
+		if e.ComplexityRoot.ExternalLinkRestoreStale.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkRestoreStale.Retired(childComplexity), true
+
+	case "ExternalLinkRestored.head":
+		if e.ComplexityRoot.ExternalLinkRestored.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkRestored.Head(childComplexity), true
+	case "ExternalLinkRestored.linkId":
+		if e.ComplexityRoot.ExternalLinkRestored.LinkID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkRestored.LinkID(childComplexity), true
+	case "ExternalLinkRestored.locale":
+		if e.ComplexityRoot.ExternalLinkRestored.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkRestored.Locale(childComplexity), true
+	case "ExternalLinkRestored.retired":
+		if e.ComplexityRoot.ExternalLinkRestored.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkRestored.Retired(childComplexity), true
+
+	case "ExternalLinkSharedSnapshot.retired":
+		if e.ComplexityRoot.ExternalLinkSharedSnapshot.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkSharedSnapshot.Retired(childComplexity), true
+	case "ExternalLinkSharedSnapshot.targetUrl":
+		if e.ComplexityRoot.ExternalLinkSharedSnapshot.TargetURL == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkSharedSnapshot.TargetURL(childComplexity), true
+
+	case "ExternalLinkTranslationSnapshot.locale":
+		if e.ComplexityRoot.ExternalLinkTranslationSnapshot.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkTranslationSnapshot.Locale(childComplexity), true
+	case "ExternalLinkTranslationSnapshot.title":
+		if e.ComplexityRoot.ExternalLinkTranslationSnapshot.Title == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkTranslationSnapshot.Title(childComplexity), true
+
+	case "ExternalLinkWriteInvalidInput.field":
+		if e.ComplexityRoot.ExternalLinkWriteInvalidInput.Field == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkWriteInvalidInput.Field(childComplexity), true
+
+	case "ExternalLinkWriteRejected.code":
+		if e.ComplexityRoot.ExternalLinkWriteRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkWriteRejected.Code(childComplexity), true
+
+	case "ExternalLinkWriteStale.current":
+		if e.ComplexityRoot.ExternalLinkWriteStale.Current == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkWriteStale.Current(childComplexity), true
+
+	case "ExternalLinkWritten.head":
+		if e.ComplexityRoot.ExternalLinkWritten.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkWritten.Head(childComplexity), true
+	case "ExternalLinkWritten.linkId":
+		if e.ComplexityRoot.ExternalLinkWritten.LinkID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkWritten.LinkID(childComplexity), true
+	case "ExternalLinkWritten.locale":
+		if e.ComplexityRoot.ExternalLinkWritten.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkWritten.Locale(childComplexity), true
+	case "ExternalLinkWritten.retired":
+		if e.ComplexityRoot.ExternalLinkWritten.Retired == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ExternalLinkWritten.Retired(childComplexity), true
+
 	case "LocaleDefinition.code":
 		if e.ComplexityRoot.LocaleDefinition.Code == nil {
 			break
@@ -917,6 +2117,211 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.LocaleDefinition.IsDefault(childComplexity), true
 
+	case "MediaDeleteRejected.code":
+		if e.ComplexityRoot.MediaDeleteRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaDeleteRejected.Code(childComplexity), true
+
+	case "MediaDeleted.deletedAt":
+		if e.ComplexityRoot.MediaDeleted.DeletedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaDeleted.DeletedAt(childComplexity), true
+	case "MediaDeleted.mediaId":
+		if e.ComplexityRoot.MediaDeleted.MediaID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaDeleted.MediaID(childComplexity), true
+
+	case "MediaDownloadGrant.expiresAt":
+		if e.ComplexityRoot.MediaDownloadGrant.ExpiresAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaDownloadGrant.ExpiresAt(childComplexity), true
+	case "MediaDownloadGrant.url":
+		if e.ComplexityRoot.MediaDownloadGrant.URL == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaDownloadGrant.URL(childComplexity), true
+
+	case "MediaTextHead.revisionId":
+		if e.ComplexityRoot.MediaTextHead.RevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTextHead.RevisionID(childComplexity), true
+	case "MediaTextHead.version":
+		if e.ComplexityRoot.MediaTextHead.Version == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTextHead.Version(childComplexity), true
+
+	case "MediaTextHistoryEntry.action":
+		if e.ComplexityRoot.MediaTextHistoryEntry.Action == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTextHistoryEntry.Action(childComplexity), true
+	case "MediaTextHistoryEntry.createdAt":
+		if e.ComplexityRoot.MediaTextHistoryEntry.CreatedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTextHistoryEntry.CreatedAt(childComplexity), true
+	case "MediaTextHistoryEntry.head":
+		if e.ComplexityRoot.MediaTextHistoryEntry.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTextHistoryEntry.Head(childComplexity), true
+
+	case "MediaTextHistoryPage.endCursor":
+		if e.ComplexityRoot.MediaTextHistoryPage.EndCursor == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTextHistoryPage.EndCursor(childComplexity), true
+	case "MediaTextHistoryPage.entries":
+		if e.ComplexityRoot.MediaTextHistoryPage.Entries == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTextHistoryPage.Entries(childComplexity), true
+	case "MediaTextHistoryPage.hasNextPage":
+		if e.ComplexityRoot.MediaTextHistoryPage.HasNextPage == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTextHistoryPage.HasNextPage(childComplexity), true
+
+	case "MediaTranslationAccepted.head":
+		if e.ComplexityRoot.MediaTranslationAccepted.Head == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTranslationAccepted.Head(childComplexity), true
+	case "MediaTranslationAccepted.locale":
+		if e.ComplexityRoot.MediaTranslationAccepted.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTranslationAccepted.Locale(childComplexity), true
+	case "MediaTranslationAccepted.mediaId":
+		if e.ComplexityRoot.MediaTranslationAccepted.MediaID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTranslationAccepted.MediaID(childComplexity), true
+	case "MediaTranslationAccepted.unchanged":
+		if e.ComplexityRoot.MediaTranslationAccepted.Unchanged == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTranslationAccepted.Unchanged(childComplexity), true
+
+	case "MediaTranslationInvalid.code":
+		if e.ComplexityRoot.MediaTranslationInvalid.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTranslationInvalid.Code(childComplexity), true
+
+	case "MediaTranslationRejected.code":
+		if e.ComplexityRoot.MediaTranslationRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaTranslationRejected.Code(childComplexity), true
+
+	case "MediaUploadCreated.checksumSha256":
+		if e.ComplexityRoot.MediaUploadCreated.ChecksumSha256 == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadCreated.ChecksumSha256(childComplexity), true
+	case "MediaUploadCreated.contentType":
+		if e.ComplexityRoot.MediaUploadCreated.ContentType == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadCreated.ContentType(childComplexity), true
+	case "MediaUploadCreated.expiresAt":
+		if e.ComplexityRoot.MediaUploadCreated.ExpiresAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadCreated.ExpiresAt(childComplexity), true
+	case "MediaUploadCreated.putUrl":
+		if e.ComplexityRoot.MediaUploadCreated.PutURL == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadCreated.PutURL(childComplexity), true
+	case "MediaUploadCreated.uploadId":
+		if e.ComplexityRoot.MediaUploadCreated.UploadID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadCreated.UploadID(childComplexity), true
+
+	case "MediaUploadFinalized.jobId":
+		if e.ComplexityRoot.MediaUploadFinalized.JobID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadFinalized.JobID(childComplexity), true
+	case "MediaUploadFinalized.uploadId":
+		if e.ComplexityRoot.MediaUploadFinalized.UploadID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadFinalized.UploadID(childComplexity), true
+
+	case "MediaUploadRejected.code":
+		if e.ComplexityRoot.MediaUploadRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadRejected.Code(childComplexity), true
+
+	case "MediaUploadStatus.expiresAt":
+		if e.ComplexityRoot.MediaUploadStatus.ExpiresAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadStatus.ExpiresAt(childComplexity), true
+	case "MediaUploadStatus.jobId":
+		if e.ComplexityRoot.MediaUploadStatus.JobID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadStatus.JobID(childComplexity), true
+	case "MediaUploadStatus.mediaId":
+		if e.ComplexityRoot.MediaUploadStatus.MediaID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadStatus.MediaID(childComplexity), true
+	case "MediaUploadStatus.state":
+		if e.ComplexityRoot.MediaUploadStatus.State == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadStatus.State(childComplexity), true
+	case "MediaUploadStatus.uploadId":
+		if e.ComplexityRoot.MediaUploadStatus.UploadID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MediaUploadStatus.UploadID(childComplexity), true
+
 	case "Mutation.addAuthorTranslation":
 		if e.ComplexityRoot.Mutation.AddAuthorTranslation == nil {
 			break
@@ -928,6 +2333,28 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.AddAuthorTranslation(childComplexity, args["input"].(model.AddAuthorTranslationInput)), true
+	case "Mutation.addExternalLinkLocale":
+		if e.ComplexityRoot.Mutation.AddExternalLinkLocale == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_addExternalLinkLocale_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.AddExternalLinkLocale(childComplexity, args["input"].(model.AddExternalLinkLocaleInput)), true
+	case "Mutation.addMediaLocale":
+		if e.ComplexityRoot.Mutation.AddMediaLocale == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_addMediaLocale_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.AddMediaLocale(childComplexity, args["input"].(model.AddMediaLocaleInput)), true
 	case "Mutation.addTagLocale":
 		if e.ComplexityRoot.Mutation.AddTagLocale == nil {
 			break
@@ -961,6 +2388,39 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.CreateAuthor(childComplexity, args["input"].(model.CreateAuthorInput)), true
+	case "Mutation.createExternalLink":
+		if e.ComplexityRoot.Mutation.CreateExternalLink == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_createExternalLink_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.CreateExternalLink(childComplexity, args["input"].(model.CreateExternalLinkInput)), true
+	case "Mutation.createMediaUpload":
+		if e.ComplexityRoot.Mutation.CreateMediaUpload == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_createMediaUpload_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.CreateMediaUpload(childComplexity, args["input"].(model.CreateMediaUploadInput)), true
+	case "Mutation.createPost":
+		if e.ComplexityRoot.Mutation.CreatePost == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_createPost_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.CreatePost(childComplexity, args["input"].(model.CreatePostInput)), true
 	case "Mutation.createTag":
 		if e.ComplexityRoot.Mutation.CreateTag == nil {
 			break
@@ -972,6 +2432,28 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.CreateTag(childComplexity, args["input"].(model.CreateTagInput)), true
+	case "Mutation.deleteMedia":
+		if e.ComplexityRoot.Mutation.DeleteMedia == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_deleteMedia_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.DeleteMedia(childComplexity, args["input"].(model.DeleteMediaInput)), true
+	case "Mutation.deletePost":
+		if e.ComplexityRoot.Mutation.DeletePost == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_deletePost_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.DeletePost(childComplexity, args["input"].(model.DeletePostInput)), true
 	case "Mutation.disableUser":
 		if e.ComplexityRoot.Mutation.DisableUser == nil {
 			break
@@ -1005,6 +2487,39 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.EditAuthorTranslation(childComplexity, args["input"].(model.EditAuthorTranslationInput)), true
+	case "Mutation.editExternalLinkTarget":
+		if e.ComplexityRoot.Mutation.EditExternalLinkTarget == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_editExternalLinkTarget_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.EditExternalLinkTarget(childComplexity, args["input"].(model.EditExternalLinkTargetInput)), true
+	case "Mutation.editExternalLinkTitle":
+		if e.ComplexityRoot.Mutation.EditExternalLinkTitle == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_editExternalLinkTitle_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.EditExternalLinkTitle(childComplexity, args["input"].(model.EditExternalLinkTitleInput)), true
+	case "Mutation.editMediaTranslation":
+		if e.ComplexityRoot.Mutation.EditMediaTranslation == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_editMediaTranslation_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.EditMediaTranslation(childComplexity, args["input"].(model.EditMediaTranslationInput)), true
 	case "Mutation.editTagIdentifier":
 		if e.ComplexityRoot.Mutation.EditTagIdentifier == nil {
 			break
@@ -1027,6 +2542,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.EditTagTitle(childComplexity, args["input"].(model.EditTagTitleInput)), true
+	case "Mutation.finalizeMediaUpload":
+		if e.ComplexityRoot.Mutation.FinalizeMediaUpload == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_finalizeMediaUpload_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.FinalizeMediaUpload(childComplexity, args["input"].(model.FinalizeMediaUploadInput)), true
 	case "Mutation.provisionIdentity":
 		if e.ComplexityRoot.Mutation.ProvisionIdentity == nil {
 			break
@@ -1038,6 +2564,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.ProvisionIdentity(childComplexity, args["input"].(model.ProvisionIdentityInput)), true
+	case "Mutation.publishPost":
+		if e.ComplexityRoot.Mutation.PublishPost == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_publishPost_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.PublishPost(childComplexity, args["input"].(model.PublishPostInput)), true
 	case "Mutation.restoreAuthorShared":
 		if e.ComplexityRoot.Mutation.RestoreAuthorShared == nil {
 			break
@@ -1060,6 +2597,39 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.RestoreAuthorTranslation(childComplexity, args["input"].(model.RestoreAuthorTranslationInput)), true
+	case "Mutation.restoreExternalLink":
+		if e.ComplexityRoot.Mutation.RestoreExternalLink == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_restoreExternalLink_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RestoreExternalLink(childComplexity, args["input"].(model.RestoreExternalLinkInput)), true
+	case "Mutation.restoreMediaTranslation":
+		if e.ComplexityRoot.Mutation.RestoreMediaTranslation == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_restoreMediaTranslation_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RestoreMediaTranslation(childComplexity, args["input"].(model.RestoreMediaTranslationInput)), true
+	case "Mutation.restorePost":
+		if e.ComplexityRoot.Mutation.RestorePost == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_restorePost_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RestorePost(childComplexity, args["input"].(model.RestorePostInput)), true
 	case "Mutation.restoreTagShared":
 		if e.ComplexityRoot.Mutation.RestoreTagShared == nil {
 			break
@@ -1093,6 +2663,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.RetireAuthor(childComplexity, args["input"].(model.RetireAuthorInput)), true
+	case "Mutation.retireExternalLink":
+		if e.ComplexityRoot.Mutation.RetireExternalLink == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_retireExternalLink_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RetireExternalLink(childComplexity, args["input"].(model.RetireExternalLinkInput)), true
 	case "Mutation.retireTag":
 		if e.ComplexityRoot.Mutation.RetireTag == nil {
 			break
@@ -1104,6 +2685,446 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.RetireTag(childComplexity, args["input"].(model.RetireTagInput)), true
+	case "Mutation.savePostSharedDraft":
+		if e.ComplexityRoot.Mutation.SavePostSharedDraft == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_savePostSharedDraft_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.SavePostSharedDraft(childComplexity, args["input"].(model.SavePostSharedDraftInput)), true
+	case "Mutation.savePostTranslationDraft":
+		if e.ComplexityRoot.Mutation.SavePostTranslationDraft == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_savePostTranslationDraft_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.SavePostTranslationDraft(childComplexity, args["input"].(model.SavePostTranslationDraftInput)), true
+	case "Mutation.unpublishAllPostLocales":
+		if e.ComplexityRoot.Mutation.UnpublishAllPostLocales == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_unpublishAllPostLocales_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.UnpublishAllPostLocales(childComplexity, args["input"].(model.UnpublishAllPostLocalesInput)), true
+	case "Mutation.unpublishPost":
+		if e.ComplexityRoot.Mutation.UnpublishPost == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_unpublishPost_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.UnpublishPost(childComplexity, args["input"].(model.UnpublishPostInput)), true
+
+	case "PostCreated.globalRevisionId":
+		if e.ComplexityRoot.PostCreated.GlobalRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostCreated.GlobalRevisionID(childComplexity), true
+	case "PostCreated.locale":
+		if e.ComplexityRoot.PostCreated.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostCreated.Locale(childComplexity), true
+	case "PostCreated.postId":
+		if e.ComplexityRoot.PostCreated.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostCreated.PostID(childComplexity), true
+	case "PostCreated.revisionId":
+		if e.ComplexityRoot.PostCreated.RevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostCreated.RevisionID(childComplexity), true
+
+	case "PostCreationRejected.code":
+		if e.ComplexityRoot.PostCreationRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostCreationRejected.Code(childComplexity), true
+	case "PostCreationRejected.linkIndex":
+		if e.ComplexityRoot.PostCreationRejected.LinkIndex == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostCreationRejected.LinkIndex(childComplexity), true
+
+	case "PostDeleteRejected.code":
+		if e.ComplexityRoot.PostDeleteRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostDeleteRejected.Code(childComplexity), true
+
+	case "PostDeleted.deletedAt":
+		if e.ComplexityRoot.PostDeleted.DeletedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostDeleted.DeletedAt(childComplexity), true
+	case "PostDeleted.postId":
+		if e.ComplexityRoot.PostDeleted.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostDeleted.PostID(childComplexity), true
+
+	case "PostDraftRejected.code":
+		if e.ComplexityRoot.PostDraftRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostDraftRejected.Code(childComplexity), true
+	case "PostDraftRejected.linkIndex":
+		if e.ComplexityRoot.PostDraftRejected.LinkIndex == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostDraftRejected.LinkIndex(childComplexity), true
+
+	case "PostDraftSaved.locale":
+		if e.ComplexityRoot.PostDraftSaved.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostDraftSaved.Locale(childComplexity), true
+	case "PostDraftSaved.postId":
+		if e.ComplexityRoot.PostDraftSaved.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostDraftSaved.PostID(childComplexity), true
+	case "PostDraftSaved.revisionId":
+		if e.ComplexityRoot.PostDraftSaved.RevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostDraftSaved.RevisionID(childComplexity), true
+	case "PostDraftSaved.version":
+		if e.ComplexityRoot.PostDraftSaved.Version == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostDraftSaved.Version(childComplexity), true
+
+	case "PostHistoryEntry.createdAt":
+		if e.ComplexityRoot.PostHistoryEntry.CreatedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryEntry.CreatedAt(childComplexity), true
+	case "PostHistoryEntry.isCurrentDraft":
+		if e.ComplexityRoot.PostHistoryEntry.IsCurrentDraft == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryEntry.IsCurrentDraft(childComplexity), true
+	case "PostHistoryEntry.isCurrentPublished":
+		if e.ComplexityRoot.PostHistoryEntry.IsCurrentPublished == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryEntry.IsCurrentPublished(childComplexity), true
+	case "PostHistoryEntry.origin":
+		if e.ComplexityRoot.PostHistoryEntry.Origin == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryEntry.Origin(childComplexity), true
+	case "PostHistoryEntry.revisionId":
+		if e.ComplexityRoot.PostHistoryEntry.RevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryEntry.RevisionID(childComplexity), true
+	case "PostHistoryEntry.saveKind":
+		if e.ComplexityRoot.PostHistoryEntry.SaveKind == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryEntry.SaveKind(childComplexity), true
+	case "PostHistoryEntry.sequence":
+		if e.ComplexityRoot.PostHistoryEntry.Sequence == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryEntry.Sequence(childComplexity), true
+	case "PostHistoryEntry.sourceChangeId":
+		if e.ComplexityRoot.PostHistoryEntry.SourceChangeID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryEntry.SourceChangeID(childComplexity), true
+	case "PostHistoryEntry.sourceRevisionId":
+		if e.ComplexityRoot.PostHistoryEntry.SourceRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryEntry.SourceRevisionID(childComplexity), true
+
+	case "PostHistoryPage.endCursor":
+		if e.ComplexityRoot.PostHistoryPage.EndCursor == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryPage.EndCursor(childComplexity), true
+	case "PostHistoryPage.entries":
+		if e.ComplexityRoot.PostHistoryPage.Entries == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryPage.Entries(childComplexity), true
+	case "PostHistoryPage.hasNextPage":
+		if e.ComplexityRoot.PostHistoryPage.HasNextPage == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostHistoryPage.HasNextPage(childComplexity), true
+
+	case "PostLocalizedHistorySnapshot.locale":
+		if e.ComplexityRoot.PostLocalizedHistorySnapshot.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostLocalizedHistorySnapshot.Locale(childComplexity), true
+	case "PostLocalizedHistorySnapshot.markdown":
+		if e.ComplexityRoot.PostLocalizedHistorySnapshot.Markdown == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostLocalizedHistorySnapshot.Markdown(childComplexity), true
+	case "PostLocalizedHistorySnapshot.seoDescription":
+		if e.ComplexityRoot.PostLocalizedHistorySnapshot.SeoDescription == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostLocalizedHistorySnapshot.SeoDescription(childComplexity), true
+	case "PostLocalizedHistorySnapshot.seoMediaId":
+		if e.ComplexityRoot.PostLocalizedHistorySnapshot.SeoMediaID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostLocalizedHistorySnapshot.SeoMediaID(childComplexity), true
+	case "PostLocalizedHistorySnapshot.seoTitle":
+		if e.ComplexityRoot.PostLocalizedHistorySnapshot.SeoTitle == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostLocalizedHistorySnapshot.SeoTitle(childComplexity), true
+	case "PostLocalizedHistorySnapshot.slug":
+		if e.ComplexityRoot.PostLocalizedHistorySnapshot.Slug == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostLocalizedHistorySnapshot.Slug(childComplexity), true
+	case "PostLocalizedHistorySnapshot.sourceRevisionId":
+		if e.ComplexityRoot.PostLocalizedHistorySnapshot.SourceRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostLocalizedHistorySnapshot.SourceRevisionID(childComplexity), true
+	case "PostLocalizedHistorySnapshot.title":
+		if e.ComplexityRoot.PostLocalizedHistorySnapshot.Title == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostLocalizedHistorySnapshot.Title(childComplexity), true
+
+	case "PostPublishRejected.code":
+		if e.ComplexityRoot.PostPublishRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostPublishRejected.Code(childComplexity), true
+
+	case "PostPublished.firstPublishedAt":
+		if e.ComplexityRoot.PostPublished.FirstPublishedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostPublished.FirstPublishedAt(childComplexity), true
+	case "PostPublished.locale":
+		if e.ComplexityRoot.PostPublished.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostPublished.Locale(childComplexity), true
+	case "PostPublished.localeRevisionId":
+		if e.ComplexityRoot.PostPublished.LocaleRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostPublished.LocaleRevisionID(childComplexity), true
+	case "PostPublished.postId":
+		if e.ComplexityRoot.PostPublished.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostPublished.PostID(childComplexity), true
+	case "PostPublished.sharedRevisionId":
+		if e.ComplexityRoot.PostPublished.SharedRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostPublished.SharedRevisionID(childComplexity), true
+
+	case "PostRestoreRejected.code":
+		if e.ComplexityRoot.PostRestoreRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostRestoreRejected.Code(childComplexity), true
+
+	case "PostRestored.locale":
+		if e.ComplexityRoot.PostRestored.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostRestored.Locale(childComplexity), true
+	case "PostRestored.postId":
+		if e.ComplexityRoot.PostRestored.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostRestored.PostID(childComplexity), true
+	case "PostRestored.revisionId":
+		if e.ComplexityRoot.PostRestored.RevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostRestored.RevisionID(childComplexity), true
+	case "PostRestored.sourceRevisionId":
+		if e.ComplexityRoot.PostRestored.SourceRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostRestored.SourceRevisionID(childComplexity), true
+	case "PostRestored.version":
+		if e.ComplexityRoot.PostRestored.Version == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostRestored.Version(childComplexity), true
+
+	case "PostSharedDraftSaved.postId":
+		if e.ComplexityRoot.PostSharedDraftSaved.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostSharedDraftSaved.PostID(childComplexity), true
+	case "PostSharedDraftSaved.revisionId":
+		if e.ComplexityRoot.PostSharedDraftSaved.RevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostSharedDraftSaved.RevisionID(childComplexity), true
+	case "PostSharedDraftSaved.version":
+		if e.ComplexityRoot.PostSharedDraftSaved.Version == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostSharedDraftSaved.Version(childComplexity), true
+
+	case "PostSharedHistorySnapshot.attachmentId":
+		if e.ComplexityRoot.PostSharedHistorySnapshot.AttachmentID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostSharedHistorySnapshot.AttachmentID(childComplexity), true
+	case "PostSharedHistorySnapshot.authorIds":
+		if e.ComplexityRoot.PostSharedHistorySnapshot.AuthorIds == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostSharedHistorySnapshot.AuthorIds(childComplexity), true
+	case "PostSharedHistorySnapshot.tagIds":
+		if e.ComplexityRoot.PostSharedHistorySnapshot.TagIds == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostSharedHistorySnapshot.TagIds(childComplexity), true
+
+	case "PostUnpublishRejected.code":
+		if e.ComplexityRoot.PostUnpublishRejected.Code == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostUnpublishRejected.Code(childComplexity), true
+
+	case "PostUnpublished.firstPublishedAt":
+		if e.ComplexityRoot.PostUnpublished.FirstPublishedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostUnpublished.FirstPublishedAt(childComplexity), true
+	case "PostUnpublished.locale":
+		if e.ComplexityRoot.PostUnpublished.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostUnpublished.Locale(childComplexity), true
+	case "PostUnpublished.localeRevisionId":
+		if e.ComplexityRoot.PostUnpublished.LocaleRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostUnpublished.LocaleRevisionID(childComplexity), true
+	case "PostUnpublished.postId":
+		if e.ComplexityRoot.PostUnpublished.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostUnpublished.PostID(childComplexity), true
+	case "PostUnpublished.sharedRevisionId":
+		if e.ComplexityRoot.PostUnpublished.SharedRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostUnpublished.SharedRevisionID(childComplexity), true
+
+	case "PostWideUnpublished.firstPublishedAt":
+		if e.ComplexityRoot.PostWideUnpublished.FirstPublishedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostWideUnpublished.FirstPublishedAt(childComplexity), true
+	case "PostWideUnpublished.locales":
+		if e.ComplexityRoot.PostWideUnpublished.Locales == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostWideUnpublished.Locales(childComplexity), true
+	case "PostWideUnpublished.postId":
+		if e.ComplexityRoot.PostWideUnpublished.PostID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostWideUnpublished.PostID(childComplexity), true
+	case "PostWideUnpublished.sharedRevisionId":
+		if e.ComplexityRoot.PostWideUnpublished.SharedRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PostWideUnpublished.SharedRevisionID(childComplexity), true
 
 	case "ProvisionAccepted.jobId":
 		if e.ComplexityRoot.ProvisionAccepted.JobID == nil {
@@ -1169,6 +3190,179 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.PublicAuthorAvatar.ID(childComplexity), true
+
+	case "PublicExternalLink.id":
+		if e.ComplexityRoot.PublicExternalLink.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicExternalLink.ID(childComplexity), true
+	case "PublicExternalLink.locale":
+		if e.ComplexityRoot.PublicExternalLink.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicExternalLink.Locale(childComplexity), true
+	case "PublicExternalLink.targetUrl":
+		if e.ComplexityRoot.PublicExternalLink.TargetURL == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicExternalLink.TargetURL(childComplexity), true
+	case "PublicExternalLink.title":
+		if e.ComplexityRoot.PublicExternalLink.Title == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicExternalLink.Title(childComplexity), true
+
+	case "PublicMedia.alt":
+		if e.ComplexityRoot.PublicMedia.Alt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicMedia.Alt(childComplexity), true
+	case "PublicMedia.byteLength":
+		if e.ComplexityRoot.PublicMedia.ByteLength == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicMedia.ByteLength(childComplexity), true
+	case "PublicMedia.caption":
+		if e.ComplexityRoot.PublicMedia.Caption == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicMedia.Caption(childComplexity), true
+	case "PublicMedia.contentType":
+		if e.ComplexityRoot.PublicMedia.ContentType == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicMedia.ContentType(childComplexity), true
+	case "PublicMedia.description":
+		if e.ComplexityRoot.PublicMedia.Description == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicMedia.Description(childComplexity), true
+	case "PublicMedia.height":
+		if e.ComplexityRoot.PublicMedia.Height == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicMedia.Height(childComplexity), true
+	case "PublicMedia.id":
+		if e.ComplexityRoot.PublicMedia.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicMedia.ID(childComplexity), true
+	case "PublicMedia.locale":
+		if e.ComplexityRoot.PublicMedia.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicMedia.Locale(childComplexity), true
+	case "PublicMedia.width":
+		if e.ComplexityRoot.PublicMedia.Width == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicMedia.Width(childComplexity), true
+
+	case "PublicPost.attachmentId":
+		if e.ComplexityRoot.PublicPost.AttachmentID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.AttachmentID(childComplexity), true
+	case "PublicPost.firstPublishedAt":
+		if e.ComplexityRoot.PublicPost.FirstPublishedAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.FirstPublishedAt(childComplexity), true
+	case "PublicPost.id":
+		if e.ComplexityRoot.PublicPost.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.ID(childComplexity), true
+	case "PublicPost.kind":
+		if e.ComplexityRoot.PublicPost.Kind == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.Kind(childComplexity), true
+	case "PublicPost.locale":
+		if e.ComplexityRoot.PublicPost.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.Locale(childComplexity), true
+	case "PublicPost.markdown":
+		if e.ComplexityRoot.PublicPost.Markdown == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.Markdown(childComplexity), true
+	case "PublicPost.seoDescription":
+		if e.ComplexityRoot.PublicPost.SeoDescription == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.SeoDescription(childComplexity), true
+	case "PublicPost.seoMediaId":
+		if e.ComplexityRoot.PublicPost.SeoMediaID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.SeoMediaID(childComplexity), true
+	case "PublicPost.seoTitle":
+		if e.ComplexityRoot.PublicPost.SeoTitle == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.SeoTitle(childComplexity), true
+	case "PublicPost.slug":
+		if e.ComplexityRoot.PublicPost.Slug == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.Slug(childComplexity), true
+	case "PublicPost.title":
+		if e.ComplexityRoot.PublicPost.Title == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPost.Title(childComplexity), true
+
+	case "PublicPostRedirect.locale":
+		if e.ComplexityRoot.PublicPostRedirect.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPostRedirect.Locale(childComplexity), true
+	case "PublicPostRedirect.slug":
+		if e.ComplexityRoot.PublicPostRedirect.Slug == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPostRedirect.Slug(childComplexity), true
+
+	case "PublicPostRoute.post":
+		if e.ComplexityRoot.PublicPostRoute.Post == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPostRoute.Post(childComplexity), true
+	case "PublicPostRoute.redirect":
+		if e.ComplexityRoot.PublicPostRoute.Redirect == nil {
+			break
+		}
+
+		return e.ComplexityRoot.PublicPostRoute.Redirect(childComplexity), true
 
 	case "PublicTag.id":
 		if e.ComplexityRoot.PublicTag.ID == nil {
@@ -1239,6 +3433,171 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.AdminAuthors(childComplexity, args["locale"].(model.Locale), args["first"].(int), args["after"].(*string)), true
+	case "Query.adminExternalLink":
+		if e.ComplexityRoot.Query.AdminExternalLink == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminExternalLink_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminExternalLink(childComplexity, args["selector"].(model.AdminExternalLinkSelector)), true
+	case "Query.adminExternalLinkHistory":
+		if e.ComplexityRoot.Query.AdminExternalLinkHistory == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminExternalLinkHistory_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminExternalLinkHistory(childComplexity, args["scope"].(model.ExternalLinkHistoryScope), args["first"].(int), args["after"].(*string)), true
+	case "Query.adminExternalLinkRevision":
+		if e.ComplexityRoot.Query.AdminExternalLinkRevision == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminExternalLinkRevision_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminExternalLinkRevision(childComplexity, args["selector"].(model.ExternalLinkRevisionSelector)), true
+	case "Query.adminExternalLinks":
+		if e.ComplexityRoot.Query.AdminExternalLinks == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminExternalLinks_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminExternalLinks(childComplexity, args["locale"].(model.Locale), args["first"].(int), args["after"].(*string)), true
+	case "Query.adminMedia":
+		if e.ComplexityRoot.Query.AdminMedia == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminMedia_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminMedia(childComplexity, args["locale"].(model.Locale), args["first"].(int), args["after"].(*string)), true
+	case "Query.adminMediaFile":
+		if e.ComplexityRoot.Query.AdminMediaFile == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminMediaFile_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminMediaFile(childComplexity, args["selector"].(model.AdminMediaFileSelector)), true
+	case "Query.adminMediaHistory":
+		if e.ComplexityRoot.Query.AdminMediaHistory == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminMediaHistory_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminMediaHistory(childComplexity, args["scope"].(model.MediaTextScope), args["first"].(int), args["after"].(*string)), true
+	case "Query.adminMediaRevision":
+		if e.ComplexityRoot.Query.AdminMediaRevision == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminMediaRevision_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminMediaRevision(childComplexity, args["selector"].(model.MediaRevisionSelector)), true
+	case "Query.adminMediaText":
+		if e.ComplexityRoot.Query.AdminMediaText == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminMediaText_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminMediaText(childComplexity, args["scope"].(model.MediaTextScope)), true
+	case "Query.adminPostDeletion":
+		if e.ComplexityRoot.Query.AdminPostDeletion == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminPostDeletion_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminPostDeletion(childComplexity, args["selector"].(model.AdminPostDeletionSelector)), true
+	case "Query.adminPostDraft":
+		if e.ComplexityRoot.Query.AdminPostDraft == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminPostDraft_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminPostDraft(childComplexity, args["selector"].(model.AdminPostDraftSelector)), true
+	case "Query.adminPostHistory":
+		if e.ComplexityRoot.Query.AdminPostHistory == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminPostHistory_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminPostHistory(childComplexity, args["scope"].(model.PostHistoryScope), args["first"].(int), args["after"].(*string)), true
+	case "Query.adminPostPublication":
+		if e.ComplexityRoot.Query.AdminPostPublication == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminPostPublication_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminPostPublication(childComplexity, args["selector"].(model.AdminPostPublicationSelector)), true
+	case "Query.adminPostRevision":
+		if e.ComplexityRoot.Query.AdminPostRevision == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminPostRevision_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminPostRevision(childComplexity, args["selector"].(model.PostHistoryRevisionSelector)), true
+	case "Query.adminPosts":
+		if e.ComplexityRoot.Query.AdminPosts == nil {
+			break
+		}
+
+		args, err := ec.field_Query_adminPosts_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.AdminPosts(childComplexity, args["filter"].(model.AdminPostFilter), args["first"].(int), args["after"].(*string)), true
 	case "Query.adminTag":
 		if e.ComplexityRoot.Query.AdminTag == nil {
 			break
@@ -1284,6 +3643,28 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.Query.AdminTags(childComplexity, args["locale"].(model.Locale), args["first"].(int), args["after"].(*string)), true
 
+	case "Query.mediaDownload":
+		if e.ComplexityRoot.Query.MediaDownload == nil {
+			break
+		}
+
+		args, err := ec.field_Query_mediaDownload_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.MediaDownload(childComplexity, args["selector"].(model.MediaDownloadSelector)), true
+	case "Query.mediaUploadStatus":
+		if e.ComplexityRoot.Query.MediaUploadStatus == nil {
+			break
+		}
+
+		args, err := ec.field_Query_mediaUploadStatus_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.MediaUploadStatus(childComplexity, args["uploadId"].(uuid.UUID)), true
 	case "Query.publicAuthorBySlug":
 		if e.ComplexityRoot.Query.PublicAuthorBySlug == nil {
 			break
@@ -1295,12 +3676,45 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.PublicAuthorBySlug(childComplexity, args["slug"].(string), args["locale"].(model.Locale)), true
+	case "Query.publicExternalLink":
+		if e.ComplexityRoot.Query.PublicExternalLink == nil {
+			break
+		}
+
+		args, err := ec.field_Query_publicExternalLink_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.PublicExternalLink(childComplexity, args["selector"].(model.PublicExternalLinkSelector)), true
 	case "Query.publicLocales":
 		if e.ComplexityRoot.Query.PublicLocales == nil {
 			break
 		}
 
 		return e.ComplexityRoot.Query.PublicLocales(childComplexity), true
+	case "Query.publicMedia":
+		if e.ComplexityRoot.Query.PublicMedia == nil {
+			break
+		}
+
+		args, err := ec.field_Query_publicMedia_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.PublicMedia(childComplexity, args["input"].(model.PublicMediaInput)), true
+	case "Query.publicPostBySlug":
+		if e.ComplexityRoot.Query.PublicPostBySlug == nil {
+			break
+		}
+
+		args, err := ec.field_Query_publicPostBySlug_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.PublicPostBySlug(childComplexity, args["slug"].(string), args["locale"].(model.Locale)), true
 	case "Query.publicTagByIdentifier":
 		if e.ComplexityRoot.Query.PublicTagByIdentifier == nil {
 			break
@@ -1514,6 +3928,19 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.Viewer.Role(childComplexity), true
 
+	case "WithdrawnPostLocale.locale":
+		if e.ComplexityRoot.WithdrawnPostLocale.Locale == nil {
+			break
+		}
+
+		return e.ComplexityRoot.WithdrawnPostLocale.Locale(childComplexity), true
+	case "WithdrawnPostLocale.localeRevisionId":
+		if e.ComplexityRoot.WithdrawnPostLocale.LocaleRevisionID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.WithdrawnPostLocale.LocaleRevisionID(childComplexity), true
+
 	}
 	return 0, false
 }
@@ -1524,8 +3951,16 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	inputUnmarshalers := func() *graphql.InputUnmarshalerIndex {
 		return graphql.NewInputUnmarshalerIndex(
 			graphql.NewInputUnmarshaler("AddAuthorTranslationInput", ec.unmarshalInputAddAuthorTranslationInput),
+			graphql.NewInputUnmarshaler("AddExternalLinkLocaleInput", ec.unmarshalInputAddExternalLinkLocaleInput),
+			graphql.NewInputUnmarshaler("AddMediaLocaleInput", ec.unmarshalInputAddMediaLocaleInput),
 			graphql.NewInputUnmarshaler("AddTagLocaleInput", ec.unmarshalInputAddTagLocaleInput),
 			graphql.NewInputUnmarshaler("AdminAuthorSelector", ec.unmarshalInputAdminAuthorSelector),
+			graphql.NewInputUnmarshaler("AdminExternalLinkSelector", ec.unmarshalInputAdminExternalLinkSelector),
+			graphql.NewInputUnmarshaler("AdminMediaFileSelector", ec.unmarshalInputAdminMediaFileSelector),
+			graphql.NewInputUnmarshaler("AdminPostDeletionSelector", ec.unmarshalInputAdminPostDeletionSelector),
+			graphql.NewInputUnmarshaler("AdminPostDraftSelector", ec.unmarshalInputAdminPostDraftSelector),
+			graphql.NewInputUnmarshaler("AdminPostFilter", ec.unmarshalInputAdminPostFilter),
+			graphql.NewInputUnmarshaler("AdminPostPublicationSelector", ec.unmarshalInputAdminPostPublicationSelector),
 			graphql.NewInputUnmarshaler("AdminTagSelector", ec.unmarshalInputAdminTagSelector),
 			graphql.NewInputUnmarshaler("AuthorHistoryScope", ec.unmarshalInputAuthorHistoryScope),
 			graphql.NewInputUnmarshaler("AuthorRevisionSelector", ec.unmarshalInputAuthorRevisionSelector),
@@ -1533,23 +3968,55 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 			graphql.NewInputUnmarshaler("AuthorTranslationTarget", ec.unmarshalInputAuthorTranslationTarget),
 			graphql.NewInputUnmarshaler("ChangeUserRoleInput", ec.unmarshalInputChangeUserRoleInput),
 			graphql.NewInputUnmarshaler("CreateAuthorInput", ec.unmarshalInputCreateAuthorInput),
+			graphql.NewInputUnmarshaler("CreateExternalLinkInput", ec.unmarshalInputCreateExternalLinkInput),
+			graphql.NewInputUnmarshaler("CreateMediaUploadInput", ec.unmarshalInputCreateMediaUploadInput),
+			graphql.NewInputUnmarshaler("CreatePostInput", ec.unmarshalInputCreatePostInput),
 			graphql.NewInputUnmarshaler("CreateTagInput", ec.unmarshalInputCreateTagInput),
+			graphql.NewInputUnmarshaler("DeleteMediaInput", ec.unmarshalInputDeleteMediaInput),
+			graphql.NewInputUnmarshaler("DeletePostInput", ec.unmarshalInputDeletePostInput),
 			graphql.NewInputUnmarshaler("DisableUserInput", ec.unmarshalInputDisableUserInput),
 			graphql.NewInputUnmarshaler("EditAuthorSharedInput", ec.unmarshalInputEditAuthorSharedInput),
 			graphql.NewInputUnmarshaler("EditAuthorTranslationInput", ec.unmarshalInputEditAuthorTranslationInput),
+			graphql.NewInputUnmarshaler("EditExternalLinkTargetInput", ec.unmarshalInputEditExternalLinkTargetInput),
+			graphql.NewInputUnmarshaler("EditExternalLinkTitleInput", ec.unmarshalInputEditExternalLinkTitleInput),
+			graphql.NewInputUnmarshaler("EditMediaTranslationInput", ec.unmarshalInputEditMediaTranslationInput),
 			graphql.NewInputUnmarshaler("EditTagIdentifierInput", ec.unmarshalInputEditTagIdentifierInput),
 			graphql.NewInputUnmarshaler("EditTagTitleInput", ec.unmarshalInputEditTagTitleInput),
+			graphql.NewInputUnmarshaler("ExternalLinkHistoryScope", ec.unmarshalInputExternalLinkHistoryScope),
+			graphql.NewInputUnmarshaler("ExternalLinkRestoreTarget", ec.unmarshalInputExternalLinkRestoreTarget),
+			graphql.NewInputUnmarshaler("ExternalLinkRevisionSelector", ec.unmarshalInputExternalLinkRevisionSelector),
+			graphql.NewInputUnmarshaler("FinalizeMediaUploadInput", ec.unmarshalInputFinalizeMediaUploadInput),
+			graphql.NewInputUnmarshaler("MediaDownloadSelector", ec.unmarshalInputMediaDownloadSelector),
+			graphql.NewInputUnmarshaler("MediaRevisionSelector", ec.unmarshalInputMediaRevisionSelector),
+			graphql.NewInputUnmarshaler("MediaTextScope", ec.unmarshalInputMediaTextScope),
+			graphql.NewInputUnmarshaler("MediaTranslationTarget", ec.unmarshalInputMediaTranslationTarget),
+			graphql.NewInputUnmarshaler("MediaTranslationText", ec.unmarshalInputMediaTranslationText),
+			graphql.NewInputUnmarshaler("MediaUploadInitialTextInput", ec.unmarshalInputMediaUploadInitialTextInput),
+			graphql.NewInputUnmarshaler("ObservedPostLocaleInput", ec.unmarshalInputObservedPostLocaleInput),
+			graphql.NewInputUnmarshaler("PostHistoryRevisionSelector", ec.unmarshalInputPostHistoryRevisionSelector),
+			graphql.NewInputUnmarshaler("PostHistoryScope", ec.unmarshalInputPostHistoryScope),
 			graphql.NewInputUnmarshaler("ProvisionIdentityInput", ec.unmarshalInputProvisionIdentityInput),
+			graphql.NewInputUnmarshaler("PublicExternalLinkSelector", ec.unmarshalInputPublicExternalLinkSelector),
+			graphql.NewInputUnmarshaler("PublicMediaInput", ec.unmarshalInputPublicMediaInput),
+			graphql.NewInputUnmarshaler("PublishPostInput", ec.unmarshalInputPublishPostInput),
 			graphql.NewInputUnmarshaler("RestoreAuthorSharedInput", ec.unmarshalInputRestoreAuthorSharedInput),
 			graphql.NewInputUnmarshaler("RestoreAuthorTranslationInput", ec.unmarshalInputRestoreAuthorTranslationInput),
+			graphql.NewInputUnmarshaler("RestoreExternalLinkInput", ec.unmarshalInputRestoreExternalLinkInput),
+			graphql.NewInputUnmarshaler("RestoreMediaTranslationInput", ec.unmarshalInputRestoreMediaTranslationInput),
+			graphql.NewInputUnmarshaler("RestorePostInput", ec.unmarshalInputRestorePostInput),
 			graphql.NewInputUnmarshaler("RestoreTagSharedInput", ec.unmarshalInputRestoreTagSharedInput),
 			graphql.NewInputUnmarshaler("RestoreTagTranslationInput", ec.unmarshalInputRestoreTagTranslationInput),
 			graphql.NewInputUnmarshaler("RetireAuthorInput", ec.unmarshalInputRetireAuthorInput),
+			graphql.NewInputUnmarshaler("RetireExternalLinkInput", ec.unmarshalInputRetireExternalLinkInput),
 			graphql.NewInputUnmarshaler("RetireTagInput", ec.unmarshalInputRetireTagInput),
+			graphql.NewInputUnmarshaler("SavePostSharedDraftInput", ec.unmarshalInputSavePostSharedDraftInput),
+			graphql.NewInputUnmarshaler("SavePostTranslationDraftInput", ec.unmarshalInputSavePostTranslationDraftInput),
 			graphql.NewInputUnmarshaler("TagHistoryScope", ec.unmarshalInputTagHistoryScope),
 			graphql.NewInputUnmarshaler("TagRevisionSelector", ec.unmarshalInputTagRevisionSelector),
 			graphql.NewInputUnmarshaler("TagSharedTarget", ec.unmarshalInputTagSharedTarget),
 			graphql.NewInputUnmarshaler("TagTranslationTarget", ec.unmarshalInputTagTranslationTarget),
+			graphql.NewInputUnmarshaler("UnpublishAllPostLocalesInput", ec.unmarshalInputUnpublishAllPostLocalesInput),
+			graphql.NewInputUnmarshaler("UnpublishPostInput", ec.unmarshalInputUnpublishPostInput),
 		)
 	}
 	first := true
@@ -1626,6 +4093,981 @@ func newExecutionContext(
 }
 
 var sources = []*ast.Source{
+	{Name: "../admin_media.graphqls", Input: `input MediaTextScope {
+  id: UUID!
+  locale: Locale!
+}
+
+type MediaTextHead {
+  revisionId: UUID!
+  version: String!
+}
+
+type AdminMediaText {
+  head: MediaTextHead!
+  alt: String!
+  description: String
+  caption: String
+}
+
+type MediaTextHistoryEntry {
+  head: MediaTextHead!
+  action: MetadataAction!
+  createdAt: Time!
+}
+
+type MediaTextHistoryPage {
+  entries: [MediaTextHistoryEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+input MediaRevisionSelector {
+  scope: MediaTextScope!
+  revisionId: UUID!
+}
+
+type AdminMediaRevision {
+  summary: MediaTextHistoryEntry!
+  restoredFrom: MediaTextHead
+  alt: String!
+  description: String
+  caption: String
+}
+
+extend type Query {
+  adminMediaText(scope: MediaTextScope!): AdminMediaText
+  adminMediaHistory(scope: MediaTextScope!, first: Int! = 20, after: String): MediaTextHistoryPage
+  adminMediaRevision(selector: MediaRevisionSelector!): AdminMediaRevision
+}
+
+input MediaTranslationText {
+  alt: String!
+  description: String
+  caption: String
+}
+
+input MediaTranslationTarget {
+  scope: MediaTextScope!
+  expectedRevisionId: UUID!
+  """Canonical positive decimal row version."""
+  expectedVersion: String!
+}
+
+input AddMediaLocaleInput {
+  commandId: UUID!
+  scope: MediaTextScope!
+  text: MediaTranslationText!
+}
+
+input EditMediaTranslationInput {
+  commandId: UUID!
+  target: MediaTranslationTarget!
+  text: MediaTranslationText!
+}
+
+input RestoreMediaTranslationInput {
+  commandId: UUID!
+  target: MediaTranslationTarget!
+  sourceRevisionId: UUID!
+}
+
+type MediaTranslationAccepted {
+  mediaId: UUID!
+  locale: Locale!
+  head: MediaTextHead!
+  unchanged: Boolean!
+}
+
+enum MediaTranslationInvalidCode {
+  INVALID_INPUT
+}
+
+type MediaTranslationInvalid {
+  code: MediaTranslationInvalidCode!
+}
+
+enum MediaTranslationRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  MEDIA_NOT_FOUND
+  LOCALE_UNAVAILABLE
+  STALE_REVISION
+  SOURCE_NOT_FOUND
+}
+
+type MediaTranslationRejected {
+  code: MediaTranslationRejectionCode!
+}
+
+union MediaTranslationResult = MediaTranslationAccepted | MediaTranslationInvalid
+  | MediaTranslationRejected | CommandConflict
+
+extend type Mutation {
+  addMediaLocale(input: AddMediaLocaleInput!): MediaTranslationResult!
+  editMediaTranslation(input: EditMediaTranslationInput!): MediaTranslationResult!
+  restoreMediaTranslation(input: RestoreMediaTranslationInput!): MediaTranslationResult!
+}
+`, BuiltIn: false},
+	{Name: "../link_read.graphqls", Input: `type PublicExternalLink {
+  id: UUID!
+  targetUrl: String!
+  locale: Locale!
+  title: String!
+}
+
+input PublicExternalLinkSelector {
+  id: UUID!
+  locale: Locale!
+}
+
+input AdminExternalLinkSelector {
+  id: UUID!
+  locale: Locale!
+}
+
+type ExternalLinkHead {
+  revisionId: UUID!
+  version: String!
+}
+
+type AdminExternalLinkTranslation {
+  locale: Locale!
+  title: String!
+  head: ExternalLinkHead!
+}
+
+type AdminExternalLink {
+  id: UUID!
+  targetUrl: String!
+  retired: Boolean!
+  head: ExternalLinkHead!
+  translation: AdminExternalLinkTranslation
+}
+
+input ExternalLinkHistoryScope {
+  id: UUID!
+  """Omit the locale to read shared link history."""
+  locale: Locale
+}
+
+type ExternalLinkHistoryEntry {
+  head: ExternalLinkHead!
+  action: MetadataAction!
+  createdAt: Time!
+}
+
+type ExternalLinkHistoryPage {
+  entries: [ExternalLinkHistoryEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+input ExternalLinkRevisionSelector {
+  scope: ExternalLinkHistoryScope!
+  revisionId: UUID!
+}
+
+type ExternalLinkSharedSnapshot {
+  targetUrl: String!
+  retired: Boolean!
+}
+
+type ExternalLinkTranslationSnapshot {
+  locale: Locale!
+  title: String!
+}
+
+type AdminExternalLinkRevision {
+  summary: ExternalLinkHistoryEntry!
+  restoredFrom: ExternalLinkHead
+  shared: ExternalLinkSharedSnapshot
+  translation: ExternalLinkTranslationSnapshot
+}
+
+type AdminExternalLinkListEntry {
+  id: UUID!
+  targetUrl: String!
+  title: String
+  retired: Boolean!
+}
+
+type AdminExternalLinkListPage {
+  entries: [AdminExternalLinkListEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+extend type Query {
+  adminExternalLinks(locale: Locale!, first: Int! = 20, after: String): AdminExternalLinkListPage!
+  publicExternalLink(selector: PublicExternalLinkSelector!): PublicExternalLink
+  adminExternalLink(selector: AdminExternalLinkSelector!): AdminExternalLink
+  adminExternalLinkHistory(scope: ExternalLinkHistoryScope!, first: Int! = 20, after: String): ExternalLinkHistoryPage
+  adminExternalLinkRevision(selector: ExternalLinkRevisionSelector!): AdminExternalLinkRevision
+}
+`, BuiltIn: false},
+	{Name: "../link_restore.graphqls", Input: `input ExternalLinkRestoreTarget {
+  linkId: UUID!
+  """Omit the locale to restore shared metadata."""
+  locale: Locale
+  expectedRevisionId: UUID!
+  expectedVersion: String!
+}
+
+input RestoreExternalLinkInput {
+  commandId: UUID!
+  target: ExternalLinkRestoreTarget!
+  sourceRevisionId: UUID!
+}
+
+enum ExternalLinkRestoreInputField {
+  COMMAND_ID
+  LINK_ID
+  LOCALE
+  EXPECTED_REVISION_ID
+  EXPECTED_VERSION
+  SOURCE_REVISION_ID
+}
+
+enum ExternalLinkRestoreRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_NOT_FOUND
+  SOURCE_NOT_FOUND
+  LINK_RETIRED
+  TARGET_URL_TAKEN
+  REFERENCED
+}
+
+type ExternalLinkRestored {
+  linkId: UUID!
+  locale: Locale
+  head: ExternalLinkHead!
+  retired: Boolean!
+}
+
+type ExternalLinkRestoreStale {
+  current: ExternalLinkHead!
+  retired: Boolean!
+}
+
+type ExternalLinkRestoreInvalidInput {
+  field: ExternalLinkRestoreInputField!
+}
+
+type ExternalLinkRestoreRejected {
+  code: ExternalLinkRestoreRejectionCode!
+}
+
+union ExternalLinkRestoreResult = ExternalLinkRestored | ExternalLinkRestoreStale
+  | ExternalLinkRestoreInvalidInput | ExternalLinkRestoreRejected | CommandConflict
+
+extend type Mutation {
+  restoreExternalLink(input: RestoreExternalLinkInput!): ExternalLinkRestoreResult!
+}
+`, BuiltIn: false},
+	{Name: "../link_write.graphqls", Input: `input RetireExternalLinkInput {
+  commandId: UUID!
+  target: ExternalLinkRestoreTarget!
+}
+
+input EditExternalLinkTargetInput {
+  commandId: UUID!
+  target: ExternalLinkRestoreTarget!
+  targetUrl: String!
+}
+
+input EditExternalLinkTitleInput {
+  commandId: UUID!
+  target: ExternalLinkRestoreTarget!
+  title: String!
+}
+
+input AddExternalLinkLocaleInput {
+  commandId: UUID!
+  linkId: UUID!
+  locale: Locale!
+  title: String!
+}
+
+enum ExternalLinkWriteInputField {
+  COMMAND_ID
+  LINK_ID
+  LOCALE
+  EXPECTED_REVISION_ID
+  EXPECTED_VERSION
+  TARGET_URL
+  TITLE
+}
+
+enum ExternalLinkWriteRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_NOT_FOUND
+  LINK_RETIRED
+  LOCALE_DISABLED
+  TARGET_URL_TAKEN
+  REFERENCED
+}
+
+type ExternalLinkWritten {
+  linkId: UUID!
+  locale: Locale
+  head: ExternalLinkHead!
+  retired: Boolean!
+}
+
+type ExternalLinkWriteInvalidInput {
+  field: ExternalLinkWriteInputField!
+}
+
+type ExternalLinkWriteRejected {
+  code: ExternalLinkWriteRejectionCode!
+}
+
+type ExternalLinkWriteStale {
+  current: ExternalLinkHead!
+}
+
+union ExternalLinkWriteResult = ExternalLinkWritten | ExternalLinkWriteInvalidInput
+  | ExternalLinkWriteRejected | ExternalLinkWriteStale | CommandConflict
+
+extend type Mutation {
+  retireExternalLink(input: RetireExternalLinkInput!): ExternalLinkWriteResult!
+  editExternalLinkTarget(input: EditExternalLinkTargetInput!): ExternalLinkWriteResult!
+  editExternalLinkTitle(input: EditExternalLinkTitleInput!): ExternalLinkWriteResult!
+  addExternalLinkLocale(input: AddExternalLinkLocaleInput!): ExternalLinkWriteResult!
+}
+`, BuiltIn: false},
+	{Name: "../media_delete.graphqls", Input: `input DeleteMediaInput {
+  commandId: UUID!
+  mediaId: UUID!
+}
+
+type MediaDeleted {
+  mediaId: UUID!
+  deletedAt: Time!
+}
+
+enum MediaDeleteRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  MEDIA_NOT_FOUND
+  MEDIA_REFERENCED
+}
+
+type MediaDeleteRejected {
+  code: MediaDeleteRejectionCode!
+}
+
+union DeleteMediaResult = MediaDeleted | MediaDeleteRejected | CommandConflict
+
+extend type Mutation {
+  deleteMedia(input: DeleteMediaInput!): DeleteMediaResult!
+}
+`, BuiltIn: false},
+	{Name: "../media_download.graphqls", Input: `input MediaDownloadSelector {
+  id: UUID!
+}
+
+type MediaDownloadGrant {
+  url: String!
+  expiresAt: Time!
+}
+
+extend type Query {
+  mediaDownload(selector: MediaDownloadSelector!): MediaDownloadGrant
+}
+`, BuiltIn: false},
+	{Name: "../media_list.graphqls", Input: `input AdminMediaFileSelector {
+  id: UUID!
+  locale: Locale!
+}
+
+type AdminMediaListEntry {
+  id: UUID!
+  filename: String!
+  alt: String
+  contentType: String!
+  byteLength: String!
+  width: Int!
+  height: Int!
+}
+
+type AdminMediaListPage {
+  entries: [AdminMediaListEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+extend type Query {
+  adminMediaFile(selector: AdminMediaFileSelector!): AdminMediaListEntry
+  adminMedia(locale: Locale!, first: Int! = 20, after: String): AdminMediaListPage
+}
+`, BuiltIn: false},
+	{Name: "../media_upload.graphqls", Input: `input CreateMediaUploadInput {
+  commandId: UUID!
+  filename: String!
+  contentType: String!
+  byteLength: Int!
+  checksumSha256: String
+  initialText: MediaUploadInitialTextInput!
+}
+
+input MediaUploadInitialTextInput {
+  locale: Locale!
+  alt: String!
+  description: String
+  caption: String
+}
+
+input FinalizeMediaUploadInput {
+  commandId: UUID!
+}
+
+type MediaUploadCreated {
+  uploadId: UUID!
+  putUrl: String!
+  contentType: String!
+  checksumSha256: String
+  expiresAt: Time!
+}
+
+type MediaUploadFinalized {
+  uploadId: UUID!
+  jobId: UUID!
+}
+
+enum MediaUploadRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_NOT_FOUND
+  EXPIRED
+  OBJECT_MISSING
+  OBJECT_MISMATCH
+  UNAVAILABLE
+}
+
+type MediaUploadRejected {
+  code: MediaUploadRejectionCode!
+}
+
+union CreateMediaUploadResult = MediaUploadCreated | MediaUploadRejected | CommandConflict
+union FinalizeMediaUploadResult = MediaUploadFinalized | MediaUploadRejected
+
+extend type Mutation {
+  createMediaUpload(input: CreateMediaUploadInput!): CreateMediaUploadResult!
+  finalizeMediaUpload(input: FinalizeMediaUploadInput!): FinalizeMediaUploadResult!
+}
+`, BuiltIn: false},
+	{Name: "../media_upload_status.graphqls", Input: `enum MediaUploadPhase {
+  WAITING_FOR_UPLOAD
+  VERIFYING
+  READY
+  FAILED
+  EXPIRED
+}
+
+type MediaUploadStatus {
+  uploadId: UUID!
+  state: MediaUploadPhase!
+  expiresAt: Time!
+  jobId: UUID
+  mediaId: UUID
+}
+
+extend type Query {
+  mediaUploadStatus(uploadId: UUID!): MediaUploadStatus
+}
+`, BuiltIn: false},
+	{Name: "../post_creation.graphqls", Input: `input CreatePostInput {
+  commandId: UUID!
+  locale: Locale!
+  title: String!
+  markdown: String!
+  slug: String!
+  authorIds: [UUID!]!
+  tagIds: [UUID!]!
+  attachmentId: UUID
+  seoTitle: String
+  seoDescription: String
+  seoMediaId: UUID
+}
+
+type PostCreated {
+  postId: UUID!
+  locale: Locale!
+  globalRevisionId: UUID!
+  revisionId: UUID!
+}
+
+type PostCreationRejected {
+  code: PostDraftRejectionCode!
+  linkIndex: Int
+}
+
+union CreatePostResult = PostCreated | PostCreationRejected | CommandConflict
+
+extend type Mutation {
+  createPost(input: CreatePostInput!): CreatePostResult!
+}
+`, BuiltIn: false},
+	{Name: "../post_delete.graphqls", Input: `input DeletePostInput {
+  commandId: UUID!
+  postId: UUID!
+  expectedState: String!
+}
+
+type PostDeleted {
+  postId: UUID!
+  deletedAt: Time!
+}
+
+enum PostDeleteRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_UNAVAILABLE
+  STALE_REVISION
+  REFERENCED
+}
+
+type PostDeleteRejected {
+  code: PostDeleteRejectionCode!
+}
+
+union DeletePostResult = PostDeleted | PostDeleteRejected | CommandConflict
+
+type AdminPostDeletion {
+  postId: UUID!
+  stateToken: String!
+}
+
+input AdminPostDeletionSelector {
+  postId: UUID!
+}
+
+extend type Mutation {
+  deletePost(input: DeletePostInput!): DeletePostResult!
+}
+
+extend type Query {
+  adminPostDeletion(selector: AdminPostDeletionSelector!): AdminPostDeletion
+}
+`, BuiltIn: false},
+	{Name: "../post_draft.graphqls", Input: `enum PostDraftSaveKind {
+  AUTOSAVE
+  MANUAL
+}
+
+input SavePostTranslationDraftInput {
+  commandId: UUID!
+  postId: UUID!
+  expectedRevisionId: UUID!
+  locale: Locale!
+  title: String!
+  markdown: String!
+  slug: String!
+  saveKind: PostDraftSaveKind!
+  seoTitle: String
+  seoDescription: String
+  seoMediaId: UUID
+}
+
+type PostDraftSaved {
+  postId: UUID!
+  locale: Locale!
+  revisionId: UUID!
+  version: String!
+}
+
+enum PostDraftRejectionCode {
+  INVALID_INPUT
+  INVALID_MARKDOWN_REFERENCE
+  UNAUTHENTICATED
+  FORBIDDEN
+  STALE_REVISION
+  SCOPE_UNAVAILABLE
+  SLUG_TAKEN
+}
+
+type PostDraftRejected {
+  code: PostDraftRejectionCode!
+  linkIndex: Int
+}
+
+union SavePostTranslationDraftResult = PostDraftSaved | PostDraftRejected | CommandConflict
+
+extend type Mutation {
+  savePostTranslationDraft(input: SavePostTranslationDraftInput!): SavePostTranslationDraftResult!
+}
+`, BuiltIn: false},
+	{Name: "../post_editor.graphqls", Input: `input AdminPostDraftSelector {
+  postId: UUID!
+  locale: Locale!
+}
+
+type AdminPostDraft {
+  postId: UUID!
+  locale: Locale!
+  sharedDraftRevisionId: UUID!
+  sharedDraftVersion: String!
+  authorIds: [UUID!]!
+  tagIds: [UUID!]!
+  attachmentId: UUID
+  sharedPublishedRevisionId: UUID
+  draftRevisionId: UUID!
+  draftVersion: String!
+  publishedRevisionId: UUID
+  title: String!
+  markdown: String!
+  slug: String!
+  seoTitle: String
+  seoDescription: String
+  seoMediaId: UUID
+}
+
+extend type Query {
+  adminPostDraft(selector: AdminPostDraftSelector!): AdminPostDraft
+}
+`, BuiltIn: false},
+	{Name: "../post_history.graphqls", Input: `input PostHistoryScope {
+  postId: UUID!
+  locale: Locale
+}
+
+input PostHistoryRevisionSelector {
+  scope: PostHistoryScope!
+  revisionId: UUID!
+}
+
+enum PostRevisionOrigin {
+  HUMAN
+  AI
+  IMPORT
+}
+
+enum PostRevisionSaveKind {
+  AUTOSAVE
+  MANUAL
+  RESTORE
+  PUBLISH
+}
+
+type PostHistoryEntry {
+  revisionId: UUID!
+  sequence: String!
+  createdAt: Time!
+  origin: PostRevisionOrigin!
+  saveKind: PostRevisionSaveKind!
+  sourceRevisionId: UUID
+  sourceChangeId: UUID
+  isCurrentDraft: Boolean!
+  isCurrentPublished: Boolean!
+}
+
+type PostHistoryPage {
+  entries: [PostHistoryEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+type PostSharedHistorySnapshot {
+  authorIds: [UUID!]!
+  tagIds: [UUID!]!
+  attachmentId: UUID
+}
+
+type PostLocalizedHistorySnapshot {
+  locale: Locale!
+  title: String!
+  markdown: String!
+  slug: String!
+  seoTitle: String
+  seoDescription: String
+  seoMediaId: UUID
+  sourceRevisionId: UUID
+}
+
+type AdminPostRevision {
+  revisionId: UUID!
+  sequence: String!
+  shared: PostSharedHistorySnapshot
+  localized: PostLocalizedHistorySnapshot
+}
+
+extend type Query {
+  adminPostHistory(scope: PostHistoryScope!, first: Int! = 20, after: String): PostHistoryPage!
+  adminPostRevision(selector: PostHistoryRevisionSelector!): AdminPostRevision
+}
+`, BuiltIn: false},
+	{Name: "../post_index.graphqls", Input: `enum PostKind {
+  SHORT
+  LONG
+}
+
+input AdminPostFilter {
+  locale: Locale!
+  search: String
+  kind: PostKind
+  published: Boolean
+  authorId: UUID
+  tagId: UUID
+}
+
+type AdminPostListEntry {
+  id: UUID!
+  updatedAt: Time!
+  title: String!
+  slug: String!
+  kind: PostKind!
+  published: Boolean!
+}
+
+type AdminPostListPage {
+  entries: [AdminPostListEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+extend type Query {
+  adminPosts(filter: AdminPostFilter!, first: Int!, after: String): AdminPostListPage
+}
+`, BuiltIn: false},
+	{Name: "../post_publish.graphqls", Input: `enum PostPublishMode {
+  LOCALE_ONLY
+  LOCALE_AND_SHARED
+}
+
+input PublishPostInput {
+  commandId: UUID!
+  postId: UUID!
+  locale: Locale!
+  expectedSharedRevisionId: UUID!
+  expectedLocaleRevisionId: UUID!
+  mode: PostPublishMode!
+}
+
+type PostPublished {
+  postId: UUID!
+  locale: Locale!
+  sharedRevisionId: UUID!
+  localeRevisionId: UUID!
+  firstPublishedAt: Time!
+}
+
+enum PostPublishRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_UNAVAILABLE
+  STALE_REVISION
+  SHARED_REVISION_REQUIRED
+  EXTERNAL_LINK_UNAVAILABLE
+}
+
+type PostPublishRejected {
+  code: PostPublishRejectionCode!
+}
+
+union PublishPostResult = PostPublished | PostPublishRejected | CommandConflict
+
+extend type Mutation {
+  publishPost(input: PublishPostInput!): PublishPostResult!
+}
+`, BuiltIn: false},
+	{Name: "../post_restore.graphqls", Input: `input RestorePostInput {
+  commandId: UUID!
+  postId: UUID!
+  locale: Locale
+  expectedRevisionId: UUID!
+  sourceRevisionId: UUID!
+}
+
+type PostRestored {
+  postId: UUID!
+  locale: Locale
+  sourceRevisionId: UUID!
+  revisionId: UUID!
+  version: String!
+}
+
+enum PostRestoreRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_UNAVAILABLE
+  STALE_REVISION
+  SOURCE_UNAVAILABLE
+  SLUG_TAKEN
+}
+
+type PostRestoreRejected {
+  code: PostRestoreRejectionCode!
+}
+
+union RestorePostResult = PostRestored | PostRestoreRejected | CommandConflict
+
+extend type Mutation {
+  restorePost(input: RestorePostInput!): RestorePostResult!
+}
+`, BuiltIn: false},
+	{Name: "../post_shared_draft.graphqls", Input: `input SavePostSharedDraftInput {
+  commandId: UUID!
+  postId: UUID!
+  expectedRevisionId: UUID!
+  authorIds: [UUID!]!
+  tagIds: [UUID!]!
+  attachmentId: UUID
+}
+
+type PostSharedDraftSaved {
+  postId: UUID!
+  revisionId: UUID!
+  version: String!
+}
+
+union SavePostSharedDraftResult = PostSharedDraftSaved | PostDraftRejected | CommandConflict
+
+extend type Mutation {
+  savePostSharedDraft(input: SavePostSharedDraftInput!): SavePostSharedDraftResult!
+}
+`, BuiltIn: false},
+	{Name: "../post_unpublish.graphqls", Input: `input UnpublishPostInput {
+  commandId: UUID!
+  postId: UUID!
+  locale: Locale!
+  expectedSharedRevisionId: UUID!
+  expectedLocaleRevisionId: UUID!
+}
+
+type PostUnpublished {
+  postId: UUID!
+  locale: Locale!
+  sharedRevisionId: UUID!
+  localeRevisionId: UUID!
+  firstPublishedAt: Time!
+}
+
+enum PostUnpublishRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_UNAVAILABLE
+  STALE_REVISION
+}
+
+type PostUnpublishRejected {
+  code: PostUnpublishRejectionCode!
+}
+
+union UnpublishPostResult = PostUnpublished | PostUnpublishRejected | CommandConflict
+
+extend type Mutation {
+  unpublishPost(input: UnpublishPostInput!): UnpublishPostResult!
+}
+`, BuiltIn: false},
+	{Name: "../post_wide_unpublish.graphqls", Input: `input ObservedPostLocaleInput {
+  locale: Locale!
+  localeRevisionId: UUID!
+}
+
+input UnpublishAllPostLocalesInput {
+  commandId: UUID!
+  postId: UUID!
+  expectedSharedRevisionId: UUID!
+  expectedLocales: [ObservedPostLocaleInput!]!
+}
+
+type PostWideUnpublished {
+  postId: UUID!
+  sharedRevisionId: UUID!
+  firstPublishedAt: Time!
+  locales: [WithdrawnPostLocale!]!
+}
+
+type WithdrawnPostLocale {
+  locale: Locale!
+  localeRevisionId: UUID!
+}
+
+union UnpublishAllPostLocalesResult = PostWideUnpublished | PostUnpublishRejected | CommandConflict
+
+extend type Mutation {
+  unpublishAllPostLocales(input: UnpublishAllPostLocalesInput!): UnpublishAllPostLocalesResult!
+}
+
+type AdminPostPublication {
+  postId: UUID!
+  sharedRevisionId: UUID!
+  locales: [AdminPostPublicationLocale!]!
+}
+
+type AdminPostPublicationLocale {
+  locale: Locale!
+  localeRevisionId: UUID!
+  enabled: Boolean!
+}
+
+input AdminPostPublicationSelector {
+  postId: UUID!
+}
+
+extend type Query {
+  adminPostPublication(selector: AdminPostPublicationSelector!): AdminPostPublication
+}
+`, BuiltIn: false},
+	{Name: "../public_media.graphqls", Input: `type PublicMedia {
+  id: UUID!
+  locale: Locale!
+  alt: String!
+  description: String
+  caption: String
+  contentType: String!
+  byteLength: Int!
+  width: Int!
+  height: Int!
+}
+
+input PublicMediaInput {
+  id: UUID!
+  locale: Locale!
+}
+
+extend type Query {
+  publicMedia(input: PublicMediaInput!): PublicMedia
+}
+`, BuiltIn: false},
+	{Name: "../public_posts.graphqls", Input: `type PublicPost {
+  id: UUID!
+  locale: Locale!
+  slug: String!
+  title: String!
+  markdown: String!
+  kind: PostKind!
+  firstPublishedAt: Time!
+  seoTitle: String
+  seoDescription: String
+  seoMediaId: UUID
+  attachmentId: UUID
+}
+
+type PublicPostRedirect {
+  slug: String!
+  locale: Locale!
+}
+
+type PublicPostRoute {
+  post: PublicPost
+  redirect: PublicPostRedirect
+}
+
+extend type Query {
+  publicPostBySlug(slug: String!, locale: Locale!): PublicPostRoute
+}
+`, BuiltIn: false},
 	{Name: "../schema.graphqls", Input: `enum Locale {
   EN_US
   UK_UA
@@ -2012,6 +5454,7 @@ enum AuthorSharedRejectionCode {
   AUTHOR_RETIRED
   SLUG_TAKEN
   REFERENCE_UNAVAILABLE
+  REFERENCED
 }
 
 type AuthorSharedAccepted {
@@ -2071,8 +5514,45 @@ type TagCreationRejected {
 }
 
 union CreateTagResult = TagCreated | TagCreationInvalidInput | TagCreationRejected | CommandConflict
+input CreateExternalLinkInput {
+  commandId: UUID!
+  targetUrl: String!
+  locale: Locale!
+  title: String!
+}
+
+enum ExternalLinkCreationInputField {
+  COMMAND_ID
+  TARGET_URL
+  LOCALE
+  TITLE
+}
+
+enum ExternalLinkCreationRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  TARGET_URL_TAKEN
+}
+
+type ExternalLinkCreated {
+  externalLinkId: UUID!
+  globalRevisionId: UUID!
+  localeRevisionId: UUID!
+}
+
+type ExternalLinkCreationInvalidInput {
+  field: ExternalLinkCreationInputField!
+}
+
+type ExternalLinkCreationRejected {
+  code: ExternalLinkCreationRejectionCode!
+}
+
+union CreateExternalLinkResult = ExternalLinkCreated | ExternalLinkCreationInvalidInput | ExternalLinkCreationRejected | CommandConflict
+
 
 type Mutation {
+  createExternalLink(input: CreateExternalLinkInput!): CreateExternalLinkResult!
   createTag(input: CreateTagInput!): CreateTagResult!
   editAuthorShared(input: EditAuthorSharedInput!): AuthorSharedResult!
   restoreAuthorShared(input: RestoreAuthorSharedInput!): AuthorSharedResult!
@@ -2375,6 +5855,254 @@ func (ec *executionContext) childFields_AdminAuthorTranslation(ctx context.Conte
 	return nil, fmt.Errorf("no field named %q was found under type AdminAuthorTranslation", field.Name)
 }
 
+func (ec *executionContext) childFields_AdminExternalLink(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AdminExternalLink_id(ctx, field)
+	case "targetUrl":
+		return ec.fieldContext_AdminExternalLink_targetUrl(ctx, field)
+	case "retired":
+		return ec.fieldContext_AdminExternalLink_retired(ctx, field)
+	case "head":
+		return ec.fieldContext_AdminExternalLink_head(ctx, field)
+	case "translation":
+		return ec.fieldContext_AdminExternalLink_translation(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminExternalLink", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminExternalLinkListEntry(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AdminExternalLinkListEntry_id(ctx, field)
+	case "targetUrl":
+		return ec.fieldContext_AdminExternalLinkListEntry_targetUrl(ctx, field)
+	case "title":
+		return ec.fieldContext_AdminExternalLinkListEntry_title(ctx, field)
+	case "retired":
+		return ec.fieldContext_AdminExternalLinkListEntry_retired(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminExternalLinkListEntry", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminExternalLinkListPage(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "entries":
+		return ec.fieldContext_AdminExternalLinkListPage_entries(ctx, field)
+	case "endCursor":
+		return ec.fieldContext_AdminExternalLinkListPage_endCursor(ctx, field)
+	case "hasNextPage":
+		return ec.fieldContext_AdminExternalLinkListPage_hasNextPage(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminExternalLinkListPage", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminExternalLinkRevision(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "summary":
+		return ec.fieldContext_AdminExternalLinkRevision_summary(ctx, field)
+	case "restoredFrom":
+		return ec.fieldContext_AdminExternalLinkRevision_restoredFrom(ctx, field)
+	case "shared":
+		return ec.fieldContext_AdminExternalLinkRevision_shared(ctx, field)
+	case "translation":
+		return ec.fieldContext_AdminExternalLinkRevision_translation(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminExternalLinkRevision", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminExternalLinkTranslation(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "locale":
+		return ec.fieldContext_AdminExternalLinkTranslation_locale(ctx, field)
+	case "title":
+		return ec.fieldContext_AdminExternalLinkTranslation_title(ctx, field)
+	case "head":
+		return ec.fieldContext_AdminExternalLinkTranslation_head(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminExternalLinkTranslation", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminMediaListEntry(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AdminMediaListEntry_id(ctx, field)
+	case "filename":
+		return ec.fieldContext_AdminMediaListEntry_filename(ctx, field)
+	case "alt":
+		return ec.fieldContext_AdminMediaListEntry_alt(ctx, field)
+	case "contentType":
+		return ec.fieldContext_AdminMediaListEntry_contentType(ctx, field)
+	case "byteLength":
+		return ec.fieldContext_AdminMediaListEntry_byteLength(ctx, field)
+	case "width":
+		return ec.fieldContext_AdminMediaListEntry_width(ctx, field)
+	case "height":
+		return ec.fieldContext_AdminMediaListEntry_height(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminMediaListEntry", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminMediaListPage(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "entries":
+		return ec.fieldContext_AdminMediaListPage_entries(ctx, field)
+	case "endCursor":
+		return ec.fieldContext_AdminMediaListPage_endCursor(ctx, field)
+	case "hasNextPage":
+		return ec.fieldContext_AdminMediaListPage_hasNextPage(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminMediaListPage", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminMediaRevision(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "summary":
+		return ec.fieldContext_AdminMediaRevision_summary(ctx, field)
+	case "restoredFrom":
+		return ec.fieldContext_AdminMediaRevision_restoredFrom(ctx, field)
+	case "alt":
+		return ec.fieldContext_AdminMediaRevision_alt(ctx, field)
+	case "description":
+		return ec.fieldContext_AdminMediaRevision_description(ctx, field)
+	case "caption":
+		return ec.fieldContext_AdminMediaRevision_caption(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminMediaRevision", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminMediaText(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "head":
+		return ec.fieldContext_AdminMediaText_head(ctx, field)
+	case "alt":
+		return ec.fieldContext_AdminMediaText_alt(ctx, field)
+	case "description":
+		return ec.fieldContext_AdminMediaText_description(ctx, field)
+	case "caption":
+		return ec.fieldContext_AdminMediaText_caption(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminMediaText", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminPostDeletion(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "postId":
+		return ec.fieldContext_AdminPostDeletion_postId(ctx, field)
+	case "stateToken":
+		return ec.fieldContext_AdminPostDeletion_stateToken(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminPostDeletion", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminPostDraft(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "postId":
+		return ec.fieldContext_AdminPostDraft_postId(ctx, field)
+	case "locale":
+		return ec.fieldContext_AdminPostDraft_locale(ctx, field)
+	case "sharedDraftRevisionId":
+		return ec.fieldContext_AdminPostDraft_sharedDraftRevisionId(ctx, field)
+	case "sharedDraftVersion":
+		return ec.fieldContext_AdminPostDraft_sharedDraftVersion(ctx, field)
+	case "authorIds":
+		return ec.fieldContext_AdminPostDraft_authorIds(ctx, field)
+	case "tagIds":
+		return ec.fieldContext_AdminPostDraft_tagIds(ctx, field)
+	case "attachmentId":
+		return ec.fieldContext_AdminPostDraft_attachmentId(ctx, field)
+	case "sharedPublishedRevisionId":
+		return ec.fieldContext_AdminPostDraft_sharedPublishedRevisionId(ctx, field)
+	case "draftRevisionId":
+		return ec.fieldContext_AdminPostDraft_draftRevisionId(ctx, field)
+	case "draftVersion":
+		return ec.fieldContext_AdminPostDraft_draftVersion(ctx, field)
+	case "publishedRevisionId":
+		return ec.fieldContext_AdminPostDraft_publishedRevisionId(ctx, field)
+	case "title":
+		return ec.fieldContext_AdminPostDraft_title(ctx, field)
+	case "markdown":
+		return ec.fieldContext_AdminPostDraft_markdown(ctx, field)
+	case "slug":
+		return ec.fieldContext_AdminPostDraft_slug(ctx, field)
+	case "seoTitle":
+		return ec.fieldContext_AdminPostDraft_seoTitle(ctx, field)
+	case "seoDescription":
+		return ec.fieldContext_AdminPostDraft_seoDescription(ctx, field)
+	case "seoMediaId":
+		return ec.fieldContext_AdminPostDraft_seoMediaId(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminPostDraft", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminPostListEntry(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AdminPostListEntry_id(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_AdminPostListEntry_updatedAt(ctx, field)
+	case "title":
+		return ec.fieldContext_AdminPostListEntry_title(ctx, field)
+	case "slug":
+		return ec.fieldContext_AdminPostListEntry_slug(ctx, field)
+	case "kind":
+		return ec.fieldContext_AdminPostListEntry_kind(ctx, field)
+	case "published":
+		return ec.fieldContext_AdminPostListEntry_published(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminPostListEntry", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminPostListPage(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "entries":
+		return ec.fieldContext_AdminPostListPage_entries(ctx, field)
+	case "endCursor":
+		return ec.fieldContext_AdminPostListPage_endCursor(ctx, field)
+	case "hasNextPage":
+		return ec.fieldContext_AdminPostListPage_hasNextPage(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminPostListPage", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminPostPublication(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "postId":
+		return ec.fieldContext_AdminPostPublication_postId(ctx, field)
+	case "sharedRevisionId":
+		return ec.fieldContext_AdminPostPublication_sharedRevisionId(ctx, field)
+	case "locales":
+		return ec.fieldContext_AdminPostPublication_locales(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminPostPublication", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminPostPublicationLocale(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "locale":
+		return ec.fieldContext_AdminPostPublicationLocale_locale(ctx, field)
+	case "localeRevisionId":
+		return ec.fieldContext_AdminPostPublicationLocale_localeRevisionId(ctx, field)
+	case "enabled":
+		return ec.fieldContext_AdminPostPublicationLocale_enabled(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminPostPublicationLocale", field.Name)
+}
+
+func (ec *executionContext) childFields_AdminPostRevision(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "revisionId":
+		return ec.fieldContext_AdminPostRevision_revisionId(ctx, field)
+	case "sequence":
+		return ec.fieldContext_AdminPostRevision_sequence(ctx, field)
+	case "shared":
+		return ec.fieldContext_AdminPostRevision_shared(ctx, field)
+	case "localized":
+		return ec.fieldContext_AdminPostRevision_localized(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AdminPostRevision", field.Name)
+}
+
 func (ec *executionContext) childFields_AdminTag(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
 	case "id":
@@ -2503,6 +6231,60 @@ func (ec *executionContext) childFields_AuthorTranslationSnapshot(ctx context.Co
 	return nil, fmt.Errorf("no field named %q was found under type AuthorTranslationSnapshot", field.Name)
 }
 
+func (ec *executionContext) childFields_ExternalLinkHead(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "revisionId":
+		return ec.fieldContext_ExternalLinkHead_revisionId(ctx, field)
+	case "version":
+		return ec.fieldContext_ExternalLinkHead_version(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ExternalLinkHead", field.Name)
+}
+
+func (ec *executionContext) childFields_ExternalLinkHistoryEntry(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "head":
+		return ec.fieldContext_ExternalLinkHistoryEntry_head(ctx, field)
+	case "action":
+		return ec.fieldContext_ExternalLinkHistoryEntry_action(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_ExternalLinkHistoryEntry_createdAt(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ExternalLinkHistoryEntry", field.Name)
+}
+
+func (ec *executionContext) childFields_ExternalLinkHistoryPage(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "entries":
+		return ec.fieldContext_ExternalLinkHistoryPage_entries(ctx, field)
+	case "endCursor":
+		return ec.fieldContext_ExternalLinkHistoryPage_endCursor(ctx, field)
+	case "hasNextPage":
+		return ec.fieldContext_ExternalLinkHistoryPage_hasNextPage(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ExternalLinkHistoryPage", field.Name)
+}
+
+func (ec *executionContext) childFields_ExternalLinkSharedSnapshot(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "targetUrl":
+		return ec.fieldContext_ExternalLinkSharedSnapshot_targetUrl(ctx, field)
+	case "retired":
+		return ec.fieldContext_ExternalLinkSharedSnapshot_retired(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ExternalLinkSharedSnapshot", field.Name)
+}
+
+func (ec *executionContext) childFields_ExternalLinkTranslationSnapshot(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "locale":
+		return ec.fieldContext_ExternalLinkTranslationSnapshot_locale(ctx, field)
+	case "title":
+		return ec.fieldContext_ExternalLinkTranslationSnapshot_title(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ExternalLinkTranslationSnapshot", field.Name)
+}
+
 func (ec *executionContext) childFields_LocaleDefinition(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
 	case "code":
@@ -2513,6 +6295,136 @@ func (ec *executionContext) childFields_LocaleDefinition(ctx context.Context, fi
 		return ec.fieldContext_LocaleDefinition_isDefault(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type LocaleDefinition", field.Name)
+}
+
+func (ec *executionContext) childFields_MediaDownloadGrant(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "url":
+		return ec.fieldContext_MediaDownloadGrant_url(ctx, field)
+	case "expiresAt":
+		return ec.fieldContext_MediaDownloadGrant_expiresAt(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type MediaDownloadGrant", field.Name)
+}
+
+func (ec *executionContext) childFields_MediaTextHead(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "revisionId":
+		return ec.fieldContext_MediaTextHead_revisionId(ctx, field)
+	case "version":
+		return ec.fieldContext_MediaTextHead_version(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type MediaTextHead", field.Name)
+}
+
+func (ec *executionContext) childFields_MediaTextHistoryEntry(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "head":
+		return ec.fieldContext_MediaTextHistoryEntry_head(ctx, field)
+	case "action":
+		return ec.fieldContext_MediaTextHistoryEntry_action(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_MediaTextHistoryEntry_createdAt(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type MediaTextHistoryEntry", field.Name)
+}
+
+func (ec *executionContext) childFields_MediaTextHistoryPage(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "entries":
+		return ec.fieldContext_MediaTextHistoryPage_entries(ctx, field)
+	case "endCursor":
+		return ec.fieldContext_MediaTextHistoryPage_endCursor(ctx, field)
+	case "hasNextPage":
+		return ec.fieldContext_MediaTextHistoryPage_hasNextPage(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type MediaTextHistoryPage", field.Name)
+}
+
+func (ec *executionContext) childFields_MediaUploadStatus(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "uploadId":
+		return ec.fieldContext_MediaUploadStatus_uploadId(ctx, field)
+	case "state":
+		return ec.fieldContext_MediaUploadStatus_state(ctx, field)
+	case "expiresAt":
+		return ec.fieldContext_MediaUploadStatus_expiresAt(ctx, field)
+	case "jobId":
+		return ec.fieldContext_MediaUploadStatus_jobId(ctx, field)
+	case "mediaId":
+		return ec.fieldContext_MediaUploadStatus_mediaId(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type MediaUploadStatus", field.Name)
+}
+
+func (ec *executionContext) childFields_PostHistoryEntry(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "revisionId":
+		return ec.fieldContext_PostHistoryEntry_revisionId(ctx, field)
+	case "sequence":
+		return ec.fieldContext_PostHistoryEntry_sequence(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_PostHistoryEntry_createdAt(ctx, field)
+	case "origin":
+		return ec.fieldContext_PostHistoryEntry_origin(ctx, field)
+	case "saveKind":
+		return ec.fieldContext_PostHistoryEntry_saveKind(ctx, field)
+	case "sourceRevisionId":
+		return ec.fieldContext_PostHistoryEntry_sourceRevisionId(ctx, field)
+	case "sourceChangeId":
+		return ec.fieldContext_PostHistoryEntry_sourceChangeId(ctx, field)
+	case "isCurrentDraft":
+		return ec.fieldContext_PostHistoryEntry_isCurrentDraft(ctx, field)
+	case "isCurrentPublished":
+		return ec.fieldContext_PostHistoryEntry_isCurrentPublished(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PostHistoryEntry", field.Name)
+}
+
+func (ec *executionContext) childFields_PostHistoryPage(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "entries":
+		return ec.fieldContext_PostHistoryPage_entries(ctx, field)
+	case "endCursor":
+		return ec.fieldContext_PostHistoryPage_endCursor(ctx, field)
+	case "hasNextPage":
+		return ec.fieldContext_PostHistoryPage_hasNextPage(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PostHistoryPage", field.Name)
+}
+
+func (ec *executionContext) childFields_PostLocalizedHistorySnapshot(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "locale":
+		return ec.fieldContext_PostLocalizedHistorySnapshot_locale(ctx, field)
+	case "title":
+		return ec.fieldContext_PostLocalizedHistorySnapshot_title(ctx, field)
+	case "markdown":
+		return ec.fieldContext_PostLocalizedHistorySnapshot_markdown(ctx, field)
+	case "slug":
+		return ec.fieldContext_PostLocalizedHistorySnapshot_slug(ctx, field)
+	case "seoTitle":
+		return ec.fieldContext_PostLocalizedHistorySnapshot_seoTitle(ctx, field)
+	case "seoDescription":
+		return ec.fieldContext_PostLocalizedHistorySnapshot_seoDescription(ctx, field)
+	case "seoMediaId":
+		return ec.fieldContext_PostLocalizedHistorySnapshot_seoMediaId(ctx, field)
+	case "sourceRevisionId":
+		return ec.fieldContext_PostLocalizedHistorySnapshot_sourceRevisionId(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PostLocalizedHistorySnapshot", field.Name)
+}
+
+func (ec *executionContext) childFields_PostSharedHistorySnapshot(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "authorIds":
+		return ec.fieldContext_PostSharedHistorySnapshot_authorIds(ctx, field)
+	case "tagIds":
+		return ec.fieldContext_PostSharedHistorySnapshot_tagIds(ctx, field)
+	case "attachmentId":
+		return ec.fieldContext_PostSharedHistorySnapshot_attachmentId(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PostSharedHistorySnapshot", field.Name)
 }
 
 func (ec *executionContext) childFields_PublicAuthor(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -2539,6 +6451,92 @@ func (ec *executionContext) childFields_PublicAuthorAvatar(ctx context.Context, 
 		return ec.fieldContext_PublicAuthorAvatar_id(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type PublicAuthorAvatar", field.Name)
+}
+
+func (ec *executionContext) childFields_PublicExternalLink(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_PublicExternalLink_id(ctx, field)
+	case "targetUrl":
+		return ec.fieldContext_PublicExternalLink_targetUrl(ctx, field)
+	case "locale":
+		return ec.fieldContext_PublicExternalLink_locale(ctx, field)
+	case "title":
+		return ec.fieldContext_PublicExternalLink_title(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PublicExternalLink", field.Name)
+}
+
+func (ec *executionContext) childFields_PublicMedia(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_PublicMedia_id(ctx, field)
+	case "locale":
+		return ec.fieldContext_PublicMedia_locale(ctx, field)
+	case "alt":
+		return ec.fieldContext_PublicMedia_alt(ctx, field)
+	case "description":
+		return ec.fieldContext_PublicMedia_description(ctx, field)
+	case "caption":
+		return ec.fieldContext_PublicMedia_caption(ctx, field)
+	case "contentType":
+		return ec.fieldContext_PublicMedia_contentType(ctx, field)
+	case "byteLength":
+		return ec.fieldContext_PublicMedia_byteLength(ctx, field)
+	case "width":
+		return ec.fieldContext_PublicMedia_width(ctx, field)
+	case "height":
+		return ec.fieldContext_PublicMedia_height(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PublicMedia", field.Name)
+}
+
+func (ec *executionContext) childFields_PublicPost(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_PublicPost_id(ctx, field)
+	case "locale":
+		return ec.fieldContext_PublicPost_locale(ctx, field)
+	case "slug":
+		return ec.fieldContext_PublicPost_slug(ctx, field)
+	case "title":
+		return ec.fieldContext_PublicPost_title(ctx, field)
+	case "markdown":
+		return ec.fieldContext_PublicPost_markdown(ctx, field)
+	case "kind":
+		return ec.fieldContext_PublicPost_kind(ctx, field)
+	case "firstPublishedAt":
+		return ec.fieldContext_PublicPost_firstPublishedAt(ctx, field)
+	case "seoTitle":
+		return ec.fieldContext_PublicPost_seoTitle(ctx, field)
+	case "seoDescription":
+		return ec.fieldContext_PublicPost_seoDescription(ctx, field)
+	case "seoMediaId":
+		return ec.fieldContext_PublicPost_seoMediaId(ctx, field)
+	case "attachmentId":
+		return ec.fieldContext_PublicPost_attachmentId(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PublicPost", field.Name)
+}
+
+func (ec *executionContext) childFields_PublicPostRedirect(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "slug":
+		return ec.fieldContext_PublicPostRedirect_slug(ctx, field)
+	case "locale":
+		return ec.fieldContext_PublicPostRedirect_locale(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PublicPostRedirect", field.Name)
+}
+
+func (ec *executionContext) childFields_PublicPostRoute(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "post":
+		return ec.fieldContext_PublicPostRoute_post(ctx, field)
+	case "redirect":
+		return ec.fieldContext_PublicPostRoute_redirect(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PublicPostRoute", field.Name)
 }
 
 func (ec *executionContext) childFields_PublicTag(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -2617,6 +6615,16 @@ func (ec *executionContext) childFields_Viewer(ctx context.Context, field graphq
 		return ec.fieldContext_Viewer_role(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type Viewer", field.Name)
+}
+
+func (ec *executionContext) childFields_WithdrawnPostLocale(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "locale":
+		return ec.fieldContext_WithdrawnPostLocale_locale(ctx, field)
+	case "localeRevisionId":
+		return ec.fieldContext_WithdrawnPostLocale_localeRevisionId(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type WithdrawnPostLocale", field.Name)
 }
 
 func (ec *executionContext) childFields___Directive(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -2749,6 +6757,34 @@ func (ec *executionContext) field_Mutation_addAuthorTranslation_args(ctx context
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_addExternalLinkLocale_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.AddExternalLinkLocaleInput, error) {
+			return ec.unmarshalNAddExternalLinkLocaleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAddExternalLinkLocaleInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_addMediaLocale_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.AddMediaLocaleInput, error) {
+			return ec.unmarshalNAddMediaLocaleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAddMediaLocaleInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_addTagLocale_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -2791,12 +6827,82 @@ func (ec *executionContext) field_Mutation_createAuthor_args(ctx context.Context
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_createExternalLink_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.CreateExternalLinkInput, error) {
+			return ec.unmarshalNCreateExternalLinkInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateExternalLinkInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_createMediaUpload_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.CreateMediaUploadInput, error) {
+			return ec.unmarshalNCreateMediaUploadInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateMediaUploadInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_createPost_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.CreatePostInput, error) {
+			return ec.unmarshalNCreatePostInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreatePostInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_createTag_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.CreateTagInput, error) {
 			return ec.unmarshalNCreateTagInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateTagInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_deleteMedia_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.DeleteMediaInput, error) {
+			return ec.unmarshalNDeleteMediaInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDeleteMediaInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_deletePost_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.DeletePostInput, error) {
+			return ec.unmarshalNDeletePostInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDeletePostInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -2847,6 +6953,48 @@ func (ec *executionContext) field_Mutation_editAuthorTranslation_args(ctx contex
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_editExternalLinkTarget_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.EditExternalLinkTargetInput, error) {
+			return ec.unmarshalNEditExternalLinkTargetInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditExternalLinkTargetInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_editExternalLinkTitle_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.EditExternalLinkTitleInput, error) {
+			return ec.unmarshalNEditExternalLinkTitleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditExternalLinkTitleInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_editMediaTranslation_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.EditMediaTranslationInput, error) {
+			return ec.unmarshalNEditMediaTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditMediaTranslationInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_editTagIdentifier_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -2875,12 +7023,40 @@ func (ec *executionContext) field_Mutation_editTagTitle_args(ctx context.Context
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_finalizeMediaUpload_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.FinalizeMediaUploadInput, error) {
+			return ec.unmarshalNFinalizeMediaUploadInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐFinalizeMediaUploadInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_provisionIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.ProvisionIdentityInput, error) {
 			return ec.unmarshalNProvisionIdentityInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐProvisionIdentityInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_publishPost_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.PublishPostInput, error) {
+			return ec.unmarshalNPublishPostInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublishPostInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -2909,6 +7085,48 @@ func (ec *executionContext) field_Mutation_restoreAuthorTranslation_args(ctx con
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.RestoreAuthorTranslationInput, error) {
 			return ec.unmarshalNRestoreAuthorTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreAuthorTranslationInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_restoreExternalLink_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.RestoreExternalLinkInput, error) {
+			return ec.unmarshalNRestoreExternalLinkInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreExternalLinkInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_restoreMediaTranslation_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.RestoreMediaTranslationInput, error) {
+			return ec.unmarshalNRestoreMediaTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreMediaTranslationInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_restorePost_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.RestorePostInput, error) {
+			return ec.unmarshalNRestorePostInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestorePostInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -2959,12 +7177,82 @@ func (ec *executionContext) field_Mutation_retireAuthor_args(ctx context.Context
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_retireExternalLink_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.RetireExternalLinkInput, error) {
+			return ec.unmarshalNRetireExternalLinkInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRetireExternalLinkInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_retireTag_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.RetireTagInput, error) {
 			return ec.unmarshalNRetireTagInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRetireTagInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_savePostSharedDraft_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.SavePostSharedDraftInput, error) {
+			return ec.unmarshalNSavePostSharedDraftInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐSavePostSharedDraftInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_savePostTranslationDraft_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.SavePostTranslationDraftInput, error) {
+			return ec.unmarshalNSavePostTranslationDraftInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐSavePostTranslationDraftInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_unpublishAllPostLocales_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.UnpublishAllPostLocalesInput, error) {
+			return ec.unmarshalNUnpublishAllPostLocalesInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUnpublishAllPostLocalesInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_unpublishPost_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.UnpublishPostInput, error) {
+			return ec.unmarshalNUnpublishPostInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUnpublishPostInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -3075,6 +7363,312 @@ func (ec *executionContext) field_Query_adminAuthors_args(ctx context.Context, r
 	return args, nil
 }
 
+func (ec *executionContext) field_Query_adminExternalLinkHistory_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "scope",
+		func(ctx context.Context, v any) (model.ExternalLinkHistoryScope, error) {
+			return ec.unmarshalNExternalLinkHistoryScope2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryScope(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["scope"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "first",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNInt2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["first"] = arg1
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "after",
+		func(ctx context.Context, v any) (*string, error) {
+			return ec.unmarshalOString2ᚖstring(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["after"] = arg2
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminExternalLinkRevision_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.ExternalLinkRevisionSelector, error) {
+			return ec.unmarshalNExternalLinkRevisionSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRevisionSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminExternalLink_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.AdminExternalLinkSelector, error) {
+			return ec.unmarshalNAdminExternalLinkSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminExternalLinks_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "locale",
+		func(ctx context.Context, v any) (model.Locale, error) {
+			return ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["locale"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "first",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNInt2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["first"] = arg1
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "after",
+		func(ctx context.Context, v any) (*string, error) {
+			return ec.unmarshalOString2ᚖstring(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["after"] = arg2
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminMediaFile_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.AdminMediaFileSelector, error) {
+			return ec.unmarshalNAdminMediaFileSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaFileSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminMediaHistory_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "scope",
+		func(ctx context.Context, v any) (model.MediaTextScope, error) {
+			return ec.unmarshalNMediaTextScope2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextScope(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["scope"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "first",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNInt2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["first"] = arg1
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "after",
+		func(ctx context.Context, v any) (*string, error) {
+			return ec.unmarshalOString2ᚖstring(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["after"] = arg2
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminMediaRevision_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.MediaRevisionSelector, error) {
+			return ec.unmarshalNMediaRevisionSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaRevisionSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminMediaText_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "scope",
+		func(ctx context.Context, v any) (model.MediaTextScope, error) {
+			return ec.unmarshalNMediaTextScope2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextScope(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["scope"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminMedia_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "locale",
+		func(ctx context.Context, v any) (model.Locale, error) {
+			return ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["locale"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "first",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNInt2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["first"] = arg1
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "after",
+		func(ctx context.Context, v any) (*string, error) {
+			return ec.unmarshalOString2ᚖstring(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["after"] = arg2
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminPostDeletion_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.AdminPostDeletionSelector, error) {
+			return ec.unmarshalNAdminPostDeletionSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostDeletionSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminPostDraft_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.AdminPostDraftSelector, error) {
+			return ec.unmarshalNAdminPostDraftSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostDraftSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminPostHistory_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "scope",
+		func(ctx context.Context, v any) (model.PostHistoryScope, error) {
+			return ec.unmarshalNPostHistoryScope2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryScope(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["scope"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "first",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNInt2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["first"] = arg1
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "after",
+		func(ctx context.Context, v any) (*string, error) {
+			return ec.unmarshalOString2ᚖstring(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["after"] = arg2
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminPostPublication_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.AdminPostPublicationSelector, error) {
+			return ec.unmarshalNAdminPostPublicationSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostPublicationSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminPostRevision_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.PostHistoryRevisionSelector, error) {
+			return ec.unmarshalNPostHistoryRevisionSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryRevisionSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_adminPosts_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "filter",
+		func(ctx context.Context, v any) (model.AdminPostFilter, error) {
+			return ec.unmarshalNAdminPostFilter2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostFilter(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["filter"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "first",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNInt2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["first"] = arg1
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "after",
+		func(ctx context.Context, v any) (*string, error) {
+			return ec.unmarshalOString2ᚖstring(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["after"] = arg2
+	return args, nil
+}
+
 func (ec *executionContext) field_Query_adminTagHistory_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -3163,7 +7757,85 @@ func (ec *executionContext) field_Query_adminTags_args(ctx context.Context, rawA
 	return args, nil
 }
 
+func (ec *executionContext) field_Query_mediaDownload_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.MediaDownloadSelector, error) {
+			return ec.unmarshalNMediaDownloadSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaDownloadSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_mediaUploadStatus_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "uploadId",
+		func(ctx context.Context, v any) (uuid.UUID, error) {
+			return ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["uploadId"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Query_publicAuthorBySlug_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "slug",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNString2string(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["slug"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "locale",
+		func(ctx context.Context, v any) (model.Locale, error) {
+			return ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["locale"] = arg1
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_publicExternalLink_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "selector",
+		func(ctx context.Context, v any) (model.PublicExternalLinkSelector, error) {
+			return ec.unmarshalNPublicExternalLinkSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicExternalLinkSelector(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["selector"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_publicMedia_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.PublicMediaInput, error) {
+			return ec.unmarshalNPublicMediaInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicMediaInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_publicPostBySlug_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "slug",
@@ -3849,6 +8521,1898 @@ func (ec *executionContext) fieldContext_AdminAuthorTranslation_head(_ context.C
 		IsResolver: false,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 			return ec.childFields_AuthorHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminExternalLink_id(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLink) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLink_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLink_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLink", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminExternalLink_targetUrl(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLink) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLink_targetUrl(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TargetURL, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLink_targetUrl(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLink", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminExternalLink_retired(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLink) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLink_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLink_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLink", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AdminExternalLink_head(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLink) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLink_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkHead) graphql.Marshaler {
+			return ec.marshalNExternalLinkHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLink_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminExternalLink",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminExternalLink_translation(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLink) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLink_translation(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Translation, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminExternalLinkTranslation) graphql.Marshaler {
+			return ec.marshalOAdminExternalLinkTranslation2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkTranslation(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLink_translation(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminExternalLink",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminExternalLinkTranslation(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminExternalLinkListEntry_id(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkListEntry_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkListEntry_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLinkListEntry", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminExternalLinkListEntry_targetUrl(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkListEntry_targetUrl(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TargetURL, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkListEntry_targetUrl(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLinkListEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminExternalLinkListEntry_title(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkListEntry_title(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Title, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkListEntry_title(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLinkListEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminExternalLinkListEntry_retired(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkListEntry_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkListEntry_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLinkListEntry", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AdminExternalLinkListPage_entries(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkListPage_entries(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Entries, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []model.AdminExternalLinkListEntry) graphql.Marshaler {
+			return ec.marshalNAdminExternalLinkListEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkListEntryᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkListPage_entries(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminExternalLinkListPage",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminExternalLinkListEntry(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminExternalLinkListPage_endCursor(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkListPage_endCursor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EndCursor, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkListPage_endCursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLinkListPage", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminExternalLinkListPage_hasNextPage(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkListPage_hasNextPage(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.HasNextPage, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkListPage_hasNextPage(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLinkListPage", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AdminExternalLinkRevision_summary(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkRevision_summary(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Summary, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkHistoryEntry) graphql.Marshaler {
+			return ec.marshalNExternalLinkHistoryEntry2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryEntry(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkRevision_summary(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminExternalLinkRevision",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHistoryEntry(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminExternalLinkRevision_restoredFrom(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkRevision_restoredFrom(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RestoredFrom, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkHead) graphql.Marshaler {
+			return ec.marshalOExternalLinkHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHead(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkRevision_restoredFrom(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminExternalLinkRevision",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminExternalLinkRevision_shared(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkRevision_shared(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Shared, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkSharedSnapshot) graphql.Marshaler {
+			return ec.marshalOExternalLinkSharedSnapshot2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkSharedSnapshot(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkRevision_shared(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminExternalLinkRevision",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkSharedSnapshot(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminExternalLinkRevision_translation(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkRevision_translation(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Translation, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkTranslationSnapshot) graphql.Marshaler {
+			return ec.marshalOExternalLinkTranslationSnapshot2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkTranslationSnapshot(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkRevision_translation(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminExternalLinkRevision",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkTranslationSnapshot(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminExternalLinkTranslation_locale(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkTranslation) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkTranslation_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkTranslation_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLinkTranslation", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _AdminExternalLinkTranslation_title(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkTranslation) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkTranslation_title(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Title, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkTranslation_title(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminExternalLinkTranslation", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminExternalLinkTranslation_head(ctx context.Context, field graphql.CollectedField, obj *model.AdminExternalLinkTranslation) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminExternalLinkTranslation_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkHead) graphql.Marshaler {
+			return ec.marshalNExternalLinkHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminExternalLinkTranslation_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminExternalLinkTranslation",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminMediaListEntry_id(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaListEntry_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaListEntry_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaListEntry", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminMediaListEntry_filename(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaListEntry_filename(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Filename, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaListEntry_filename(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaListEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminMediaListEntry_alt(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaListEntry_alt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Alt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaListEntry_alt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaListEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminMediaListEntry_contentType(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaListEntry_contentType(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ContentType, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaListEntry_contentType(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaListEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminMediaListEntry_byteLength(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaListEntry_byteLength(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ByteLength, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaListEntry_byteLength(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaListEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminMediaListEntry_width(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaListEntry_width(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Width, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaListEntry_width(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaListEntry", field, false, false, "Int")
+}
+
+func (ec *executionContext) _AdminMediaListEntry_height(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaListEntry_height(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Height, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaListEntry_height(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaListEntry", field, false, false, "Int")
+}
+
+func (ec *executionContext) _AdminMediaListPage_entries(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaListPage_entries(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Entries, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []model.AdminMediaListEntry) graphql.Marshaler {
+			return ec.marshalNAdminMediaListEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaListEntryᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaListPage_entries(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminMediaListPage",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminMediaListEntry(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminMediaListPage_endCursor(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaListPage_endCursor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EndCursor, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaListPage_endCursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaListPage", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminMediaListPage_hasNextPage(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaListPage_hasNextPage(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.HasNextPage, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaListPage_hasNextPage(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaListPage", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AdminMediaRevision_summary(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaRevision_summary(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Summary, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.MediaTextHistoryEntry) graphql.Marshaler {
+			return ec.marshalNMediaTextHistoryEntry2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHistoryEntry(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaRevision_summary(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminMediaRevision",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_MediaTextHistoryEntry(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminMediaRevision_restoredFrom(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaRevision_restoredFrom(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RestoredFrom, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.MediaTextHead) graphql.Marshaler {
+			return ec.marshalOMediaTextHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHead(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaRevision_restoredFrom(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminMediaRevision",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_MediaTextHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminMediaRevision_alt(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaRevision_alt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Alt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaRevision_alt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaRevision", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminMediaRevision_description(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaRevision_description(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Description, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaRevision_description(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaRevision", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminMediaRevision_caption(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaRevision_caption(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Caption, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaRevision_caption(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaRevision", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminMediaText_head(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaText) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaText_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.MediaTextHead) graphql.Marshaler {
+			return ec.marshalNMediaTextHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaText_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminMediaText",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_MediaTextHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminMediaText_alt(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaText) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaText_alt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Alt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaText_alt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaText", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminMediaText_description(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaText) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaText_description(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Description, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaText_description(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaText", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminMediaText_caption(ctx context.Context, field graphql.CollectedField, obj *model.AdminMediaText) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminMediaText_caption(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Caption, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminMediaText_caption(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminMediaText", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostDeletion_postId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDeletion) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDeletion_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDeletion_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDeletion", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostDeletion_stateToken(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDeletion) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDeletion_stateToken(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.StateToken, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDeletion_stateToken(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDeletion", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostDraft_postId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostDraft_locale(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _AdminPostDraft_sharedDraftRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_sharedDraftRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SharedDraftRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_sharedDraftRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostDraft_sharedDraftVersion(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_sharedDraftVersion(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SharedDraftVersion, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_sharedDraftVersion(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostDraft_authorIds(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_authorIds(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AuthorIds, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2ᚕgithubᚗcomᚋgoogleᚋuuidᚐUUIDᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_authorIds(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostDraft_tagIds(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_tagIds(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TagIds, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2ᚕgithubᚗcomᚋgoogleᚋuuidᚐUUIDᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_tagIds(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostDraft_attachmentId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_attachmentId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AttachmentID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_attachmentId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostDraft_sharedPublishedRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_sharedPublishedRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SharedPublishedRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_sharedPublishedRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostDraft_draftRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_draftRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DraftRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_draftRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostDraft_draftVersion(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_draftVersion(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DraftVersion, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_draftVersion(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostDraft_publishedRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_publishedRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PublishedRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_publishedRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostDraft_title(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_title(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Title, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_title(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostDraft_markdown(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_markdown(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Markdown, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_markdown(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostDraft_slug(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_slug(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Slug, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_slug(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostDraft_seoTitle(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_seoTitle(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SeoTitle, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_seoTitle(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostDraft_seoDescription(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_seoDescription(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SeoDescription, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_seoDescription(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostDraft_seoMediaId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostDraft) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostDraft_seoMediaId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SeoMediaID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostDraft_seoMediaId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostDraft", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostListEntry_id(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostListEntry_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostListEntry_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostListEntry", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostListEntry_updatedAt(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostListEntry_updatedAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UpdatedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostListEntry_updatedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostListEntry", field, false, false, "Time")
+}
+
+func (ec *executionContext) _AdminPostListEntry_title(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostListEntry_title(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Title, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostListEntry_title(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostListEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostListEntry_slug(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostListEntry_slug(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Slug, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostListEntry_slug(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostListEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostListEntry_kind(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostListEntry_kind(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Kind, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PostKind) graphql.Marshaler {
+			return ec.marshalNPostKind2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostKind(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostListEntry_kind(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostListEntry", field, false, false, "PostKind")
+}
+
+func (ec *executionContext) _AdminPostListEntry_published(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostListEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostListEntry_published(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Published, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostListEntry_published(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostListEntry", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AdminPostListPage_entries(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostListPage_entries(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Entries, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []model.AdminPostListEntry) graphql.Marshaler {
+			return ec.marshalNAdminPostListEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostListEntryᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostListPage_entries(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminPostListPage",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminPostListEntry(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminPostListPage_endCursor(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostListPage_endCursor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EndCursor, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostListPage_endCursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostListPage", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostListPage_hasNextPage(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostListPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostListPage_hasNextPage(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.HasNextPage, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostListPage_hasNextPage(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostListPage", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AdminPostPublication_postId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostPublication) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostPublication_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostPublication_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostPublication", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostPublication_sharedRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostPublication) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostPublication_sharedRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SharedRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostPublication_sharedRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostPublication", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostPublication_locales(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostPublication) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostPublication_locales(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locales, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []model.AdminPostPublicationLocale) graphql.Marshaler {
+			return ec.marshalNAdminPostPublicationLocale2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostPublicationLocaleᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostPublication_locales(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminPostPublication",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminPostPublicationLocale(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminPostPublicationLocale_locale(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostPublicationLocale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostPublicationLocale_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostPublicationLocale_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostPublicationLocale", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _AdminPostPublicationLocale_localeRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostPublicationLocale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostPublicationLocale_localeRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LocaleRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostPublicationLocale_localeRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostPublicationLocale", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostPublicationLocale_enabled(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostPublicationLocale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostPublicationLocale_enabled(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Enabled, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostPublicationLocale_enabled(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostPublicationLocale", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _AdminPostRevision_revisionId(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostRevision_revisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostRevision_revisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostRevision", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _AdminPostRevision_sequence(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostRevision_sequence(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Sequence, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostRevision_sequence(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AdminPostRevision", field, false, false, "String")
+}
+
+func (ec *executionContext) _AdminPostRevision_shared(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostRevision_shared(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Shared, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PostSharedHistorySnapshot) graphql.Marshaler {
+			return ec.marshalOPostSharedHistorySnapshot2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostSharedHistorySnapshot(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostRevision_shared(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminPostRevision",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PostSharedHistorySnapshot(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _AdminPostRevision_localized(ctx context.Context, field graphql.CollectedField, obj *model.AdminPostRevision) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AdminPostRevision_localized(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Localized, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PostLocalizedHistorySnapshot) graphql.Marshaler {
+			return ec.marshalOPostLocalizedHistorySnapshot2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostLocalizedHistorySnapshot(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_AdminPostRevision_localized(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "AdminPostRevision",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PostLocalizedHistorySnapshot(ctx, field)
 		},
 	}
 	return fc, nil
@@ -5254,6 +11818,796 @@ func (ec *executionContext) fieldContext_CommandConflict_code(_ context.Context,
 	return graphql.NewScalarFieldContext("CommandConflict", field, false, false, "CommandConflictCode")
 }
 
+func (ec *executionContext) _ExternalLinkCreated_externalLinkId(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkCreated_externalLinkId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ExternalLinkID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkCreated_externalLinkId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkCreated", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _ExternalLinkCreated_globalRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkCreated_globalRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.GlobalRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkCreated_globalRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkCreated", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _ExternalLinkCreated_localeRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkCreated_localeRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LocaleRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkCreated_localeRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkCreated", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _ExternalLinkCreationInvalidInput_field(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkCreationInvalidInput) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkCreationInvalidInput_field(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Field, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkCreationInputField) graphql.Marshaler {
+			return ec.marshalNExternalLinkCreationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkCreationInputField(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkCreationInvalidInput_field(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkCreationInvalidInput", field, false, false, "ExternalLinkCreationInputField")
+}
+
+func (ec *executionContext) _ExternalLinkCreationRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkCreationRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkCreationRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkCreationRejectionCode) graphql.Marshaler {
+			return ec.marshalNExternalLinkCreationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkCreationRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkCreationRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkCreationRejected", field, false, false, "ExternalLinkCreationRejectionCode")
+}
+
+func (ec *executionContext) _ExternalLinkHead_revisionId(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkHead) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkHead_revisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkHead_revisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkHead", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _ExternalLinkHead_version(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkHead) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkHead_version(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Version, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkHead_version(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkHead", field, false, false, "String")
+}
+
+func (ec *executionContext) _ExternalLinkHistoryEntry_head(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkHistoryEntry_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkHead) graphql.Marshaler {
+			return ec.marshalNExternalLinkHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkHistoryEntry_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ExternalLinkHistoryEntry",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ExternalLinkHistoryEntry_action(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkHistoryEntry_action(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Action, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MetadataAction) graphql.Marshaler {
+			return ec.marshalNMetadataAction2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMetadataAction(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkHistoryEntry_action(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkHistoryEntry", field, false, false, "MetadataAction")
+}
+
+func (ec *executionContext) _ExternalLinkHistoryEntry_createdAt(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkHistoryEntry_createdAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.CreatedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkHistoryEntry_createdAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkHistoryEntry", field, false, false, "Time")
+}
+
+func (ec *executionContext) _ExternalLinkHistoryPage_entries(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkHistoryPage_entries(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Entries, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []model.ExternalLinkHistoryEntry) graphql.Marshaler {
+			return ec.marshalNExternalLinkHistoryEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryEntryᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkHistoryPage_entries(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ExternalLinkHistoryPage",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHistoryEntry(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ExternalLinkHistoryPage_endCursor(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkHistoryPage_endCursor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EndCursor, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkHistoryPage_endCursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkHistoryPage", field, false, false, "String")
+}
+
+func (ec *executionContext) _ExternalLinkHistoryPage_hasNextPage(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkHistoryPage_hasNextPage(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.HasNextPage, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkHistoryPage_hasNextPage(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkHistoryPage", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ExternalLinkRestoreInvalidInput_field(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkRestoreInvalidInput) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkRestoreInvalidInput_field(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Field, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkRestoreInputField) graphql.Marshaler {
+			return ec.marshalNExternalLinkRestoreInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreInputField(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkRestoreInvalidInput_field(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkRestoreInvalidInput", field, false, false, "ExternalLinkRestoreInputField")
+}
+
+func (ec *executionContext) _ExternalLinkRestoreRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkRestoreRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkRestoreRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkRestoreRejectionCode) graphql.Marshaler {
+			return ec.marshalNExternalLinkRestoreRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkRestoreRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkRestoreRejected", field, false, false, "ExternalLinkRestoreRejectionCode")
+}
+
+func (ec *executionContext) _ExternalLinkRestoreStale_current(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkRestoreStale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkRestoreStale_current(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Current, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkHead) graphql.Marshaler {
+			return ec.marshalNExternalLinkHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkRestoreStale_current(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ExternalLinkRestoreStale",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ExternalLinkRestoreStale_retired(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkRestoreStale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkRestoreStale_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkRestoreStale_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkRestoreStale", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ExternalLinkRestored_linkId(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkRestored) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkRestored_linkId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LinkID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkRestored_linkId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkRestored", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _ExternalLinkRestored_locale(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkRestored) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkRestored_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.Locale) graphql.Marshaler {
+			return ec.marshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkRestored_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkRestored", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _ExternalLinkRestored_head(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkRestored) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkRestored_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkHead) graphql.Marshaler {
+			return ec.marshalNExternalLinkHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkRestored_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ExternalLinkRestored",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ExternalLinkRestored_retired(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkRestored) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkRestored_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkRestored_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkRestored", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ExternalLinkSharedSnapshot_targetUrl(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkSharedSnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkSharedSnapshot_targetUrl(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TargetURL, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkSharedSnapshot_targetUrl(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkSharedSnapshot", field, false, false, "String")
+}
+
+func (ec *executionContext) _ExternalLinkSharedSnapshot_retired(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkSharedSnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkSharedSnapshot_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkSharedSnapshot_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkSharedSnapshot", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _ExternalLinkTranslationSnapshot_locale(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkTranslationSnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkTranslationSnapshot_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkTranslationSnapshot_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkTranslationSnapshot", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _ExternalLinkTranslationSnapshot_title(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkTranslationSnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkTranslationSnapshot_title(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Title, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkTranslationSnapshot_title(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkTranslationSnapshot", field, false, false, "String")
+}
+
+func (ec *executionContext) _ExternalLinkWriteInvalidInput_field(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkWriteInvalidInput) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkWriteInvalidInput_field(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Field, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkWriteInputField) graphql.Marshaler {
+			return ec.marshalNExternalLinkWriteInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteInputField(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkWriteInvalidInput_field(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkWriteInvalidInput", field, false, false, "ExternalLinkWriteInputField")
+}
+
+func (ec *executionContext) _ExternalLinkWriteRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkWriteRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkWriteRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkWriteRejectionCode) graphql.Marshaler {
+			return ec.marshalNExternalLinkWriteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkWriteRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkWriteRejected", field, false, false, "ExternalLinkWriteRejectionCode")
+}
+
+func (ec *executionContext) _ExternalLinkWriteStale_current(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkWriteStale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkWriteStale_current(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Current, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkHead) graphql.Marshaler {
+			return ec.marshalNExternalLinkHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkWriteStale_current(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ExternalLinkWriteStale",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ExternalLinkWritten_linkId(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkWritten) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkWritten_linkId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LinkID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkWritten_linkId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkWritten", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _ExternalLinkWritten_locale(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkWritten) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkWritten_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.Locale) graphql.Marshaler {
+			return ec.marshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkWritten_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkWritten", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _ExternalLinkWritten_head(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkWritten) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkWritten_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkHead) graphql.Marshaler {
+			return ec.marshalNExternalLinkHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkWritten_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ExternalLinkWritten",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ExternalLinkWritten_retired(ctx context.Context, field graphql.CollectedField, obj *model.ExternalLinkWritten) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ExternalLinkWritten_retired(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Retired, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ExternalLinkWritten_retired(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ExternalLinkWritten", field, false, false, "Boolean")
+}
+
 func (ec *executionContext) _LocaleDefinition_code(ctx context.Context, field graphql.CollectedField, obj *model.LocaleDefinition) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -5321,6 +12675,813 @@ func (ec *executionContext) _LocaleDefinition_isDefault(ctx context.Context, fie
 }
 func (ec *executionContext) fieldContext_LocaleDefinition_isDefault(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("LocaleDefinition", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _MediaDeleteRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.MediaDeleteRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaDeleteRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MediaDeleteRejectionCode) graphql.Marshaler {
+			return ec.marshalNMediaDeleteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaDeleteRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaDeleteRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaDeleteRejected", field, false, false, "MediaDeleteRejectionCode")
+}
+
+func (ec *executionContext) _MediaDeleted_mediaId(ctx context.Context, field graphql.CollectedField, obj *model.MediaDeleted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaDeleted_mediaId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.MediaID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaDeleted_mediaId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaDeleted", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _MediaDeleted_deletedAt(ctx context.Context, field graphql.CollectedField, obj *model.MediaDeleted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaDeleted_deletedAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DeletedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaDeleted_deletedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaDeleted", field, false, false, "Time")
+}
+
+func (ec *executionContext) _MediaDownloadGrant_url(ctx context.Context, field graphql.CollectedField, obj *model.MediaDownloadGrant) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaDownloadGrant_url(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.URL, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaDownloadGrant_url(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaDownloadGrant", field, false, false, "String")
+}
+
+func (ec *executionContext) _MediaDownloadGrant_expiresAt(ctx context.Context, field graphql.CollectedField, obj *model.MediaDownloadGrant) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaDownloadGrant_expiresAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ExpiresAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaDownloadGrant_expiresAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaDownloadGrant", field, false, false, "Time")
+}
+
+func (ec *executionContext) _MediaTextHead_revisionId(ctx context.Context, field graphql.CollectedField, obj *model.MediaTextHead) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTextHead_revisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTextHead_revisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTextHead", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _MediaTextHead_version(ctx context.Context, field graphql.CollectedField, obj *model.MediaTextHead) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTextHead_version(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Version, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTextHead_version(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTextHead", field, false, false, "String")
+}
+
+func (ec *executionContext) _MediaTextHistoryEntry_head(ctx context.Context, field graphql.CollectedField, obj *model.MediaTextHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTextHistoryEntry_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.MediaTextHead) graphql.Marshaler {
+			return ec.marshalNMediaTextHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTextHistoryEntry_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "MediaTextHistoryEntry",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_MediaTextHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _MediaTextHistoryEntry_action(ctx context.Context, field graphql.CollectedField, obj *model.MediaTextHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTextHistoryEntry_action(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Action, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MetadataAction) graphql.Marshaler {
+			return ec.marshalNMetadataAction2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMetadataAction(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTextHistoryEntry_action(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTextHistoryEntry", field, false, false, "MetadataAction")
+}
+
+func (ec *executionContext) _MediaTextHistoryEntry_createdAt(ctx context.Context, field graphql.CollectedField, obj *model.MediaTextHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTextHistoryEntry_createdAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.CreatedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTextHistoryEntry_createdAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTextHistoryEntry", field, false, false, "Time")
+}
+
+func (ec *executionContext) _MediaTextHistoryPage_entries(ctx context.Context, field graphql.CollectedField, obj *model.MediaTextHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTextHistoryPage_entries(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Entries, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []model.MediaTextHistoryEntry) graphql.Marshaler {
+			return ec.marshalNMediaTextHistoryEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHistoryEntryᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTextHistoryPage_entries(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "MediaTextHistoryPage",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_MediaTextHistoryEntry(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _MediaTextHistoryPage_endCursor(ctx context.Context, field graphql.CollectedField, obj *model.MediaTextHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTextHistoryPage_endCursor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EndCursor, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTextHistoryPage_endCursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTextHistoryPage", field, false, false, "String")
+}
+
+func (ec *executionContext) _MediaTextHistoryPage_hasNextPage(ctx context.Context, field graphql.CollectedField, obj *model.MediaTextHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTextHistoryPage_hasNextPage(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.HasNextPage, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTextHistoryPage_hasNextPage(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTextHistoryPage", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _MediaTranslationAccepted_mediaId(ctx context.Context, field graphql.CollectedField, obj *model.MediaTranslationAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTranslationAccepted_mediaId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.MediaID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTranslationAccepted_mediaId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTranslationAccepted", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _MediaTranslationAccepted_locale(ctx context.Context, field graphql.CollectedField, obj *model.MediaTranslationAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTranslationAccepted_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTranslationAccepted_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTranslationAccepted", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _MediaTranslationAccepted_head(ctx context.Context, field graphql.CollectedField, obj *model.MediaTranslationAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTranslationAccepted_head(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Head, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.MediaTextHead) graphql.Marshaler {
+			return ec.marshalNMediaTextHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHead(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTranslationAccepted_head(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "MediaTranslationAccepted",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_MediaTextHead(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _MediaTranslationAccepted_unchanged(ctx context.Context, field graphql.CollectedField, obj *model.MediaTranslationAccepted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTranslationAccepted_unchanged(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Unchanged, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTranslationAccepted_unchanged(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTranslationAccepted", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _MediaTranslationInvalid_code(ctx context.Context, field graphql.CollectedField, obj *model.MediaTranslationInvalid) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTranslationInvalid_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MediaTranslationInvalidCode) graphql.Marshaler {
+			return ec.marshalNMediaTranslationInvalidCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationInvalidCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTranslationInvalid_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTranslationInvalid", field, false, false, "MediaTranslationInvalidCode")
+}
+
+func (ec *executionContext) _MediaTranslationRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.MediaTranslationRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaTranslationRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MediaTranslationRejectionCode) graphql.Marshaler {
+			return ec.marshalNMediaTranslationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaTranslationRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaTranslationRejected", field, false, false, "MediaTranslationRejectionCode")
+}
+
+func (ec *executionContext) _MediaUploadCreated_uploadId(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadCreated_uploadId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UploadID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadCreated_uploadId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadCreated", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _MediaUploadCreated_putUrl(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadCreated_putUrl(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PutURL, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadCreated_putUrl(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadCreated", field, false, false, "String")
+}
+
+func (ec *executionContext) _MediaUploadCreated_contentType(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadCreated_contentType(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ContentType, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadCreated_contentType(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadCreated", field, false, false, "String")
+}
+
+func (ec *executionContext) _MediaUploadCreated_checksumSha256(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadCreated_checksumSha256(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ChecksumSha256, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadCreated_checksumSha256(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadCreated", field, false, false, "String")
+}
+
+func (ec *executionContext) _MediaUploadCreated_expiresAt(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadCreated_expiresAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ExpiresAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadCreated_expiresAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadCreated", field, false, false, "Time")
+}
+
+func (ec *executionContext) _MediaUploadFinalized_uploadId(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadFinalized) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadFinalized_uploadId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UploadID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadFinalized_uploadId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadFinalized", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _MediaUploadFinalized_jobId(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadFinalized) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadFinalized_jobId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.JobID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadFinalized_jobId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadFinalized", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _MediaUploadRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MediaUploadRejectionCode) graphql.Marshaler {
+			return ec.marshalNMediaUploadRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaUploadRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadRejected", field, false, false, "MediaUploadRejectionCode")
+}
+
+func (ec *executionContext) _MediaUploadStatus_uploadId(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadStatus) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadStatus_uploadId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UploadID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadStatus_uploadId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadStatus", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _MediaUploadStatus_state(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadStatus) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadStatus_state(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.State, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MediaUploadPhase) graphql.Marshaler {
+			return ec.marshalNMediaUploadPhase2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaUploadPhase(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadStatus_state(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadStatus", field, false, false, "MediaUploadPhase")
+}
+
+func (ec *executionContext) _MediaUploadStatus_expiresAt(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadStatus) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadStatus_expiresAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ExpiresAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadStatus_expiresAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadStatus", field, false, false, "Time")
+}
+
+func (ec *executionContext) _MediaUploadStatus_jobId(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadStatus) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadStatus_jobId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.JobID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadStatus_jobId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadStatus", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _MediaUploadStatus_mediaId(ctx context.Context, field graphql.CollectedField, obj *model.MediaUploadStatus) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MediaUploadStatus_mediaId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.MediaID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_MediaUploadStatus_mediaId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MediaUploadStatus", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _Mutation_createExternalLink(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createExternalLink(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateExternalLink(ctx, fc.Args["input"].(model.CreateExternalLinkInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.CreateExternalLinkResult) graphql.Marshaler {
+			return ec.marshalNCreateExternalLinkResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateExternalLinkResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_createExternalLink(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type CreateExternalLinkResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_createExternalLink_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
 }
 
 func (ec *executionContext) _Mutation_createTag(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
@@ -5807,6 +13968,842 @@ func (ec *executionContext) fieldContext_Mutation_provisionIdentity(ctx context.
 	return fc, nil
 }
 
+func (ec *executionContext) _Mutation_addMediaLocale(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_addMediaLocale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AddMediaLocale(ctx, fc.Args["input"].(model.AddMediaLocaleInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MediaTranslationResult) graphql.Marshaler {
+			return ec.marshalNMediaTranslationResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_addMediaLocale(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type MediaTranslationResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_addMediaLocale_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_editMediaTranslation(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_editMediaTranslation(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EditMediaTranslation(ctx, fc.Args["input"].(model.EditMediaTranslationInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MediaTranslationResult) graphql.Marshaler {
+			return ec.marshalNMediaTranslationResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_editMediaTranslation(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type MediaTranslationResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_editMediaTranslation_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_restoreMediaTranslation(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_restoreMediaTranslation(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RestoreMediaTranslation(ctx, fc.Args["input"].(model.RestoreMediaTranslationInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.MediaTranslationResult) graphql.Marshaler {
+			return ec.marshalNMediaTranslationResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_restoreMediaTranslation(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type MediaTranslationResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_restoreMediaTranslation_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_restoreExternalLink(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_restoreExternalLink(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RestoreExternalLink(ctx, fc.Args["input"].(model.RestoreExternalLinkInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkRestoreResult) graphql.Marshaler {
+			return ec.marshalNExternalLinkRestoreResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_restoreExternalLink(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type ExternalLinkRestoreResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_restoreExternalLink_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_retireExternalLink(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_retireExternalLink(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RetireExternalLink(ctx, fc.Args["input"].(model.RetireExternalLinkInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkWriteResult) graphql.Marshaler {
+			return ec.marshalNExternalLinkWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_retireExternalLink(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type ExternalLinkWriteResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_retireExternalLink_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_editExternalLinkTarget(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_editExternalLinkTarget(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EditExternalLinkTarget(ctx, fc.Args["input"].(model.EditExternalLinkTargetInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkWriteResult) graphql.Marshaler {
+			return ec.marshalNExternalLinkWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_editExternalLinkTarget(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type ExternalLinkWriteResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_editExternalLinkTarget_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_editExternalLinkTitle(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_editExternalLinkTitle(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EditExternalLinkTitle(ctx, fc.Args["input"].(model.EditExternalLinkTitleInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkWriteResult) graphql.Marshaler {
+			return ec.marshalNExternalLinkWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_editExternalLinkTitle(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type ExternalLinkWriteResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_editExternalLinkTitle_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_addExternalLinkLocale(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_addExternalLinkLocale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AddExternalLinkLocale(ctx, fc.Args["input"].(model.AddExternalLinkLocaleInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ExternalLinkWriteResult) graphql.Marshaler {
+			return ec.marshalNExternalLinkWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_addExternalLinkLocale(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type ExternalLinkWriteResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_addExternalLinkLocale_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_deleteMedia(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteMedia(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteMedia(ctx, fc.Args["input"].(model.DeleteMediaInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.DeleteMediaResult) graphql.Marshaler {
+			return ec.marshalNDeleteMediaResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDeleteMediaResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_deleteMedia(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type DeleteMediaResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_deleteMedia_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_createMediaUpload(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createMediaUpload(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateMediaUpload(ctx, fc.Args["input"].(model.CreateMediaUploadInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.CreateMediaUploadResult) graphql.Marshaler {
+			return ec.marshalNCreateMediaUploadResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateMediaUploadResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_createMediaUpload(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type CreateMediaUploadResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_createMediaUpload_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_finalizeMediaUpload(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_finalizeMediaUpload(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().FinalizeMediaUpload(ctx, fc.Args["input"].(model.FinalizeMediaUploadInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.FinalizeMediaUploadResult) graphql.Marshaler {
+			return ec.marshalNFinalizeMediaUploadResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐFinalizeMediaUploadResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_finalizeMediaUpload(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type FinalizeMediaUploadResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_finalizeMediaUpload_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_createPost(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createPost(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreatePost(ctx, fc.Args["input"].(model.CreatePostInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.CreatePostResult) graphql.Marshaler {
+			return ec.marshalNCreatePostResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreatePostResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_createPost(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type CreatePostResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_createPost_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_deletePost(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deletePost(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeletePost(ctx, fc.Args["input"].(model.DeletePostInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.DeletePostResult) graphql.Marshaler {
+			return ec.marshalNDeletePostResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDeletePostResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_deletePost(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type DeletePostResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_deletePost_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_savePostTranslationDraft(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_savePostTranslationDraft(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SavePostTranslationDraft(ctx, fc.Args["input"].(model.SavePostTranslationDraftInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.SavePostTranslationDraftResult) graphql.Marshaler {
+			return ec.marshalNSavePostTranslationDraftResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐSavePostTranslationDraftResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_savePostTranslationDraft(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type SavePostTranslationDraftResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_savePostTranslationDraft_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_publishPost(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_publishPost(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().PublishPost(ctx, fc.Args["input"].(model.PublishPostInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PublishPostResult) graphql.Marshaler {
+			return ec.marshalNPublishPostResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublishPostResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_publishPost(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type PublishPostResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_publishPost_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_restorePost(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_restorePost(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RestorePost(ctx, fc.Args["input"].(model.RestorePostInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.RestorePostResult) graphql.Marshaler {
+			return ec.marshalNRestorePostResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestorePostResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_restorePost(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type RestorePostResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_restorePost_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_savePostSharedDraft(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_savePostSharedDraft(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SavePostSharedDraft(ctx, fc.Args["input"].(model.SavePostSharedDraftInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.SavePostSharedDraftResult) graphql.Marshaler {
+			return ec.marshalNSavePostSharedDraftResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐSavePostSharedDraftResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_savePostSharedDraft(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type SavePostSharedDraftResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_savePostSharedDraft_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_unpublishPost(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_unpublishPost(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UnpublishPost(ctx, fc.Args["input"].(model.UnpublishPostInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.UnpublishPostResult) graphql.Marshaler {
+			return ec.marshalNUnpublishPostResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUnpublishPostResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_unpublishPost(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type UnpublishPostResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_unpublishPost_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_unpublishAllPostLocales(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_unpublishAllPostLocales(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UnpublishAllPostLocales(ctx, fc.Args["input"].(model.UnpublishAllPostLocalesInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.UnpublishAllPostLocalesResult) graphql.Marshaler {
+			return ec.marshalNUnpublishAllPostLocalesResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUnpublishAllPostLocalesResult(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_unpublishAllPostLocales(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type UnpublishAllPostLocalesResult does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_unpublishAllPostLocales_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
 func (ec *executionContext) _Mutation_editTagIdentifier(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -6071,6 +15068,1473 @@ func (ec *executionContext) fieldContext_Mutation_retireTag(ctx context.Context,
 	return fc, nil
 }
 
+func (ec *executionContext) _PostCreated_postId(ctx context.Context, field graphql.CollectedField, obj *model.PostCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostCreated_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostCreated_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostCreated", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostCreated_locale(ctx context.Context, field graphql.CollectedField, obj *model.PostCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostCreated_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostCreated_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostCreated", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PostCreated_globalRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostCreated_globalRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.GlobalRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostCreated_globalRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostCreated", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostCreated_revisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostCreated) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostCreated_revisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostCreated_revisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostCreated", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostCreationRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.PostCreationRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostCreationRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PostDraftRejectionCode) graphql.Marshaler {
+			return ec.marshalNPostDraftRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostDraftRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostCreationRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostCreationRejected", field, false, false, "PostDraftRejectionCode")
+}
+
+func (ec *executionContext) _PostCreationRejected_linkIndex(ctx context.Context, field graphql.CollectedField, obj *model.PostCreationRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostCreationRejected_linkIndex(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LinkIndex, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostCreationRejected_linkIndex(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostCreationRejected", field, false, false, "Int")
+}
+
+func (ec *executionContext) _PostDeleteRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.PostDeleteRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostDeleteRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PostDeleteRejectionCode) graphql.Marshaler {
+			return ec.marshalNPostDeleteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostDeleteRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostDeleteRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostDeleteRejected", field, false, false, "PostDeleteRejectionCode")
+}
+
+func (ec *executionContext) _PostDeleted_postId(ctx context.Context, field graphql.CollectedField, obj *model.PostDeleted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostDeleted_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostDeleted_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostDeleted", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostDeleted_deletedAt(ctx context.Context, field graphql.CollectedField, obj *model.PostDeleted) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostDeleted_deletedAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DeletedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostDeleted_deletedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostDeleted", field, false, false, "Time")
+}
+
+func (ec *executionContext) _PostDraftRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.PostDraftRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostDraftRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PostDraftRejectionCode) graphql.Marshaler {
+			return ec.marshalNPostDraftRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostDraftRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostDraftRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostDraftRejected", field, false, false, "PostDraftRejectionCode")
+}
+
+func (ec *executionContext) _PostDraftRejected_linkIndex(ctx context.Context, field graphql.CollectedField, obj *model.PostDraftRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostDraftRejected_linkIndex(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LinkIndex, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostDraftRejected_linkIndex(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostDraftRejected", field, false, false, "Int")
+}
+
+func (ec *executionContext) _PostDraftSaved_postId(ctx context.Context, field graphql.CollectedField, obj *model.PostDraftSaved) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostDraftSaved_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostDraftSaved_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostDraftSaved", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostDraftSaved_locale(ctx context.Context, field graphql.CollectedField, obj *model.PostDraftSaved) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostDraftSaved_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostDraftSaved_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostDraftSaved", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PostDraftSaved_revisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostDraftSaved) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostDraftSaved_revisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostDraftSaved_revisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostDraftSaved", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostDraftSaved_version(ctx context.Context, field graphql.CollectedField, obj *model.PostDraftSaved) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostDraftSaved_version(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Version, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostDraftSaved_version(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostDraftSaved", field, false, false, "String")
+}
+
+func (ec *executionContext) _PostHistoryEntry_revisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryEntry_revisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryEntry_revisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryEntry", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostHistoryEntry_sequence(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryEntry_sequence(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Sequence, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryEntry_sequence(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryEntry", field, false, false, "String")
+}
+
+func (ec *executionContext) _PostHistoryEntry_createdAt(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryEntry_createdAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.CreatedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryEntry_createdAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryEntry", field, false, false, "Time")
+}
+
+func (ec *executionContext) _PostHistoryEntry_origin(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryEntry_origin(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Origin, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PostRevisionOrigin) graphql.Marshaler {
+			return ec.marshalNPostRevisionOrigin2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostRevisionOrigin(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryEntry_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryEntry", field, false, false, "PostRevisionOrigin")
+}
+
+func (ec *executionContext) _PostHistoryEntry_saveKind(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryEntry_saveKind(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SaveKind, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PostRevisionSaveKind) graphql.Marshaler {
+			return ec.marshalNPostRevisionSaveKind2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostRevisionSaveKind(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryEntry_saveKind(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryEntry", field, false, false, "PostRevisionSaveKind")
+}
+
+func (ec *executionContext) _PostHistoryEntry_sourceRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryEntry_sourceRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SourceRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryEntry_sourceRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryEntry", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostHistoryEntry_sourceChangeId(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryEntry_sourceChangeId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SourceChangeID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryEntry_sourceChangeId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryEntry", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostHistoryEntry_isCurrentDraft(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryEntry_isCurrentDraft(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.IsCurrentDraft, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryEntry_isCurrentDraft(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryEntry", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _PostHistoryEntry_isCurrentPublished(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryEntry) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryEntry_isCurrentPublished(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.IsCurrentPublished, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryEntry_isCurrentPublished(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryEntry", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _PostHistoryPage_entries(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryPage_entries(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Entries, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []model.PostHistoryEntry) graphql.Marshaler {
+			return ec.marshalNPostHistoryEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryEntryᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryPage_entries(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "PostHistoryPage",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PostHistoryEntry(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _PostHistoryPage_endCursor(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryPage_endCursor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EndCursor, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryPage_endCursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryPage", field, false, false, "String")
+}
+
+func (ec *executionContext) _PostHistoryPage_hasNextPage(ctx context.Context, field graphql.CollectedField, obj *model.PostHistoryPage) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostHistoryPage_hasNextPage(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.HasNextPage, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostHistoryPage_hasNextPage(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostHistoryPage", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _PostLocalizedHistorySnapshot_locale(ctx context.Context, field graphql.CollectedField, obj *model.PostLocalizedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostLocalizedHistorySnapshot_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostLocalizedHistorySnapshot_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostLocalizedHistorySnapshot", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PostLocalizedHistorySnapshot_title(ctx context.Context, field graphql.CollectedField, obj *model.PostLocalizedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostLocalizedHistorySnapshot_title(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Title, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostLocalizedHistorySnapshot_title(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostLocalizedHistorySnapshot", field, false, false, "String")
+}
+
+func (ec *executionContext) _PostLocalizedHistorySnapshot_markdown(ctx context.Context, field graphql.CollectedField, obj *model.PostLocalizedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostLocalizedHistorySnapshot_markdown(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Markdown, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostLocalizedHistorySnapshot_markdown(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostLocalizedHistorySnapshot", field, false, false, "String")
+}
+
+func (ec *executionContext) _PostLocalizedHistorySnapshot_slug(ctx context.Context, field graphql.CollectedField, obj *model.PostLocalizedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostLocalizedHistorySnapshot_slug(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Slug, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostLocalizedHistorySnapshot_slug(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostLocalizedHistorySnapshot", field, false, false, "String")
+}
+
+func (ec *executionContext) _PostLocalizedHistorySnapshot_seoTitle(ctx context.Context, field graphql.CollectedField, obj *model.PostLocalizedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostLocalizedHistorySnapshot_seoTitle(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SeoTitle, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostLocalizedHistorySnapshot_seoTitle(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostLocalizedHistorySnapshot", field, false, false, "String")
+}
+
+func (ec *executionContext) _PostLocalizedHistorySnapshot_seoDescription(ctx context.Context, field graphql.CollectedField, obj *model.PostLocalizedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostLocalizedHistorySnapshot_seoDescription(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SeoDescription, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostLocalizedHistorySnapshot_seoDescription(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostLocalizedHistorySnapshot", field, false, false, "String")
+}
+
+func (ec *executionContext) _PostLocalizedHistorySnapshot_seoMediaId(ctx context.Context, field graphql.CollectedField, obj *model.PostLocalizedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostLocalizedHistorySnapshot_seoMediaId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SeoMediaID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostLocalizedHistorySnapshot_seoMediaId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostLocalizedHistorySnapshot", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostLocalizedHistorySnapshot_sourceRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostLocalizedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostLocalizedHistorySnapshot_sourceRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SourceRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostLocalizedHistorySnapshot_sourceRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostLocalizedHistorySnapshot", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostPublishRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.PostPublishRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostPublishRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PostPublishRejectionCode) graphql.Marshaler {
+			return ec.marshalNPostPublishRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostPublishRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostPublishRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostPublishRejected", field, false, false, "PostPublishRejectionCode")
+}
+
+func (ec *executionContext) _PostPublished_postId(ctx context.Context, field graphql.CollectedField, obj *model.PostPublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostPublished_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostPublished_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostPublished", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostPublished_locale(ctx context.Context, field graphql.CollectedField, obj *model.PostPublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostPublished_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostPublished_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostPublished", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PostPublished_sharedRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostPublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostPublished_sharedRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SharedRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostPublished_sharedRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostPublished", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostPublished_localeRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostPublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostPublished_localeRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LocaleRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostPublished_localeRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostPublished", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostPublished_firstPublishedAt(ctx context.Context, field graphql.CollectedField, obj *model.PostPublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostPublished_firstPublishedAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.FirstPublishedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostPublished_firstPublishedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostPublished", field, false, false, "Time")
+}
+
+func (ec *executionContext) _PostRestoreRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.PostRestoreRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostRestoreRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PostRestoreRejectionCode) graphql.Marshaler {
+			return ec.marshalNPostRestoreRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostRestoreRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostRestoreRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostRestoreRejected", field, false, false, "PostRestoreRejectionCode")
+}
+
+func (ec *executionContext) _PostRestored_postId(ctx context.Context, field graphql.CollectedField, obj *model.PostRestored) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostRestored_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostRestored_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostRestored", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostRestored_locale(ctx context.Context, field graphql.CollectedField, obj *model.PostRestored) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostRestored_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.Locale) graphql.Marshaler {
+			return ec.marshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostRestored_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostRestored", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PostRestored_sourceRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostRestored) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostRestored_sourceRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SourceRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostRestored_sourceRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostRestored", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostRestored_revisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostRestored) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostRestored_revisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostRestored_revisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostRestored", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostRestored_version(ctx context.Context, field graphql.CollectedField, obj *model.PostRestored) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostRestored_version(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Version, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostRestored_version(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostRestored", field, false, false, "String")
+}
+
+func (ec *executionContext) _PostSharedDraftSaved_postId(ctx context.Context, field graphql.CollectedField, obj *model.PostSharedDraftSaved) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostSharedDraftSaved_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostSharedDraftSaved_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostSharedDraftSaved", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostSharedDraftSaved_revisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostSharedDraftSaved) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostSharedDraftSaved_revisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostSharedDraftSaved_revisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostSharedDraftSaved", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostSharedDraftSaved_version(ctx context.Context, field graphql.CollectedField, obj *model.PostSharedDraftSaved) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostSharedDraftSaved_version(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Version, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostSharedDraftSaved_version(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostSharedDraftSaved", field, false, false, "String")
+}
+
+func (ec *executionContext) _PostSharedHistorySnapshot_authorIds(ctx context.Context, field graphql.CollectedField, obj *model.PostSharedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostSharedHistorySnapshot_authorIds(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AuthorIds, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2ᚕgithubᚗcomᚋgoogleᚋuuidᚐUUIDᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostSharedHistorySnapshot_authorIds(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostSharedHistorySnapshot", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostSharedHistorySnapshot_tagIds(ctx context.Context, field graphql.CollectedField, obj *model.PostSharedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostSharedHistorySnapshot_tagIds(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TagIds, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2ᚕgithubᚗcomᚋgoogleᚋuuidᚐUUIDᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostSharedHistorySnapshot_tagIds(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostSharedHistorySnapshot", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostSharedHistorySnapshot_attachmentId(ctx context.Context, field graphql.CollectedField, obj *model.PostSharedHistorySnapshot) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostSharedHistorySnapshot_attachmentId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AttachmentID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PostSharedHistorySnapshot_attachmentId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostSharedHistorySnapshot", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostUnpublishRejected_code(ctx context.Context, field graphql.CollectedField, obj *model.PostUnpublishRejected) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostUnpublishRejected_code(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Code, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PostUnpublishRejectionCode) graphql.Marshaler {
+			return ec.marshalNPostUnpublishRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostUnpublishRejectionCode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostUnpublishRejected_code(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostUnpublishRejected", field, false, false, "PostUnpublishRejectionCode")
+}
+
+func (ec *executionContext) _PostUnpublished_postId(ctx context.Context, field graphql.CollectedField, obj *model.PostUnpublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostUnpublished_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostUnpublished_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostUnpublished", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostUnpublished_locale(ctx context.Context, field graphql.CollectedField, obj *model.PostUnpublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostUnpublished_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostUnpublished_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostUnpublished", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PostUnpublished_sharedRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostUnpublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostUnpublished_sharedRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SharedRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostUnpublished_sharedRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostUnpublished", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostUnpublished_localeRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostUnpublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostUnpublished_localeRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LocaleRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostUnpublished_localeRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostUnpublished", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostUnpublished_firstPublishedAt(ctx context.Context, field graphql.CollectedField, obj *model.PostUnpublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostUnpublished_firstPublishedAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.FirstPublishedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostUnpublished_firstPublishedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostUnpublished", field, false, false, "Time")
+}
+
+func (ec *executionContext) _PostWideUnpublished_postId(ctx context.Context, field graphql.CollectedField, obj *model.PostWideUnpublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostWideUnpublished_postId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PostID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostWideUnpublished_postId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostWideUnpublished", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostWideUnpublished_sharedRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.PostWideUnpublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostWideUnpublished_sharedRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SharedRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostWideUnpublished_sharedRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostWideUnpublished", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PostWideUnpublished_firstPublishedAt(ctx context.Context, field graphql.CollectedField, obj *model.PostWideUnpublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostWideUnpublished_firstPublishedAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.FirstPublishedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostWideUnpublished_firstPublishedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PostWideUnpublished", field, false, false, "Time")
+}
+
+func (ec *executionContext) _PostWideUnpublished_locales(ctx context.Context, field graphql.CollectedField, obj *model.PostWideUnpublished) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PostWideUnpublished_locales(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locales, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []model.WithdrawnPostLocale) graphql.Marshaler {
+			return ec.marshalNWithdrawnPostLocale2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐWithdrawnPostLocaleᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PostWideUnpublished_locales(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "PostWideUnpublished",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_WithdrawnPostLocale(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
 func (ec *executionContext) _ProvisionAccepted_jobId(ctx context.Context, field graphql.CollectedField, obj *model.ProvisionAccepted) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -6308,6 +16772,668 @@ func (ec *executionContext) _PublicAuthorAvatar_id(ctx context.Context, field gr
 }
 func (ec *executionContext) fieldContext_PublicAuthorAvatar_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("PublicAuthorAvatar", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PublicExternalLink_id(ctx context.Context, field graphql.CollectedField, obj *model.PublicExternalLink) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicExternalLink_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicExternalLink_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicExternalLink", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PublicExternalLink_targetUrl(ctx context.Context, field graphql.CollectedField, obj *model.PublicExternalLink) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicExternalLink_targetUrl(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TargetURL, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicExternalLink_targetUrl(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicExternalLink", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicExternalLink_locale(ctx context.Context, field graphql.CollectedField, obj *model.PublicExternalLink) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicExternalLink_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicExternalLink_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicExternalLink", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PublicExternalLink_title(ctx context.Context, field graphql.CollectedField, obj *model.PublicExternalLink) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicExternalLink_title(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Title, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicExternalLink_title(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicExternalLink", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicMedia_id(ctx context.Context, field graphql.CollectedField, obj *model.PublicMedia) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicMedia_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicMedia_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicMedia", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PublicMedia_locale(ctx context.Context, field graphql.CollectedField, obj *model.PublicMedia) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicMedia_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicMedia_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicMedia", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PublicMedia_alt(ctx context.Context, field graphql.CollectedField, obj *model.PublicMedia) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicMedia_alt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Alt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicMedia_alt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicMedia", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicMedia_description(ctx context.Context, field graphql.CollectedField, obj *model.PublicMedia) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicMedia_description(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Description, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PublicMedia_description(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicMedia", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicMedia_caption(ctx context.Context, field graphql.CollectedField, obj *model.PublicMedia) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicMedia_caption(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Caption, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PublicMedia_caption(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicMedia", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicMedia_contentType(ctx context.Context, field graphql.CollectedField, obj *model.PublicMedia) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicMedia_contentType(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ContentType, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicMedia_contentType(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicMedia", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicMedia_byteLength(ctx context.Context, field graphql.CollectedField, obj *model.PublicMedia) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicMedia_byteLength(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ByteLength, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicMedia_byteLength(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicMedia", field, false, false, "Int")
+}
+
+func (ec *executionContext) _PublicMedia_width(ctx context.Context, field graphql.CollectedField, obj *model.PublicMedia) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicMedia_width(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Width, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicMedia_width(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicMedia", field, false, false, "Int")
+}
+
+func (ec *executionContext) _PublicMedia_height(ctx context.Context, field graphql.CollectedField, obj *model.PublicMedia) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicMedia_height(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Height, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicMedia_height(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicMedia", field, false, false, "Int")
+}
+
+func (ec *executionContext) _PublicPost_id(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PublicPost_locale(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PublicPost_slug(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_slug(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Slug, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_slug(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicPost_title(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_title(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Title, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_title(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicPost_markdown(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_markdown(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Markdown, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_markdown(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicPost_kind(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_kind(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Kind, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.PostKind) graphql.Marshaler {
+			return ec.marshalNPostKind2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostKind(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_kind(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "PostKind")
+}
+
+func (ec *executionContext) _PublicPost_firstPublishedAt(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_firstPublishedAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.FirstPublishedAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_firstPublishedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "Time")
+}
+
+func (ec *executionContext) _PublicPost_seoTitle(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_seoTitle(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SeoTitle, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_seoTitle(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicPost_seoDescription(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_seoDescription(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SeoDescription, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_seoDescription(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicPost_seoMediaId(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_seoMediaId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SeoMediaID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_seoMediaId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PublicPost_attachmentId(ctx context.Context, field graphql.CollectedField, obj *model.PublicPost) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPost_attachmentId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.AttachmentID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *uuid.UUID) graphql.Marshaler {
+			return ec.marshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPost_attachmentId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPost", field, false, false, "UUID")
+}
+
+func (ec *executionContext) _PublicPostRedirect_slug(ctx context.Context, field graphql.CollectedField, obj *model.PublicPostRedirect) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPostRedirect_slug(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Slug, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPostRedirect_slug(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPostRedirect", field, false, false, "String")
+}
+
+func (ec *executionContext) _PublicPostRedirect_locale(ctx context.Context, field graphql.CollectedField, obj *model.PublicPostRedirect) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPostRedirect_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPostRedirect_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("PublicPostRedirect", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _PublicPostRoute_post(ctx context.Context, field graphql.CollectedField, obj *model.PublicPostRoute) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPostRoute_post(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Post, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PublicPost) graphql.Marshaler {
+			return ec.marshalOPublicPost2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicPost(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPostRoute_post(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "PublicPostRoute",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PublicPost(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _PublicPostRoute_redirect(ctx context.Context, field graphql.CollectedField, obj *model.PublicPostRoute) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_PublicPostRoute_redirect(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Redirect, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PublicPostRedirect) graphql.Marshaler {
+			return ec.marshalOPublicPostRedirect2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicPostRedirect(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_PublicPostRoute_redirect(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "PublicPostRoute",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PublicPostRedirect(ctx, field)
+		},
+	}
+	return fc, nil
 }
 
 func (ec *executionContext) _PublicTag_id(ctx context.Context, field graphql.CollectedField, obj *model.PublicTag) (ret graphql.Marshaler) {
@@ -6682,6 +17808,886 @@ func (ec *executionContext) fieldContext_Query_publicLocales(_ context.Context, 
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 			return ec.childFields_LocaleDefinition(ctx, field)
 		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminMediaText(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminMediaText(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminMediaText(ctx, fc.Args["scope"].(model.MediaTextScope))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminMediaText) graphql.Marshaler {
+			return ec.marshalOAdminMediaText2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaText(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminMediaText(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminMediaText(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminMediaText_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminMediaHistory(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminMediaHistory(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminMediaHistory(ctx, fc.Args["scope"].(model.MediaTextScope), fc.Args["first"].(int), fc.Args["after"].(*string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.MediaTextHistoryPage) graphql.Marshaler {
+			return ec.marshalOMediaTextHistoryPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHistoryPage(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminMediaHistory(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_MediaTextHistoryPage(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminMediaHistory_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminMediaRevision(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminMediaRevision(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminMediaRevision(ctx, fc.Args["selector"].(model.MediaRevisionSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminMediaRevision) graphql.Marshaler {
+			return ec.marshalOAdminMediaRevision2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaRevision(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminMediaRevision(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminMediaRevision(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminMediaRevision_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminExternalLinks(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminExternalLinks(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminExternalLinks(ctx, fc.Args["locale"].(model.Locale), fc.Args["first"].(int), fc.Args["after"].(*string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminExternalLinkListPage) graphql.Marshaler {
+			return ec.marshalNAdminExternalLinkListPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkListPage(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminExternalLinks(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminExternalLinkListPage(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminExternalLinks_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_publicExternalLink(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_publicExternalLink(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().PublicExternalLink(ctx, fc.Args["selector"].(model.PublicExternalLinkSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PublicExternalLink) graphql.Marshaler {
+			return ec.marshalOPublicExternalLink2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicExternalLink(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_publicExternalLink(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PublicExternalLink(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_publicExternalLink_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminExternalLink(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminExternalLink(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminExternalLink(ctx, fc.Args["selector"].(model.AdminExternalLinkSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminExternalLink) graphql.Marshaler {
+			return ec.marshalOAdminExternalLink2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLink(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminExternalLink(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminExternalLink(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminExternalLink_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminExternalLinkHistory(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminExternalLinkHistory(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminExternalLinkHistory(ctx, fc.Args["scope"].(model.ExternalLinkHistoryScope), fc.Args["first"].(int), fc.Args["after"].(*string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ExternalLinkHistoryPage) graphql.Marshaler {
+			return ec.marshalOExternalLinkHistoryPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryPage(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminExternalLinkHistory(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ExternalLinkHistoryPage(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminExternalLinkHistory_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminExternalLinkRevision(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminExternalLinkRevision(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminExternalLinkRevision(ctx, fc.Args["selector"].(model.ExternalLinkRevisionSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminExternalLinkRevision) graphql.Marshaler {
+			return ec.marshalOAdminExternalLinkRevision2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkRevision(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminExternalLinkRevision(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminExternalLinkRevision(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminExternalLinkRevision_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_mediaDownload(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_mediaDownload(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().MediaDownload(ctx, fc.Args["selector"].(model.MediaDownloadSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.MediaDownloadGrant) graphql.Marshaler {
+			return ec.marshalOMediaDownloadGrant2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaDownloadGrant(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_mediaDownload(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_MediaDownloadGrant(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_mediaDownload_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminMediaFile(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminMediaFile(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminMediaFile(ctx, fc.Args["selector"].(model.AdminMediaFileSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminMediaListEntry) graphql.Marshaler {
+			return ec.marshalOAdminMediaListEntry2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaListEntry(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminMediaFile(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminMediaListEntry(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminMediaFile_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminMedia(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminMedia(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminMedia(ctx, fc.Args["locale"].(model.Locale), fc.Args["first"].(int), fc.Args["after"].(*string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminMediaListPage) graphql.Marshaler {
+			return ec.marshalOAdminMediaListPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaListPage(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminMedia(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminMediaListPage(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminMedia_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_mediaUploadStatus(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_mediaUploadStatus(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().MediaUploadStatus(ctx, fc.Args["uploadId"].(uuid.UUID))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.MediaUploadStatus) graphql.Marshaler {
+			return ec.marshalOMediaUploadStatus2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaUploadStatus(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_mediaUploadStatus(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_MediaUploadStatus(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_mediaUploadStatus_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminPostDeletion(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminPostDeletion(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminPostDeletion(ctx, fc.Args["selector"].(model.AdminPostDeletionSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminPostDeletion) graphql.Marshaler {
+			return ec.marshalOAdminPostDeletion2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostDeletion(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminPostDeletion(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminPostDeletion(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminPostDeletion_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminPostDraft(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminPostDraft(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminPostDraft(ctx, fc.Args["selector"].(model.AdminPostDraftSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminPostDraft) graphql.Marshaler {
+			return ec.marshalOAdminPostDraft2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostDraft(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminPostDraft(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminPostDraft(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminPostDraft_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminPostHistory(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminPostHistory(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminPostHistory(ctx, fc.Args["scope"].(model.PostHistoryScope), fc.Args["first"].(int), fc.Args["after"].(*string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PostHistoryPage) graphql.Marshaler {
+			return ec.marshalNPostHistoryPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryPage(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminPostHistory(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PostHistoryPage(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminPostHistory_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminPostRevision(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminPostRevision(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminPostRevision(ctx, fc.Args["selector"].(model.PostHistoryRevisionSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminPostRevision) graphql.Marshaler {
+			return ec.marshalOAdminPostRevision2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostRevision(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminPostRevision(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminPostRevision(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminPostRevision_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminPosts(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminPosts(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminPosts(ctx, fc.Args["filter"].(model.AdminPostFilter), fc.Args["first"].(int), fc.Args["after"].(*string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminPostListPage) graphql.Marshaler {
+			return ec.marshalOAdminPostListPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostListPage(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminPosts(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminPostListPage(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminPosts_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_adminPostPublication(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_adminPostPublication(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().AdminPostPublication(ctx, fc.Args["selector"].(model.AdminPostPublicationSelector))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.AdminPostPublication) graphql.Marshaler {
+			return ec.marshalOAdminPostPublication2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostPublication(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_adminPostPublication(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_AdminPostPublication(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_adminPostPublication_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_publicMedia(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_publicMedia(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().PublicMedia(ctx, fc.Args["input"].(model.PublicMediaInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PublicMedia) graphql.Marshaler {
+			return ec.marshalOPublicMedia2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicMedia(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_publicMedia(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PublicMedia(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_publicMedia_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_publicPostBySlug(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_publicPostBySlug(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().PublicPostBySlug(ctx, fc.Args["slug"].(string), fc.Args["locale"].(model.Locale))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PublicPostRoute) graphql.Marshaler {
+			return ec.marshalOPublicPostRoute2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicPostRoute(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_publicPostBySlug(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PublicPostRoute(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_publicPostBySlug_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
 	}
 	return fc, nil
 }
@@ -7706,6 +19712,52 @@ func (ec *executionContext) _Viewer_role(ctx context.Context, field graphql.Coll
 }
 func (ec *executionContext) fieldContext_Viewer_role(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("Viewer", field, false, false, "UserRole")
+}
+
+func (ec *executionContext) _WithdrawnPostLocale_locale(ctx context.Context, field graphql.CollectedField, obj *model.WithdrawnPostLocale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_WithdrawnPostLocale_locale(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Locale, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.Locale) graphql.Marshaler {
+			return ec.marshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_WithdrawnPostLocale_locale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("WithdrawnPostLocale", field, false, false, "Locale")
+}
+
+func (ec *executionContext) _WithdrawnPostLocale_localeRevisionId(ctx context.Context, field graphql.CollectedField, obj *model.WithdrawnPostLocale) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_WithdrawnPostLocale_localeRevisionId(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LocaleRevisionID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v uuid.UUID) graphql.Marshaler {
+			return ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_WithdrawnPostLocale_localeRevisionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("WithdrawnPostLocale", field, false, false, "UUID")
 }
 
 func (ec *executionContext) ___Directive_name(ctx context.Context, field graphql.CollectedField, obj *introspection.Directive) (ret graphql.Marshaler) {
@@ -8837,6 +20889,125 @@ func UnmarshalAddAuthorTranslationInput(ctx context.Context, raw any) (model.Add
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputAddExternalLinkLocaleInput(ctx context.Context, obj any) (model.AddExternalLinkLocaleInput, error) {
+	var it model.AddExternalLinkLocaleInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "linkId", "locale", "title"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "linkId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("linkId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.LinkID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "title":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("title"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Title = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAddExternalLinkLocaleInput unmarshals raw into the AddExternalLinkLocaleInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAddExternalLinkLocaleInput(ctx context.Context, raw any) (model.AddExternalLinkLocaleInput, error) {
+	var out model.AddExternalLinkLocaleInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AddExternalLinkLocaleInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputAddMediaLocaleInput(ctx context.Context, obj any) (model.AddMediaLocaleInput, error) {
+	var it model.AddMediaLocaleInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "scope", "text"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "scope":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("scope"))
+			data, err := ec.unmarshalNMediaTextScope2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextScope(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Scope = data
+		case "text":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("text"))
+			data, err := ec.unmarshalNMediaTranslationText2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationText(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Text = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAddMediaLocaleInput unmarshals raw into the AddMediaLocaleInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAddMediaLocaleInput(ctx context.Context, raw any) (model.AddMediaLocaleInput, error) {
+	var out model.AddMediaLocaleInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AddMediaLocaleInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputAddTagLocaleInput(ctx context.Context, obj any) (model.AddTagLocaleInput, error) {
 	var it model.AddTagLocaleInput
 	if obj == nil {
@@ -8946,6 +21117,314 @@ func (ec *executionContext) unmarshalInputAdminAuthorSelector(ctx context.Contex
 func UnmarshalAdminAuthorSelector(ctx context.Context, raw any) (model.AdminAuthorSelector, error) {
 	var out model.AdminAuthorSelector
 	err := graphql.UnmarshalNamedInputFromContext(ctx, "AdminAuthorSelector", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputAdminExternalLinkSelector(ctx context.Context, obj any) (model.AdminExternalLinkSelector, error) {
+	var it model.AdminExternalLinkSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"id", "locale"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "id":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAdminExternalLinkSelector unmarshals raw into the AdminExternalLinkSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAdminExternalLinkSelector(ctx context.Context, raw any) (model.AdminExternalLinkSelector, error) {
+	var out model.AdminExternalLinkSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AdminExternalLinkSelector", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputAdminMediaFileSelector(ctx context.Context, obj any) (model.AdminMediaFileSelector, error) {
+	var it model.AdminMediaFileSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"id", "locale"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "id":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAdminMediaFileSelector unmarshals raw into the AdminMediaFileSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAdminMediaFileSelector(ctx context.Context, raw any) (model.AdminMediaFileSelector, error) {
+	var out model.AdminMediaFileSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AdminMediaFileSelector", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputAdminPostDeletionSelector(ctx context.Context, obj any) (model.AdminPostDeletionSelector, error) {
+	var it model.AdminPostDeletionSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"postId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAdminPostDeletionSelector unmarshals raw into the AdminPostDeletionSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAdminPostDeletionSelector(ctx context.Context, raw any) (model.AdminPostDeletionSelector, error) {
+	var out model.AdminPostDeletionSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AdminPostDeletionSelector", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputAdminPostDraftSelector(ctx context.Context, obj any) (model.AdminPostDraftSelector, error) {
+	var it model.AdminPostDraftSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"postId", "locale"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAdminPostDraftSelector unmarshals raw into the AdminPostDraftSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAdminPostDraftSelector(ctx context.Context, raw any) (model.AdminPostDraftSelector, error) {
+	var out model.AdminPostDraftSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AdminPostDraftSelector", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputAdminPostFilter(ctx context.Context, obj any) (model.AdminPostFilter, error) {
+	var it model.AdminPostFilter
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"locale", "search", "kind", "published", "authorId", "tagId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "search":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("search"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Search = data
+		case "kind":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("kind"))
+			data, err := ec.unmarshalOPostKind2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostKind(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Kind = data
+		case "published":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("published"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Published = data
+		case "authorId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("authorId"))
+			data, err := ec.unmarshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AuthorID = data
+		case "tagId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("tagId"))
+			data, err := ec.unmarshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TagID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAdminPostFilter unmarshals raw into the AdminPostFilter input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAdminPostFilter(ctx context.Context, raw any) (model.AdminPostFilter, error) {
+	var out model.AdminPostFilter
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AdminPostFilter", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputAdminPostPublicationSelector(ctx context.Context, obj any) (model.AdminPostPublicationSelector, error) {
+	var it model.AdminPostPublicationSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"postId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalAdminPostPublicationSelector unmarshals raw into the AdminPostPublicationSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalAdminPostPublicationSelector(ctx context.Context, raw any) (model.AdminPostPublicationSelector, error) {
+	var out model.AdminPostPublicationSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "AdminPostPublicationSelector", raw, &out)
 	return out, err
 }
 
@@ -9355,6 +21834,258 @@ func UnmarshalCreateAuthorInput(ctx context.Context, raw any) (model.CreateAutho
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputCreateExternalLinkInput(ctx context.Context, obj any) (model.CreateExternalLinkInput, error) {
+	var it model.CreateExternalLinkInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "targetUrl", "locale", "title"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "targetUrl":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("targetUrl"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TargetURL = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "title":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("title"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Title = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalCreateExternalLinkInput unmarshals raw into the CreateExternalLinkInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalCreateExternalLinkInput(ctx context.Context, raw any) (model.CreateExternalLinkInput, error) {
+	var out model.CreateExternalLinkInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "CreateExternalLinkInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputCreateMediaUploadInput(ctx context.Context, obj any) (model.CreateMediaUploadInput, error) {
+	var it model.CreateMediaUploadInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "filename", "contentType", "byteLength", "checksumSha256", "initialText"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "filename":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("filename"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Filename = data
+		case "contentType":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("contentType"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ContentType = data
+		case "byteLength":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("byteLength"))
+			data, err := ec.unmarshalNInt2int(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ByteLength = data
+		case "checksumSha256":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("checksumSha256"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ChecksumSha256 = data
+		case "initialText":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("initialText"))
+			data, err := ec.unmarshalNMediaUploadInitialTextInput2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaUploadInitialTextInput(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.InitialText = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalCreateMediaUploadInput unmarshals raw into the CreateMediaUploadInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalCreateMediaUploadInput(ctx context.Context, raw any) (model.CreateMediaUploadInput, error) {
+	var out model.CreateMediaUploadInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "CreateMediaUploadInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputCreatePostInput(ctx context.Context, obj any) (model.CreatePostInput, error) {
+	var it model.CreatePostInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "locale", "title", "markdown", "slug", "authorIds", "tagIds", "attachmentId", "seoTitle", "seoDescription", "seoMediaId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "title":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("title"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Title = data
+		case "markdown":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("markdown"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Markdown = data
+		case "slug":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("slug"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Slug = data
+		case "authorIds":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("authorIds"))
+			data, err := ec.unmarshalNUUID2ᚕgithubᚗcomᚋgoogleᚋuuidᚐUUIDᚄ(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AuthorIds = data
+		case "tagIds":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("tagIds"))
+			data, err := ec.unmarshalNUUID2ᚕgithubᚗcomᚋgoogleᚋuuidᚐUUIDᚄ(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TagIds = data
+		case "attachmentId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("attachmentId"))
+			data, err := ec.unmarshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AttachmentID = data
+		case "seoTitle":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("seoTitle"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SeoTitle = data
+		case "seoDescription":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("seoDescription"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SeoDescription = data
+		case "seoMediaId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("seoMediaId"))
+			data, err := ec.unmarshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SeoMediaID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalCreatePostInput unmarshals raw into the CreatePostInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalCreatePostInput(ctx context.Context, raw any) (model.CreatePostInput, error) {
+	var out model.CreatePostInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "CreatePostInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputCreateTagInput(ctx context.Context, obj any) (model.CreateTagInput, error) {
 	var it model.CreateTagInput
 	if obj == nil {
@@ -9415,6 +22146,111 @@ func (ec *executionContext) unmarshalInputCreateTagInput(ctx context.Context, ob
 func UnmarshalCreateTagInput(ctx context.Context, raw any) (model.CreateTagInput, error) {
 	var out model.CreateTagInput
 	err := graphql.UnmarshalNamedInputFromContext(ctx, "CreateTagInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputDeleteMediaInput(ctx context.Context, obj any) (model.DeleteMediaInput, error) {
+	var it model.DeleteMediaInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "mediaId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "mediaId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("mediaId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.MediaID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalDeleteMediaInput unmarshals raw into the DeleteMediaInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalDeleteMediaInput(ctx context.Context, raw any) (model.DeleteMediaInput, error) {
+	var out model.DeleteMediaInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "DeleteMediaInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputDeletePostInput(ctx context.Context, obj any) (model.DeletePostInput, error) {
+	var it model.DeletePostInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "postId", "expectedState"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		case "expectedState":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedState"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedState = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalDeletePostInput unmarshals raw into the DeletePostInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalDeletePostInput(ctx context.Context, raw any) (model.DeletePostInput, error) {
+	var out model.DeletePostInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "DeletePostInput", raw, &out)
 	return out, err
 }
 
@@ -9600,6 +22436,174 @@ func UnmarshalEditAuthorTranslationInput(ctx context.Context, raw any) (model.Ed
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputEditExternalLinkTargetInput(ctx context.Context, obj any) (model.EditExternalLinkTargetInput, error) {
+	var it model.EditExternalLinkTargetInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "targetUrl"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNExternalLinkRestoreTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "targetUrl":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("targetUrl"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TargetURL = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalEditExternalLinkTargetInput unmarshals raw into the EditExternalLinkTargetInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalEditExternalLinkTargetInput(ctx context.Context, raw any) (model.EditExternalLinkTargetInput, error) {
+	var out model.EditExternalLinkTargetInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "EditExternalLinkTargetInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputEditExternalLinkTitleInput(ctx context.Context, obj any) (model.EditExternalLinkTitleInput, error) {
+	var it model.EditExternalLinkTitleInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "title"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNExternalLinkRestoreTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "title":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("title"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Title = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalEditExternalLinkTitleInput unmarshals raw into the EditExternalLinkTitleInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalEditExternalLinkTitleInput(ctx context.Context, raw any) (model.EditExternalLinkTitleInput, error) {
+	var out model.EditExternalLinkTitleInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "EditExternalLinkTitleInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputEditMediaTranslationInput(ctx context.Context, obj any) (model.EditMediaTranslationInput, error) {
+	var it model.EditMediaTranslationInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "text"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNMediaTranslationTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "text":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("text"))
+			data, err := ec.unmarshalNMediaTranslationText2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationText(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Text = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalEditMediaTranslationInput unmarshals raw into the EditMediaTranslationInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalEditMediaTranslationInput(ctx context.Context, raw any) (model.EditMediaTranslationInput, error) {
+	var out model.EditMediaTranslationInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "EditMediaTranslationInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputEditTagIdentifierInput(ctx context.Context, obj any) (model.EditTagIdentifierInput, error) {
 	var it model.EditTagIdentifierInput
 	if obj == nil {
@@ -9712,6 +22716,671 @@ func UnmarshalEditTagTitleInput(ctx context.Context, raw any) (model.EditTagTitl
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputExternalLinkHistoryScope(ctx context.Context, obj any) (model.ExternalLinkHistoryScope, error) {
+	var it model.ExternalLinkHistoryScope
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"id", "locale"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "id":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalExternalLinkHistoryScope unmarshals raw into the ExternalLinkHistoryScope input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalExternalLinkHistoryScope(ctx context.Context, raw any) (model.ExternalLinkHistoryScope, error) {
+	var out model.ExternalLinkHistoryScope
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ExternalLinkHistoryScope", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputExternalLinkRestoreTarget(ctx context.Context, obj any) (model.ExternalLinkRestoreTarget, error) {
+	var it model.ExternalLinkRestoreTarget
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"linkId", "locale", "expectedRevisionId", "expectedVersion"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "linkId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("linkId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.LinkID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "expectedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedRevisionID = data
+		case "expectedVersion":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedVersion"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedVersion = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalExternalLinkRestoreTarget unmarshals raw into the ExternalLinkRestoreTarget input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalExternalLinkRestoreTarget(ctx context.Context, raw any) (model.ExternalLinkRestoreTarget, error) {
+	var out model.ExternalLinkRestoreTarget
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ExternalLinkRestoreTarget", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputExternalLinkRevisionSelector(ctx context.Context, obj any) (model.ExternalLinkRevisionSelector, error) {
+	var it model.ExternalLinkRevisionSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"scope", "revisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "scope":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("scope"))
+			data, err := ec.unmarshalNExternalLinkHistoryScope2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryScope(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Scope = data
+		case "revisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("revisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.RevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalExternalLinkRevisionSelector unmarshals raw into the ExternalLinkRevisionSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalExternalLinkRevisionSelector(ctx context.Context, raw any) (model.ExternalLinkRevisionSelector, error) {
+	var out model.ExternalLinkRevisionSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ExternalLinkRevisionSelector", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputFinalizeMediaUploadInput(ctx context.Context, obj any) (model.FinalizeMediaUploadInput, error) {
+	var it model.FinalizeMediaUploadInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalFinalizeMediaUploadInput unmarshals raw into the FinalizeMediaUploadInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalFinalizeMediaUploadInput(ctx context.Context, raw any) (model.FinalizeMediaUploadInput, error) {
+	var out model.FinalizeMediaUploadInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "FinalizeMediaUploadInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputMediaDownloadSelector(ctx context.Context, obj any) (model.MediaDownloadSelector, error) {
+	var it model.MediaDownloadSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"id"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "id":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalMediaDownloadSelector unmarshals raw into the MediaDownloadSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalMediaDownloadSelector(ctx context.Context, raw any) (model.MediaDownloadSelector, error) {
+	var out model.MediaDownloadSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "MediaDownloadSelector", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputMediaRevisionSelector(ctx context.Context, obj any) (model.MediaRevisionSelector, error) {
+	var it model.MediaRevisionSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"scope", "revisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "scope":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("scope"))
+			data, err := ec.unmarshalNMediaTextScope2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextScope(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Scope = data
+		case "revisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("revisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.RevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalMediaRevisionSelector unmarshals raw into the MediaRevisionSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalMediaRevisionSelector(ctx context.Context, raw any) (model.MediaRevisionSelector, error) {
+	var out model.MediaRevisionSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "MediaRevisionSelector", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputMediaTextScope(ctx context.Context, obj any) (model.MediaTextScope, error) {
+	var it model.MediaTextScope
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"id", "locale"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "id":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalMediaTextScope unmarshals raw into the MediaTextScope input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalMediaTextScope(ctx context.Context, raw any) (model.MediaTextScope, error) {
+	var out model.MediaTextScope
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "MediaTextScope", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputMediaTranslationTarget(ctx context.Context, obj any) (model.MediaTranslationTarget, error) {
+	var it model.MediaTranslationTarget
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"scope", "expectedRevisionId", "expectedVersion"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "scope":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("scope"))
+			data, err := ec.unmarshalNMediaTextScope2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextScope(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Scope = data
+		case "expectedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedRevisionID = data
+		case "expectedVersion":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedVersion"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedVersion = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalMediaTranslationTarget unmarshals raw into the MediaTranslationTarget input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalMediaTranslationTarget(ctx context.Context, raw any) (model.MediaTranslationTarget, error) {
+	var out model.MediaTranslationTarget
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "MediaTranslationTarget", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputMediaTranslationText(ctx context.Context, obj any) (model.MediaTranslationText, error) {
+	var it model.MediaTranslationText
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"alt", "description", "caption"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "alt":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("alt"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Alt = data
+		case "description":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("description"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Description = data
+		case "caption":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("caption"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Caption = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalMediaTranslationText unmarshals raw into the MediaTranslationText input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalMediaTranslationText(ctx context.Context, raw any) (model.MediaTranslationText, error) {
+	var out model.MediaTranslationText
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "MediaTranslationText", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputMediaUploadInitialTextInput(ctx context.Context, obj any) (model.MediaUploadInitialTextInput, error) {
+	var it model.MediaUploadInitialTextInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"locale", "alt", "description", "caption"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "alt":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("alt"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Alt = data
+		case "description":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("description"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Description = data
+		case "caption":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("caption"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Caption = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalMediaUploadInitialTextInput unmarshals raw into the MediaUploadInitialTextInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalMediaUploadInitialTextInput(ctx context.Context, raw any) (model.MediaUploadInitialTextInput, error) {
+	var out model.MediaUploadInitialTextInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "MediaUploadInitialTextInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputObservedPostLocaleInput(ctx context.Context, obj any) (model.ObservedPostLocaleInput, error) {
+	var it model.ObservedPostLocaleInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"locale", "localeRevisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "localeRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("localeRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.LocaleRevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalObservedPostLocaleInput unmarshals raw into the ObservedPostLocaleInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalObservedPostLocaleInput(ctx context.Context, raw any) (model.ObservedPostLocaleInput, error) {
+	var out model.ObservedPostLocaleInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ObservedPostLocaleInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputPostHistoryRevisionSelector(ctx context.Context, obj any) (model.PostHistoryRevisionSelector, error) {
+	var it model.PostHistoryRevisionSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"scope", "revisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "scope":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("scope"))
+			data, err := ec.unmarshalNPostHistoryScope2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryScope(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Scope = data
+		case "revisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("revisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.RevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalPostHistoryRevisionSelector unmarshals raw into the PostHistoryRevisionSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPostHistoryRevisionSelector(ctx context.Context, raw any) (model.PostHistoryRevisionSelector, error) {
+	var out model.PostHistoryRevisionSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PostHistoryRevisionSelector", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputPostHistoryScope(ctx context.Context, obj any) (model.PostHistoryScope, error) {
+	var it model.PostHistoryScope
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"postId", "locale"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalPostHistoryScope unmarshals raw into the PostHistoryScope input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPostHistoryScope(ctx context.Context, raw any) (model.PostHistoryScope, error) {
+	var out model.PostHistoryScope
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PostHistoryScope", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputProvisionIdentityInput(ctx context.Context, obj any) (model.ProvisionIdentityInput, error) {
 	var it model.ProvisionIdentityInput
 	if obj == nil {
@@ -9765,6 +23434,181 @@ func (ec *executionContext) unmarshalInputProvisionIdentityInput(ctx context.Con
 func UnmarshalProvisionIdentityInput(ctx context.Context, raw any) (model.ProvisionIdentityInput, error) {
 	var out model.ProvisionIdentityInput
 	err := graphql.UnmarshalNamedInputFromContext(ctx, "ProvisionIdentityInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputPublicExternalLinkSelector(ctx context.Context, obj any) (model.PublicExternalLinkSelector, error) {
+	var it model.PublicExternalLinkSelector
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"id", "locale"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "id":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalPublicExternalLinkSelector unmarshals raw into the PublicExternalLinkSelector input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPublicExternalLinkSelector(ctx context.Context, raw any) (model.PublicExternalLinkSelector, error) {
+	var out model.PublicExternalLinkSelector
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PublicExternalLinkSelector", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputPublicMediaInput(ctx context.Context, obj any) (model.PublicMediaInput, error) {
+	var it model.PublicMediaInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"id", "locale"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "id":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalPublicMediaInput unmarshals raw into the PublicMediaInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPublicMediaInput(ctx context.Context, raw any) (model.PublicMediaInput, error) {
+	var out model.PublicMediaInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PublicMediaInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputPublishPostInput(ctx context.Context, obj any) (model.PublishPostInput, error) {
+	var it model.PublishPostInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "postId", "locale", "expectedSharedRevisionId", "expectedLocaleRevisionId", "mode"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "expectedSharedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedSharedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedSharedRevisionID = data
+		case "expectedLocaleRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedLocaleRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedLocaleRevisionID = data
+		case "mode":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("mode"))
+			data, err := ec.unmarshalNPostPublishMode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostPublishMode(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Mode = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalPublishPostInput unmarshals raw into the PublishPostInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPublishPostInput(ctx context.Context, raw any) (model.PublishPostInput, error) {
+	var out model.PublishPostInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PublishPostInput", raw, &out)
 	return out, err
 }
 
@@ -9877,6 +23721,188 @@ func (ec *executionContext) unmarshalInputRestoreAuthorTranslationInput(ctx cont
 func UnmarshalRestoreAuthorTranslationInput(ctx context.Context, raw any) (model.RestoreAuthorTranslationInput, error) {
 	var out model.RestoreAuthorTranslationInput
 	err := graphql.UnmarshalNamedInputFromContext(ctx, "RestoreAuthorTranslationInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputRestoreExternalLinkInput(ctx context.Context, obj any) (model.RestoreExternalLinkInput, error) {
+	var it model.RestoreExternalLinkInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "sourceRevisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNExternalLinkRestoreTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "sourceRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SourceRevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRestoreExternalLinkInput unmarshals raw into the RestoreExternalLinkInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRestoreExternalLinkInput(ctx context.Context, raw any) (model.RestoreExternalLinkInput, error) {
+	var out model.RestoreExternalLinkInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RestoreExternalLinkInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputRestoreMediaTranslationInput(ctx context.Context, obj any) (model.RestoreMediaTranslationInput, error) {
+	var it model.RestoreMediaTranslationInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target", "sourceRevisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNMediaTranslationTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		case "sourceRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SourceRevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRestoreMediaTranslationInput unmarshals raw into the RestoreMediaTranslationInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRestoreMediaTranslationInput(ctx context.Context, raw any) (model.RestoreMediaTranslationInput, error) {
+	var out model.RestoreMediaTranslationInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RestoreMediaTranslationInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputRestorePostInput(ctx context.Context, obj any) (model.RestorePostInput, error) {
+	var it model.RestorePostInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "postId", "locale", "expectedRevisionId", "sourceRevisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "expectedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedRevisionID = data
+		case "sourceRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SourceRevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRestorePostInput unmarshals raw into the RestorePostInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRestorePostInput(ctx context.Context, raw any) (model.RestorePostInput, error) {
+	var out model.RestorePostInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RestorePostInput", raw, &out)
 	return out, err
 }
 
@@ -10041,6 +24067,55 @@ func UnmarshalRetireAuthorInput(ctx context.Context, raw any) (model.RetireAutho
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputRetireExternalLinkInput(ctx context.Context, obj any) (model.RetireExternalLinkInput, error) {
+	var it model.RetireExternalLinkInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "target"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "target":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("target"))
+			data, err := ec.unmarshalNExternalLinkRestoreTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreTarget(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Target = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalRetireExternalLinkInput unmarshals raw into the RetireExternalLinkInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalRetireExternalLinkInput(ctx context.Context, raw any) (model.RetireExternalLinkInput, error) {
+	var out model.RetireExternalLinkInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "RetireExternalLinkInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputRetireTagInput(ctx context.Context, obj any) (model.RetireTagInput, error) {
 	var it model.RetireTagInput
 	if obj == nil {
@@ -10087,6 +24162,195 @@ func (ec *executionContext) unmarshalInputRetireTagInput(ctx context.Context, ob
 func UnmarshalRetireTagInput(ctx context.Context, raw any) (model.RetireTagInput, error) {
 	var out model.RetireTagInput
 	err := graphql.UnmarshalNamedInputFromContext(ctx, "RetireTagInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputSavePostSharedDraftInput(ctx context.Context, obj any) (model.SavePostSharedDraftInput, error) {
+	var it model.SavePostSharedDraftInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "postId", "expectedRevisionId", "authorIds", "tagIds", "attachmentId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		case "expectedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedRevisionID = data
+		case "authorIds":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("authorIds"))
+			data, err := ec.unmarshalNUUID2ᚕgithubᚗcomᚋgoogleᚋuuidᚐUUIDᚄ(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AuthorIds = data
+		case "tagIds":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("tagIds"))
+			data, err := ec.unmarshalNUUID2ᚕgithubᚗcomᚋgoogleᚋuuidᚐUUIDᚄ(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TagIds = data
+		case "attachmentId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("attachmentId"))
+			data, err := ec.unmarshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.AttachmentID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalSavePostSharedDraftInput unmarshals raw into the SavePostSharedDraftInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalSavePostSharedDraftInput(ctx context.Context, raw any) (model.SavePostSharedDraftInput, error) {
+	var out model.SavePostSharedDraftInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "SavePostSharedDraftInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputSavePostTranslationDraftInput(ctx context.Context, obj any) (model.SavePostTranslationDraftInput, error) {
+	var it model.SavePostTranslationDraftInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "postId", "expectedRevisionId", "locale", "title", "markdown", "slug", "saveKind", "seoTitle", "seoDescription", "seoMediaId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		case "expectedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedRevisionID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "title":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("title"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Title = data
+		case "markdown":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("markdown"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Markdown = data
+		case "slug":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("slug"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Slug = data
+		case "saveKind":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("saveKind"))
+			data, err := ec.unmarshalNPostDraftSaveKind2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostDraftSaveKind(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SaveKind = data
+		case "seoTitle":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("seoTitle"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SeoTitle = data
+		case "seoDescription":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("seoDescription"))
+			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SeoDescription = data
+		case "seoMediaId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("seoMediaId"))
+			data, err := ec.unmarshalOUUID2ᚖgithubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.SeoMediaID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalSavePostTranslationDraftInput unmarshals raw into the SavePostTranslationDraftInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalSavePostTranslationDraftInput(ctx context.Context, raw any) (model.SavePostTranslationDraftInput, error) {
+	var out model.SavePostTranslationDraftInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "SavePostTranslationDraftInput", raw, &out)
 	return out, err
 }
 
@@ -10307,6 +24571,139 @@ func UnmarshalTagTranslationTarget(ctx context.Context, raw any) (model.TagTrans
 	return out, err
 }
 
+func (ec *executionContext) unmarshalInputUnpublishAllPostLocalesInput(ctx context.Context, obj any) (model.UnpublishAllPostLocalesInput, error) {
+	var it model.UnpublishAllPostLocalesInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "postId", "expectedSharedRevisionId", "expectedLocales"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		case "expectedSharedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedSharedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedSharedRevisionID = data
+		case "expectedLocales":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedLocales"))
+			data, err := ec.unmarshalNObservedPostLocaleInput2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐObservedPostLocaleInputᚄ(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedLocales = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalUnpublishAllPostLocalesInput unmarshals raw into the UnpublishAllPostLocalesInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalUnpublishAllPostLocalesInput(ctx context.Context, raw any) (model.UnpublishAllPostLocalesInput, error) {
+	var out model.UnpublishAllPostLocalesInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "UnpublishAllPostLocalesInput", raw, &out)
+	return out, err
+}
+
+func (ec *executionContext) unmarshalInputUnpublishPostInput(ctx context.Context, obj any) (model.UnpublishPostInput, error) {
+	var it model.UnpublishPostInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"commandId", "postId", "locale", "expectedSharedRevisionId", "expectedLocaleRevisionId"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "commandId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("commandId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.CommandID = data
+		case "postId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("postId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PostID = data
+		case "locale":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("locale"))
+			data, err := ec.unmarshalNLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Locale = data
+		case "expectedSharedRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedSharedRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedSharedRevisionID = data
+		case "expectedLocaleRevisionId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("expectedLocaleRevisionId"))
+			data, err := ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ExpectedLocaleRevisionID = data
+		}
+	}
+	return it, nil
+}
+
+// UnmarshalUnpublishPostInput unmarshals raw into the UnpublishPostInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalUnpublishPostInput(ctx context.Context, raw any) (model.UnpublishPostInput, error) {
+	var out model.UnpublishPostInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "UnpublishPostInput", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -10489,6 +24886,115 @@ func (ec *executionContext) _CreateAuthorResult(ctx context.Context, sel ast.Sel
 	}
 }
 
+func (ec *executionContext) _CreateExternalLinkResult(ctx context.Context, sel ast.SelectionSet, obj model.CreateExternalLinkResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.ExternalLinkCreationRejected:
+		return ec._ExternalLinkCreationRejected(ctx, sel, &obj)
+	case *model.ExternalLinkCreationRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkCreationRejected(ctx, sel, obj)
+	case model.ExternalLinkCreationInvalidInput:
+		return ec._ExternalLinkCreationInvalidInput(ctx, sel, &obj)
+	case *model.ExternalLinkCreationInvalidInput:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkCreationInvalidInput(ctx, sel, obj)
+	case model.ExternalLinkCreated:
+		return ec._ExternalLinkCreated(ctx, sel, &obj)
+	case *model.ExternalLinkCreated:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkCreated(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of CreateExternalLinkResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _CreateMediaUploadResult(ctx context.Context, sel ast.SelectionSet, obj model.CreateMediaUploadResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.MediaUploadRejected:
+		return ec._MediaUploadRejected(ctx, sel, &obj)
+	case *model.MediaUploadRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._MediaUploadRejected(ctx, sel, obj)
+	case model.MediaUploadCreated:
+		return ec._MediaUploadCreated(ctx, sel, &obj)
+	case *model.MediaUploadCreated:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._MediaUploadCreated(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of CreateMediaUploadResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _CreatePostResult(ctx context.Context, sel ast.SelectionSet, obj model.CreatePostResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.PostCreationRejected:
+		return ec._PostCreationRejected(ctx, sel, &obj)
+	case *model.PostCreationRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostCreationRejected(ctx, sel, obj)
+	case model.PostCreated:
+		return ec._PostCreated(ctx, sel, &obj)
+	case *model.PostCreated:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostCreated(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of CreatePostResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
 func (ec *executionContext) _CreateTagResult(ctx context.Context, sel ast.SelectionSet, obj model.CreateTagResult) graphql.Marshaler {
 	switch obj := (obj).(type) {
 	case nil:
@@ -10526,6 +25032,74 @@ func (ec *executionContext) _CreateTagResult(ctx context.Context, sel ast.Select
 			return typedObj
 		} else {
 			panic(fmt.Errorf("unexpected type %T; non-generated variants of CreateTagResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _DeleteMediaResult(ctx context.Context, sel ast.SelectionSet, obj model.DeleteMediaResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.MediaDeleted:
+		return ec._MediaDeleted(ctx, sel, &obj)
+	case *model.MediaDeleted:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._MediaDeleted(ctx, sel, obj)
+	case model.MediaDeleteRejected:
+		return ec._MediaDeleteRejected(ctx, sel, &obj)
+	case *model.MediaDeleteRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._MediaDeleteRejected(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of DeleteMediaResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _DeletePostResult(ctx context.Context, sel ast.SelectionSet, obj model.DeletePostResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.PostDeleted:
+		return ec._PostDeleted(ctx, sel, &obj)
+	case *model.PostDeleted:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostDeleted(ctx, sel, obj)
+	case model.PostDeleteRejected:
+		return ec._PostDeleteRejected(ctx, sel, &obj)
+	case *model.PostDeleteRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostDeleteRejected(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of DeletePostResult must implement graphql.Marshaler", obj))
 		}
 	}
 }
@@ -10571,6 +25145,170 @@ func (ec *executionContext) _DisableUserResult(ctx context.Context, sel ast.Sele
 	}
 }
 
+func (ec *executionContext) _ExternalLinkRestoreResult(ctx context.Context, sel ast.SelectionSet, obj model.ExternalLinkRestoreResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.ExternalLinkRestored:
+		return ec._ExternalLinkRestored(ctx, sel, &obj)
+	case *model.ExternalLinkRestored:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkRestored(ctx, sel, obj)
+	case model.ExternalLinkRestoreStale:
+		return ec._ExternalLinkRestoreStale(ctx, sel, &obj)
+	case *model.ExternalLinkRestoreStale:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkRestoreStale(ctx, sel, obj)
+	case model.ExternalLinkRestoreRejected:
+		return ec._ExternalLinkRestoreRejected(ctx, sel, &obj)
+	case *model.ExternalLinkRestoreRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkRestoreRejected(ctx, sel, obj)
+	case model.ExternalLinkRestoreInvalidInput:
+		return ec._ExternalLinkRestoreInvalidInput(ctx, sel, &obj)
+	case *model.ExternalLinkRestoreInvalidInput:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkRestoreInvalidInput(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of ExternalLinkRestoreResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _ExternalLinkWriteResult(ctx context.Context, sel ast.SelectionSet, obj model.ExternalLinkWriteResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.ExternalLinkWritten:
+		return ec._ExternalLinkWritten(ctx, sel, &obj)
+	case *model.ExternalLinkWritten:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkWritten(ctx, sel, obj)
+	case model.ExternalLinkWriteStale:
+		return ec._ExternalLinkWriteStale(ctx, sel, &obj)
+	case *model.ExternalLinkWriteStale:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkWriteStale(ctx, sel, obj)
+	case model.ExternalLinkWriteRejected:
+		return ec._ExternalLinkWriteRejected(ctx, sel, &obj)
+	case *model.ExternalLinkWriteRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkWriteRejected(ctx, sel, obj)
+	case model.ExternalLinkWriteInvalidInput:
+		return ec._ExternalLinkWriteInvalidInput(ctx, sel, &obj)
+	case *model.ExternalLinkWriteInvalidInput:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._ExternalLinkWriteInvalidInput(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of ExternalLinkWriteResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _FinalizeMediaUploadResult(ctx context.Context, sel ast.SelectionSet, obj model.FinalizeMediaUploadResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.MediaUploadRejected:
+		return ec._MediaUploadRejected(ctx, sel, &obj)
+	case *model.MediaUploadRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._MediaUploadRejected(ctx, sel, obj)
+	case model.MediaUploadFinalized:
+		return ec._MediaUploadFinalized(ctx, sel, &obj)
+	case *model.MediaUploadFinalized:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._MediaUploadFinalized(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of FinalizeMediaUploadResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _MediaTranslationResult(ctx context.Context, sel ast.SelectionSet, obj model.MediaTranslationResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.MediaTranslationRejected:
+		return ec._MediaTranslationRejected(ctx, sel, &obj)
+	case *model.MediaTranslationRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._MediaTranslationRejected(ctx, sel, obj)
+	case model.MediaTranslationInvalid:
+		return ec._MediaTranslationInvalid(ctx, sel, &obj)
+	case *model.MediaTranslationInvalid:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._MediaTranslationInvalid(ctx, sel, obj)
+	case model.MediaTranslationAccepted:
+		return ec._MediaTranslationAccepted(ctx, sel, &obj)
+	case *model.MediaTranslationAccepted:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._MediaTranslationAccepted(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of MediaTranslationResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
 func (ec *executionContext) _ProvisionIdentityResult(ctx context.Context, sel ast.SelectionSet, obj model.ProvisionIdentityResult) graphql.Marshaler {
 	switch obj := (obj).(type) {
 	case nil:
@@ -10608,6 +25346,142 @@ func (ec *executionContext) _ProvisionIdentityResult(ctx context.Context, sel as
 			return typedObj
 		} else {
 			panic(fmt.Errorf("unexpected type %T; non-generated variants of ProvisionIdentityResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _PublishPostResult(ctx context.Context, sel ast.SelectionSet, obj model.PublishPostResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.PostPublished:
+		return ec._PostPublished(ctx, sel, &obj)
+	case *model.PostPublished:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostPublished(ctx, sel, obj)
+	case model.PostPublishRejected:
+		return ec._PostPublishRejected(ctx, sel, &obj)
+	case *model.PostPublishRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostPublishRejected(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of PublishPostResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _RestorePostResult(ctx context.Context, sel ast.SelectionSet, obj model.RestorePostResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.PostRestored:
+		return ec._PostRestored(ctx, sel, &obj)
+	case *model.PostRestored:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostRestored(ctx, sel, obj)
+	case model.PostRestoreRejected:
+		return ec._PostRestoreRejected(ctx, sel, &obj)
+	case *model.PostRestoreRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostRestoreRejected(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of RestorePostResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _SavePostSharedDraftResult(ctx context.Context, sel ast.SelectionSet, obj model.SavePostSharedDraftResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.PostSharedDraftSaved:
+		return ec._PostSharedDraftSaved(ctx, sel, &obj)
+	case *model.PostSharedDraftSaved:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostSharedDraftSaved(ctx, sel, obj)
+	case model.PostDraftRejected:
+		return ec._PostDraftRejected(ctx, sel, &obj)
+	case *model.PostDraftRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostDraftRejected(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of SavePostSharedDraftResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _SavePostTranslationDraftResult(ctx context.Context, sel ast.SelectionSet, obj model.SavePostTranslationDraftResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.PostDraftSaved:
+		return ec._PostDraftSaved(ctx, sel, &obj)
+	case *model.PostDraftSaved:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostDraftSaved(ctx, sel, obj)
+	case model.PostDraftRejected:
+		return ec._PostDraftRejected(ctx, sel, &obj)
+	case *model.PostDraftRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostDraftRejected(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of SavePostTranslationDraftResult must implement graphql.Marshaler", obj))
 		}
 	}
 }
@@ -10656,6 +25530,74 @@ func (ec *executionContext) _TagWriteResult(ctx context.Context, sel ast.Selecti
 			return typedObj
 		} else {
 			panic(fmt.Errorf("unexpected type %T; non-generated variants of TagWriteResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _UnpublishAllPostLocalesResult(ctx context.Context, sel ast.SelectionSet, obj model.UnpublishAllPostLocalesResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.PostWideUnpublished:
+		return ec._PostWideUnpublished(ctx, sel, &obj)
+	case *model.PostWideUnpublished:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostWideUnpublished(ctx, sel, obj)
+	case model.PostUnpublishRejected:
+		return ec._PostUnpublishRejected(ctx, sel, &obj)
+	case *model.PostUnpublishRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostUnpublishRejected(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of UnpublishAllPostLocalesResult must implement graphql.Marshaler", obj))
+		}
+	}
+}
+
+func (ec *executionContext) _UnpublishPostResult(ctx context.Context, sel ast.SelectionSet, obj model.UnpublishPostResult) graphql.Marshaler {
+	switch obj := (obj).(type) {
+	case nil:
+		return graphql.Null
+	case model.PostUnpublished:
+		return ec._PostUnpublished(ctx, sel, &obj)
+	case *model.PostUnpublished:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostUnpublished(ctx, sel, obj)
+	case model.PostUnpublishRejected:
+		return ec._PostUnpublishRejected(ctx, sel, &obj)
+	case *model.PostUnpublishRejected:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._PostUnpublishRejected(ctx, sel, obj)
+	case model.CommandConflict:
+		return ec._CommandConflict(ctx, sel, &obj)
+	case *model.CommandConflict:
+		if obj == nil {
+			return graphql.Null
+		}
+		return ec._CommandConflict(ctx, sel, obj)
+	default:
+		if typedObj, ok := obj.(graphql.Marshaler); ok {
+			return typedObj
+		} else {
+			panic(fmt.Errorf("unexpected type %T; non-generated variants of UnpublishPostResult must implement graphql.Marshaler", obj))
 		}
 	}
 }
@@ -10895,6 +25837,834 @@ func (ec *executionContext) _AdminAuthorTranslation(ctx context.Context, sel ast
 		case "head":
 			out.Values[i] = ec._AdminAuthorTranslation_head(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminExternalLinkImplementors = []string{"AdminExternalLink"}
+
+func (ec *executionContext) _AdminExternalLink(ctx context.Context, sel ast.SelectionSet, obj *model.AdminExternalLink) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminExternalLinkImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminExternalLink")
+		case "id":
+			out.Values[i] = ec._AdminExternalLink_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "targetUrl":
+			out.Values[i] = ec._AdminExternalLink_targetUrl(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._AdminExternalLink_retired(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "head":
+			out.Values[i] = ec._AdminExternalLink_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "translation":
+			out.Values[i] = ec._AdminExternalLink_translation(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminExternalLinkListEntryImplementors = []string{"AdminExternalLinkListEntry"}
+
+func (ec *executionContext) _AdminExternalLinkListEntry(ctx context.Context, sel ast.SelectionSet, obj *model.AdminExternalLinkListEntry) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminExternalLinkListEntryImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminExternalLinkListEntry")
+		case "id":
+			out.Values[i] = ec._AdminExternalLinkListEntry_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "targetUrl":
+			out.Values[i] = ec._AdminExternalLinkListEntry_targetUrl(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "title":
+			out.Values[i] = ec._AdminExternalLinkListEntry_title(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._AdminExternalLinkListEntry_retired(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminExternalLinkListPageImplementors = []string{"AdminExternalLinkListPage"}
+
+func (ec *executionContext) _AdminExternalLinkListPage(ctx context.Context, sel ast.SelectionSet, obj *model.AdminExternalLinkListPage) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminExternalLinkListPageImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminExternalLinkListPage")
+		case "entries":
+			out.Values[i] = ec._AdminExternalLinkListPage_entries(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "endCursor":
+			out.Values[i] = ec._AdminExternalLinkListPage_endCursor(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "hasNextPage":
+			out.Values[i] = ec._AdminExternalLinkListPage_hasNextPage(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminExternalLinkRevisionImplementors = []string{"AdminExternalLinkRevision"}
+
+func (ec *executionContext) _AdminExternalLinkRevision(ctx context.Context, sel ast.SelectionSet, obj *model.AdminExternalLinkRevision) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminExternalLinkRevisionImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminExternalLinkRevision")
+		case "summary":
+			out.Values[i] = ec._AdminExternalLinkRevision_summary(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "restoredFrom":
+			out.Values[i] = ec._AdminExternalLinkRevision_restoredFrom(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "shared":
+			out.Values[i] = ec._AdminExternalLinkRevision_shared(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "translation":
+			out.Values[i] = ec._AdminExternalLinkRevision_translation(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminExternalLinkTranslationImplementors = []string{"AdminExternalLinkTranslation"}
+
+func (ec *executionContext) _AdminExternalLinkTranslation(ctx context.Context, sel ast.SelectionSet, obj *model.AdminExternalLinkTranslation) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminExternalLinkTranslationImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminExternalLinkTranslation")
+		case "locale":
+			out.Values[i] = ec._AdminExternalLinkTranslation_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "title":
+			out.Values[i] = ec._AdminExternalLinkTranslation_title(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "head":
+			out.Values[i] = ec._AdminExternalLinkTranslation_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminMediaListEntryImplementors = []string{"AdminMediaListEntry"}
+
+func (ec *executionContext) _AdminMediaListEntry(ctx context.Context, sel ast.SelectionSet, obj *model.AdminMediaListEntry) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminMediaListEntryImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminMediaListEntry")
+		case "id":
+			out.Values[i] = ec._AdminMediaListEntry_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "filename":
+			out.Values[i] = ec._AdminMediaListEntry_filename(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "alt":
+			out.Values[i] = ec._AdminMediaListEntry_alt(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "contentType":
+			out.Values[i] = ec._AdminMediaListEntry_contentType(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "byteLength":
+			out.Values[i] = ec._AdminMediaListEntry_byteLength(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "width":
+			out.Values[i] = ec._AdminMediaListEntry_width(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "height":
+			out.Values[i] = ec._AdminMediaListEntry_height(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminMediaListPageImplementors = []string{"AdminMediaListPage"}
+
+func (ec *executionContext) _AdminMediaListPage(ctx context.Context, sel ast.SelectionSet, obj *model.AdminMediaListPage) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminMediaListPageImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminMediaListPage")
+		case "entries":
+			out.Values[i] = ec._AdminMediaListPage_entries(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "endCursor":
+			out.Values[i] = ec._AdminMediaListPage_endCursor(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "hasNextPage":
+			out.Values[i] = ec._AdminMediaListPage_hasNextPage(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminMediaRevisionImplementors = []string{"AdminMediaRevision"}
+
+func (ec *executionContext) _AdminMediaRevision(ctx context.Context, sel ast.SelectionSet, obj *model.AdminMediaRevision) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminMediaRevisionImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminMediaRevision")
+		case "summary":
+			out.Values[i] = ec._AdminMediaRevision_summary(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "restoredFrom":
+			out.Values[i] = ec._AdminMediaRevision_restoredFrom(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "alt":
+			out.Values[i] = ec._AdminMediaRevision_alt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "description":
+			out.Values[i] = ec._AdminMediaRevision_description(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "caption":
+			out.Values[i] = ec._AdminMediaRevision_caption(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminMediaTextImplementors = []string{"AdminMediaText"}
+
+func (ec *executionContext) _AdminMediaText(ctx context.Context, sel ast.SelectionSet, obj *model.AdminMediaText) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminMediaTextImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminMediaText")
+		case "head":
+			out.Values[i] = ec._AdminMediaText_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "alt":
+			out.Values[i] = ec._AdminMediaText_alt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "description":
+			out.Values[i] = ec._AdminMediaText_description(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "caption":
+			out.Values[i] = ec._AdminMediaText_caption(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminPostDeletionImplementors = []string{"AdminPostDeletion"}
+
+func (ec *executionContext) _AdminPostDeletion(ctx context.Context, sel ast.SelectionSet, obj *model.AdminPostDeletion) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminPostDeletionImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminPostDeletion")
+		case "postId":
+			out.Values[i] = ec._AdminPostDeletion_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "stateToken":
+			out.Values[i] = ec._AdminPostDeletion_stateToken(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminPostDraftImplementors = []string{"AdminPostDraft"}
+
+func (ec *executionContext) _AdminPostDraft(ctx context.Context, sel ast.SelectionSet, obj *model.AdminPostDraft) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminPostDraftImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminPostDraft")
+		case "postId":
+			out.Values[i] = ec._AdminPostDraft_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._AdminPostDraft_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "sharedDraftRevisionId":
+			out.Values[i] = ec._AdminPostDraft_sharedDraftRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "sharedDraftVersion":
+			out.Values[i] = ec._AdminPostDraft_sharedDraftVersion(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "authorIds":
+			out.Values[i] = ec._AdminPostDraft_authorIds(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "tagIds":
+			out.Values[i] = ec._AdminPostDraft_tagIds(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "attachmentId":
+			out.Values[i] = ec._AdminPostDraft_attachmentId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "sharedPublishedRevisionId":
+			out.Values[i] = ec._AdminPostDraft_sharedPublishedRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "draftRevisionId":
+			out.Values[i] = ec._AdminPostDraft_draftRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "draftVersion":
+			out.Values[i] = ec._AdminPostDraft_draftVersion(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "publishedRevisionId":
+			out.Values[i] = ec._AdminPostDraft_publishedRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "title":
+			out.Values[i] = ec._AdminPostDraft_title(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "markdown":
+			out.Values[i] = ec._AdminPostDraft_markdown(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "slug":
+			out.Values[i] = ec._AdminPostDraft_slug(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "seoTitle":
+			out.Values[i] = ec._AdminPostDraft_seoTitle(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "seoDescription":
+			out.Values[i] = ec._AdminPostDraft_seoDescription(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "seoMediaId":
+			out.Values[i] = ec._AdminPostDraft_seoMediaId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminPostListEntryImplementors = []string{"AdminPostListEntry"}
+
+func (ec *executionContext) _AdminPostListEntry(ctx context.Context, sel ast.SelectionSet, obj *model.AdminPostListEntry) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminPostListEntryImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminPostListEntry")
+		case "id":
+			out.Values[i] = ec._AdminPostListEntry_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "updatedAt":
+			out.Values[i] = ec._AdminPostListEntry_updatedAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "title":
+			out.Values[i] = ec._AdminPostListEntry_title(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "slug":
+			out.Values[i] = ec._AdminPostListEntry_slug(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "kind":
+			out.Values[i] = ec._AdminPostListEntry_kind(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "published":
+			out.Values[i] = ec._AdminPostListEntry_published(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminPostListPageImplementors = []string{"AdminPostListPage"}
+
+func (ec *executionContext) _AdminPostListPage(ctx context.Context, sel ast.SelectionSet, obj *model.AdminPostListPage) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminPostListPageImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminPostListPage")
+		case "entries":
+			out.Values[i] = ec._AdminPostListPage_entries(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "endCursor":
+			out.Values[i] = ec._AdminPostListPage_endCursor(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "hasNextPage":
+			out.Values[i] = ec._AdminPostListPage_hasNextPage(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminPostPublicationImplementors = []string{"AdminPostPublication"}
+
+func (ec *executionContext) _AdminPostPublication(ctx context.Context, sel ast.SelectionSet, obj *model.AdminPostPublication) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminPostPublicationImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminPostPublication")
+		case "postId":
+			out.Values[i] = ec._AdminPostPublication_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "sharedRevisionId":
+			out.Values[i] = ec._AdminPostPublication_sharedRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locales":
+			out.Values[i] = ec._AdminPostPublication_locales(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminPostPublicationLocaleImplementors = []string{"AdminPostPublicationLocale"}
+
+func (ec *executionContext) _AdminPostPublicationLocale(ctx context.Context, sel ast.SelectionSet, obj *model.AdminPostPublicationLocale) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminPostPublicationLocaleImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminPostPublicationLocale")
+		case "locale":
+			out.Values[i] = ec._AdminPostPublicationLocale_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "localeRevisionId":
+			out.Values[i] = ec._AdminPostPublicationLocale_localeRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "enabled":
+			out.Values[i] = ec._AdminPostPublicationLocale_enabled(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var adminPostRevisionImplementors = []string{"AdminPostRevision"}
+
+func (ec *executionContext) _AdminPostRevision(ctx context.Context, sel ast.SelectionSet, obj *model.AdminPostRevision) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, adminPostRevisionImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("AdminPostRevision")
+		case "revisionId":
+			out.Values[i] = ec._AdminPostRevision_revisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "sequence":
+			out.Values[i] = ec._AdminPostRevision_sequence(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "shared":
+			out.Values[i] = ec._AdminPostRevision_shared(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "localized":
+			out.Values[i] = ec._AdminPostRevision_localized(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
 				out.Invalids++
 			}
 		default:
@@ -11828,7 +27598,7 @@ func (ec *executionContext) _AuthorityInvalidInput(ctx context.Context, sel ast.
 	return out
 }
 
-var commandConflictImplementors = []string{"CommandConflict", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult", "CreateAuthorResult", "AuthorTranslationResult", "AuthorSharedResult", "CreateTagResult", "TagWriteResult"}
+var commandConflictImplementors = []string{"CommandConflict", "MediaTranslationResult", "ExternalLinkRestoreResult", "ExternalLinkWriteResult", "DeleteMediaResult", "CreateMediaUploadResult", "CreatePostResult", "DeletePostResult", "SavePostTranslationDraftResult", "PublishPostResult", "RestorePostResult", "SavePostSharedDraftResult", "UnpublishPostResult", "UnpublishAllPostLocalesResult", "ProvisionIdentityResult", "DisableUserResult", "ChangeUserRoleResult", "CreateAuthorResult", "AuthorTranslationResult", "AuthorSharedResult", "CreateTagResult", "CreateExternalLinkResult", "TagWriteResult"}
 
 func (ec *executionContext) _CommandConflict(ctx context.Context, sel ast.SelectionSet, obj *model.CommandConflict) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, commandConflictImplementors)
@@ -11841,6 +27611,614 @@ func (ec *executionContext) _CommandConflict(ctx context.Context, sel ast.Select
 			out.Values[i] = graphql.MarshalString("CommandConflict")
 		case "code":
 			out.Values[i] = ec._CommandConflict_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkCreatedImplementors = []string{"ExternalLinkCreated", "CreateExternalLinkResult"}
+
+func (ec *executionContext) _ExternalLinkCreated(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkCreated) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkCreatedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkCreated")
+		case "externalLinkId":
+			out.Values[i] = ec._ExternalLinkCreated_externalLinkId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "globalRevisionId":
+			out.Values[i] = ec._ExternalLinkCreated_globalRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "localeRevisionId":
+			out.Values[i] = ec._ExternalLinkCreated_localeRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkCreationInvalidInputImplementors = []string{"ExternalLinkCreationInvalidInput", "CreateExternalLinkResult"}
+
+func (ec *executionContext) _ExternalLinkCreationInvalidInput(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkCreationInvalidInput) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkCreationInvalidInputImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkCreationInvalidInput")
+		case "field":
+			out.Values[i] = ec._ExternalLinkCreationInvalidInput_field(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkCreationRejectedImplementors = []string{"ExternalLinkCreationRejected", "CreateExternalLinkResult"}
+
+func (ec *executionContext) _ExternalLinkCreationRejected(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkCreationRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkCreationRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkCreationRejected")
+		case "code":
+			out.Values[i] = ec._ExternalLinkCreationRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkHeadImplementors = []string{"ExternalLinkHead"}
+
+func (ec *executionContext) _ExternalLinkHead(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkHead) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkHeadImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkHead")
+		case "revisionId":
+			out.Values[i] = ec._ExternalLinkHead_revisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "version":
+			out.Values[i] = ec._ExternalLinkHead_version(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkHistoryEntryImplementors = []string{"ExternalLinkHistoryEntry"}
+
+func (ec *executionContext) _ExternalLinkHistoryEntry(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkHistoryEntry) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkHistoryEntryImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkHistoryEntry")
+		case "head":
+			out.Values[i] = ec._ExternalLinkHistoryEntry_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "action":
+			out.Values[i] = ec._ExternalLinkHistoryEntry_action(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "createdAt":
+			out.Values[i] = ec._ExternalLinkHistoryEntry_createdAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkHistoryPageImplementors = []string{"ExternalLinkHistoryPage"}
+
+func (ec *executionContext) _ExternalLinkHistoryPage(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkHistoryPage) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkHistoryPageImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkHistoryPage")
+		case "entries":
+			out.Values[i] = ec._ExternalLinkHistoryPage_entries(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "endCursor":
+			out.Values[i] = ec._ExternalLinkHistoryPage_endCursor(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "hasNextPage":
+			out.Values[i] = ec._ExternalLinkHistoryPage_hasNextPage(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkRestoreInvalidInputImplementors = []string{"ExternalLinkRestoreInvalidInput", "ExternalLinkRestoreResult"}
+
+func (ec *executionContext) _ExternalLinkRestoreInvalidInput(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkRestoreInvalidInput) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkRestoreInvalidInputImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkRestoreInvalidInput")
+		case "field":
+			out.Values[i] = ec._ExternalLinkRestoreInvalidInput_field(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkRestoreRejectedImplementors = []string{"ExternalLinkRestoreRejected", "ExternalLinkRestoreResult"}
+
+func (ec *executionContext) _ExternalLinkRestoreRejected(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkRestoreRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkRestoreRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkRestoreRejected")
+		case "code":
+			out.Values[i] = ec._ExternalLinkRestoreRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkRestoreStaleImplementors = []string{"ExternalLinkRestoreStale", "ExternalLinkRestoreResult"}
+
+func (ec *executionContext) _ExternalLinkRestoreStale(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkRestoreStale) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkRestoreStaleImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkRestoreStale")
+		case "current":
+			out.Values[i] = ec._ExternalLinkRestoreStale_current(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._ExternalLinkRestoreStale_retired(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkRestoredImplementors = []string{"ExternalLinkRestored", "ExternalLinkRestoreResult"}
+
+func (ec *executionContext) _ExternalLinkRestored(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkRestored) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkRestoredImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkRestored")
+		case "linkId":
+			out.Values[i] = ec._ExternalLinkRestored_linkId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._ExternalLinkRestored_locale(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "head":
+			out.Values[i] = ec._ExternalLinkRestored_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._ExternalLinkRestored_retired(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkSharedSnapshotImplementors = []string{"ExternalLinkSharedSnapshot"}
+
+func (ec *executionContext) _ExternalLinkSharedSnapshot(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkSharedSnapshot) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkSharedSnapshotImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkSharedSnapshot")
+		case "targetUrl":
+			out.Values[i] = ec._ExternalLinkSharedSnapshot_targetUrl(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._ExternalLinkSharedSnapshot_retired(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkTranslationSnapshotImplementors = []string{"ExternalLinkTranslationSnapshot"}
+
+func (ec *executionContext) _ExternalLinkTranslationSnapshot(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkTranslationSnapshot) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkTranslationSnapshotImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkTranslationSnapshot")
+		case "locale":
+			out.Values[i] = ec._ExternalLinkTranslationSnapshot_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "title":
+			out.Values[i] = ec._ExternalLinkTranslationSnapshot_title(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkWriteInvalidInputImplementors = []string{"ExternalLinkWriteInvalidInput", "ExternalLinkWriteResult"}
+
+func (ec *executionContext) _ExternalLinkWriteInvalidInput(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkWriteInvalidInput) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkWriteInvalidInputImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkWriteInvalidInput")
+		case "field":
+			out.Values[i] = ec._ExternalLinkWriteInvalidInput_field(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkWriteRejectedImplementors = []string{"ExternalLinkWriteRejected", "ExternalLinkWriteResult"}
+
+func (ec *executionContext) _ExternalLinkWriteRejected(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkWriteRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkWriteRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkWriteRejected")
+		case "code":
+			out.Values[i] = ec._ExternalLinkWriteRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkWriteStaleImplementors = []string{"ExternalLinkWriteStale", "ExternalLinkWriteResult"}
+
+func (ec *executionContext) _ExternalLinkWriteStale(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkWriteStale) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkWriteStaleImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkWriteStale")
+		case "current":
+			out.Values[i] = ec._ExternalLinkWriteStale_current(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var externalLinkWrittenImplementors = []string{"ExternalLinkWritten", "ExternalLinkWriteResult"}
+
+func (ec *executionContext) _ExternalLinkWritten(ctx context.Context, sel ast.SelectionSet, obj *model.ExternalLinkWritten) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, externalLinkWrittenImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ExternalLinkWritten")
+		case "linkId":
+			out.Values[i] = ec._ExternalLinkWritten_linkId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._ExternalLinkWritten_locale(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "head":
+			out.Values[i] = ec._ExternalLinkWritten_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retired":
+			out.Values[i] = ec._ExternalLinkWritten_retired(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -11904,6 +28282,530 @@ func (ec *executionContext) _LocaleDefinition(ctx context.Context, sel ast.Selec
 	return out
 }
 
+var mediaDeleteRejectedImplementors = []string{"MediaDeleteRejected", "DeleteMediaResult"}
+
+func (ec *executionContext) _MediaDeleteRejected(ctx context.Context, sel ast.SelectionSet, obj *model.MediaDeleteRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaDeleteRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaDeleteRejected")
+		case "code":
+			out.Values[i] = ec._MediaDeleteRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaDeletedImplementors = []string{"MediaDeleted", "DeleteMediaResult"}
+
+func (ec *executionContext) _MediaDeleted(ctx context.Context, sel ast.SelectionSet, obj *model.MediaDeleted) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaDeletedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaDeleted")
+		case "mediaId":
+			out.Values[i] = ec._MediaDeleted_mediaId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "deletedAt":
+			out.Values[i] = ec._MediaDeleted_deletedAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaDownloadGrantImplementors = []string{"MediaDownloadGrant"}
+
+func (ec *executionContext) _MediaDownloadGrant(ctx context.Context, sel ast.SelectionSet, obj *model.MediaDownloadGrant) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaDownloadGrantImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaDownloadGrant")
+		case "url":
+			out.Values[i] = ec._MediaDownloadGrant_url(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "expiresAt":
+			out.Values[i] = ec._MediaDownloadGrant_expiresAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaTextHeadImplementors = []string{"MediaTextHead"}
+
+func (ec *executionContext) _MediaTextHead(ctx context.Context, sel ast.SelectionSet, obj *model.MediaTextHead) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaTextHeadImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaTextHead")
+		case "revisionId":
+			out.Values[i] = ec._MediaTextHead_revisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "version":
+			out.Values[i] = ec._MediaTextHead_version(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaTextHistoryEntryImplementors = []string{"MediaTextHistoryEntry"}
+
+func (ec *executionContext) _MediaTextHistoryEntry(ctx context.Context, sel ast.SelectionSet, obj *model.MediaTextHistoryEntry) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaTextHistoryEntryImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaTextHistoryEntry")
+		case "head":
+			out.Values[i] = ec._MediaTextHistoryEntry_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "action":
+			out.Values[i] = ec._MediaTextHistoryEntry_action(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "createdAt":
+			out.Values[i] = ec._MediaTextHistoryEntry_createdAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaTextHistoryPageImplementors = []string{"MediaTextHistoryPage"}
+
+func (ec *executionContext) _MediaTextHistoryPage(ctx context.Context, sel ast.SelectionSet, obj *model.MediaTextHistoryPage) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaTextHistoryPageImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaTextHistoryPage")
+		case "entries":
+			out.Values[i] = ec._MediaTextHistoryPage_entries(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "endCursor":
+			out.Values[i] = ec._MediaTextHistoryPage_endCursor(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "hasNextPage":
+			out.Values[i] = ec._MediaTextHistoryPage_hasNextPage(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaTranslationAcceptedImplementors = []string{"MediaTranslationAccepted", "MediaTranslationResult"}
+
+func (ec *executionContext) _MediaTranslationAccepted(ctx context.Context, sel ast.SelectionSet, obj *model.MediaTranslationAccepted) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaTranslationAcceptedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaTranslationAccepted")
+		case "mediaId":
+			out.Values[i] = ec._MediaTranslationAccepted_mediaId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._MediaTranslationAccepted_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "head":
+			out.Values[i] = ec._MediaTranslationAccepted_head(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "unchanged":
+			out.Values[i] = ec._MediaTranslationAccepted_unchanged(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaTranslationInvalidImplementors = []string{"MediaTranslationInvalid", "MediaTranslationResult"}
+
+func (ec *executionContext) _MediaTranslationInvalid(ctx context.Context, sel ast.SelectionSet, obj *model.MediaTranslationInvalid) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaTranslationInvalidImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaTranslationInvalid")
+		case "code":
+			out.Values[i] = ec._MediaTranslationInvalid_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaTranslationRejectedImplementors = []string{"MediaTranslationRejected", "MediaTranslationResult"}
+
+func (ec *executionContext) _MediaTranslationRejected(ctx context.Context, sel ast.SelectionSet, obj *model.MediaTranslationRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaTranslationRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaTranslationRejected")
+		case "code":
+			out.Values[i] = ec._MediaTranslationRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaUploadCreatedImplementors = []string{"MediaUploadCreated", "CreateMediaUploadResult"}
+
+func (ec *executionContext) _MediaUploadCreated(ctx context.Context, sel ast.SelectionSet, obj *model.MediaUploadCreated) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaUploadCreatedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaUploadCreated")
+		case "uploadId":
+			out.Values[i] = ec._MediaUploadCreated_uploadId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "putUrl":
+			out.Values[i] = ec._MediaUploadCreated_putUrl(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "contentType":
+			out.Values[i] = ec._MediaUploadCreated_contentType(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "checksumSha256":
+			out.Values[i] = ec._MediaUploadCreated_checksumSha256(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "expiresAt":
+			out.Values[i] = ec._MediaUploadCreated_expiresAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaUploadFinalizedImplementors = []string{"MediaUploadFinalized", "FinalizeMediaUploadResult"}
+
+func (ec *executionContext) _MediaUploadFinalized(ctx context.Context, sel ast.SelectionSet, obj *model.MediaUploadFinalized) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaUploadFinalizedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaUploadFinalized")
+		case "uploadId":
+			out.Values[i] = ec._MediaUploadFinalized_uploadId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "jobId":
+			out.Values[i] = ec._MediaUploadFinalized_jobId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaUploadRejectedImplementors = []string{"MediaUploadRejected", "CreateMediaUploadResult", "FinalizeMediaUploadResult"}
+
+func (ec *executionContext) _MediaUploadRejected(ctx context.Context, sel ast.SelectionSet, obj *model.MediaUploadRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaUploadRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaUploadRejected")
+		case "code":
+			out.Values[i] = ec._MediaUploadRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var mediaUploadStatusImplementors = []string{"MediaUploadStatus"}
+
+func (ec *executionContext) _MediaUploadStatus(ctx context.Context, sel ast.SelectionSet, obj *model.MediaUploadStatus) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mediaUploadStatusImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MediaUploadStatus")
+		case "uploadId":
+			out.Values[i] = ec._MediaUploadStatus_uploadId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "state":
+			out.Values[i] = ec._MediaUploadStatus_state(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "expiresAt":
+			out.Values[i] = ec._MediaUploadStatus_expiresAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "jobId":
+			out.Values[i] = ec._MediaUploadStatus_jobId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "mediaId":
+			out.Values[i] = ec._MediaUploadStatus_mediaId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
 var mutationImplementors = []string{"Mutation"}
 
 func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet) graphql.Marshaler {
@@ -11923,6 +28825,13 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		switch field.Name {
 		case "__typename":
 			out.Values[i] = graphql.MarshalString("Mutation")
+		case "createExternalLink":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_createExternalLink(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		case "createTag":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createTag(ctx, field)
@@ -12000,6 +28909,139 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
+		case "addMediaLocale":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_addMediaLocale(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "editMediaTranslation":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_editMediaTranslation(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "restoreMediaTranslation":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_restoreMediaTranslation(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "restoreExternalLink":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_restoreExternalLink(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "retireExternalLink":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_retireExternalLink(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "editExternalLinkTarget":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_editExternalLinkTarget(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "editExternalLinkTitle":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_editExternalLinkTitle(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "addExternalLinkLocale":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_addExternalLinkLocale(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "deleteMedia":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_deleteMedia(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "createMediaUpload":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_createMediaUpload(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "finalizeMediaUpload":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_finalizeMediaUpload(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "createPost":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_createPost(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "deletePost":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_deletePost(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "savePostTranslationDraft":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_savePostTranslationDraft(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "publishPost":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_publishPost(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "restorePost":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_restorePost(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "savePostSharedDraft":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_savePostSharedDraft(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "unpublishPost":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_unpublishPost(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "unpublishAllPostLocales":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_unpublishAllPostLocales(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		case "editTagIdentifier":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_editTagIdentifier(ctx, field)
@@ -12039,6 +29081,825 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_retireTag(ctx, field)
 			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postCreatedImplementors = []string{"PostCreated", "CreatePostResult"}
+
+func (ec *executionContext) _PostCreated(ctx context.Context, sel ast.SelectionSet, obj *model.PostCreated) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postCreatedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostCreated")
+		case "postId":
+			out.Values[i] = ec._PostCreated_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._PostCreated_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "globalRevisionId":
+			out.Values[i] = ec._PostCreated_globalRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "revisionId":
+			out.Values[i] = ec._PostCreated_revisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postCreationRejectedImplementors = []string{"PostCreationRejected", "CreatePostResult"}
+
+func (ec *executionContext) _PostCreationRejected(ctx context.Context, sel ast.SelectionSet, obj *model.PostCreationRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postCreationRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostCreationRejected")
+		case "code":
+			out.Values[i] = ec._PostCreationRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "linkIndex":
+			out.Values[i] = ec._PostCreationRejected_linkIndex(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postDeleteRejectedImplementors = []string{"PostDeleteRejected", "DeletePostResult"}
+
+func (ec *executionContext) _PostDeleteRejected(ctx context.Context, sel ast.SelectionSet, obj *model.PostDeleteRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postDeleteRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostDeleteRejected")
+		case "code":
+			out.Values[i] = ec._PostDeleteRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postDeletedImplementors = []string{"PostDeleted", "DeletePostResult"}
+
+func (ec *executionContext) _PostDeleted(ctx context.Context, sel ast.SelectionSet, obj *model.PostDeleted) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postDeletedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostDeleted")
+		case "postId":
+			out.Values[i] = ec._PostDeleted_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "deletedAt":
+			out.Values[i] = ec._PostDeleted_deletedAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postDraftRejectedImplementors = []string{"PostDraftRejected", "SavePostTranslationDraftResult", "SavePostSharedDraftResult"}
+
+func (ec *executionContext) _PostDraftRejected(ctx context.Context, sel ast.SelectionSet, obj *model.PostDraftRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postDraftRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostDraftRejected")
+		case "code":
+			out.Values[i] = ec._PostDraftRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "linkIndex":
+			out.Values[i] = ec._PostDraftRejected_linkIndex(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postDraftSavedImplementors = []string{"PostDraftSaved", "SavePostTranslationDraftResult"}
+
+func (ec *executionContext) _PostDraftSaved(ctx context.Context, sel ast.SelectionSet, obj *model.PostDraftSaved) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postDraftSavedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostDraftSaved")
+		case "postId":
+			out.Values[i] = ec._PostDraftSaved_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._PostDraftSaved_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "revisionId":
+			out.Values[i] = ec._PostDraftSaved_revisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "version":
+			out.Values[i] = ec._PostDraftSaved_version(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postHistoryEntryImplementors = []string{"PostHistoryEntry"}
+
+func (ec *executionContext) _PostHistoryEntry(ctx context.Context, sel ast.SelectionSet, obj *model.PostHistoryEntry) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postHistoryEntryImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostHistoryEntry")
+		case "revisionId":
+			out.Values[i] = ec._PostHistoryEntry_revisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "sequence":
+			out.Values[i] = ec._PostHistoryEntry_sequence(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "createdAt":
+			out.Values[i] = ec._PostHistoryEntry_createdAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "origin":
+			out.Values[i] = ec._PostHistoryEntry_origin(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "saveKind":
+			out.Values[i] = ec._PostHistoryEntry_saveKind(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "sourceRevisionId":
+			out.Values[i] = ec._PostHistoryEntry_sourceRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "sourceChangeId":
+			out.Values[i] = ec._PostHistoryEntry_sourceChangeId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "isCurrentDraft":
+			out.Values[i] = ec._PostHistoryEntry_isCurrentDraft(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "isCurrentPublished":
+			out.Values[i] = ec._PostHistoryEntry_isCurrentPublished(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postHistoryPageImplementors = []string{"PostHistoryPage"}
+
+func (ec *executionContext) _PostHistoryPage(ctx context.Context, sel ast.SelectionSet, obj *model.PostHistoryPage) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postHistoryPageImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostHistoryPage")
+		case "entries":
+			out.Values[i] = ec._PostHistoryPage_entries(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "endCursor":
+			out.Values[i] = ec._PostHistoryPage_endCursor(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "hasNextPage":
+			out.Values[i] = ec._PostHistoryPage_hasNextPage(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postLocalizedHistorySnapshotImplementors = []string{"PostLocalizedHistorySnapshot"}
+
+func (ec *executionContext) _PostLocalizedHistorySnapshot(ctx context.Context, sel ast.SelectionSet, obj *model.PostLocalizedHistorySnapshot) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postLocalizedHistorySnapshotImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostLocalizedHistorySnapshot")
+		case "locale":
+			out.Values[i] = ec._PostLocalizedHistorySnapshot_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "title":
+			out.Values[i] = ec._PostLocalizedHistorySnapshot_title(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "markdown":
+			out.Values[i] = ec._PostLocalizedHistorySnapshot_markdown(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "slug":
+			out.Values[i] = ec._PostLocalizedHistorySnapshot_slug(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "seoTitle":
+			out.Values[i] = ec._PostLocalizedHistorySnapshot_seoTitle(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "seoDescription":
+			out.Values[i] = ec._PostLocalizedHistorySnapshot_seoDescription(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "seoMediaId":
+			out.Values[i] = ec._PostLocalizedHistorySnapshot_seoMediaId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "sourceRevisionId":
+			out.Values[i] = ec._PostLocalizedHistorySnapshot_sourceRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postPublishRejectedImplementors = []string{"PostPublishRejected", "PublishPostResult"}
+
+func (ec *executionContext) _PostPublishRejected(ctx context.Context, sel ast.SelectionSet, obj *model.PostPublishRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postPublishRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostPublishRejected")
+		case "code":
+			out.Values[i] = ec._PostPublishRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postPublishedImplementors = []string{"PostPublished", "PublishPostResult"}
+
+func (ec *executionContext) _PostPublished(ctx context.Context, sel ast.SelectionSet, obj *model.PostPublished) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postPublishedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostPublished")
+		case "postId":
+			out.Values[i] = ec._PostPublished_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._PostPublished_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "sharedRevisionId":
+			out.Values[i] = ec._PostPublished_sharedRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "localeRevisionId":
+			out.Values[i] = ec._PostPublished_localeRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "firstPublishedAt":
+			out.Values[i] = ec._PostPublished_firstPublishedAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postRestoreRejectedImplementors = []string{"PostRestoreRejected", "RestorePostResult"}
+
+func (ec *executionContext) _PostRestoreRejected(ctx context.Context, sel ast.SelectionSet, obj *model.PostRestoreRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postRestoreRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostRestoreRejected")
+		case "code":
+			out.Values[i] = ec._PostRestoreRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postRestoredImplementors = []string{"PostRestored", "RestorePostResult"}
+
+func (ec *executionContext) _PostRestored(ctx context.Context, sel ast.SelectionSet, obj *model.PostRestored) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postRestoredImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostRestored")
+		case "postId":
+			out.Values[i] = ec._PostRestored_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._PostRestored_locale(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "sourceRevisionId":
+			out.Values[i] = ec._PostRestored_sourceRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "revisionId":
+			out.Values[i] = ec._PostRestored_revisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "version":
+			out.Values[i] = ec._PostRestored_version(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postSharedDraftSavedImplementors = []string{"PostSharedDraftSaved", "SavePostSharedDraftResult"}
+
+func (ec *executionContext) _PostSharedDraftSaved(ctx context.Context, sel ast.SelectionSet, obj *model.PostSharedDraftSaved) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postSharedDraftSavedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostSharedDraftSaved")
+		case "postId":
+			out.Values[i] = ec._PostSharedDraftSaved_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "revisionId":
+			out.Values[i] = ec._PostSharedDraftSaved_revisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "version":
+			out.Values[i] = ec._PostSharedDraftSaved_version(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postSharedHistorySnapshotImplementors = []string{"PostSharedHistorySnapshot"}
+
+func (ec *executionContext) _PostSharedHistorySnapshot(ctx context.Context, sel ast.SelectionSet, obj *model.PostSharedHistorySnapshot) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postSharedHistorySnapshotImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostSharedHistorySnapshot")
+		case "authorIds":
+			out.Values[i] = ec._PostSharedHistorySnapshot_authorIds(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "tagIds":
+			out.Values[i] = ec._PostSharedHistorySnapshot_tagIds(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "attachmentId":
+			out.Values[i] = ec._PostSharedHistorySnapshot_attachmentId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postUnpublishRejectedImplementors = []string{"PostUnpublishRejected", "UnpublishPostResult", "UnpublishAllPostLocalesResult"}
+
+func (ec *executionContext) _PostUnpublishRejected(ctx context.Context, sel ast.SelectionSet, obj *model.PostUnpublishRejected) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postUnpublishRejectedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostUnpublishRejected")
+		case "code":
+			out.Values[i] = ec._PostUnpublishRejected_code(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postUnpublishedImplementors = []string{"PostUnpublished", "UnpublishPostResult"}
+
+func (ec *executionContext) _PostUnpublished(ctx context.Context, sel ast.SelectionSet, obj *model.PostUnpublished) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postUnpublishedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostUnpublished")
+		case "postId":
+			out.Values[i] = ec._PostUnpublished_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._PostUnpublished_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "sharedRevisionId":
+			out.Values[i] = ec._PostUnpublished_sharedRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "localeRevisionId":
+			out.Values[i] = ec._PostUnpublished_localeRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "firstPublishedAt":
+			out.Values[i] = ec._PostUnpublished_firstPublishedAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var postWideUnpublishedImplementors = []string{"PostWideUnpublished", "UnpublishAllPostLocalesResult"}
+
+func (ec *executionContext) _PostWideUnpublished(ctx context.Context, sel ast.SelectionSet, obj *model.PostWideUnpublished) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, postWideUnpublishedImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PostWideUnpublished")
+		case "postId":
+			out.Values[i] = ec._PostWideUnpublished_postId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "sharedRevisionId":
+			out.Values[i] = ec._PostWideUnpublished_sharedRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "firstPublishedAt":
+			out.Values[i] = ec._PostWideUnpublished_firstPublishedAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locales":
+			out.Values[i] = ec._PostWideUnpublished_locales(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -12249,6 +30110,286 @@ func (ec *executionContext) _PublicAuthorAvatar(ctx context.Context, sel ast.Sel
 	return out
 }
 
+var publicExternalLinkImplementors = []string{"PublicExternalLink"}
+
+func (ec *executionContext) _PublicExternalLink(ctx context.Context, sel ast.SelectionSet, obj *model.PublicExternalLink) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, publicExternalLinkImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PublicExternalLink")
+		case "id":
+			out.Values[i] = ec._PublicExternalLink_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "targetUrl":
+			out.Values[i] = ec._PublicExternalLink_targetUrl(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._PublicExternalLink_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "title":
+			out.Values[i] = ec._PublicExternalLink_title(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var publicMediaImplementors = []string{"PublicMedia"}
+
+func (ec *executionContext) _PublicMedia(ctx context.Context, sel ast.SelectionSet, obj *model.PublicMedia) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, publicMediaImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PublicMedia")
+		case "id":
+			out.Values[i] = ec._PublicMedia_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._PublicMedia_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "alt":
+			out.Values[i] = ec._PublicMedia_alt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "description":
+			out.Values[i] = ec._PublicMedia_description(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "caption":
+			out.Values[i] = ec._PublicMedia_caption(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "contentType":
+			out.Values[i] = ec._PublicMedia_contentType(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "byteLength":
+			out.Values[i] = ec._PublicMedia_byteLength(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "width":
+			out.Values[i] = ec._PublicMedia_width(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "height":
+			out.Values[i] = ec._PublicMedia_height(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var publicPostImplementors = []string{"PublicPost"}
+
+func (ec *executionContext) _PublicPost(ctx context.Context, sel ast.SelectionSet, obj *model.PublicPost) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, publicPostImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PublicPost")
+		case "id":
+			out.Values[i] = ec._PublicPost_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._PublicPost_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "slug":
+			out.Values[i] = ec._PublicPost_slug(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "title":
+			out.Values[i] = ec._PublicPost_title(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "markdown":
+			out.Values[i] = ec._PublicPost_markdown(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "kind":
+			out.Values[i] = ec._PublicPost_kind(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "firstPublishedAt":
+			out.Values[i] = ec._PublicPost_firstPublishedAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "seoTitle":
+			out.Values[i] = ec._PublicPost_seoTitle(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "seoDescription":
+			out.Values[i] = ec._PublicPost_seoDescription(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "seoMediaId":
+			out.Values[i] = ec._PublicPost_seoMediaId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "attachmentId":
+			out.Values[i] = ec._PublicPost_attachmentId(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var publicPostRedirectImplementors = []string{"PublicPostRedirect"}
+
+func (ec *executionContext) _PublicPostRedirect(ctx context.Context, sel ast.SelectionSet, obj *model.PublicPostRedirect) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, publicPostRedirectImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PublicPostRedirect")
+		case "slug":
+			out.Values[i] = ec._PublicPostRedirect_slug(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "locale":
+			out.Values[i] = ec._PublicPostRedirect_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
+var publicPostRouteImplementors = []string{"PublicPostRoute"}
+
+func (ec *executionContext) _PublicPostRoute(ctx context.Context, sel ast.SelectionSet, obj *model.PublicPostRoute) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, publicPostRouteImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("PublicPostRoute")
+		case "post":
+			out.Values[i] = ec._PublicPostRoute_post(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "redirect":
+			out.Values[i] = ec._PublicPostRoute_redirect(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
 var publicTagImplementors = []string{"PublicTag"}
 
 func (ec *executionContext) _PublicTag(ctx context.Context, sel ast.SelectionSet, obj *model.PublicTag) graphql.Marshaler {
@@ -12357,6 +30498,126 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 				true, true,
 				func(ctx context.Context) graphql.Marshaler {
 					return ec._Query_publicLocales(ctx, field)
+				})
+		case "adminMediaText":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminMediaText(ctx, field)
+				})
+		case "adminMediaHistory":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminMediaHistory(ctx, field)
+				})
+		case "adminMediaRevision":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminMediaRevision(ctx, field)
+				})
+		case "adminExternalLinks":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, true,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminExternalLinks(ctx, field)
+				})
+		case "publicExternalLink":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_publicExternalLink(ctx, field)
+				})
+		case "adminExternalLink":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminExternalLink(ctx, field)
+				})
+		case "adminExternalLinkHistory":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminExternalLinkHistory(ctx, field)
+				})
+		case "adminExternalLinkRevision":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminExternalLinkRevision(ctx, field)
+				})
+		case "mediaDownload":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_mediaDownload(ctx, field)
+				})
+		case "adminMediaFile":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminMediaFile(ctx, field)
+				})
+		case "adminMedia":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminMedia(ctx, field)
+				})
+		case "mediaUploadStatus":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_mediaUploadStatus(ctx, field)
+				})
+		case "adminPostDeletion":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminPostDeletion(ctx, field)
+				})
+		case "adminPostDraft":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminPostDraft(ctx, field)
+				})
+		case "adminPostHistory":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, true,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminPostHistory(ctx, field)
+				})
+		case "adminPostRevision":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminPostRevision(ctx, field)
+				})
+		case "adminPosts":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminPosts(ctx, field)
+				})
+		case "adminPostPublication":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_adminPostPublication(ctx, field)
+				})
+		case "publicMedia":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_publicMedia(ctx, field)
+				})
+		case "publicPostBySlug":
+			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Query_publicPostBySlug(ctx, field)
 				})
 		case "publicTagByIdentifier":
 			out.ResolveRootConcurrently(innerCtx, ec.OperationContext, i,
@@ -12989,6 +31250,44 @@ func (ec *executionContext) _Viewer(ctx context.Context, sel ast.SelectionSet, o
 	return out
 }
 
+var withdrawnPostLocaleImplementors = []string{"WithdrawnPostLocale"}
+
+func (ec *executionContext) _WithdrawnPostLocale(ctx context.Context, sel ast.SelectionSet, obj *model.WithdrawnPostLocale) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, withdrawnPostLocaleImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("WithdrawnPostLocale")
+		case "locale":
+			out.Values[i] = ec._WithdrawnPostLocale_locale(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "localeRevisionId":
+			out.Values[i] = ec._WithdrawnPostLocale_localeRevisionId(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
 var __DirectiveImplementors = []string{"__Directive"}
 
 func (ec *executionContext) ___Directive(ctx context.Context, sel ast.SelectionSet, obj *introspection.Directive) graphql.Marshaler {
@@ -13356,6 +31655,16 @@ func (ec *executionContext) unmarshalNAddAuthorTranslationInput2githubᚗcomᚋR
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) unmarshalNAddExternalLinkLocaleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAddExternalLinkLocaleInput(ctx context.Context, v any) (model.AddExternalLinkLocaleInput, error) {
+	res, err := ec.unmarshalInputAddExternalLinkLocaleInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNAddMediaLocaleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAddMediaLocaleInput(ctx context.Context, v any) (model.AddMediaLocaleInput, error) {
+	res, err := ec.unmarshalInputAddMediaLocaleInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNAddTagLocaleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAddTagLocaleInput(ctx context.Context, v any) (model.AddTagLocaleInput, error) {
 	res, err := ec.unmarshalInputAddTagLocaleInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
@@ -13383,6 +31692,124 @@ func (ec *executionContext) marshalNAdminAuthorListEntry2ᚕgithubᚗcomᚋRevoT
 
 func (ec *executionContext) unmarshalNAdminAuthorSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminAuthorSelector(ctx context.Context, v any) (model.AdminAuthorSelector, error) {
 	res, err := ec.unmarshalInputAdminAuthorSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAdminExternalLinkListEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkListEntry(ctx context.Context, sel ast.SelectionSet, v model.AdminExternalLinkListEntry) graphql.Marshaler {
+	return ec._AdminExternalLinkListEntry(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNAdminExternalLinkListEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkListEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []model.AdminExternalLinkListEntry) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 20, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNAdminExternalLinkListEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkListEntry(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) marshalNAdminExternalLinkListPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkListPage(ctx context.Context, sel ast.SelectionSet, v *model.AdminExternalLinkListPage) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "AdminExternalLinkListPage!")
+		return graphql.Null
+	}
+	return ec._AdminExternalLinkListPage(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNAdminExternalLinkSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkSelector(ctx context.Context, v any) (model.AdminExternalLinkSelector, error) {
+	res, err := ec.unmarshalInputAdminExternalLinkSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNAdminMediaFileSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaFileSelector(ctx context.Context, v any) (model.AdminMediaFileSelector, error) {
+	res, err := ec.unmarshalInputAdminMediaFileSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAdminMediaListEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaListEntry(ctx context.Context, sel ast.SelectionSet, v model.AdminMediaListEntry) graphql.Marshaler {
+	return ec._AdminMediaListEntry(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNAdminMediaListEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaListEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []model.AdminMediaListEntry) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 20, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNAdminMediaListEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaListEntry(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) unmarshalNAdminPostDeletionSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostDeletionSelector(ctx context.Context, v any) (model.AdminPostDeletionSelector, error) {
+	res, err := ec.unmarshalInputAdminPostDeletionSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNAdminPostDraftSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostDraftSelector(ctx context.Context, v any) (model.AdminPostDraftSelector, error) {
+	res, err := ec.unmarshalInputAdminPostDraftSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNAdminPostFilter2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostFilter(ctx context.Context, v any) (model.AdminPostFilter, error) {
+	res, err := ec.unmarshalInputAdminPostFilter(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNAdminPostListEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostListEntry(ctx context.Context, sel ast.SelectionSet, v model.AdminPostListEntry) graphql.Marshaler {
+	return ec._AdminPostListEntry(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNAdminPostListEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostListEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []model.AdminPostListEntry) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 20, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNAdminPostListEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostListEntry(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) marshalNAdminPostPublicationLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostPublicationLocale(ctx context.Context, sel ast.SelectionSet, v model.AdminPostPublicationLocale) graphql.Marshaler {
+	return ec._AdminPostPublicationLocale(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNAdminPostPublicationLocale2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostPublicationLocaleᚄ(ctx context.Context, sel ast.SelectionSet, v []model.AdminPostPublicationLocale) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 20, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNAdminPostPublicationLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostPublicationLocale(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) unmarshalNAdminPostPublicationSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostPublicationSelector(ctx context.Context, v any) (model.AdminPostPublicationSelector, error) {
+	res, err := ec.unmarshalInputAdminPostPublicationSelector(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
@@ -13618,6 +32045,45 @@ func (ec *executionContext) marshalNCreateAuthorResult2githubᚗcomᚋRevoTale�
 	return ec._CreateAuthorResult(ctx, sel, v)
 }
 
+func (ec *executionContext) unmarshalNCreateExternalLinkInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateExternalLinkInput(ctx context.Context, v any) (model.CreateExternalLinkInput, error) {
+	res, err := ec.unmarshalInputCreateExternalLinkInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNCreateExternalLinkResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateExternalLinkResult(ctx context.Context, sel ast.SelectionSet, v model.CreateExternalLinkResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "CreateExternalLinkResult!")
+		return graphql.Null
+	}
+	return ec._CreateExternalLinkResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNCreateMediaUploadInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateMediaUploadInput(ctx context.Context, v any) (model.CreateMediaUploadInput, error) {
+	res, err := ec.unmarshalInputCreateMediaUploadInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNCreateMediaUploadResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateMediaUploadResult(ctx context.Context, sel ast.SelectionSet, v model.CreateMediaUploadResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "CreateMediaUploadResult!")
+		return graphql.Null
+	}
+	return ec._CreateMediaUploadResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNCreatePostInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreatePostInput(ctx context.Context, v any) (model.CreatePostInput, error) {
+	res, err := ec.unmarshalInputCreatePostInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNCreatePostResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreatePostResult(ctx context.Context, sel ast.SelectionSet, v model.CreatePostResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "CreatePostResult!")
+		return graphql.Null
+	}
+	return ec._CreatePostResult(ctx, sel, v)
+}
+
 func (ec *executionContext) unmarshalNCreateTagInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐCreateTagInput(ctx context.Context, v any) (model.CreateTagInput, error) {
 	res, err := ec.unmarshalInputCreateTagInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
@@ -13629,6 +32095,32 @@ func (ec *executionContext) marshalNCreateTagResult2githubᚗcomᚋRevoTaleᚋcm
 		return graphql.Null
 	}
 	return ec._CreateTagResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNDeleteMediaInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDeleteMediaInput(ctx context.Context, v any) (model.DeleteMediaInput, error) {
+	res, err := ec.unmarshalInputDeleteMediaInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNDeleteMediaResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDeleteMediaResult(ctx context.Context, sel ast.SelectionSet, v model.DeleteMediaResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "DeleteMediaResult!")
+		return graphql.Null
+	}
+	return ec._DeleteMediaResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNDeletePostInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDeletePostInput(ctx context.Context, v any) (model.DeletePostInput, error) {
+	res, err := ec.unmarshalInputDeletePostInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNDeletePostResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDeletePostResult(ctx context.Context, sel ast.SelectionSet, v model.DeletePostResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "DeletePostResult!")
+		return graphql.Null
+	}
+	return ec._DeletePostResult(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNDisableUserInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐDisableUserInput(ctx context.Context, v any) (model.DisableUserInput, error) {
@@ -13654,6 +32146,21 @@ func (ec *executionContext) unmarshalNEditAuthorTranslationInput2githubᚗcomᚋ
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) unmarshalNEditExternalLinkTargetInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditExternalLinkTargetInput(ctx context.Context, v any) (model.EditExternalLinkTargetInput, error) {
+	res, err := ec.unmarshalInputEditExternalLinkTargetInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNEditExternalLinkTitleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditExternalLinkTitleInput(ctx context.Context, v any) (model.EditExternalLinkTitleInput, error) {
+	res, err := ec.unmarshalInputEditExternalLinkTitleInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNEditMediaTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditMediaTranslationInput(ctx context.Context, v any) (model.EditMediaTranslationInput, error) {
+	res, err := ec.unmarshalInputEditMediaTranslationInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNEditTagIdentifierInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditTagIdentifierInput(ctx context.Context, v any) (model.EditTagIdentifierInput, error) {
 	res, err := ec.unmarshalInputEditTagIdentifierInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
@@ -13662,6 +32169,151 @@ func (ec *executionContext) unmarshalNEditTagIdentifierInput2githubᚗcomᚋRevo
 func (ec *executionContext) unmarshalNEditTagTitleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐEditTagTitleInput(ctx context.Context, v any) (model.EditTagTitleInput, error) {
 	res, err := ec.unmarshalInputEditTagTitleInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNExternalLinkCreationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkCreationInputField(ctx context.Context, v any) (model.ExternalLinkCreationInputField, error) {
+	var res model.ExternalLinkCreationInputField
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNExternalLinkCreationInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkCreationInputField(ctx context.Context, sel ast.SelectionSet, v model.ExternalLinkCreationInputField) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNExternalLinkCreationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkCreationRejectionCode(ctx context.Context, v any) (model.ExternalLinkCreationRejectionCode, error) {
+	var res model.ExternalLinkCreationRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNExternalLinkCreationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkCreationRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.ExternalLinkCreationRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) marshalNExternalLinkHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHead(ctx context.Context, sel ast.SelectionSet, v *model.ExternalLinkHead) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "ExternalLinkHead!")
+		return graphql.Null
+	}
+	return ec._ExternalLinkHead(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalNExternalLinkHistoryEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryEntry(ctx context.Context, sel ast.SelectionSet, v model.ExternalLinkHistoryEntry) graphql.Marshaler {
+	return ec._ExternalLinkHistoryEntry(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNExternalLinkHistoryEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []model.ExternalLinkHistoryEntry) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 20, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNExternalLinkHistoryEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryEntry(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) marshalNExternalLinkHistoryEntry2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryEntry(ctx context.Context, sel ast.SelectionSet, v *model.ExternalLinkHistoryEntry) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "ExternalLinkHistoryEntry!")
+		return graphql.Null
+	}
+	return ec._ExternalLinkHistoryEntry(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNExternalLinkHistoryScope2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryScope(ctx context.Context, v any) (model.ExternalLinkHistoryScope, error) {
+	res, err := ec.unmarshalInputExternalLinkHistoryScope(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNExternalLinkHistoryScope2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryScope(ctx context.Context, v any) (*model.ExternalLinkHistoryScope, error) {
+	res, err := ec.unmarshalInputExternalLinkHistoryScope(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNExternalLinkRestoreInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreInputField(ctx context.Context, v any) (model.ExternalLinkRestoreInputField, error) {
+	var res model.ExternalLinkRestoreInputField
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNExternalLinkRestoreInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreInputField(ctx context.Context, sel ast.SelectionSet, v model.ExternalLinkRestoreInputField) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNExternalLinkRestoreRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreRejectionCode(ctx context.Context, v any) (model.ExternalLinkRestoreRejectionCode, error) {
+	var res model.ExternalLinkRestoreRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNExternalLinkRestoreRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.ExternalLinkRestoreRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) marshalNExternalLinkRestoreResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreResult(ctx context.Context, sel ast.SelectionSet, v model.ExternalLinkRestoreResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "ExternalLinkRestoreResult!")
+		return graphql.Null
+	}
+	return ec._ExternalLinkRestoreResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNExternalLinkRestoreTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRestoreTarget(ctx context.Context, v any) (*model.ExternalLinkRestoreTarget, error) {
+	res, err := ec.unmarshalInputExternalLinkRestoreTarget(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNExternalLinkRevisionSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkRevisionSelector(ctx context.Context, v any) (model.ExternalLinkRevisionSelector, error) {
+	res, err := ec.unmarshalInputExternalLinkRevisionSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNExternalLinkWriteInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteInputField(ctx context.Context, v any) (model.ExternalLinkWriteInputField, error) {
+	var res model.ExternalLinkWriteInputField
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNExternalLinkWriteInputField2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteInputField(ctx context.Context, sel ast.SelectionSet, v model.ExternalLinkWriteInputField) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNExternalLinkWriteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteRejectionCode(ctx context.Context, v any) (model.ExternalLinkWriteRejectionCode, error) {
+	var res model.ExternalLinkWriteRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNExternalLinkWriteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.ExternalLinkWriteRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) marshalNExternalLinkWriteResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkWriteResult(ctx context.Context, sel ast.SelectionSet, v model.ExternalLinkWriteResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "ExternalLinkWriteResult!")
+		return graphql.Null
+	}
+	return ec._ExternalLinkWriteResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNFinalizeMediaUploadInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐFinalizeMediaUploadInput(ctx context.Context, v any) (model.FinalizeMediaUploadInput, error) {
+	res, err := ec.unmarshalInputFinalizeMediaUploadInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNFinalizeMediaUploadResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐFinalizeMediaUploadResult(ctx context.Context, sel ast.SelectionSet, v model.FinalizeMediaUploadResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "FinalizeMediaUploadResult!")
+		return graphql.Null
+	}
+	return ec._FinalizeMediaUploadResult(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNInt2int(ctx context.Context, v any) (int, error) {
@@ -13708,6 +32360,135 @@ func (ec *executionContext) marshalNLocaleDefinition2ᚕgithubᚗcomᚋRevoTale�
 	return ret
 }
 
+func (ec *executionContext) unmarshalNMediaDeleteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaDeleteRejectionCode(ctx context.Context, v any) (model.MediaDeleteRejectionCode, error) {
+	var res model.MediaDeleteRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNMediaDeleteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaDeleteRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.MediaDeleteRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNMediaDownloadSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaDownloadSelector(ctx context.Context, v any) (model.MediaDownloadSelector, error) {
+	res, err := ec.unmarshalInputMediaDownloadSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNMediaRevisionSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaRevisionSelector(ctx context.Context, v any) (model.MediaRevisionSelector, error) {
+	res, err := ec.unmarshalInputMediaRevisionSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNMediaTextHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHead(ctx context.Context, sel ast.SelectionSet, v *model.MediaTextHead) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "MediaTextHead!")
+		return graphql.Null
+	}
+	return ec._MediaTextHead(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalNMediaTextHistoryEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHistoryEntry(ctx context.Context, sel ast.SelectionSet, v model.MediaTextHistoryEntry) graphql.Marshaler {
+	return ec._MediaTextHistoryEntry(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNMediaTextHistoryEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHistoryEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []model.MediaTextHistoryEntry) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 20, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNMediaTextHistoryEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHistoryEntry(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) marshalNMediaTextHistoryEntry2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHistoryEntry(ctx context.Context, sel ast.SelectionSet, v *model.MediaTextHistoryEntry) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "MediaTextHistoryEntry!")
+		return graphql.Null
+	}
+	return ec._MediaTextHistoryEntry(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNMediaTextScope2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextScope(ctx context.Context, v any) (model.MediaTextScope, error) {
+	res, err := ec.unmarshalInputMediaTextScope(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNMediaTextScope2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextScope(ctx context.Context, v any) (*model.MediaTextScope, error) {
+	res, err := ec.unmarshalInputMediaTextScope(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNMediaTranslationInvalidCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationInvalidCode(ctx context.Context, v any) (model.MediaTranslationInvalidCode, error) {
+	var res model.MediaTranslationInvalidCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNMediaTranslationInvalidCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationInvalidCode(ctx context.Context, sel ast.SelectionSet, v model.MediaTranslationInvalidCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNMediaTranslationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationRejectionCode(ctx context.Context, v any) (model.MediaTranslationRejectionCode, error) {
+	var res model.MediaTranslationRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNMediaTranslationRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.MediaTranslationRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) marshalNMediaTranslationResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationResult(ctx context.Context, sel ast.SelectionSet, v model.MediaTranslationResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "MediaTranslationResult!")
+		return graphql.Null
+	}
+	return ec._MediaTranslationResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNMediaTranslationTarget2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationTarget(ctx context.Context, v any) (*model.MediaTranslationTarget, error) {
+	res, err := ec.unmarshalInputMediaTranslationTarget(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNMediaTranslationText2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTranslationText(ctx context.Context, v any) (*model.MediaTranslationText, error) {
+	res, err := ec.unmarshalInputMediaTranslationText(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNMediaUploadInitialTextInput2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaUploadInitialTextInput(ctx context.Context, v any) (*model.MediaUploadInitialTextInput, error) {
+	res, err := ec.unmarshalInputMediaUploadInitialTextInput(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNMediaUploadPhase2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaUploadPhase(ctx context.Context, v any) (model.MediaUploadPhase, error) {
+	var res model.MediaUploadPhase
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNMediaUploadPhase2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaUploadPhase(ctx context.Context, sel ast.SelectionSet, v model.MediaUploadPhase) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNMediaUploadRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaUploadRejectionCode(ctx context.Context, v any) (model.MediaUploadRejectionCode, error) {
+	var res model.MediaUploadRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNMediaUploadRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaUploadRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.MediaUploadRejectionCode) graphql.Marshaler {
+	return v
+}
+
 func (ec *executionContext) unmarshalNMetadataAction2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMetadataAction(ctx context.Context, v any) (model.MetadataAction, error) {
 	var res model.MetadataAction
 	err := res.UnmarshalGQL(v)
@@ -13715,6 +32496,168 @@ func (ec *executionContext) unmarshalNMetadataAction2githubᚗcomᚋRevoTaleᚋc
 }
 
 func (ec *executionContext) marshalNMetadataAction2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMetadataAction(ctx context.Context, sel ast.SelectionSet, v model.MetadataAction) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNObservedPostLocaleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐObservedPostLocaleInput(ctx context.Context, v any) (model.ObservedPostLocaleInput, error) {
+	res, err := ec.unmarshalInputObservedPostLocaleInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNObservedPostLocaleInput2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐObservedPostLocaleInputᚄ(ctx context.Context, v any) ([]model.ObservedPostLocaleInput, error) {
+	vSlice := graphql.CoerceList(v)
+	var err error
+	res := make([]model.ObservedPostLocaleInput, len(vSlice))
+	for i := range vSlice {
+		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
+		res[i], err = ec.unmarshalNObservedPostLocaleInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐObservedPostLocaleInput(ctx, vSlice[i])
+		if err != nil {
+			return nil, err
+		}
+	}
+	return res, nil
+}
+
+func (ec *executionContext) unmarshalNPostDeleteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostDeleteRejectionCode(ctx context.Context, v any) (model.PostDeleteRejectionCode, error) {
+	var res model.PostDeleteRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPostDeleteRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostDeleteRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.PostDeleteRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNPostDraftRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostDraftRejectionCode(ctx context.Context, v any) (model.PostDraftRejectionCode, error) {
+	var res model.PostDraftRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPostDraftRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostDraftRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.PostDraftRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNPostDraftSaveKind2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostDraftSaveKind(ctx context.Context, v any) (model.PostDraftSaveKind, error) {
+	var res model.PostDraftSaveKind
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPostDraftSaveKind2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostDraftSaveKind(ctx context.Context, sel ast.SelectionSet, v model.PostDraftSaveKind) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) marshalNPostHistoryEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryEntry(ctx context.Context, sel ast.SelectionSet, v model.PostHistoryEntry) graphql.Marshaler {
+	return ec._PostHistoryEntry(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNPostHistoryEntry2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []model.PostHistoryEntry) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 20, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNPostHistoryEntry2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryEntry(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) marshalNPostHistoryPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryPage(ctx context.Context, sel ast.SelectionSet, v *model.PostHistoryPage) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "PostHistoryPage!")
+		return graphql.Null
+	}
+	return ec._PostHistoryPage(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNPostHistoryRevisionSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryRevisionSelector(ctx context.Context, v any) (model.PostHistoryRevisionSelector, error) {
+	res, err := ec.unmarshalInputPostHistoryRevisionSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNPostHistoryScope2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryScope(ctx context.Context, v any) (model.PostHistoryScope, error) {
+	res, err := ec.unmarshalInputPostHistoryScope(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNPostHistoryScope2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostHistoryScope(ctx context.Context, v any) (*model.PostHistoryScope, error) {
+	res, err := ec.unmarshalInputPostHistoryScope(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNPostKind2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostKind(ctx context.Context, v any) (model.PostKind, error) {
+	var res model.PostKind
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPostKind2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostKind(ctx context.Context, sel ast.SelectionSet, v model.PostKind) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNPostPublishMode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostPublishMode(ctx context.Context, v any) (model.PostPublishMode, error) {
+	var res model.PostPublishMode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPostPublishMode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostPublishMode(ctx context.Context, sel ast.SelectionSet, v model.PostPublishMode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNPostPublishRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostPublishRejectionCode(ctx context.Context, v any) (model.PostPublishRejectionCode, error) {
+	var res model.PostPublishRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPostPublishRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostPublishRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.PostPublishRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNPostRestoreRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostRestoreRejectionCode(ctx context.Context, v any) (model.PostRestoreRejectionCode, error) {
+	var res model.PostRestoreRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPostRestoreRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostRestoreRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.PostRestoreRejectionCode) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNPostRevisionOrigin2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostRevisionOrigin(ctx context.Context, v any) (model.PostRevisionOrigin, error) {
+	var res model.PostRevisionOrigin
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPostRevisionOrigin2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostRevisionOrigin(ctx context.Context, sel ast.SelectionSet, v model.PostRevisionOrigin) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNPostRevisionSaveKind2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostRevisionSaveKind(ctx context.Context, v any) (model.PostRevisionSaveKind, error) {
+	var res model.PostRevisionSaveKind
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPostRevisionSaveKind2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostRevisionSaveKind(ctx context.Context, sel ast.SelectionSet, v model.PostRevisionSaveKind) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) unmarshalNPostUnpublishRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostUnpublishRejectionCode(ctx context.Context, v any) (model.PostUnpublishRejectionCode, error) {
+	var res model.PostUnpublishRejectionCode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPostUnpublishRejectionCode2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostUnpublishRejectionCode(ctx context.Context, sel ast.SelectionSet, v model.PostUnpublishRejectionCode) graphql.Marshaler {
 	return v
 }
 
@@ -13751,6 +32694,29 @@ func (ec *executionContext) marshalNProvisionInputField2githubᚗcomᚋRevoTale�
 	return v
 }
 
+func (ec *executionContext) unmarshalNPublicExternalLinkSelector2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicExternalLinkSelector(ctx context.Context, v any) (model.PublicExternalLinkSelector, error) {
+	res, err := ec.unmarshalInputPublicExternalLinkSelector(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNPublicMediaInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicMediaInput(ctx context.Context, v any) (model.PublicMediaInput, error) {
+	res, err := ec.unmarshalInputPublicMediaInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNPublishPostInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublishPostInput(ctx context.Context, v any) (model.PublishPostInput, error) {
+	res, err := ec.unmarshalInputPublishPostInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNPublishPostResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublishPostResult(ctx context.Context, sel ast.SelectionSet, v model.PublishPostResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "PublishPostResult!")
+		return graphql.Null
+	}
+	return ec._PublishPostResult(ctx, sel, v)
+}
+
 func (ec *executionContext) unmarshalNRestoreAuthorSharedInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreAuthorSharedInput(ctx context.Context, v any) (model.RestoreAuthorSharedInput, error) {
 	res, err := ec.unmarshalInputRestoreAuthorSharedInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
@@ -13759,6 +32725,29 @@ func (ec *executionContext) unmarshalNRestoreAuthorSharedInput2githubᚗcomᚋRe
 func (ec *executionContext) unmarshalNRestoreAuthorTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreAuthorTranslationInput(ctx context.Context, v any) (model.RestoreAuthorTranslationInput, error) {
 	res, err := ec.unmarshalInputRestoreAuthorTranslationInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNRestoreExternalLinkInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreExternalLinkInput(ctx context.Context, v any) (model.RestoreExternalLinkInput, error) {
+	res, err := ec.unmarshalInputRestoreExternalLinkInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNRestoreMediaTranslationInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreMediaTranslationInput(ctx context.Context, v any) (model.RestoreMediaTranslationInput, error) {
+	res, err := ec.unmarshalInputRestoreMediaTranslationInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNRestorePostInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestorePostInput(ctx context.Context, v any) (model.RestorePostInput, error) {
+	res, err := ec.unmarshalInputRestorePostInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNRestorePostResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestorePostResult(ctx context.Context, sel ast.SelectionSet, v model.RestorePostResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "RestorePostResult!")
+		return graphql.Null
+	}
+	return ec._RestorePostResult(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNRestoreTagSharedInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRestoreTagSharedInput(ctx context.Context, v any) (model.RestoreTagSharedInput, error) {
@@ -13776,9 +32765,40 @@ func (ec *executionContext) unmarshalNRetireAuthorInput2githubᚗcomᚋRevoTale�
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) unmarshalNRetireExternalLinkInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRetireExternalLinkInput(ctx context.Context, v any) (model.RetireExternalLinkInput, error) {
+	res, err := ec.unmarshalInputRetireExternalLinkInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNRetireTagInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐRetireTagInput(ctx context.Context, v any) (model.RetireTagInput, error) {
 	res, err := ec.unmarshalInputRetireTagInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNSavePostSharedDraftInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐSavePostSharedDraftInput(ctx context.Context, v any) (model.SavePostSharedDraftInput, error) {
+	res, err := ec.unmarshalInputSavePostSharedDraftInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNSavePostSharedDraftResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐSavePostSharedDraftResult(ctx context.Context, sel ast.SelectionSet, v model.SavePostSharedDraftResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "SavePostSharedDraftResult!")
+		return graphql.Null
+	}
+	return ec._SavePostSharedDraftResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNSavePostTranslationDraftInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐSavePostTranslationDraftInput(ctx context.Context, v any) (model.SavePostTranslationDraftInput, error) {
+	res, err := ec.unmarshalInputSavePostTranslationDraftInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNSavePostTranslationDraftResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐSavePostTranslationDraftResult(ctx context.Context, sel ast.SelectionSet, v model.SavePostTranslationDraftResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "SavePostTranslationDraftResult!")
+		return graphql.Null
+	}
+	return ec._SavePostTranslationDraftResult(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNString2string(ctx context.Context, v any) (string, error) {
@@ -13932,6 +32952,61 @@ func (ec *executionContext) marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx
 	return res
 }
 
+func (ec *executionContext) unmarshalNUUID2ᚕgithubᚗcomᚋgoogleᚋuuidᚐUUIDᚄ(ctx context.Context, v any) ([]uuid.UUID, error) {
+	vSlice := graphql.CoerceList(v)
+	var err error
+	res := make([]uuid.UUID, len(vSlice))
+	for i := range vSlice {
+		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
+		res[i], err = ec.unmarshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, vSlice[i])
+		if err != nil {
+			return nil, err
+		}
+	}
+	return res, nil
+}
+
+func (ec *executionContext) marshalNUUID2ᚕgithubᚗcomᚋgoogleᚋuuidᚐUUIDᚄ(ctx context.Context, sel ast.SelectionSet, v []uuid.UUID) graphql.Marshaler {
+	ret := make(graphql.Array, len(v))
+	for i := range v {
+		ret[i] = ec.marshalNUUID2githubᚗcomᚋgoogleᚋuuidᚐUUID(ctx, sel, v[i])
+	}
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) unmarshalNUnpublishAllPostLocalesInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUnpublishAllPostLocalesInput(ctx context.Context, v any) (model.UnpublishAllPostLocalesInput, error) {
+	res, err := ec.unmarshalInputUnpublishAllPostLocalesInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNUnpublishAllPostLocalesResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUnpublishAllPostLocalesResult(ctx context.Context, sel ast.SelectionSet, v model.UnpublishAllPostLocalesResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "UnpublishAllPostLocalesResult!")
+		return graphql.Null
+	}
+	return ec._UnpublishAllPostLocalesResult(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNUnpublishPostInput2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUnpublishPostInput(ctx context.Context, v any) (model.UnpublishPostInput, error) {
+	res, err := ec.unmarshalInputUnpublishPostInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNUnpublishPostResult2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUnpublishPostResult(ctx context.Context, sel ast.SelectionSet, v model.UnpublishPostResult) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "UnpublishPostResult!")
+		return graphql.Null
+	}
+	return ec._UnpublishPostResult(ctx, sel, v)
+}
+
 func (ec *executionContext) unmarshalNUserRole2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUserRole(ctx context.Context, v any) (model.UserRole, error) {
 	var res model.UserRole
 	err := res.UnmarshalGQL(v)
@@ -13940,6 +33015,26 @@ func (ec *executionContext) unmarshalNUserRole2githubᚗcomᚋRevoTaleᚋcmsᚑg
 
 func (ec *executionContext) marshalNUserRole2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐUserRole(ctx context.Context, sel ast.SelectionSet, v model.UserRole) graphql.Marshaler {
 	return v
+}
+
+func (ec *executionContext) marshalNWithdrawnPostLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐWithdrawnPostLocale(ctx context.Context, sel ast.SelectionSet, v model.WithdrawnPostLocale) graphql.Marshaler {
+	return ec._WithdrawnPostLocale(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNWithdrawnPostLocale2ᚕgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐWithdrawnPostLocaleᚄ(ctx context.Context, sel ast.SelectionSet, v []model.WithdrawnPostLocale) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 20, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNWithdrawnPostLocale2githubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐWithdrawnPostLocale(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
 }
 
 func (ec *executionContext) marshalN__Directive2githubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐDirective(ctx context.Context, sel ast.SelectionSet, v introspection.Directive) graphql.Marshaler {
@@ -14104,6 +33199,90 @@ func (ec *executionContext) marshalOAdminAuthorTranslation2ᚖgithubᚗcomᚋRev
 	return ec._AdminAuthorTranslation(ctx, sel, v)
 }
 
+func (ec *executionContext) marshalOAdminExternalLink2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLink(ctx context.Context, sel ast.SelectionSet, v *model.AdminExternalLink) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminExternalLink(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminExternalLinkRevision2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkRevision(ctx context.Context, sel ast.SelectionSet, v *model.AdminExternalLinkRevision) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminExternalLinkRevision(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminExternalLinkTranslation2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminExternalLinkTranslation(ctx context.Context, sel ast.SelectionSet, v *model.AdminExternalLinkTranslation) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminExternalLinkTranslation(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminMediaListEntry2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaListEntry(ctx context.Context, sel ast.SelectionSet, v *model.AdminMediaListEntry) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminMediaListEntry(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminMediaListPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaListPage(ctx context.Context, sel ast.SelectionSet, v *model.AdminMediaListPage) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminMediaListPage(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminMediaRevision2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaRevision(ctx context.Context, sel ast.SelectionSet, v *model.AdminMediaRevision) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminMediaRevision(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminMediaText2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminMediaText(ctx context.Context, sel ast.SelectionSet, v *model.AdminMediaText) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminMediaText(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminPostDeletion2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostDeletion(ctx context.Context, sel ast.SelectionSet, v *model.AdminPostDeletion) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminPostDeletion(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminPostDraft2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostDraft(ctx context.Context, sel ast.SelectionSet, v *model.AdminPostDraft) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminPostDraft(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminPostListPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostListPage(ctx context.Context, sel ast.SelectionSet, v *model.AdminPostListPage) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminPostListPage(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminPostPublication2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostPublication(ctx context.Context, sel ast.SelectionSet, v *model.AdminPostPublication) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminPostPublication(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOAdminPostRevision2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminPostRevision(ctx context.Context, sel ast.SelectionSet, v *model.AdminPostRevision) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._AdminPostRevision(ctx, sel, v)
+}
+
 func (ec *executionContext) marshalOAdminTag2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐAdminTag(ctx context.Context, sel ast.SelectionSet, v *model.AdminTag) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
@@ -14190,6 +33369,52 @@ func (ec *executionContext) marshalOBoolean2ᚖbool(ctx context.Context, sel ast
 	return res
 }
 
+func (ec *executionContext) marshalOExternalLinkHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHead(ctx context.Context, sel ast.SelectionSet, v *model.ExternalLinkHead) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._ExternalLinkHead(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOExternalLinkHistoryPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkHistoryPage(ctx context.Context, sel ast.SelectionSet, v *model.ExternalLinkHistoryPage) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._ExternalLinkHistoryPage(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOExternalLinkSharedSnapshot2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkSharedSnapshot(ctx context.Context, sel ast.SelectionSet, v *model.ExternalLinkSharedSnapshot) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._ExternalLinkSharedSnapshot(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOExternalLinkTranslationSnapshot2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐExternalLinkTranslationSnapshot(ctx context.Context, sel ast.SelectionSet, v *model.ExternalLinkTranslationSnapshot) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._ExternalLinkTranslationSnapshot(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalOInt2ᚖint(ctx context.Context, v any) (*int, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := graphql.UnmarshalInt(v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalOInt2ᚖint(ctx context.Context, sel ast.SelectionSet, v *int) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	_ = sel
+	_ = ctx
+	res := graphql.MarshalInt(*v)
+	return res
+}
+
 func (ec *executionContext) unmarshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐLocale(ctx context.Context, v any) (*model.Locale, error) {
 	if v == nil {
 		return nil, nil
@@ -14206,6 +33431,64 @@ func (ec *executionContext) marshalOLocale2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgo
 	return v
 }
 
+func (ec *executionContext) marshalOMediaDownloadGrant2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaDownloadGrant(ctx context.Context, sel ast.SelectionSet, v *model.MediaDownloadGrant) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._MediaDownloadGrant(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOMediaTextHead2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHead(ctx context.Context, sel ast.SelectionSet, v *model.MediaTextHead) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._MediaTextHead(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOMediaTextHistoryPage2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaTextHistoryPage(ctx context.Context, sel ast.SelectionSet, v *model.MediaTextHistoryPage) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._MediaTextHistoryPage(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOMediaUploadStatus2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐMediaUploadStatus(ctx context.Context, sel ast.SelectionSet, v *model.MediaUploadStatus) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._MediaUploadStatus(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalOPostKind2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostKind(ctx context.Context, v any) (*model.PostKind, error) {
+	if v == nil {
+		return nil, nil
+	}
+	var res = new(model.PostKind)
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalOPostKind2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostKind(ctx context.Context, sel ast.SelectionSet, v *model.PostKind) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return v
+}
+
+func (ec *executionContext) marshalOPostLocalizedHistorySnapshot2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostLocalizedHistorySnapshot(ctx context.Context, sel ast.SelectionSet, v *model.PostLocalizedHistorySnapshot) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._PostLocalizedHistorySnapshot(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOPostSharedHistorySnapshot2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPostSharedHistorySnapshot(ctx context.Context, sel ast.SelectionSet, v *model.PostSharedHistorySnapshot) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._PostSharedHistorySnapshot(ctx, sel, v)
+}
+
 func (ec *executionContext) marshalOPublicAuthor2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicAuthor(ctx context.Context, sel ast.SelectionSet, v *model.PublicAuthor) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
@@ -14218,6 +33501,41 @@ func (ec *executionContext) marshalOPublicAuthorAvatar2ᚖgithubᚗcomᚋRevoTal
 		return graphql.Null
 	}
 	return ec._PublicAuthorAvatar(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOPublicExternalLink2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicExternalLink(ctx context.Context, sel ast.SelectionSet, v *model.PublicExternalLink) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._PublicExternalLink(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOPublicMedia2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicMedia(ctx context.Context, sel ast.SelectionSet, v *model.PublicMedia) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._PublicMedia(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOPublicPost2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicPost(ctx context.Context, sel ast.SelectionSet, v *model.PublicPost) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._PublicPost(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOPublicPostRedirect2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicPostRedirect(ctx context.Context, sel ast.SelectionSet, v *model.PublicPostRedirect) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._PublicPostRedirect(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOPublicPostRoute2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicPostRoute(ctx context.Context, sel ast.SelectionSet, v *model.PublicPostRoute) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._PublicPostRoute(ctx, sel, v)
 }
 
 func (ec *executionContext) marshalOPublicTag2ᚖgithubᚗcomᚋRevoTaleᚋcmsᚑgoᚋinternalᚋtransportᚋgraphqlᚋmodelᚐPublicTag(ctx context.Context, sel ast.SelectionSet, v *model.PublicTag) graphql.Marshaler {

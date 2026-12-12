@@ -11,10 +11,19 @@ import (
 )
 
 type resolver struct {
+	mediaDownload     *application.MediaDownloadService
+	uploadStatus      *application.MediaUploadStatusService
+	posts             *application.PublicPosts
 	authors           *application.PublicAuthors
 	tags              *application.PublicTags
+	links             *application.PublicExternalLinks
+	media             *application.PublicMediaReader
 	adminAuthors      *application.AdminAuthors
 	adminTags         *application.AdminTags
+	adminMedia        *application.AdminMedia
+	adminLinks        *application.AdminExternalLinks
+	postEditor        *application.PostEditor
+	postHistory       *application.PostHistory
 	locales           *application.Locales
 	provisioning      *application.Provisioning
 	authority         *application.AuthorityManagement
@@ -23,21 +32,47 @@ type resolver struct {
 	authorShared      *application.AuthorSharedService
 	tagCreation       *application.TagCreationService
 	tagWrites         *application.TagWriteService
+	linkCreation      *application.ExternalLinkCreationService
+	linkRestore       *application.ExternalLinkRestoreService
+	linkWrite         *application.ExternalLinkWriteService
+	postDraft         *application.PostDraftService
+	postCreation      *application.PostCreationService
+	postSharedDraft   *application.PostSharedDraftService
+	postPublish       *application.PostPublishService
+	postRestore       *application.PostRestoreService
+	postUnpublish     *application.PostUnpublishService
+	postWideUnpublish *application.PostWideUnpublishService
+	postDelete        *application.PostDeleteService
+	mediaUploads      MediaUploadServices
+	mediaTranslation  *application.MediaTranslationService
+	mediaDelete       *application.MediaDeleteService
+	linkHostMapper    application.ExternalLinkHostMapper
 }
 
 func (root *resolver) Query() generated.QueryResolver {
 	return &queryResolver{
-		locales: root.locales, authors: root.authors, tags: root.tags,
-		adminAuthors: root.adminAuthors, adminTags: root.adminTags,
+		mediaDownload: root.mediaDownload,
+		locales:       root.locales, authors: root.authors, tags: root.tags, uploadStatus: root.uploadStatus,
+		adminAuthors: root.adminAuthors, adminTags: root.adminTags, adminMedia: root.adminMedia, adminLinks: root.adminLinks,
+		links: root.links, media: root.media, postEditor: root.postEditor, postHistory: root.postHistory, posts: root.posts,
 	}
 }
 
 type queryResolver struct {
-	authors      *application.PublicAuthors
-	tags         *application.PublicTags
-	adminAuthors *application.AdminAuthors
-	adminTags    *application.AdminTags
-	locales      *application.Locales
+	mediaDownload *application.MediaDownloadService
+	uploadStatus  *application.MediaUploadStatusService
+	posts         *application.PublicPosts
+	authors       *application.PublicAuthors
+	tags          *application.PublicTags
+	links         *application.PublicExternalLinks
+	media         *application.PublicMediaReader
+	adminAuthors  *application.AdminAuthors
+	adminTags     *application.AdminTags
+	adminMedia    *application.AdminMedia
+	adminLinks    *application.AdminExternalLinks
+	postEditor    *application.PostEditor
+	postHistory   *application.PostHistory
+	locales       *application.Locales
 }
 
 func (query *queryResolver) PublicLocales(ctx context.Context) ([]model.LocaleDefinition, error) {

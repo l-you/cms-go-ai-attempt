@@ -1,0 +1,59 @@
+input ExternalLinkRestoreTarget {
+  linkId: UUID!
+  """Omit the locale to restore shared metadata."""
+  locale: Locale
+  expectedRevisionId: UUID!
+  expectedVersion: String!
+}
+
+input RestoreExternalLinkInput {
+  commandId: UUID!
+  target: ExternalLinkRestoreTarget!
+  sourceRevisionId: UUID!
+}
+
+enum ExternalLinkRestoreInputField {
+  COMMAND_ID
+  LINK_ID
+  LOCALE
+  EXPECTED_REVISION_ID
+  EXPECTED_VERSION
+  SOURCE_REVISION_ID
+}
+
+enum ExternalLinkRestoreRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_NOT_FOUND
+  SOURCE_NOT_FOUND
+  LINK_RETIRED
+  TARGET_URL_TAKEN
+  REFERENCED
+}
+
+type ExternalLinkRestored {
+  linkId: UUID!
+  locale: Locale
+  head: ExternalLinkHead!
+  retired: Boolean!
+}
+
+type ExternalLinkRestoreStale {
+  current: ExternalLinkHead!
+  retired: Boolean!
+}
+
+type ExternalLinkRestoreInvalidInput {
+  field: ExternalLinkRestoreInputField!
+}
+
+type ExternalLinkRestoreRejected {
+  code: ExternalLinkRestoreRejectionCode!
+}
+
+union ExternalLinkRestoreResult = ExternalLinkRestored | ExternalLinkRestoreStale
+  | ExternalLinkRestoreInvalidInput | ExternalLinkRestoreRejected | CommandConflict
+
+extend type Mutation {
+  restoreExternalLink(input: RestoreExternalLinkInput!): ExternalLinkRestoreResult!
+}

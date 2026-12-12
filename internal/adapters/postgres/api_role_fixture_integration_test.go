@@ -32,6 +32,15 @@ func (fixture apiRoleFixture) GoString() string { return fixture.String() }
 func newAPIRoleFixture(t *testing.T) apiRoleFixture {
 	t.Helper()
 
+	template, err := os.ReadFile("../../../db/roles/api.sql")
+	require.NoError(t, err)
+
+	return newSQLRoleFixture(t, string(template), `:"api_role"`)
+}
+
+func newSQLRoleFixture(t *testing.T, template, placeholder string) apiRoleFixture {
+	t.Helper()
+
 	base := os.Getenv("CMS_TEST_DATABASE_URL")
 	require.NoError(t, load.ValidateLocalDatabase(base))
 	administrator := localeConnection(t)
@@ -50,11 +59,9 @@ func newAPIRoleFixture(t *testing.T) apiRoleFixture {
 
 	// Register DB cleanup after role cleanup: DROP owned DB removes grants before DROP ROLE.
 	database := newAcceptanceDatabaseFixture(t)
-	template, err := os.ReadFile("../../../db/roles/api.sql")
-	require.NoError(t, err)
-	require.Contains(t, string(template), `:"api_role"`)
+	require.Contains(t, template, placeholder)
 
-	statement := strings.ReplaceAll(string(template), `:"api_role"`, pgx.Identifier{role}.Sanitize())
+	statement := strings.ReplaceAll(template, placeholder, pgx.Identifier{role}.Sanitize())
 	transaction, err := database.connection.Begin(t.Context())
 	require.NoError(t, err)
 

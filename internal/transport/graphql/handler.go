@@ -21,10 +21,19 @@ import (
 
 // Options contains explicit composition-root budgets and diagnostic policy.
 type Options struct {
+	MediaDownload     *application.MediaDownloadService
+	MediaUploadStatus *application.MediaUploadStatusService
+	PublicPosts       *application.PublicPosts
 	PublicAuthors     *application.PublicAuthors
 	PublicTags        *application.PublicTags
+	PublicLinks       *application.PublicExternalLinks
+	PublicMedia       *application.PublicMediaReader
 	AdminAuthors      *application.AdminAuthors
 	AdminTags         *application.AdminTags
+	AdminMedia        *application.AdminMedia
+	AdminLinks        *application.AdminExternalLinks
+	PostEditor        *application.PostEditor
+	PostHistory       *application.PostHistory
 	Auth              *application.Auth
 	Provisioning      *application.Provisioning
 	Authority         *application.AuthorityManagement
@@ -33,6 +42,21 @@ type Options struct {
 	AuthorShared      *application.AuthorSharedService
 	TagCreation       *application.TagCreationService
 	TagWrites         *application.TagWriteService
+	LinkCreation      *application.ExternalLinkCreationService
+	LinkRestore       *application.ExternalLinkRestoreService
+	LinkWrite         *application.ExternalLinkWriteService
+	PostDraft         *application.PostDraftService
+	PostCreation      *application.PostCreationService
+	PostSharedDraft   *application.PostSharedDraftService
+	PostPublish       *application.PostPublishService
+	PostRestore       *application.PostRestoreService
+	PostUnpublish     *application.PostUnpublishService
+	PostWideUnpublish *application.PostWideUnpublishService
+	PostDelete        *application.PostDeleteService
+	MediaUploads      MediaUploadServices
+	MediaTranslation  *application.MediaTranslationService
+	MediaDelete       *application.MediaDeleteService
+	LinkHostMapper    application.ExternalLinkHostMapper
 	AllowedOrigins    []string
 	JobBudget         JobBudget
 	SessionBudget     authentication.SessionBudget
@@ -53,7 +77,8 @@ func (optionsError) Error() string { return "invalid GraphQL handler configurati
 
 // NewHandler composes bounded POST transport without enabling multipart, GET or batching.
 func NewHandler(locales *application.Locales, options Options) (*Handler, error) {
-	if locales == nil || options.Logger == nil || !validLimits(options.Limits) || !validAuthenticationOptions(options) {
+	if locales == nil || options.Logger == nil || !validLimits(options.Limits) ||
+		!validAuthenticationOptions(options) || !validLinkCreationOptions(options) {
 		return nil, optionsError{}
 	}
 
@@ -62,17 +87,33 @@ func NewHandler(locales *application.Locales, options Options) (*Handler, error)
 	var configuration generated.Config
 
 	configuration.Resolvers = &resolver{
-		locales: locales, provisioning: options.Provisioning, authority: options.Authority,
+		mediaDownload: options.MediaDownload,
+		locales:       locales, provisioning: options.Provisioning, authority: options.Authority,
 		authorCreation: options.AuthorCreation, authors: options.PublicAuthors, tags: options.PublicTags,
 		adminAuthors: options.AdminAuthors, adminTags: options.AdminTags,
+		adminMedia: options.AdminMedia, adminLinks: options.AdminLinks,
+		postEditor: options.PostEditor, postHistory: options.PostHistory, posts: options.PublicPosts,
+		links: options.PublicLinks, media: options.PublicMedia, uploadStatus: options.MediaUploadStatus,
 		authorTranslation: options.AuthorTranslation, authorShared: options.AuthorShared,
 		tagCreation: options.TagCreation, tagWrites: options.TagWrites,
+		linkCreation: options.LinkCreation, linkRestore: options.LinkRestore,
+		linkWrite: options.LinkWrite, linkHostMapper: options.LinkHostMapper, postDraft: options.PostDraft,
+		postCreation: options.PostCreation, postSharedDraft: options.PostSharedDraft, postPublish: options.PostPublish,
+		postRestore: options.PostRestore, postUnpublish: options.PostUnpublish, postWideUnpublish: options.PostWideUnpublish,
+		postDelete: options.PostDelete, mediaUploads: options.MediaUploads, mediaTranslation: options.MediaTranslation,
+		mediaDelete: options.MediaDelete,
 	}
 	configuration.Complexity.Query.PublicLocales = localeComplexity
 	configuration.Complexity.Query.AdminAuthorHistory = authorHistoryComplexity
 	configuration.Complexity.Query.AdminAuthors = authorListComplexity
 	configuration.Complexity.Query.AdminTags = tagListComplexity
 	configuration.Complexity.Query.AdminTagHistory = tagHistoryComplexity
+	configuration.Complexity.Query.AdminMediaHistory = mediaTextHistoryComplexity
+	configuration.Complexity.Query.AdminMedia = mediaListComplexity
+	configuration.Complexity.Query.AdminExternalLinkHistory = externalLinkHistoryComplexity
+	configuration.Complexity.Query.AdminExternalLinks = externalLinkListComplexity
+	configuration.Complexity.Query.AdminPosts = postIndexComplexity
+	configuration.Complexity.Query.AdminPostHistory = postHistoryComplexity
 	server := handler.New(generated.NewExecutableSchema(configuration))
 	server.AddTransport(transport.POST{ResponseHeaders: nil, UseGrapQLResponseJsonByDefault: true})
 	server.SetParserTokenLimit(parserTokenBudget)
@@ -137,16 +178,39 @@ func validAuthenticationOptions(options Options) bool {
 
 	hasMutations := hasOwnerCommands || hasEditorialMutations(options)
 
-	if (options.AdminAuthors != nil || options.AdminTags != nil) && options.Auth == nil {
+	if hasEditorialReads(options) && options.Auth == nil {
 		return false
 	}
 
 	return !hasMutations || (options.Auth != nil && len(options.AllowedOrigins) > 0)
 }
 
+func validLinkCreationOptions(options Options) bool {
+	hasLinkInput := options.LinkCreation != nil || options.LinkWrite != nil
+
+	return hasLinkInput == (options.LinkHostMapper != nil)
+}
+
+func hasEditorialReads(options Options) bool {
+	return options.AdminAuthors != nil || options.AdminTags != nil || options.AdminLinks != nil ||
+		options.PostEditor != nil || options.PostHistory != nil || options.AdminMedia != nil ||
+		options.MediaUploadStatus != nil
+}
+
 func hasEditorialMutations(options Options) bool {
 	return options.AuthorCreation != nil || options.AuthorTranslation != nil || options.AuthorShared != nil ||
-		options.TagCreation != nil || options.TagWrites != nil
+		options.TagCreation != nil || options.TagWrites != nil || hasPostMutations(options) || hasLinkMutations(options) ||
+		hasMediaMutations(options)
+}
+
+func hasPostMutations(options Options) bool {
+	return options.PostDraft != nil || options.PostCreation != nil || options.PostSharedDraft != nil ||
+		options.PostPublish != nil || options.PostRestore != nil || options.PostUnpublish != nil ||
+		options.PostWideUnpublish != nil || options.PostDelete != nil
+}
+
+func hasLinkMutations(options Options) bool {
+	return options.LinkCreation != nil || options.LinkRestore != nil || options.LinkWrite != nil
 }
 
 func validLimits(limits config.Limits) bool {
@@ -158,4 +222,9 @@ func localeComplexity(child int) int {
 	const maximumLocales = 8
 
 	return 1 + maximumLocales*child
+}
+
+func hasMediaMutations(options Options) bool {
+	return options.MediaUploads.Create != nil || options.MediaUploads.Finalize != nil ||
+		options.MediaTranslation != nil || options.MediaDelete != nil
 }

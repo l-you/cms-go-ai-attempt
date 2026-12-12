@@ -7,6 +7,7 @@ import (
 	"errors"
 	"regexp"
 	"strings"
+	"time"
 	"unicode"
 	"unicode/utf8"
 
@@ -17,6 +18,8 @@ import (
 const (
 	// MaxUploadBytes is the limit for single-part image uploads.
 	MaxUploadBytes = 20 << 20
+	// UploadLifetime is the maximum age of an issued upload intent.
+	UploadLifetime = 15 * time.Minute
 	// MaxFilenameBytes bounds the UTF-8 display basename.
 	MaxFilenameBytes = 255
 	// MaxUploadMIMEBytes bounds the canonical MIME label.

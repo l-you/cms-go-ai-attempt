@@ -13,6 +13,7 @@ const invalidFileCharacter = /[^a-zA-Z0-9._/-]/u;
 const maxScripts = 32;
 const htmlNamespace = "http://www.w3.org/1999/xhtml";
 const staticPrefix = "_next/static/";
+const segmentPayload = /^__next\.[a-zA-Z0-9_.-]*\.txt$/u;
 const encoder = new TextEncoder();
 
 type ReadExportFile = (file: string, limit: number) => Promise<ArrayBuffer>;
@@ -31,10 +32,24 @@ interface Manifest {
   assets: Asset[];
 }
 
-function validAsset(file: string): boolean {
+function validAsset(file: string, routes: readonly string[]): boolean {
+  if (!validFile(file)) {
+    return false;
+  }
+
+  if (file.endsWith(".txt")) {
+    const slash = file.lastIndexOf("/") + 1;
+    const name = file.slice(slash);
+    const route = `/${file.slice(0, slash)}`;
+    return (
+      route !== "/404/" &&
+      routes.includes(route) &&
+      (name === "index.txt" || segmentPayload.test(name))
+    );
+  }
+
   return (
     file.startsWith(staticPrefix) &&
-    validFile(file) &&
     [".js", ".css", ".woff2"].some((extension) => file.endsWith(extension))
   );
 }
@@ -173,7 +188,7 @@ export async function generateAdminManifest(
   if (new Set(routes).size !== routes.length || new Set(assets).size !== assets.length) {
     throw new Error("Duplicate static admin route or asset");
   }
-  if (!assets.every(validAsset)) {
+  if (!assets.every((file) => validAsset(file, routes))) {
     throw new Error("Invalid static admin asset path");
   }
 

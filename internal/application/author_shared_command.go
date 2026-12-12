@@ -18,6 +18,8 @@ var (
 	ErrAuthorSharedSource = errors.New("shared author restore source not found")
 	// ErrAuthorSharedRetired rejects a new edit or retirement of an already retired author.
 	ErrAuthorSharedRetired = errors.New("author is retired")
+	// ErrAuthorSharedReferenced identifies an author used by retained post revisions.
+	ErrAuthorSharedReferenced = errors.New("author is referenced by retained posts")
 	// ErrAuthorSharedStale identifies a changed optimistic precondition.
 	ErrAuthorSharedStale = errors.New("shared author head changed")
 	// ErrAuthorSharedUnavailable redacts failed persistence and commit diagnostics.
@@ -219,5 +221,6 @@ func writeAuthorShared(
 func authorSharedFailure(cause error) error {
 	return localCommandFailure(cause, ErrAuthorSharedUnavailable, ErrForbidden, ErrUnauthenticated,
 		ErrCommandConflict, ErrInvalidAuthorSharedCommand, ErrAuthorSharedNotFound, ErrAuthorSharedSource,
-		ErrAuthorSharedRetired, ErrAuthorSharedStale, ErrAuthorSlugTaken, ErrAuthorReferenceUnavailable)
+		ErrAuthorSharedRetired, ErrAuthorSharedStale, ErrAuthorSharedReferenced,
+		ErrAuthorSlugTaken, ErrAuthorReferenceUnavailable)
 }

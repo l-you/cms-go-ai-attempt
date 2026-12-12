@@ -19,6 +19,7 @@ const (
 	adminMaxEntries   = 1024
 	adminMaxScripts   = 32
 	adminMaxAsset     = 32 * 1024 * 1024
+	adminPayloadExt   = ".txt"
 )
 
 type adminManifest struct {
@@ -79,7 +80,7 @@ func compileAdminEntries(bundle fs.FS, manifest adminManifest) (map[string]admin
 	}
 
 	for _, asset := range manifest.Assets {
-		entry, err := compileAdminAsset(bundle, asset)
+		entry, err := compileAdminAsset(bundle, asset, manifest.Pages)
 		if err != nil {
 			return nil, err
 		}
@@ -139,11 +140,11 @@ func adminPagePolicy(scripts []string) (string, error) {
 	return policy.String(), nil
 }
 
-func compileAdminAsset(bundle fs.FS, asset adminAsset) (adminEntry, error) {
+func compileAdminAsset(bundle fs.FS, asset adminAsset, pages map[string]adminPage) (adminEntry, error) {
 	file := asset.File
 
 	mime := adminAssetMIME(path.Ext(file))
-	if mime == "" || !strings.HasPrefix(file, "_next/static/") || !adminFileName(file) {
+	if mime == "" || !allowedAdminAsset(file, pages) || !adminFileName(file) {
 		return adminEntry{}, errAdminBundle
 	}
 
@@ -152,11 +153,24 @@ func compileAdminAsset(bundle fs.FS, asset adminAsset) (adminEntry, error) {
 	}
 
 	cache := "no-cache"
-	if fingerprintedAsset(file, asset.SHA256) {
+	if path.Ext(file) != adminPayloadExt && fingerprintedAsset(file, asset.SHA256) {
 		cache = "public, max-age=31536000, immutable"
 	}
 
 	return adminEntry{file: file, cache: cache, mime: mime, csp: "", etag: quotedDigest(asset.SHA256)}, nil
+}
+
+func allowedAdminAsset(file string, pages map[string]adminPage) bool {
+	if path.Ext(file) != adminPayloadExt {
+		return strings.HasPrefix(file, "_next/static/")
+	}
+
+	directory, name := path.Split(file)
+	route := "/" + directory
+	_, declared := pages[route]
+
+	return declared && route != "/404/" && (name == "index.txt" ||
+		(strings.HasPrefix(name, "__next.") && len(name) >= len("__next..txt")))
 }
 
 func fingerprintedAsset(file, digest string) bool {
@@ -179,6 +193,8 @@ func adminAssetMIME(extension string) string {
 		return "text/javascript; charset=utf-8"
 	case ".css":
 		return "text/css; charset=utf-8"
+	case adminPayloadExt:
+		return "text/x-component; charset=utf-8"
 	case ".woff2":
 		return "font/woff2"
 	default:

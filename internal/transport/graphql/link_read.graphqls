@@ -1,0 +1,96 @@
+type PublicExternalLink {
+  id: UUID!
+  targetUrl: String!
+  locale: Locale!
+  title: String!
+}
+
+input PublicExternalLinkSelector {
+  id: UUID!
+  locale: Locale!
+}
+
+input AdminExternalLinkSelector {
+  id: UUID!
+  locale: Locale!
+}
+
+type ExternalLinkHead {
+  revisionId: UUID!
+  version: String!
+}
+
+type AdminExternalLinkTranslation {
+  locale: Locale!
+  title: String!
+  head: ExternalLinkHead!
+}
+
+type AdminExternalLink {
+  id: UUID!
+  targetUrl: String!
+  retired: Boolean!
+  head: ExternalLinkHead!
+  translation: AdminExternalLinkTranslation
+}
+
+input ExternalLinkHistoryScope {
+  id: UUID!
+  """Omit the locale to read shared link history."""
+  locale: Locale
+}
+
+type ExternalLinkHistoryEntry {
+  head: ExternalLinkHead!
+  action: MetadataAction!
+  createdAt: Time!
+}
+
+type ExternalLinkHistoryPage {
+  entries: [ExternalLinkHistoryEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+input ExternalLinkRevisionSelector {
+  scope: ExternalLinkHistoryScope!
+  revisionId: UUID!
+}
+
+type ExternalLinkSharedSnapshot {
+  targetUrl: String!
+  retired: Boolean!
+}
+
+type ExternalLinkTranslationSnapshot {
+  locale: Locale!
+  title: String!
+}
+
+type AdminExternalLinkRevision {
+  summary: ExternalLinkHistoryEntry!
+  restoredFrom: ExternalLinkHead
+  shared: ExternalLinkSharedSnapshot
+  translation: ExternalLinkTranslationSnapshot
+}
+
+type AdminExternalLinkListEntry {
+  id: UUID!
+  targetUrl: String!
+  title: String
+  retired: Boolean!
+}
+
+type AdminExternalLinkListPage {
+  entries: [AdminExternalLinkListEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+extend type Query {
+  adminExternalLinks(locale: Locale!, first: Int! = 20, after: String): AdminExternalLinkListPage!
+  publicExternalLink(selector: PublicExternalLinkSelector!): PublicExternalLink
+  adminExternalLink(selector: AdminExternalLinkSelector!): AdminExternalLink
+  adminExternalLinkHistory(scope: ExternalLinkHistoryScope!, first: Int! = 20, after: String): ExternalLinkHistoryPage
+  adminExternalLinkRevision(selector: ExternalLinkRevisionSelector!): AdminExternalLinkRevision
+}

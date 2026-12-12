@@ -1,0 +1,46 @@
+enum PostDraftSaveKind {
+  AUTOSAVE
+  MANUAL
+}
+
+input SavePostTranslationDraftInput {
+  commandId: UUID!
+  postId: UUID!
+  expectedRevisionId: UUID!
+  locale: Locale!
+  title: String!
+  markdown: String!
+  slug: String!
+  saveKind: PostDraftSaveKind!
+  seoTitle: String
+  seoDescription: String
+  seoMediaId: UUID
+}
+
+type PostDraftSaved {
+  postId: UUID!
+  locale: Locale!
+  revisionId: UUID!
+  version: String!
+}
+
+enum PostDraftRejectionCode {
+  INVALID_INPUT
+  INVALID_MARKDOWN_REFERENCE
+  UNAUTHENTICATED
+  FORBIDDEN
+  STALE_REVISION
+  SCOPE_UNAVAILABLE
+  SLUG_TAKEN
+}
+
+type PostDraftRejected {
+  code: PostDraftRejectionCode!
+  linkIndex: Int
+}
+
+union SavePostTranslationDraftResult = PostDraftSaved | PostDraftRejected | CommandConflict
+
+extend type Mutation {
+  savePostTranslationDraft(input: SavePostTranslationDraftInput!): SavePostTranslationDraftResult!
+}

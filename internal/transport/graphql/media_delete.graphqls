@@ -1,0 +1,27 @@
+input DeleteMediaInput {
+  commandId: UUID!
+  mediaId: UUID!
+}
+
+type MediaDeleted {
+  mediaId: UUID!
+  deletedAt: Time!
+}
+
+enum MediaDeleteRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  MEDIA_NOT_FOUND
+  MEDIA_REFERENCED
+}
+
+type MediaDeleteRejected {
+  code: MediaDeleteRejectionCode!
+}
+
+union DeleteMediaResult = MediaDeleted | MediaDeleteRejected | CommandConflict
+
+extend type Mutation {
+  deleteMedia(input: DeleteMediaInput!): DeleteMediaResult!
+}

@@ -18,6 +18,12 @@ var errEditorialCommandConfiguration = errors.New("invalid editorial command aut
 func lockEditorialActor(
 	ctx context.Context, locker editorialActorLocker, expected identifier.ID,
 ) (identifier.ID, error) {
+	return lockCommandActor(ctx, locker, expected, identity.EditContent)
+}
+
+func lockCommandActor(
+	ctx context.Context, locker editorialActorLocker, expected identifier.ID, capability identity.Capability,
+) (identifier.ID, error) {
 	if locker == nil {
 		return identifier.ID{}, errEditorialCommandConfiguration
 	}
@@ -37,7 +43,7 @@ func lockEditorialActor(
 		return identifier.ID{}, err
 	}
 
-	if !found || actor.ID() != expected || !actor.Active() || !actor.Role().Allows(identity.EditContent) {
+	if !found || actor.ID() != expected || !actor.Active() || !actor.Role().Allows(capability) {
 		return identifier.ID{}, ErrForbidden
 	}
 

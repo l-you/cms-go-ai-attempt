@@ -14,9 +14,11 @@ linters:
             - '$all'
             - '!$test'
             - '!**/internal/adapters/postgres/**'
+            - '!**/internal/adapters/s3/**'
             - '!**/internal/testfixture/rustfs/**'
-            - '!**/internal/adapters/raster/**'
             - '!**/internal/adapters/idnahost/**'
+            - '!**/internal/adapters/markdown/**'
+            - '!**/internal/adapters/raster/**'
             - '!**/internal/transport/graphql/**'
             - '!**/tools/coverage/**'
           allow:
@@ -41,6 +43,7 @@ linters:
           files:
             - '$test'
             - '!**/tools/security/secrets_policy_integration_test.go'
+            - '!**/internal/adapters/s3/**'
           allow:
             - '$gostd'
             - github.com/RevoTale/cms-go
@@ -70,6 +73,14 @@ linters:
           allow:
             - '$gostd'
             - golang.org/x/net/idna
+        markdown:
+          files:
+            - '**/internal/adapters/markdown/**'
+            - '!$test'
+          allow:
+            - '$gostd'
+            - github.com/RevoTale/cms-go/internal/core/content
+            - github.com/yuin/goldmark
         raster:
           files:
             - '**/internal/adapters/raster/**'
@@ -77,6 +88,19 @@ linters:
           allow:
             - '$gostd'
             - golang.org/x/image/webp
+        s3:
+          files:
+            - '**/internal/adapters/s3/**'
+            - '**/internal/testfixture/rustfs/**'
+          allow:
+            - '$gostd'
+            - github.com/RevoTale/cms-go/internal/application
+            - github.com/RevoTale/cms-go/internal/core
+            - github.com/aws/aws-sdk-go-v2/aws
+            - github.com/aws/aws-sdk-go-v2/aws/signer/v4
+            - github.com/RevoTale/cms-go/internal/adapters/s3
+            - github.com/RevoTale/cms-go/internal/testfixture/rustfs
+            - github.com/stretchr/testify
         s3-fixture:
           files:
             - '**/internal/testfixture/rustfs/**'
@@ -196,6 +220,18 @@ linters:
           - ireturn
       - path: '^internal/transport/graphql/media_upload_resolver\.go$'
         text: '^FinalizeMediaUpload returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.FinalizeMediaUploadResult\)$'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/media_upload_status_resolver\.go$'
+        text: "^import 'github.com/google/uuid' is not allowed from list 'graphql'$"
+        linters:
+          - depguard
+      - path: '^internal/transport/graphql/media_delete_resolver\.go$'
+        text: '^DeleteMedia returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.DeleteMediaResult\)$'
+        linters:
+          - ireturn
+      - path: '^internal/transport/graphql/media_translation_resolver\.go$'
+        text: '^(AddMediaLocale|EditMediaTranslation|RestoreMediaTranslation|applyMediaTranslation) returns interface \(github\.com/RevoTale/cms-go/internal/transport/graphql/model\.MediaTranslationResult\)$'
         linters:
           - ireturn
       - path: '^internal/transport/graphql/post_creation_resolver\.go$'

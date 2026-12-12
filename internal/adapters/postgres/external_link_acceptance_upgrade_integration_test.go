@@ -74,8 +74,32 @@ func TestExternalLinkCreationSchemaUpgradesAllExistingOperationShapes(t *testing
 				foreignScope: false, inactiveActor: false, disabledLocale: false,
 			})
 			require.NoError(t, transaction.Commit(t.Context()))
+			assertExternalLinkRestoreUpgradePreservesLedger(t, database)
 		})
 	}
+}
+
+func assertExternalLinkRestoreUpgradePreservesLedger(t *testing.T, database acceptanceDatabaseFixture) {
+	t.Helper()
+
+	const ledger = `SELECT jsonb_build_object(
+        'receipts', (SELECT jsonb_agg(to_jsonb(receipt) ORDER BY actor_id, operation_code, command_id)
+            FROM public.idempotency_keys AS receipt),
+        'audit', (SELECT jsonb_agg(to_jsonb(event) ORDER BY id) FROM public.audit_events AS event)
+    )::text`
+
+	var before, after string
+
+	require.NoError(t, database.connection.QueryRow(t.Context(), ledger).Scan(&before))
+	applyAcceptanceMigrations(t, database.address, acceptanceNextMigration)
+	requireAuthorFixtureSchema(t, database.connection, "20261113000100")
+	require.NoError(t, database.connection.QueryRow(t.Context(), ledger).Scan(&after))
+	assert.JSONEq(t, before, after)
+
+	applyAcceptanceMigrations(t, database.address, acceptanceNextMigration)
+	requireAuthorFixtureSchema(t, database.connection, "20261113000200")
+	require.NoError(t, database.connection.QueryRow(t.Context(), ledger).Scan(&after))
+	assert.JSONEq(t, before, after)
 }
 
 func seedExternalLinkUpgradeLedger(t *testing.T, database acceptanceDatabaseFixture, group string) {

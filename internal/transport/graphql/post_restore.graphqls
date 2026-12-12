@@ -1,0 +1,35 @@
+input RestorePostInput {
+  commandId: UUID!
+  postId: UUID!
+  locale: Locale
+  expectedRevisionId: UUID!
+  sourceRevisionId: UUID!
+}
+
+type PostRestored {
+  postId: UUID!
+  locale: Locale
+  sourceRevisionId: UUID!
+  revisionId: UUID!
+  version: String!
+}
+
+enum PostRestoreRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_UNAVAILABLE
+  STALE_REVISION
+  SOURCE_UNAVAILABLE
+  SLUG_TAKEN
+}
+
+type PostRestoreRejected {
+  code: PostRestoreRejectionCode!
+}
+
+union RestorePostResult = PostRestored | PostRestoreRejected | CommandConflict
+
+extend type Mutation {
+  restorePost(input: RestorePostInput!): RestorePostResult!
+}

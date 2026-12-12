@@ -143,6 +143,8 @@ func sharedAuthorRejection(err error) model.AuthorSharedRejectionCode {
 		return model.AuthorSharedRejectionCodeAuthorNotFound
 	case errors.Is(err, application.ErrAuthorSharedSource):
 		return model.AuthorSharedRejectionCodeSourceNotFound
+	case errors.Is(err, application.ErrAuthorSharedReferenced):
+		return model.AuthorSharedRejectionCodeReferenced
 	case errors.Is(err, application.ErrAuthorSharedRetired):
 		return model.AuthorSharedRejectionCodeAuthorRetired
 	case errors.Is(err, application.ErrAuthorSlugTaken):

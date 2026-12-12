@@ -27,10 +27,10 @@ type ownedAPI struct {
 }
 
 func startAPI(ctx context.Context, databaseURL string) (*ownedAPI, error) {
-	return startAPIWithOrigin(ctx, databaseURL, "http://127.0.0.1:1")
+	return startAPIWithOrigin(ctx, databaseURL, "http://127.0.0.1:1", "")
 }
 
-func startAPIWithOrigin(ctx context.Context, databaseURL, origin string) (*ownedAPI, error) {
+func startAPIWithOrigin(ctx context.Context, databaseURL, origin, adminExportPath string) (*ownedAPI, error) {
 	var listen net.ListenConfig
 
 	reservation, err := listen.Listen(ctx, "tcp", "127.0.0.1:0")
@@ -47,6 +47,10 @@ func startAPIWithOrigin(ctx context.Context, databaseURL, origin string) (*owned
 
 	command := exec.CommandContext(ctx, "bin/cms-api")
 	command.Env = probeEnvironmentWithOrigin(os.Environ(), databaseURL, address, origin)
+
+	if adminExportPath != "" {
+		command.Env = append(command.Env, "CMS_ADMIN_EXPORT_PATH="+adminExportPath)
+	}
 
 	output, err := command.StdoutPipe()
 	if err != nil {

@@ -1,0 +1,32 @@
+enum PostKind {
+  SHORT
+  LONG
+}
+
+input AdminPostFilter {
+  locale: Locale!
+  search: String
+  kind: PostKind
+  published: Boolean
+  authorId: UUID
+  tagId: UUID
+}
+
+type AdminPostListEntry {
+  id: UUID!
+  updatedAt: Time!
+  title: String!
+  slug: String!
+  kind: PostKind!
+  published: Boolean!
+}
+
+type AdminPostListPage {
+  entries: [AdminPostListEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+extend type Query {
+  adminPosts(filter: AdminPostFilter!, first: Int!, after: String): AdminPostListPage
+}

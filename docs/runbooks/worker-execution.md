@@ -293,3 +293,44 @@ worker defaults and actual SQL/Ory jobs, without runtime tuning or forced GC. Th
 [report and raw observations](../reports/p03-worker-resource.md) cover60 identity jobs and include
 binary SHA, counts, elapsed time, five memory samples and limitations. Sampled heap/goroutines
 are not continuous peaks. Worker future kinds and the complete API mix need their own evidence.
+
+## Post autosave retention
+
+Run `cms-worker retention` as a separate private process with the
+[retention PostgreSQL role](worker-database-role.md#private-post-retention-role).
+Use `CMS_WORKER_DATABASE_URL` or `CMS_WORKER_DATABASE_URL_FILE`, set
+`CMS_ENV` explicitly, and use the same lease, startup and polling time
+settings as the identity worker. The retention command rejects Ory Admin
+settings and opens two connections, one for claim and pruning and one
+for heartbeat. The default `cms-worker` command still runs identity jobs.
+
+Readiness checks both connections before any claim. On SIGTERM, the process
+cancels and joins active work. After an abrupt termination PostgreSQL releases
+the blocked transaction, and a replacement process can reclaim the attempt
+after the stored lease expires. The retained job attempts record the expired
+and successful outcomes. Poll failures expose only numeric job kind, phase
+and count. Run the native process tests with
+`task test:integration:ory -- -race -run ^TestPostRetentionProcess`.
+
+## Media verification process
+
+Start the private media process with `cms-worker media`. Use the dedicated
+media PostgreSQL role and normal CMS_WORKER database and lease settings.
+Set CMS_WORKER_S3_ENDPOINT, CMS_WORKER_S3_REGION,
+CMS_WORKER_S3_ACCESS_KEY_ID and CMS_WORKER_S3_SECRET_ACCESS_KEY. Set
+CMS_WORKER_S3_UPLOAD_BUCKET for source objects and CMS_WORKER_S3_BLOB_BUCKET
+for final objects. Production requires HTTPS. Give the worker read access
+to accepted source objects and conditional PUT/HEAD access to final blobs.
+The worker does not accept Ory credentials.
+
+The process checks the schema and exact grants before polling. It uses a
+second connection for heartbeat. Verified bytes are written to S3 before
+PostgreSQL registration. A known invalid image settles as FAILED while
+storage interruptions can be reclaimed after lease expiry within the
+five-attempt budget.
+
+Run `task test:integration:media-worker` in the Dev Container. The
+restart test holds the blob row lock until the killed worker's lease
+expires, since PostgreSQL may finish an in-flight statement after its
+client dies. The restarted process must reuse the existing S3 version
+and commit exactly one media registration.

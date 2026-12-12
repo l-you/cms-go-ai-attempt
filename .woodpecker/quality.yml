@@ -76,6 +76,7 @@ steps:
     commands:
       - npm install --global pnpm@11.22.0
       - pnpm install --frozen-lockfile
+      - pnpm --filter @revotale/cms-admin exec graphql-codegen --config codegen.json --check
       - pnpm exec biome format .
       - pnpm exec biome check --error-on-warnings .
       - node tools/frontend/check.ts

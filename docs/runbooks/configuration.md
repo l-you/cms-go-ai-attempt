@@ -68,3 +68,44 @@ Host parsing reference: https://url.spec.whatwg.org/#ends-in-a-number-checker
 
 What: explicit typed auth origins and bounded timeout, plus matching owned process environments.
 Why: prevent browser origin rewriting, accidental Admin wiring and unbounded provider waits.
+
+## Temporary media storage
+
+Provide all five settings together to enable the GraphQL upload mutations.
+An empty set leaves both mutations unavailable. A partial set fails startup.
+
+- `CMS_MEDIA_S3_ENDPOINT` is the pathless S3 endpoint visible to the API and
+  the browser receiving the signed URL. Production requires HTTPS. Static admin
+  CSP permits this exact origin only for connections; configure bucket CORS
+  separately for the administration origin and signed PUT headers.
+- `CMS_MEDIA_S3_BUCKET` names the temporary upload bucket.
+- `CMS_MEDIA_S3_REGION` is the signing region.
+- `CMS_MEDIA_S3_ACCESS_KEY_ID` and `CMS_MEDIA_S3_SECRET_ACCESS_KEY` supply the
+  bucket credentials. The API redacts these in formatted configuration.
+
+What: explicit configuration for signing temporary PUTs and reading object metadata.
+Why: keep upload bodies in object storage and make incomplete configuration fail at startup.
+
+## Private media download storage
+
+Provide all five settings together to enable mediaDownload:
+
+- CMS_MEDIA_DOWNLOAD_S3_ENDPOINT: pathless browser-visible S3 origin; HTTPS
+  is required in production. No URL credentials, query or path are accepted.
+- CMS_MEDIA_DOWNLOAD_S3_BUCKET: private final blob bucket, separate from the
+  temporary upload bucket.
+- CMS_MEDIA_DOWNLOAD_S3_REGION: signing region.
+- CMS_MEDIA_DOWNLOAD_S3_ACCESS_KEY_ID and CMS_MEDIA_DOWNLOAD_S3_SECRET_ACCESS_KEY:
+  a dedicated identity with only s3:GetObject on that bucket's blob prefix.
+
+These settings do not inherit upload or worker credentials. A partial set
+fails initialization; an absent set keeps delivery explicitly unavailable.
+The API signs GET URLs only and performs no S3 object request for a grant.
+Its read identity needs neither ListBucket nor PutObject/DeleteObject.
+Use ordinary regional/path-style S3-compatible storage; special S3 Express
+endpoint/session modes are not implemented. Keep bucket public access off.
+
+Production credential permissions must be verified on the target storage
+before cutover; local RustFS fixtures use isolated synthetic credentials.
+No production access or policy update has been performed. Browser image
+presentation/CSP and final-bucket CORS configuration remain the next slice.

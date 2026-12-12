@@ -70,6 +70,9 @@ func TestArchitectureActualAPIPublicAdapters(t *testing.T) {
 		prefix + "postgres":        true,
 		prefix + "postgres/sqlgen": true,
 		prefix + "ory/session":     true,
+		prefix + "idnahost":        true,
+		prefix + "markdown":        true,
+		prefix + "s3":              true,
 	}
 	seen := make(map[string]bool)
 
@@ -83,4 +86,7 @@ func TestArchitectureActualAPIPublicAdapters(t *testing.T) {
 
 	assert.Contains(t, seen, prefix+"postgres")
 	assert.Contains(t, seen, prefix+"ory/session")
+	assert.Contains(t, seen, prefix+"markdown")
+	assert.Contains(t, seen, prefix+"idnahost")
+	assert.Contains(t, seen, prefix+"s3")
 }

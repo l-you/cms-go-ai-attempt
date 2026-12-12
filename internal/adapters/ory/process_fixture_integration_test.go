@@ -44,16 +44,18 @@ func startOryFixture(t *testing.T) *oryFixture {
 func startOryFixtureWithSchema(t *testing.T, additionalSchema string, settings ...string) *oryFixture {
 	t.Helper()
 
-	return startOryFixtureProcess(t, additionalSchema, "", settings...)
+	return startOryFixtureProcess(t, additionalSchema, "", "", settings...)
 }
 
-func startOryFixtureProcess(t *testing.T, additionalSchema, smtpAddress string, settings ...string) *oryFixture {
+func startOryFixtureProcess(
+	t *testing.T, additionalSchema, smtpAddress, browserOrigin string, settings ...string,
+) *oryFixture {
 	t.Helper()
 
 	root, err := filepath.Abs("../../..")
 	require.NoError(t, err)
 	directory := t.TempDir()
-	prepareFixtureFiles(t, root, directory, additionalSchema)
+	prepareFixtureFiles(t, root, directory, additionalSchema, browserOrigin)
 
 	database := createFixtureDatabase(t)
 

@@ -14,7 +14,7 @@ func TestExternalLinkCreationSchemaRejectsInvalidResultAndAuditShapes(t *testing
 	for _, scenario := range []struct{ name, statement string }{
 		{name: "unknown link operation", statement: `INSERT INTO public.idempotency_keys
             (actor_id, operation_code, command_id, request_hash)
-            SELECT actor_id, 10, uuidv7(), request_hash FROM public.idempotency_keys`},
+            SELECT actor_id, 12, uuidv7(), request_hash FROM public.idempotency_keys`},
 		{name: "link result on a tag operation", statement: `INSERT INTO public.idempotency_keys
             (actor_id, operation_code, command_id, request_hash, result_external_link_id)
             SELECT receipt.actor_id, 7, uuidv7(), receipt.request_hash, link.id

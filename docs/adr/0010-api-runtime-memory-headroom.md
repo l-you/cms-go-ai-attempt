@@ -32,6 +32,43 @@ setting passed two fresh-process runs at 16,375,808 and 16,404,480 bytes. Each c
 and p99 18.534/24.982 ms. This trades additional collector work for RSS headroom, with
 less pressure than the 9 MiB candidate. No latency threshold was invented or relaxed.
 
+## API build and file-backed memory
+
+After mounting external link edits, procfs samples showed about 10.5 MiB of
+file-backed RSS near the observed kernel peak. Keep `-gcflags=all=-l` for the
+production API build in Taskfile and Woodpecker. The flag disables inlining
+for the API and its dependencies. The worker retains its build settings.
+
+The Linux arm64 binary shrank from 12,452,000 to 11,337,888 bytes. Disabling
+inlining for only the generated GraphQL package or first-party packages saved
+65,536 and 196,608 bytes, respectively. With the existing runtime settings,
+the selected build passed two fresh-process protected-read probes at
+16,068,608 and 15,953,920 bytes VmHWM. Each completed 7,000 correct responses
+at target 100 req/s and concurrency 20. Measurement p99 was 28.583 and 26.647 ms.
+These results cover the protected-read workload. Full P14 remains required.
+
+[Go compiler flags](https://go.dev/src/cmd/compile/doc.go) ·
+[First run](../reports/p04-link-write-protected-noinline.json) ·
+[Repeat run](../reports/p04-link-write-protected-noinline-repeat.json)
+
+## Markdown parser dependency
+
+The protected-read probe exceeded 16 MiB after adding the post draft commands.
+Before changing the adapter, two fresh API processes peaked at 17,121,280 and
+16,891,904 bytes. The Markdown adapter imported the top-level Goldmark package,
+which initializes an HTML renderer. Use the parser package with the same default
+block parsers, inline parsers and paragraph transformers. The API dependency
+graph drops the renderer and the binary shrinks by 65,536 bytes.
+
+After the change, the same 7,000-request probes peaked at 16,596,992 and
+16,691,200 bytes. Measurement p99 was 32.816 and 36.043 ms. This is narrow
+headroom on the protected-read subset. Keep the same P14 acceptance limit and
+measure again with the full mix.
+
+[Baseline repeat](../reports/p05-markdown-protected-before.json) ·
+[First run](../reports/p05-markdown-protected-parser.json) ·
+[Repeat](../reports/p03-protected-provision-resource.json)
+
 ## Compatibility, rollback and limits
 
 There is no database schema or content change. Existing explicit runtime overrides remain
@@ -42,6 +79,18 @@ Rollback restores the prior runtime policy and requires remeasurement; this tag-
 failed under the previous no-soft-target default. Do not hide that failure by restoring a green
 historical report. Every kept/rejected attempt remains in
 [the experiment record](../reports/p04-tag-history-resource.md).
+
+## P07 download wiring measurement (2026-11-19)
+
+After composing the live-file grant path, the unchanged native read probe
+recorded 17,928,192 bytes maximum VmHWM (17.09765625 MiB), exceeding the
+16,777,216-byte gate. All 1000 warm-up and 6000 measured requests succeeded;
+measurement rate was 99.998 req/s with concurrency cap 20. The exact report
+is ../reports/p07-media-download-protected-read-2026-11-19.json.
+This adds evidence, not a revised threshold or a claim of optimization.
+No new smaps attribution was collected in this run. The probe covers its
+existing health/locales/viewer subset; full download/mutation mixing remains
+unverified and must not be inferred from this result.
 
 ## P07 observation coverage and rejected cache experiment (2026-11-19)
 

@@ -1,0 +1,41 @@
+enum PostPublishMode {
+  LOCALE_ONLY
+  LOCALE_AND_SHARED
+}
+
+input PublishPostInput {
+  commandId: UUID!
+  postId: UUID!
+  locale: Locale!
+  expectedSharedRevisionId: UUID!
+  expectedLocaleRevisionId: UUID!
+  mode: PostPublishMode!
+}
+
+type PostPublished {
+  postId: UUID!
+  locale: Locale!
+  sharedRevisionId: UUID!
+  localeRevisionId: UUID!
+  firstPublishedAt: Time!
+}
+
+enum PostPublishRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_UNAVAILABLE
+  STALE_REVISION
+  SHARED_REVISION_REQUIRED
+  EXTERNAL_LINK_UNAVAILABLE
+}
+
+type PostPublishRejected {
+  code: PostPublishRejectionCode!
+}
+
+union PublishPostResult = PostPublished | PostPublishRejected | CommandConflict
+
+extend type Mutation {
+  publishPost(input: PublishPostInput!): PublishPostResult!
+}

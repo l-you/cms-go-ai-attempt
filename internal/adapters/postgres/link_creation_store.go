@@ -165,11 +165,17 @@ func externalLinkCreationParameters(
 	return parameters, auditID, nil
 }
 
+const publishedExternalLinkTarget = "published_post_external_links_live_target_fk"
+
 func externalLinkPersistenceError(cause error) error {
 	databaseError, found := errors.AsType[*pgconn.PgError](cause)
 	if found && databaseError.Code == "23505" &&
 		databaseError.ConstraintName == "external_links_target_url_key" {
 		return errors.Join(application.ErrExternalLinkTargetTaken, connectionError{cause: cause})
+	}
+
+	if found && databaseError.Code == "23001" && databaseError.ConstraintName == publishedExternalLinkTarget {
+		return errors.Join(application.ErrExternalLinkReferenced, connectionError{cause: cause})
 	}
 
 	return fmt.Errorf("persist external link: %w", connectionError{cause: cause})

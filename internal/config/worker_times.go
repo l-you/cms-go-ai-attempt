@@ -39,7 +39,7 @@ func workerTimes(values map[string]string, worker *Worker) error {
 		{"CMS_WORKER_ERROR_WAIT", &worker.ErrorWait, defaultWorkerError, time.Minute},
 		{"CMS_WORKER_STORAGE_TIMEOUT", &worker.StorageTimeout, defaultWorkerStorage, maximumWorkerOperation},
 		{"CMS_WORKER_CLAIM_TIMEOUT", &worker.ClaimTimeout, defaultWorkerClaim, maximumWorkerClaim},
-		{"CMS_WORKER_ORY_TIMEOUT", &worker.OryTimeout, defaultWorkerOry, maximumWorkerOperation},
+		{workerOryTimeoutKey, &worker.OryTimeout, defaultWorkerOry, maximumWorkerOperation},
 		{"CMS_WORKER_STARTUP_TIMEOUT", &worker.StartupTimeout, maximumWorkerOperation, maximumWorkerOperation},
 	} {
 		*bound.target, err = workerDuration(values, bound.key, bound.fallback, bound.maximum)

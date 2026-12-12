@@ -44,14 +44,16 @@ type Limits struct {
 
 // Config is parsed once and passed explicitly to composition roots.
 type Config struct {
-	Authentication     Authentication
-	Environment        Environment
-	ListenAddress      string
-	AdminExportPath    string
-	DatabaseURL        Secret
-	AllowedOrigins     []string
-	PoolMaxConnections int32
-	Limits             Limits
+	MediaDownloadStorage MediaStorage
+	MediaStorage         MediaStorage
+	Authentication       Authentication
+	Environment          Environment
+	ListenAddress        string
+	AdminExportPath      string
+	DatabaseURL          Secret
+	AllowedOrigins       []string
+	PoolMaxConnections   int32
+	Limits               Limits
 }
 
 type fieldError string
@@ -121,10 +123,22 @@ func assemble(values map[string]string, mode Environment) (Config, error) {
 		return Config{}, err
 	}
 
+	storage, err := parseMediaStorage(values, mode)
+	if err != nil {
+		return Config{}, err
+	}
+
+	downloadStorage, err := parseMediaDownloadStorage(values, mode)
+	if err != nil {
+		return Config{}, err
+	}
+
 	return Config{
-		AdminExportPath: values["CMS_ADMIN_EXPORT_PATH"],
-		Authentication:  authentication,
-		Environment:     mode, ListenAddress: values["CMS_LISTEN"], DatabaseURL: database,
+		MediaDownloadStorage: downloadStorage,
+		AdminExportPath:      values["CMS_ADMIN_EXPORT_PATH"],
+		MediaStorage:         storage,
+		Authentication:       authentication,
+		Environment:          mode, ListenAddress: values["CMS_LISTEN"], DatabaseURL: database,
 		AllowedOrigins: origins, PoolMaxConnections: pool, Limits: limits,
 	}, nil
 }

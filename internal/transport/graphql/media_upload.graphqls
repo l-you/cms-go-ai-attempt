@@ -1,0 +1,55 @@
+input CreateMediaUploadInput {
+  commandId: UUID!
+  filename: String!
+  contentType: String!
+  byteLength: Int!
+  checksumSha256: String
+  initialText: MediaUploadInitialTextInput!
+}
+
+input MediaUploadInitialTextInput {
+  locale: Locale!
+  alt: String!
+  description: String
+  caption: String
+}
+
+input FinalizeMediaUploadInput {
+  commandId: UUID!
+}
+
+type MediaUploadCreated {
+  uploadId: UUID!
+  putUrl: String!
+  contentType: String!
+  checksumSha256: String
+  expiresAt: Time!
+}
+
+type MediaUploadFinalized {
+  uploadId: UUID!
+  jobId: UUID!
+}
+
+enum MediaUploadRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_NOT_FOUND
+  EXPIRED
+  OBJECT_MISSING
+  OBJECT_MISMATCH
+  UNAVAILABLE
+}
+
+type MediaUploadRejected {
+  code: MediaUploadRejectionCode!
+}
+
+union CreateMediaUploadResult = MediaUploadCreated | MediaUploadRejected | CommandConflict
+union FinalizeMediaUploadResult = MediaUploadFinalized | MediaUploadRejected
+
+extend type Mutation {
+  createMediaUpload(input: CreateMediaUploadInput!): CreateMediaUploadResult!
+  finalizeMediaUpload(input: FinalizeMediaUploadInput!): FinalizeMediaUploadResult!
+}

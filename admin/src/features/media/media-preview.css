@@ -1,0 +1,13 @@
+[data-slot="media-preview"] {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+[data-slot="media-preview"] img {
+  block-size: auto;
+  max-block-size: 24rem;
+  max-inline-size: 100%;
+  object-fit: contain;
+}

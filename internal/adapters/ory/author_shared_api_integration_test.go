@@ -120,3 +120,25 @@ func nativeSharedTarget(target nativeTranslationTarget) string {
 	return fmt.Sprintf(`{authorId:%q,expectedRevisionId:%q,expectedVersion:%q}`,
 		target.authorID, target.revisionID, target.version)
 }
+
+func TestAuthorSharedNativeGraphQLReturnsReferenced(t *testing.T) {
+	t.Parallel()
+
+	native := startOryFixture(t)
+	editor := native.createPasswordIdentity(t)
+	session := native.loginNative(t, editor)
+	fixture, _ := isolateProvisionCMS(t, native)
+	actor := insertIsolatedMapping(t, fixture, editor, identity.Editor)
+	endpoint, _ := startProvisionAPIProcess(t, fixture)
+	request := authorCreationHTTP{endpoint: endpoint, token: session.token, origin: "", cookies: nil}
+	created := readNativeAuthorReceipt(t, request.reply(t,
+		nativeAuthorCreateQuery(actor, authorCreateClientID, "Referenced author", "Name")))
+
+	post := nativeCreatePostQuery(authorCreateOtherClientID, created.AuthorID, "author-reference")
+	require.Contains(t, string(request.reply(t, post).body), `"__typename":"PostCreated"`)
+
+	target := nativeTranslationTarget{authorID: created.AuthorID, revisionID: created.GlobalRevisionID, version: "1"}
+	retire := fmt.Sprintf(`mutation{retireAuthor(input:{commandId:%q,target:%s})%s}`,
+		translationRestoreCommandID, nativeSharedTarget(target), nativeSharedSelection)
+	require.Contains(t, string(request.reply(t, retire).body), `"code":"REFERENCED"`)
+}

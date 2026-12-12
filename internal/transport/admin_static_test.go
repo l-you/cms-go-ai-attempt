@@ -50,7 +50,7 @@ func exportedAdmin() fstest.MapFS {
 func TestStaticAdminRouteUsesOnlyManifestEntries(t *testing.T) {
 	t.Parallel()
 
-	admin, err := transport.NewStaticAdmin(exportedAdmin())
+	admin, err := transport.NewStaticAdmin(exportedAdmin(), "", "")
 	require.NoError(t, err)
 
 	other := http.HandlerFunc(func(writer http.ResponseWriter, _ *http.Request) {
@@ -124,7 +124,7 @@ func TestStaticAdminRejectsIncompleteOrChangedBundle(t *testing.T) {
 	} {
 		bundle := exportedAdmin()
 		change(bundle)
-		_, err := transport.NewStaticAdmin(bundle)
+		_, err := transport.NewStaticAdmin(bundle, "", "")
 		require.Error(t, err)
 	}
 }
@@ -134,7 +134,7 @@ func TestStaticAdminRevalidatesByContentDigest(t *testing.T) {
 
 	bundle := exportedAdmin()
 	bundle["index.html"].ModTime = time.Unix(1_700_000_000, 0)
-	admin, err := transport.NewStaticAdmin(bundle)
+	admin, err := transport.NewStaticAdmin(bundle, "", "")
 	require.NoError(t, err)
 
 	request := httptest.NewRequestWithContext(t.Context(), http.MethodGet, adminHome, nil)

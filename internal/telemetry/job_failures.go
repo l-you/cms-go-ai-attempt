@@ -9,22 +9,34 @@ import (
 	"github.com/RevoTale/cms-go/internal/core/jobs"
 )
 
-const identityFailurePhases = 3
+const jobFailurePhases = 3
 
-// JobFailures aggregates only the six identity kind/phase combinations without retaining causes.
+const reportedWorkerKindCount = 4
+
+func reportedWorkerKinds() [reportedWorkerKindCount]jobs.Kind {
+	return [reportedWorkerKindCount]jobs.Kind{
+		jobs.ProvisionIdentity, jobs.DeactivateIdentity, jobs.PrunePostAutosaves, jobs.VerifyMediaUpload,
+	}
+}
+
+// JobFailures aggregates known worker kind/phase combinations without retaining causes.
 type JobFailures struct {
-	counts [2 * identityFailurePhases]atomic.Uint64
+	counts [reportedWorkerKindCount * jobFailurePhases]atomic.Uint64
 }
 
 // ReportFailure records locally without I/O, locks, allocation or retaining private diagnostics.
 func (reporter *JobFailures) ReportFailure(kind jobs.Kind, phase application.JobPollPhase, _ error) {
-	if (kind != jobs.ProvisionIdentity && kind != jobs.DeactivateIdentity) ||
-		phase < application.PollQuarantine || phase > application.PollExecution {
+	if phase < application.PollQuarantine || phase > application.PollExecution {
 		return
 	}
 
-	index := int(kind-jobs.ProvisionIdentity)*identityFailurePhases + int(phase-application.PollQuarantine)
-	reporter.counts[index].Add(1)
+	for index, candidate := range reportedWorkerKinds() {
+		if kind == candidate {
+			reporter.counts[index*jobFailurePhases+int(phase-application.PollQuarantine)].Add(1)
+
+			return
+		}
+	}
 }
 
 // Flush emits bounded numeric observations outside the polling/execution goroutine.
@@ -36,7 +48,7 @@ func (reporter *JobFailures) Flush(ctx context.Context, logger *slog.Logger) {
 		}
 
 		logger.WarnContext(ctx, "worker.poll_failures",
-			"kind", int(jobs.ProvisionIdentity)+index/identityFailurePhases,
-			"phase", int(application.PollQuarantine)+index%identityFailurePhases, "count", count)
+			"kind", int(reportedWorkerKinds()[index/jobFailurePhases]),
+			"phase", int(application.PollQuarantine)+index%jobFailurePhases, "count", count)
 	}
 }

@@ -1,0 +1,69 @@
+input PostHistoryScope {
+  postId: UUID!
+  locale: Locale
+}
+
+input PostHistoryRevisionSelector {
+  scope: PostHistoryScope!
+  revisionId: UUID!
+}
+
+enum PostRevisionOrigin {
+  HUMAN
+  AI
+  IMPORT
+}
+
+enum PostRevisionSaveKind {
+  AUTOSAVE
+  MANUAL
+  RESTORE
+  PUBLISH
+}
+
+type PostHistoryEntry {
+  revisionId: UUID!
+  sequence: String!
+  createdAt: Time!
+  origin: PostRevisionOrigin!
+  saveKind: PostRevisionSaveKind!
+  sourceRevisionId: UUID
+  sourceChangeId: UUID
+  isCurrentDraft: Boolean!
+  isCurrentPublished: Boolean!
+}
+
+type PostHistoryPage {
+  entries: [PostHistoryEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+type PostSharedHistorySnapshot {
+  authorIds: [UUID!]!
+  tagIds: [UUID!]!
+  attachmentId: UUID
+}
+
+type PostLocalizedHistorySnapshot {
+  locale: Locale!
+  title: String!
+  markdown: String!
+  slug: String!
+  seoTitle: String
+  seoDescription: String
+  seoMediaId: UUID
+  sourceRevisionId: UUID
+}
+
+type AdminPostRevision {
+  revisionId: UUID!
+  sequence: String!
+  shared: PostSharedHistorySnapshot
+  localized: PostLocalizedHistorySnapshot
+}
+
+extend type Query {
+  adminPostHistory(scope: PostHistoryScope!, first: Int! = 20, after: String): PostHistoryPage!
+  adminPostRevision(selector: PostHistoryRevisionSelector!): AdminPostRevision
+}

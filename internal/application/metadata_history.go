@@ -50,6 +50,13 @@ func readMetadataHistory(
 		return MetadataHistoryPage{}, err
 	}
 
+	return readAuthorizedMetadataHistory(ctx, request, list)
+}
+
+func readAuthorizedMetadataHistory(
+	ctx context.Context, request metadataHistoryRequest,
+	list func(context.Context, MetadataHead, int32) ([]MetadataHistoryEntry, error),
+) (MetadataHistoryPage, error) {
 	limit, valid := metadataPageLimit(request.first, request.maximum)
 	if !valid || !request.scope.valid() {
 		return MetadataHistoryPage{}, errInvalidMetadataHistoryPage

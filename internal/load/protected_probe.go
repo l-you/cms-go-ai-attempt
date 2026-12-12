@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/netip"
 	"net/url"
+	"path/filepath"
 	"strconv"
 	"time"
 )
@@ -19,11 +20,13 @@ var errProtectedProbe = errors.New("protected probe requires a local provider, m
 type ProtectedProbe struct {
 	OryPublicOrigin string
 	Expected        ExpectedViewer
+	AdminExportPath string
 }
 
 // Validate rejects external or noncanonical provider destinations before launching any process.
 func (probe ProtectedProbe) Validate() error {
-	if !probe.Expected.valid() || !validProbeOrigin(probe.OryPublicOrigin) {
+	if !probe.Expected.valid() || !validProbeOrigin(probe.OryPublicOrigin) ||
+		(probe.AdminExportPath != "" && !filepath.IsAbs(probe.AdminExportPath)) {
 		return errProtectedProbe
 	}
 
@@ -73,7 +76,7 @@ func RunProtectedProbe(
 	ctx, cancel := context.WithTimeout(parent, protectedProbeTimeout)
 	defer cancel()
 
-	api, err := startAPIWithOrigin(ctx, databaseURL, probe.OryPublicOrigin)
+	api, err := startAPIWithOrigin(ctx, databaseURL, probe.OryPublicOrigin, probe.AdminExportPath)
 	if err != nil {
 		return report, err
 	}
@@ -85,8 +88,13 @@ func RunProtectedProbe(
 		bounded.Timeout = requestTimeout
 	}
 
+	scope := "P03 protected feasibility: equal live/ready/publicLocales/viewer; full CMS mix pending"
+	if probe.AdminExportPath != "" {
+		scope = "P04 protected reads with Next export mounted: equal live/ready/publicLocales/viewer; full CMS mix pending"
+	}
+
 	report, runErr := api.measureWith(ctx, measurementPlan{
-		scope:  "P03 protected feasibility: equal live/ready/publicLocales/viewer; full CMS mix pending",
+		scope:  scope,
 		client: &bounded,
 		workload: func(ctx context.Context, client *http.Client, address string, seconds int) (Workload, error) {
 			return RunProtectedWorkload(ctx, client, address, seconds, probe.Expected)

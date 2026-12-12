@@ -1,0 +1,12 @@
+input MediaDownloadSelector {
+  id: UUID!
+}
+
+type MediaDownloadGrant {
+  url: String!
+  expiresAt: Time!
+}
+
+extend type Query {
+  mediaDownload(selector: MediaDownloadSelector!): MediaDownloadGrant
+}

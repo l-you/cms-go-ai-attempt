@@ -8,8 +8,11 @@ import (
 type metadataSubject uint8
 
 const (
-	authorMetadataSubject metadataSubject = 1
-	tagMetadataSubject    metadataSubject = 2
+	authorMetadataSubject       metadataSubject = 1
+	tagMetadataSubject          metadataSubject = 2
+	externalLinkMetadataSubject metadataSubject = 3
+	postMetadataSubject         metadataSubject = 4
+	mediaMetadataSubject        metadataSubject = 5
 )
 
 type metadataReadScope struct {
@@ -21,6 +24,6 @@ type metadataReadScope struct {
 func (scope metadataReadScope) valid() bool {
 	canonical, _ := locale.Parse(string(scope.locale))
 
-	return (scope.subject == authorMetadataSubject || scope.subject == tagMetadataSubject) &&
+	return metadataHistoryFormat(scope.subject) != "" &&
 		scope.id.IsV7() && scope.locale == canonical
 }

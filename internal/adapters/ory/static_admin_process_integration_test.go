@@ -4,6 +4,7 @@ package ory_test
 
 import (
 	"context"
+	"crypto/rand"
 	"crypto/sha256"
 	"fmt"
 	"net/http"
@@ -36,7 +37,18 @@ func TestStaticAdminExecutableServesConfiguredBundle(t *testing.T) {
 	require.NoError(t, os.WriteFile(filepath.Join(bundle, "cms-admin.json"), []byte(manifest), fixturePermissions))
 
 	fixture := startOryFixture(t)
-	endpoint, _ := startProvisionAPIProcess(t, fixture, "CMS_ADMIN_EXPORT_PATH="+bundle)
+
+	const storageOrigin = "https://objects.example.test:9443"
+
+	endpoint, _ := startProvisionAPIProcess(t, fixture, "CMS_ADMIN_EXPORT_PATH="+bundle,
+		"CMS_MEDIA_S3_ENDPOINT="+storageOrigin, "CMS_MEDIA_S3_BUCKET=browser-test",
+		"CMS_MEDIA_S3_REGION=us-east-1", "CMS_MEDIA_S3_ACCESS_KEY_ID="+rand.Text(),
+		"CMS_MEDIA_S3_SECRET_ACCESS_KEY="+rand.Text(),
+		"CMS_MEDIA_DOWNLOAD_S3_ENDPOINT=https://images.example.test:9443",
+		"CMS_MEDIA_DOWNLOAD_S3_BUCKET=browser-final", "CMS_MEDIA_DOWNLOAD_S3_REGION=us-east-1",
+		"CMS_MEDIA_DOWNLOAD_S3_ACCESS_KEY_ID="+rand.Text(),
+		"CMS_MEDIA_DOWNLOAD_S3_SECRET_ACCESS_KEY="+rand.Text())
+	assertStaticAdminUploadPolicy(t, endpoint, storageOrigin)
 	reply := fixture.response(t, endpoint+"/admin/")
 	assert.Equal(t, http.StatusOK, reply.status)
 	assert.Equal(t, html, string(reply.body))

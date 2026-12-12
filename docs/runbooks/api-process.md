@@ -33,7 +33,10 @@ and [all experiments](../reports/p04-tag-history-resource.md). Earlier measureme
 used their recorded runtime policy and remain historical evidence.
 
 `task build:api` and Woodpecker build the static API with
-`nopgxregisterdefaulttypes,nethttpomithttp2`. Typed PostgreSQL queries use server-described
+the tags `nopgxregisterdefaulttypes,nethttpomithttp2` and `-gcflags=all=-l`.
+Disabling inlining reduces file-backed API memory in the measured protected-read
+workload. See [ADR-0010](../adr/0010-api-runtime-memory-headroom.md).
+Typed PostgreSQL queries use server-described
 parameter OIDs, which avoids pgx's default Go-type registration. The API listener uses HTTP/1.1
 behind TLS termination, and its Ory clients use custom HTTP/1.1 transports. Ingress can still
 serve HTTP/2 to callers. The private worker build retains its existing flags.

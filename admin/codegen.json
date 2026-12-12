@@ -1,0 +1,17 @@
+{
+  "schema": "../internal/transport/graphql/*.graphqls",
+  "documents": {
+    "src/features/**/*.ts": { "noRequire": true }
+  },
+  "generates": {
+    "src/generated/graphql.ts": {
+      "plugins": ["typescript-operations"],
+      "config": {
+        "enumType": "string-literal",
+        "immutableTypes": true,
+        "strictScalars": true,
+        "scalars": { "UUID": "string", "Time": "string" }
+      }
+    }
+  }
+}

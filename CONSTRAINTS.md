@@ -413,6 +413,38 @@ Q-025 covers golangci `ireturn` for the two GraphQL upload mutation resolvers.
 - Authority. Owner delegation recorded in Q-021 on 2026-11-18.
 - Owner. Project maintainer. Expiry. 2027-02-04.
 
+Q-026 covers golangci `ireturn` for GraphQL media translation writes.
+
+- Evidence. Default-all lint reports `AddMediaLocale`, `EditMediaTranslation`,
+  `RestoreMediaTranslation` and `applyMediaTranslation` return the generated
+  `model.MediaTranslationResult` interface. gqlgen requires the three public
+  signatures. The shared method assembles that same union for all three.
+- Scope. Only these four signatures and their exact diagnostic in
+  `internal/transport/graphql/media_translation_resolver.go`.
+- Authority. Owner delegation recorded in Q-021 on 2026-11-18.
+- Owner. Project maintainer. Expiry. 2027-02-04.
+
+Q-027 covers golangci `ireturn` for GraphQL media deletion.
+
+- Evidence. Default-all lint reports `DeleteMedia returns interface
+  (github.com/RevoTale/cms-go/internal/transport/graphql/model.DeleteMediaResult)`.
+  gqlgen requires the result union for accepted, rejected and conflicting commands.
+- Scope. Only that exact diagnostic in
+  `internal/transport/graphql/media_delete_resolver.go`.
+- Authority. Owner delegation recorded in Q-021 on 2026-11-18.
+- Owner. Project maintainer. Expiry. 2027-02-04.
+
+Q-028 covers the generated UUID contract in the upload status resolver.
+
+- Evidence. gqlgen QueryResolver requires `github.com/google/uuid.UUID`
+  for the upload ID argument and uses pointers to that same concrete type
+  for nullable job and media IDs. The default dependency guard rejects
+  that import from its GraphQL list.
+- Scope. Only the exact depguard diagnostic for `github.com/google/uuid`
+  in `internal/transport/graphql/media_upload_status_resolver.go`.
+- Authority. Owner delegation recorded in Q-021 on 2026-11-18.
+- Owner. Project maintainer. Expiry. 2027-02-04.
+
 Q-029 covers Biome default exports for the media library Next.js route.
 
 - Evidence. Strict lint rejects the default export in admin/src/app/media/page.tsx.

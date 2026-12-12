@@ -119,3 +119,30 @@ Error wait must be at least idle wait. These are configuration bounds, not a suc
 guarantee: storage/provider work may be canceled and durable dispatch evidence remains authoritative.
 The private executable applies this contract before work; see the worker execution runbook for
 actual process evidence and the separate identity resource report.
+
+## Private post retention role
+
+[post-retention-worker.sql](../../db/roles/post-retention-worker.sql) is the
+grant manifest for a separate restricted LOGIN. Apply Atlas through
+`20261113001900` before applying this template. It grants schema usage,
+four Atlas readiness columns, and EXECUTE on three fixed-kind functions
+for claim, heartbeat and a leased prune batch. The SQL routines restrict
+claims to kind 12 and take the prune target from the stored job payload.
+
+Startup readiness checks the exact grants and Atlas head. It rejects owner
+credentials, memberships, table access outside Atlas, missing functions and
+unexpected privileged routines. Two separate connections are required where
+the private process supervises a lease. Run the real PostgreSQL checks with
+`task test:integration -- -race -run ^TestPostRetentionWorker`.
+
+## Media verification completion
+
+Atlas migration 20261113002900 adds the immutable upload completion receipt
+and the restricted completion function. Apply
+[the media role template](../../db/roles/media-worker.sql) only to a dedicated
+private media login after Atlas 20261113003000. It grants schema/revision
+readiness access and permits claiming, renewing, loading accepted work,
+completing and failing kind-11 tasks through named functions. The role
+cannot directly read or write jobs, uploads, blobs and media, call the shared
+lease helpers or invoke retention actions. The media process validates the exact role
+grant profile before polling, with a separate check on each connection.

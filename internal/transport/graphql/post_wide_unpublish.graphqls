@@ -1,0 +1,49 @@
+input ObservedPostLocaleInput {
+  locale: Locale!
+  localeRevisionId: UUID!
+}
+
+input UnpublishAllPostLocalesInput {
+  commandId: UUID!
+  postId: UUID!
+  expectedSharedRevisionId: UUID!
+  expectedLocales: [ObservedPostLocaleInput!]!
+}
+
+type PostWideUnpublished {
+  postId: UUID!
+  sharedRevisionId: UUID!
+  firstPublishedAt: Time!
+  locales: [WithdrawnPostLocale!]!
+}
+
+type WithdrawnPostLocale {
+  locale: Locale!
+  localeRevisionId: UUID!
+}
+
+union UnpublishAllPostLocalesResult = PostWideUnpublished | PostUnpublishRejected | CommandConflict
+
+extend type Mutation {
+  unpublishAllPostLocales(input: UnpublishAllPostLocalesInput!): UnpublishAllPostLocalesResult!
+}
+
+type AdminPostPublication {
+  postId: UUID!
+  sharedRevisionId: UUID!
+  locales: [AdminPostPublicationLocale!]!
+}
+
+type AdminPostPublicationLocale {
+  locale: Locale!
+  localeRevisionId: UUID!
+  enabled: Boolean!
+}
+
+input AdminPostPublicationSelector {
+  postId: UUID!
+}
+
+extend type Query {
+  adminPostPublication(selector: AdminPostPublicationSelector!): AdminPostPublication
+}

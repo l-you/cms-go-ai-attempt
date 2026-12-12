@@ -19,7 +19,7 @@ job/receipt/audit writes while keeping worker transitions and retained history i
 | author revisions and metadata changes | SELECT columns needed by acceptance checks, including metadata command scope; INSERT immutable snapshots and change |
 | tags and tag revisions | SELECT fields needed by acceptance, search and history; INSERT heads and immutable snapshots including retirement; UPDATE shared identifier/head/timestamps |
 | tag_translations and revisions | SELECT exact-locale title and revision fields; INSERT localized heads and snapshots; UPDATE title/origin/version/current revision |
-| search_documents | SELECT projection inputs; INSERT and UPDATE derived author/tag fields; table-level DELETE for projection removal |
+| search_documents | SELECT projection inputs; INSERT and UPDATE derived post/author/tag fields; table-level DELETE for projection removal |
 | job_attempts | SELECT job_id/attempt_number/finished_at/outcome only |
 | Atlas history | SELECT version/applied/total/error |
 | Schemas | USAGE public and atlas_schema_revisions |
@@ -67,6 +67,43 @@ matrix, including PUBLIC privileges and grant options. It also checks required c
 unexpected sequence privileges, executable user SECURITY DEFINER functions and denied worker
 function signatures. A table/column disappearing cannot silently shrink the expected matrix.
 It performs no role creation, grants, migrations or provider calls.
+
+External link history adds column-level SELECT on `created_at` in
+`external_link_revisions` and `external_link_translation_revisions`. Apply these two
+read grants to the approved existing API role before starting an updated API. The
+startup probe rejects a role missing either grant.
+
+External link restore requires column-level UPDATE on `external_links` (`target_url`,
+`row_version`, `current_revision_id`, `updated_at`, `deleted_at`) and on
+`external_link_translations` (`title`, `origin`, `row_version`, `current_revision_id`).
+It also adds `deleted_at` to the existing INSERT grant on `external_link_revisions`.
+External link edits add SELECT on `external_link_translations.origin` for the deferred
+receipt check. The locale registry uses an advisory lock and needs no API write grant.
+Apply these exact deltas to the approved existing role before starting the updated API.
+Identity, locale keys and existing snapshots remain protected from updates.
+
+The post search writer reads `created_at` from both post revision tables.
+It inserts POST source IDs and SEO text into `search_documents` and updates
+the existing document's source revision IDs and SEO text. Apply those column
+grants from the template after Atlas `20261113001400`. The API readiness
+probe requires the same effective privileges.
+
+Protected publication also reads `posts.created_at` and
+`post_slugs.is_draft`. It writes only `posts.published_global_revision_id`,
+`posts.first_published_at`, `post_translations.published_revision_id`,
+`post_slugs.is_published` and `post_slugs.redirect_slug` beyond the existing
+draft grants. Apply the explicit publication receipt SELECT and INSERT grants
+from the template. Receipt UPDATE and DELETE remain unavailable. Apply these
+grants to the approved API role after the matching Atlas migrations.
+
+Post history adds column-level SELECT on `post_changes.source_change_id`,
+`post_global_revisions.post_id` and
+`post_translation_revisions.source_revision_id`. The readiness matrix
+includes these grants. History queries do not mutate snapshots or select
+Ory account data.
+
+
+
 
 internal/api.Run calls this probe before listening. Runtime HTTP readiness checks the Atlas
 revision. The process test verifies refusal with the migration owner login and successful
@@ -156,3 +193,140 @@ before deploying this build. Restore the previous grant matrix before rolling ba
 Verify the grant template and regenerated readiness query together in a disposable
 database. The link creation integration tests cover replay, actor locking, deferred
 commit failure, and denied mutations of history and the registry.
+
+### Post editor draft read grants
+
+The editor read adds column-level SELECT on the shared and localized published
+pointers and localized revision title, Markdown, slug and SEO fields. Publication
+updates remain outside this role. Apply the matching API role template before
+starting the new binary. Restore the matching previous grants on rollback.
+This changes privileges on existing columns and requires no schema migration.
+
+### Editorial post list grants
+
+The post list adds column-level SELECT on `post_translation_revisions.post_kind`,
+`post_global_revision_authors.author_id` and `post_global_revision_tags.tag_id`.
+Apply the matching API role template and use the same revision of the exact
+readiness check. Restore the previous grant matrix on binary rollback.
+
+The shared editor projection additionally requires column-level SELECT on the
+shared revision's `attachment_id` and both relation tables' `position`.
+The read uses the same statement as the localized draft. The matching role
+template and readiness manifest must be deployed together.
+
+The published route query additionally needs column-level SELECT on
+`post_slugs` (locale, normalized slug, post ID, published flag, redirect slug)
+and `posts.first_published_at`. Apply the matching role template and readiness
+manifest together. The runtime role receives no route writes here.
+
+### Post restore grants
+
+Post restore needs column-level reads of historical reference positions and
+relation counts, inserts of source provenance on new revisions and changes,
+and scoped SELECT and INSERT on `post_restore_receipts`. The receipt trigger
+writes audit in the same transaction. Apply Atlas migration
+`20261113001500` before applying the matching role template and starting the
+binary with the regenerated readiness probe. Use the previous grant matrix
+when rolling back the binary. Preserve accepted revisions and receipts.
+
+### Retained route grants
+
+Apply Atlas `20261113002000` before the API role template for this build.
+Publication and exact-locale withdrawal read and update `post_slugs.is_retained`
+using a column grant. The API still has no DELETE on the slug registry.
+Restore the previous exact grant matrix for a binary rollback. The prior
+binary cannot manage retained route transitions after withdrawal is enabled,
+so keep the updated route writer active until such rows are reconciled.
+
+### Exact-locale withdrawal receipts
+
+Apply Atlas `20261113002100` before installing this API role template.
+The role gets only scoped receipt reads and inserts. The deferred
+acceptance check requires the matching withdrawal marker, protected
+route and search transition before commit. The receipt trigger writes
+audit operation 17. Preserve the receipts when rolling back the API
+binary. Retention keeps their referenced revisions for exact replay.
+
+### Whole-post withdrawal receipts
+
+Apply Atlas `20261113002200` before applying the matching API role template.
+The role writes one receipt and its locale rows and reads them for replay.
+The publication writer can read and clear `post_translations.wide_withdrawal_id`
+when it republishes a locale. Deferred checks bind the whole batch to the
+receipt, the retained slugs, and the absence of public heads and search
+projections. Audit uses operation 18 and action 30.
+
+Keep both receipt tables and their revision references during rollback.
+Binaries predating this schema cannot clear the new marker on republication.
+Keep the matching writer active, or reconcile and rehearse a binary and schema
+rollback before resuming writes.
+
+### Live post reference key
+
+Atlas `20261113002300` adds the computed live post key and replaces the
+internal link FK with a restrictive FK against that key. The API grants
+stay the same. Existing link inserts use the checked true default.
+
+Rehearse the rewrite of `posts` and validation of the existing link
+table before production. Inspect for retained links already pointing
+to soft-deleted posts before applying the migration to imported data.
+Resolve any such rows through the import review. The migration rejects
+inconsistent links rather than losing history.
+
+### Post deletion receipts
+
+Apply Atlas `20261113002400` and install the matching API role grants.
+The role selects and inserts receipt columns. Its insert activates one
+trigger scoped to the receipt's post. The trigger is owned by the schema
+owner and executable by neither the API login nor PUBLIC. The login
+keeps its existing prohibition on direct slug deletion or updates to
+`posts.deleted_at`. Deferred validation and the audit check fail closed
+if a receipt can leave any public state or an audit lacks its receipt.
+
+### Media upload intent grants
+
+Atlas `20261113002700` adds the media upload declaration. Reapply the
+API role manifest after the migration and before starting the matching
+binary. It includes column-level INSERT for declarations and SELECT
+for receipt fields. The API readiness probe requires those exact
+grants. The API has no UPDATE or DELETE grant on upload intents at this
+stage.
+
+Atlas `20261113002800` adds column-level INSERT for a finalization
+observation and SELECT for its receipt. Reapply the role manifest
+before starting the matching binary. The API uses the receipt insert to
+transition the upload and enqueue job 11 atomically. It cannot execute
+the trigger functions or update the upload directly.
+
+The finalization service reads the declaration length, MIME, optional
+SHA-256 and verification job ID before deciding whether to call S3.
+The exact SELECT manifest includes those columns. Reapply the updated
+manifest for existing API roles before starting this build.
+
+## Public media metadata
+
+Refresh the API column grants from the reviewed template before starting an
+API build that exposes publicMedia. Startup validates the exact grants.
+The query needs the live media ID and blob relationship, approved image
+metadata, and current locale text. The public projection never returns
+object keys, creators or history.
+Protected editorial lookups additionally need the current revision token
+and the named historical text snapshot columns. ManageMedia authority is
+checked before those queries. The API role still has no blob-key or creator
+access for media and no media-text write grants at this checkpoint.
+
+## Private file grant identity
+
+The mediaDownload build additionally requires SELECT(sha256_digest) on
+media_blobs. It reconstructs the core content-addressed key from this exact
+32-byte digest and the existing bounded byte length. SELECT(object_key),
+creator access and blob writes remain forbidden. Startup now rejects a
+missing digest privilege or an extra object_key privilege.
+
+Reapply the reviewed API role manifest before starting this build. There
+is no new schema/data migration. Grant and binary versions must match:
+rollback to the preceding build also reapplies its preceding manifest,
+removing the added digest grant, because exact readiness rejects extras.
+Perform this as a controlled maintenance/cutover step; no production role
+has been modified. PostgreSQL acceptance proves the restricted role can
+read a live blob without translated text and cannot read retired media.

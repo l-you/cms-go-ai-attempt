@@ -17,6 +17,12 @@ func (root *resolver) Mutation() generated.MutationResolver {
 		provisioning: root.provisioning, authority: root.authority, authorCreation: root.authorCreation,
 		authorTranslation: root.authorTranslation, authorShared: root.authorShared,
 		tagCreation: root.tagCreation, tagWrites: root.tagWrites,
+		linkCreation: root.linkCreation, linkRestore: root.linkRestore,
+		linkWrite: root.linkWrite, linkHostMapper: root.linkHostMapper, postDraft: root.postDraft,
+		postCreation: root.postCreation, postSharedDraft: root.postSharedDraft, postPublish: root.postPublish,
+		postRestore: root.postRestore, postUnpublish: root.postUnpublish, postWideUnpublish: root.postWideUnpublish,
+		postDelete: root.postDelete, mediaUploads: root.mediaUploads, mediaTranslation: root.mediaTranslation,
+		mediaDelete: root.mediaDelete,
 	}
 }
 
@@ -28,6 +34,21 @@ type mutationResolver struct {
 	authorShared      *application.AuthorSharedService
 	tagCreation       *application.TagCreationService
 	tagWrites         *application.TagWriteService
+	linkCreation      *application.ExternalLinkCreationService
+	linkRestore       *application.ExternalLinkRestoreService
+	linkWrite         *application.ExternalLinkWriteService
+	postDraft         *application.PostDraftService
+	postCreation      *application.PostCreationService
+	postSharedDraft   *application.PostSharedDraftService
+	postPublish       *application.PostPublishService
+	postRestore       *application.PostRestoreService
+	postUnpublish     *application.PostUnpublishService
+	postWideUnpublish *application.PostWideUnpublishService
+	postDelete        *application.PostDeleteService
+	mediaUploads      MediaUploadServices
+	mediaTranslation  *application.MediaTranslationService
+	mediaDelete       *application.MediaDeleteService
+	linkHostMapper    application.ExternalLinkHostMapper
 }
 
 func (mutation *mutationResolver) ProvisionIdentity(

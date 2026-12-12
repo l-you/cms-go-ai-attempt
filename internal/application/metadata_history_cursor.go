@@ -68,6 +68,12 @@ func metadataHistoryFormat(subject metadataSubject) string {
 		return "1"
 	case tagMetadataSubject:
 		return "tags:1"
+	case externalLinkMetadataSubject:
+		return "links:1"
+	case postMetadataSubject:
+		return "posts:1"
+	case mediaMetadataSubject:
+		return "media:1"
 	default:
 		return ""
 	}

@@ -42,7 +42,7 @@ func (service *AdminAuthors) List(
 		return AdminAuthorListPage{}, fmt.Errorf("list editorial authors: %w", err)
 	}
 
-	return AdminAuthorListPage{Entries: page.entries, EndCursor: page.cursor, HasNextPage: page.more}, nil
+	return AdminAuthorListPage(page), nil
 }
 
 func (entry AdminAuthorListEntry) metadataIndexID() identifier.ID { return entry.ID }

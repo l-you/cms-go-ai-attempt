@@ -38,6 +38,20 @@ const (
 	acceptanceBeforeTagSearch
 	acceptanceBeforeTagCreation
 	acceptanceBeforeTagWrite
+	acceptanceBeforePostPublish
+	acceptanceBeforePostSearch
+	acceptanceBeforePostLiveReferences
+	acceptanceBeforePostAuthorReferences
+	acceptanceBeforePublishedLinkReferences
+	acceptanceBeforeMediaUploadIntents
+	acceptanceBeforeUploadFinalization
+	acceptanceBeforeMediaCompletion
+	acceptanceBeforeMediaTranslation
+	acceptanceBeforeMediaInitialText
+	acceptanceBeforeMediaCommands
+	acceptanceBeforeMediaReferences
+	acceptanceBeforeMediaDelete
+	acceptanceBeforeBlobSchedule
 	acceptanceNextMigration
 )
 
@@ -113,31 +127,38 @@ func applyAcceptanceMigrations(t *testing.T, address string, mode acceptanceMigr
 }
 
 func acceptanceMigrationCommand(ctx context.Context, mode acceptanceMigrationMode) *exec.Cmd {
-	switch mode {
-	case acceptanceBeforeAuthorAvatar:
-		return exec.CommandContext(ctx, "./bin/atlas-community",
-			"migrate", "apply", "--env", "local", "--tx-mode", "file", "16")
-	case acceptanceBeforeAuthorTranslation:
-		return exec.CommandContext(ctx, "./bin/atlas-community",
-			"migrate", "apply", "--env", "local", "--tx-mode", "file", "17")
-	case acceptanceBeforeAuthorShared:
-		return exec.CommandContext(ctx, "./bin/atlas-community",
-			"migrate", "apply", "--env", "local", "--tx-mode", "file", "20")
-	case acceptanceBeforeTagSearch:
-		return exec.CommandContext(ctx, "./bin/atlas-community",
-			"migrate", "apply", "--env", "local", "--tx-mode", "file", "22")
-	case acceptanceBeforeTagCreation:
-		return exec.CommandContext(ctx, "./bin/atlas-community",
-			"migrate", "apply", "--env", "local", "--tx-mode", "file", "23")
-	case acceptanceBeforeTagWrite:
-		return exec.CommandContext(ctx, "./bin/atlas-community",
-			"migrate", "apply", "--env", "local", "--tx-mode", "file", "24")
-	case acceptanceNextMigration:
-		return exec.CommandContext(ctx, "./bin/atlas-community",
-			"migrate", "apply", "--env", "local", "--tx-mode", "file", "1")
-	case acceptanceAllMigrations:
-		return exec.CommandContext(ctx, "./bin/atlas-community", "migrate", "apply", "--env", "local", "--tx-mode", "file")
-	default:
+	count, known := map[acceptanceMigrationMode]string{
+		acceptanceBeforeAuthorAvatar:            "16",
+		acceptanceBeforeAuthorTranslation:       "17",
+		acceptanceBeforeAuthorShared:            "20",
+		acceptanceBeforeTagSearch:               "22",
+		acceptanceBeforeTagCreation:             "23",
+		acceptanceBeforeTagWrite:                "24",
+		acceptanceBeforePostPublish:             "41",
+		acceptanceBeforePostSearch:              "42",
+		acceptanceBeforePostLiveReferences:      "51",
+		acceptanceBeforePostAuthorReferences:    "53",
+		acceptanceBeforePublishedLinkReferences: "54",
+		acceptanceBeforeMediaUploadIntents:      "55",
+		acceptanceBeforeUploadFinalization:      "56",
+		acceptanceBeforeMediaCompletion:         "57",
+		acceptanceBeforeMediaTranslation:        "59",
+		acceptanceBeforeMediaInitialText:        "60",
+		acceptanceBeforeMediaCommands:           "61",
+		acceptanceBeforeMediaReferences:         "63",
+		acceptanceBeforeMediaDelete:             "64",
+		acceptanceBeforeBlobSchedule:            "65",
+		acceptanceNextMigration:                 "1",
+		acceptanceAllMigrations:                 "",
+	}[mode]
+	if !known {
 		return nil
 	}
+
+	args := []string{"migrate", "apply", "--env", "local", "--tx-mode", "file"}
+	if count != "" {
+		args = append(args, count)
+	}
+
+	return exec.CommandContext(ctx, "./bin/atlas-community", args...)
 }

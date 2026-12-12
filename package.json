@@ -7,9 +7,11 @@
     "node": "26.8.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
     "@biomejs/biome": "2.5.15",
     "@types/node": "26.6.5",
     "parse5": "8.0.1",
+    "playwright": "1.65.0",
     "typescript": "6.0.3",
     "vitest": "5.0.5"
   }

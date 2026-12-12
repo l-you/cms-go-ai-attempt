@@ -111,6 +111,12 @@ function completed(kind: BrowserFlowKind, payload: Record<string, unknown>): boo
     return isObject(session) && wireValue(session, "active") === true;
   }
 
+  if (kind === "verification") {
+    return (
+      wireValue(payload, "state") === "passed_challenge" && wireValue(payload, "type") === "browser"
+    );
+  }
+
   return (
     kind === "settings" &&
     wireValue(payload, "state") === "success" &&
@@ -163,7 +169,8 @@ async function exchange(context: ClientContext, operation: Exchange): Promise<Br
 
   let response: Response;
   try {
-    response = await context.request(path, options);
+    const { request } = context;
+    response = await request(path, options);
   } catch {
     return failedExchange(signal, "unavailable");
   }

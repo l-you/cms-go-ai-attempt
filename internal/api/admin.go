@@ -10,7 +10,7 @@ import (
 
 var errAdminDirectory = errors.New("cannot open configured static admin export")
 
-func openStaticAdmin(directory string) (*transport.StaticAdmin, func(), error) {
+func openStaticAdmin(directory, uploadOrigin, downloadOrigin string) (*transport.StaticAdmin, func(), error) {
 	if directory == "" {
 		return nil, func() {}, nil
 	}
@@ -22,7 +22,7 @@ func openStaticAdmin(directory string) (*transport.StaticAdmin, func(), error) {
 
 	closeRoot := func() { _ = root.Close() }
 
-	admin, err := transport.NewStaticAdmin(root.FS())
+	admin, err := transport.NewStaticAdmin(root.FS(), uploadOrigin, downloadOrigin)
 	if err != nil {
 		closeRoot()
 

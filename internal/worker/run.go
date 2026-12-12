@@ -10,7 +10,6 @@ import (
 
 	"github.com/RevoTale/cms-go/internal/adapters/ory/admin"
 	"github.com/RevoTale/cms-go/internal/adapters/postgres"
-	"github.com/RevoTale/cms-go/internal/application"
 	"github.com/RevoTale/cms-go/internal/config"
 	"github.com/RevoTale/cms-go/internal/telemetry"
 )
@@ -31,6 +30,17 @@ func Run(ctx context.Context, configuration config.Worker, logger *slog.Logger) 
 		return errWorkerLogger
 	}
 
+	run := func(execution, heartbeat *postgres.WorkerConnection) error {
+		return runIdentityWorker(ctx, configuration, execution, heartbeat, logger)
+	}
+
+	return withWorkerConnections(ctx, configuration, identityWorkerReady, run)
+}
+
+func withWorkerConnections(
+	ctx context.Context, configuration config.Worker, ready func(context.Context, *postgres.WorkerConnection) error,
+	run func(*postgres.WorkerConnection, *postgres.WorkerConnection) error,
+) error {
 	startup, cancel := context.WithTimeout(ctx, configuration.StartupTimeout)
 	defer cancel()
 
@@ -40,30 +50,45 @@ func Run(ctx context.Context, configuration config.Worker, logger *slog.Logger) 
 	}
 	defer pool.Close()
 
-	execution, err := pool.Acquire(startup)
+	execution, err := postgres.AcquireWorkerConnection(startup, pool)
 	if err != nil {
 		return fmt.Errorf("acquire worker execution connection: %w", connectionError{cause: err})
 	}
 	defer execution.Release()
 
-	heartbeat, err := pool.Acquire(startup)
+	heartbeat, err := postgres.AcquireWorkerConnection(startup, pool)
 	if err != nil {
 		return fmt.Errorf("acquire worker heartbeat connection: %w", connectionError{cause: err})
 	}
 	defer heartbeat.Release()
 
-	err = postgres.NewIdentityWorkerReadiness(execution.Conn()).Ready(startup)
+	err = ready(startup, execution)
 	if err != nil {
 		return fmt.Errorf("verify worker authority: %w", err)
 	}
 
-	err = postgres.NewIdentityWorkerReadiness(heartbeat.Conn()).Ready(startup)
+	err = ready(startup, heartbeat)
 	if err != nil {
 		return fmt.Errorf("verify heartbeat authority: %w", err)
 	}
 
 	cancel()
 
+	return run(execution, heartbeat)
+}
+
+func identityWorkerReady(ctx context.Context, connection *postgres.WorkerConnection) error {
+	err := postgres.NewIdentityWorkerReadiness(connection.Conn()).Ready(ctx)
+	if err != nil {
+		return fmt.Errorf("verify identity worker role: %w", err)
+	}
+
+	return nil
+}
+
+func runIdentityWorker(
+	ctx context.Context, configuration config.Worker, execution, heartbeat *postgres.WorkerConnection, logger *slog.Logger,
+) error {
 	directory, err := admin.NewDirectory(configuration.OryAdminOrigin.Value(), configuration.OryTimeout)
 	if err != nil {
 		return fmt.Errorf("compose private directory: %w", err)
@@ -79,9 +104,19 @@ func Run(ctx context.Context, configuration config.Worker, logger *slog.Logger) 
 		return err
 	}
 
+	return runReadyPoller(ctx, poller, &failures, logger)
+}
+
+type workerPoller interface {
+	Run(ctx context.Context) error
+}
+
+func runReadyPoller(
+	ctx context.Context, poller workerPoller, failures *telemetry.JobFailures, logger *slog.Logger,
+) error {
 	logger.InfoContext(ctx, "worker.ready", "schema_version", postgres.SchemaVersion)
 
-	err = runPoller(ctx, poller, &failures, logger)
+	err := runPoller(ctx, poller, failures, logger)
 	if err != nil {
 		return err
 	}
@@ -92,7 +127,7 @@ func Run(ctx context.Context, configuration config.Worker, logger *slog.Logger) 
 }
 
 func runPoller(
-	ctx context.Context, poller *application.IdentityPoller, failures *telemetry.JobFailures, logger *slog.Logger,
+	ctx context.Context, poller workerPoller, failures *telemetry.JobFailures, logger *slog.Logger,
 ) error {
 	completed := make(chan error, 1)
 	go func() { completed <- poller.Run(ctx) }()

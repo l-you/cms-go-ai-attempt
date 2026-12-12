@@ -11,8 +11,9 @@ Required Atlas revision: 20261102000600. Apply with `task migration:apply` only 
 local development database, then rebuild the API with `task build:api`. Production migration is
 a separate authorized release step. API startup never migrates.
 
-Only identity kinds 9/10 are persistable today; the core registry reserves all approved 1–11.
-Every further kind needs its typed SQL payload, code, tests and documentation before acceptance.
+This section covers the identity kinds 9/10. Later migrations add kind 12
+for post retention and kind 11 for media verification. The identity worker
+claims its own kinds. A dedicated media worker remains a separate gate.
 
 | Kind | Exact immutable payload | Semantic key |
 | --- | --- | --- |

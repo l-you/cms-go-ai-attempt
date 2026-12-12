@@ -14,6 +14,13 @@ func metadataIndexCursorPrefix(kind metadataSubject, code locale.Code) string {
 		return "authors:1:" + string(code) + ":"
 	case tagMetadataSubject:
 		return "tags:1:" + string(code) + ":"
+	case externalLinkMetadataSubject:
+		return "external-links:1:" + string(code) + ":"
+	case mediaMetadataSubject:
+		return "media:1:" + string(code) + ":"
+	case postMetadataSubject:
+		// Post indexes use a separate filter.
+		fallthrough
 	default:
 		return ""
 	}

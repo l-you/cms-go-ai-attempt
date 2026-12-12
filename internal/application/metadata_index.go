@@ -23,47 +23,55 @@ type metadataIndexRequest struct {
 	after   *string
 }
 
-type metadataIndexPage[E metadataIndexEntry] struct {
-	entries []E
-	cursor  *string
-	more    bool
+// MetadataIndexPage contains an ordered editorial page and its continuation.
+type MetadataIndexPage[E metadataIndexEntry] struct {
+	Entries     []E
+	EndCursor   *string
+	HasNextPage bool
 }
 
 func readMetadataIndex[E metadataIndexEntry](
 	ctx context.Context, authorization Authorization, request metadataIndexRequest,
 	list func(context.Context, locale.Code, identifier.ID, int32) ([]E, error),
-) (metadataIndexPage[E], error) {
+) (MetadataIndexPage[E], error) {
 	err := requireEditorialRead(ctx, authorization)
 	if err != nil {
-		return metadataIndexPage[E]{}, err
+		return MetadataIndexPage[E]{}, err
 	}
 
+	return readAuthorizedMetadataIndex(ctx, request, list)
+}
+
+func readAuthorizedMetadataIndex[E metadataIndexEntry](
+	ctx context.Context, request metadataIndexRequest,
+	list func(context.Context, locale.Code, identifier.ID, int32) ([]E, error),
+) (MetadataIndexPage[E], error) {
 	code, _ := locale.Parse(string(request.code))
 
 	limit, valid := metadataPageLimit(request.first, request.maximum)
 	if code == "" || !valid || metadataIndexCursorPrefix(request.kind, code) == "" {
-		return metadataIndexPage[E]{}, errInvalidMetadataIndexPage
+		return MetadataIndexPage[E]{}, errInvalidMetadataIndexPage
 	}
 
 	afterID, valid := decodeMetadataIndexCursor(request.kind, code, request.after)
 	if !valid {
-		return metadataIndexPage[E]{}, errInvalidMetadataIndexPage
+		return MetadataIndexPage[E]{}, errInvalidMetadataIndexPage
 	}
 
 	entries, err := list(ctx, code, afterID, limit)
 	if err != nil {
-		return metadataIndexPage[E]{}, fmt.Errorf("read metadata index: %w", err)
+		return MetadataIndexPage[E]{}, fmt.Errorf("read metadata index: %w", err)
 	}
 
-	page := metadataIndexPage[E]{entries: entries, cursor: nil, more: len(entries) > request.first}
-	if page.more {
-		page.entries = entries[:request.first]
+	page := MetadataIndexPage[E]{Entries: entries, EndCursor: nil, HasNextPage: len(entries) > request.first}
+	if page.HasNextPage {
+		page.Entries = entries[:request.first]
 	}
 
-	if len(page.entries) != 0 {
-		last := page.entries[len(page.entries)-1].metadataIndexID()
+	if len(page.Entries) != 0 {
+		last := page.Entries[len(page.Entries)-1].metadataIndexID()
 		cursor := encodeMetadataIndexCursor(request.kind, code, last)
-		page.cursor = &cursor
+		page.EndCursor = &cursor
 	}
 
 	return page, nil

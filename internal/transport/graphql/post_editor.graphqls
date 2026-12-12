@@ -1,0 +1,28 @@
+input AdminPostDraftSelector {
+  postId: UUID!
+  locale: Locale!
+}
+
+type AdminPostDraft {
+  postId: UUID!
+  locale: Locale!
+  sharedDraftRevisionId: UUID!
+  sharedDraftVersion: String!
+  authorIds: [UUID!]!
+  tagIds: [UUID!]!
+  attachmentId: UUID
+  sharedPublishedRevisionId: UUID
+  draftRevisionId: UUID!
+  draftVersion: String!
+  publishedRevisionId: UUID
+  title: String!
+  markdown: String!
+  slug: String!
+  seoTitle: String
+  seoDescription: String
+  seoMediaId: UUID
+}
+
+extend type Query {
+  adminPostDraft(selector: AdminPostDraftSelector!): AdminPostDraft
+}

@@ -4019,7 +4019,7 @@ new resource-acceptance claim, container lifecycle action or push occurred.
 deferred composite heads and monotonic versions. A native nonunique HASH index supplies
 long-text equality lookup. A fixed 256-row registry serializes URL changes; old/new buckets
 are locked in order with real no-op tuple updates before a full C-collated target check.
-The hash selects contention only and never defines target identity. ADR-0011 records why.
+The hash selects contention only and never defines target identity. ADR-0012 records why.
 
 **Why:** URL identity cannot silently inherit a B-tree entry-size cap or reject different
 targets because their digests collide. Shared heads need immutable fields from their first
@@ -4303,6 +4303,2746 @@ passed in 48.293 seconds.
 The restricted PostgreSQL creation store is verified. GraphQL mutation wiring and
 resource measurements follow in c3.
 
+## 2026-11-13 — Expose external link creation through GraphQL
+
+**What** — The standalone API exposes createExternalLink through the restricted
+PostgreSQL creation store. The API injects the IDNA host mapper at composition.
+The generated union distinguishes a receipt, invalid input, rejection and command
+conflict. The public adapter check explicitly requires the existing IDNA adapter.
+
+**Why** — Editors need one entry point for HTTPS normalization, exact localized titles,
+and durable retries. The application service owns authorization and returns a receipt
+after the store commits.
+
+**Verification** — The native Ory test first failed with BAD_REQUEST before the
+mutation was wired. Both native link creation tests then passed. They cover cookie and
+bearer sessions, IDNA replay, target and command conflicts, invalid input, and a
+deferred commit failure followed by a successful retry. The protected read probe
+passed with 7,000 successful responses and peak VmHWM 16,457,728 bytes. The measured
+workload exercises live, ready, publicLocales and viewer with the mutation mounted.
+See docs/reports/p04-link-creation-protected-resource.json.
+
+The focused native Ory race suite also verified that a valid bearer session cannot
+create a link without an active CMS mapping. The same command succeeds after the
+mapping is reactivated. Formatting, source limits and Ory integration lint passed.
+The full native Ory race suite passed in 50.015 seconds.
+
+**Gate** — Full lint requires an owner decision on the exact ireturn diagnostic for
+CreateExternalLink. The generated gqlgen MutationResolver requires its union return
+type. Automatic approval review rejected the attempted lint policy change. The
+configuration and constraints retain their committed settings.
+
+## 2026-11-13 — Query the public external link in one exact locale
+
+**What** — Add the typed FindPublicExternalLink query and verify it under the
+restricted API role using a committed link with its initial translation.
+
+**Why** — A public reader needs the stable link ID, canonical target and exact title.
+Filtering the enabled locale and live head in SQL keeps unavailable links out of
+public results. The query uses existing grants.
+
+**Verification** — Exact title, missing translation, disabled locale and retired link
+passed in the PostgreSQL race suite (26.583 s). Formatting, source limits, sqlc drift
+and strict PostgreSQL integration lint passed. Application and GraphQL wiring follow.
+
+## 2026-11-13 — Expose the public external link query
+
+**What** — Connect publicExternalLink to the bounded PostgreSQL pool through a
+read port. The GraphQL selector pairs a UUID with the required locale. The response
+contains only the link ID, canonical target, locale and exact title.
+
+**Why** — Public consumers need the same normalized target accepted at creation
+and an exact localized title. The selector follows the existing metadata contract.
+
+**Verification** — The native test failed with BAD_REQUEST before wiring. The full
+native Ory race suite passed after wiring in 51.536 s. It exercises real Ory creation
+and anonymous exact-locale reads through the restricted PostgreSQL role. Go race,
+format, source and architecture checks, Ory integration lint and generation drift passed.
+Full Go lint reports only the pending createExternalLink ireturn decision.
+
+## 2026-11-13 — Expose editorial external link detail
+
+**What** — Add adminExternalLink through the existing editorial authorization policy
+and restricted PostgreSQL role. One statement returns shared fields and the optional
+exact-locale title with its own revision head. Reuse nullable title-head validation
+for link and tag projections.
+
+**Why** — Editors need optimistic edit tokens for each scope and must be able to
+inspect retired links and stored titles in disabled locales.
+
+**Verification** — The native GraphQL test first failed with BAD_REQUEST before
+wiring. It now verifies anonymous denial, exact titles, absent translation and
+link, disabled locale, and independent heads after retirement. Full native Ory
+race passed in 51.683 s after sharing title-head validation. Go race, codegen drift,
+format, architecture, source limits and adapter lint passed.
+
+## 2026-11-13 — Read external link revision history in PostgreSQL
+
+**What** — Add a typed history query and adapter for one exact shared or localized
+scope. Page by descending version, which is unique within each scope. Use the
+existing metadata action decoder and grant SELECT on both revision timestamps.
+
+**Why** — Editors need immutable revision summaries to select a snapshot for
+comparison or restore. Retired links and disabled locales retain their history.
+Column grants keep snapshot writes unavailable to the API role.
+
+**Verification** — The integration test initially failed because the query did
+not exist. Full PostgreSQL race passed in 25.305 s after SQL and grant changes.
+The final focused adapter test passed in 1.265 s. It verifies scope isolation,
+pagination, action and time decoding. Formatting, source limits, sqlc drift and
+PostgreSQL lint passed. GraphQL history and snapshot detail are still pending.
+
+## 2026-11-13 — Expose editorial external link history
+
+**What** — Add adminExternalLinkHistory through the existing editorial authorization
+and metadata history policy. The cursor binds the link ID and shared or locale scope.
+
+**Why** — Editors need paginated immutable revision summaries before selecting a
+snapshot to compare or restore. The existing authorization and request budgets
+apply to the new query.
+
+**Verification** — The native test returned BAD_REQUEST before wiring. It now
+verifies anonymous refusal, two shared pages, exact disabled-locale history and
+cross-scope cursor rejection. Full native Ory race passed in 49.449 s. Go race,
+codegen drift, format, source limits, architecture and Ory adapter lint passed.
+The full lint gate still reports the pending createExternalLink ireturn diagnostic.
+
+## 2026-11-13 — Expose immutable external link snapshots
+
+**What** — Add adminExternalLinkRevision with one typed PostgreSQL query for the
+selected shared or localized scope. Decode revision metadata and the restore source
+with the existing metadata rules.
+
+**Why** — Editors can compare historical targets, retirement state and exact localized
+titles before restoring. Link and locale predicates bind both the snapshot and its source.
+
+**Verification** — Native GraphQL initially returned BAD_REQUEST before wiring. It now
+checks historical fields, disabled locales, wrong scopes and anonymous refusal.
+The restricted PostgreSQL test proves same-scope restore source identity and version.
+Full PostgreSQL and native Ory race suites passed in 25.979 s and 53.216 s. Go race,
+format, source limits, architecture, codegen drift and both integration linters passed.
+Full Go lint still reports the pending createExternalLink ireturn diagnostic.
+
+## 2026-11-13 — Type the external link restore command
+
+**What** — Validate shared or exact-locale restore commands in Go core. The command
+binds the link UUIDv7, expected revision UUIDv7 and positive version, and source
+revision UUIDv7. Its versioned fingerprint excludes the separate retry key.
+
+**Why** — A retry can replay the same request, and changes to the scope, expected
+head or source must conflict under the same retry key.
+
+**Verification** — The focused tests failed before the command existed. Full Go race,
+format, source and architecture checks passed after implementation. The final focused
+race tests verify validation and fingerprint changes. Full Go lint still reports only
+the pending createExternalLink ireturn diagnostic. Restore writes and API remain open.
+
+## 2026-11-13 — Guard transactional external link restores
+
+**What** — Reuse the editorial command flow for external link restores. Recheck the
+locked actor before replay, and compare both revision ID and version of the locked
+scope on new requests. Only shared restores may proceed on a retired link.
+
+**Why** — A retry must preserve the original receipt, while an outdated edit must
+return the current head. An accepted restore always appends a new revision. Return
+the receipt only after commit and redact infrastructure errors.
+
+**Verification** — Focused tests failed before the service existed. Full Go race,
+format, source limits and architecture checks passed. Port tests cover stale and
+retired scopes, fresh authority before replay, fingerprint conflict, invalid receipts
+and failed-commit redaction. Full Go lint reports only the pending createExternalLink
+ireturn diagnostic. PostgreSQL acceptance and GraphQL wiring remain open.
+
+## 2026-11-13 — Apply external link restore snapshots in SQL
+
+**What** — Add sqlc statements that copy an exact historical source into the shared
+or localized head and append its revision and metadata change atomically. Both
+statements require the expected revision ID and version.
+
+**Why** — Restore must preserve historical values and scope while rechecking the
+current head and canonical URL uniqueness. The existing uniqueness trigger governs
+shared target changes, including restore.
+
+**Verification** — The native tests failed before SQL generation. They now prove
+wrong-scope rejection, stale-head rejection, exact title restoration, independent
+locale heads and duplicate-target refusal followed by success after release.
+Full PostgreSQL race passed in 23.367 s. Formatting, source limits, sqlc drift and
+PostgreSQL lint passed. Tests use the schema owner. Restricted grants, durable
+receipt and audit, and GraphQL write wiring remain open.
+
+## 2026-11-13 — Enforce committed external link restore receipts
+
+**What** — Atlas 20261113000100 adds restore operation 10, audit action 19 and a
+deferred check that validates the active actor, exact current restored snapshot
+and matching audit before commit. The typed result contains a link and one revision.
+
+**Why** — A retry needs durable evidence of the accepted restore. The database
+must roll back the head and history when the receipt or audit is inconsistent.
+
+**Verification** — The new test failed before operation 10 was enabled. It now
+proves commit success and rollback for missing audit or an unrelated revision.
+Populated upgrade preserved receipts and audit for operations 1–9. Atlas replay,
+local apply, source/format checks, sqlc drift and strict PostgreSQL lint passed.
+Full PostgreSQL race passed in 23.554 s. Atlas MF101 remains unsuppressed. The
+partial index is built while the old audit shape still prohibits operation 10.
+Restricted store, writer grants and GraphQL acceptance remain open.
+
+## 2026-11-13 — Commit external link restores under the API role
+
+**What** — Add the restricted restore adapter and sqlc queries. Lock the actor and
+owning link, append the selected snapshot, insert the audit, and complete the receipt
+in one transaction. Read replay state from the immutable result revision.
+
+**Why** — Exact retries must return the original result after the current head changes.
+Column grants allow the intended head updates and preserve immutable history and keys.
+
+**Verification** — The focused test first failed because the adapter was absent. Full
+PostgreSQL race passed in 24.614 s. It covers both scopes, replay and command conflict,
+deferred commit rollback followed by retry, audit count, and readiness rejection for
+missing or extra grants. sqlc drift, format, source limits, architecture and PostgreSQL
+lint passed. GraphQL restore wiring remains open.
+
+## 2026-11-13 — Expose external link restore in GraphQL
+
+**What** — Mount restoreExternalLink with one typed target for shared or exact-locale
+restore. Map committed receipts, stale heads, invalid fields and rejections to the
+closed GraphQL result union. Use the existing Origin and authorization gates.
+
+**Why** — Editors can restore a selected snapshot against the observed head and
+retry safely after an interrupted response.
+
+**Verification** — The native test failed before mounting. It now covers both
+scopes, exact replay, stale head, changed-command conflict and Origin/session
+refusals. Full native Ory race passed in 52.494 s. Go race, codegen drift, source
+limits, formatting and Ory integration lint passed. Full Go lint reports two
+ireturn diagnostics required by the createExternalLink and restoreExternalLink
+gqlgen signatures. The lint rules and constraints are unchanged.
+
+## 2026-11-13 — Measure the API with external link restore mounted
+
+**What** — Run the existing protected Linux probe with the restore-enabled binary.
+Store the raw result in `docs/reports/p04-link-restore-protected-resource.json`.
+Record the remaining external link writes in P04.05c4 against the pinned legacy code.
+
+**Why** — The API must stay within the memory limit as GraphQL operations are added.
+The protected subset tracks regression risk before full mixed-workload acceptance.
+
+**Verification** — `task test:load:auth` passed in 70.853 s. The API handled 1,000 warm-up
+and 6,000 measured requests without failures, with concurrency 20 and 99.995 measured req/s.
+The maximum sampled VmHWM was 16,457,728 bytes at warm-up. The final observation
+was 16,248,832 bytes. The mix was live, ready, publicLocales
+and viewer. The probe did not execute link mutations. P14 remains open.
+
+## 2026-11-13 — Type external link editing commands
+
+**What** — Add target edit, title edit, locale addition and retirement commands.
+Reuse the observed-head type and validation from restore. A locale addition carries
+an absent head. Fingerprints bind action, link ID, scope, expected head and exact payload.
+
+**Why** — Equivalent HTTPS targets should retry identically. Changes to title bytes,
+scope, action or expected head must conflict under the same retry key.
+
+**Verification** — Core tests failed before the constructors existed and passed after
+implementation. Full Go race passed, followed by final content race, strict core lint,
+format, source and architecture checks. The application and persistence paths for
+these commands remain open.
+
+## 2026-11-13 — Guard scoped external link writes
+
+**What** — Use the existing editorial transaction flow for target/title edits,
+locale addition and retirement. Check the locked scope and enabled locale on a
+new write. Check actor authority before replaying an immutable receipt.
+
+**Why** — An obsolete head, a present locale on add, or a disabled locale must
+prevent a new write. A committed result must remain replayable after locale changes.
+
+**Verification** — The policy test failed before implementation and now covers
+existing-locale conflict, disabled locale, withheld failed-commit receipt and replay.
+Full Go race, application lint, format, source and architecture passed. PostgreSQL
+write acceptance and the GraphQL transport remain open.
+
+## 2026-11-13 — Save external link edits as scoped PostgreSQL revisions
+
+**What** — Add sqlc statements for target edits, exact title edits and missing locale
+addition. Each statement updates only its scope and appends the matching immutable
+snapshot and metadata change in one statement.
+
+**Why** — Shared target changes must recheck canonical uniqueness. A title edit must
+use the observed revision, and locale addition must refuse disabled or existing scopes.
+
+**Verification** — The new integration tests failed before code generation and passed
+after SQL was added. They verify stale writes, duplicate targets, exact title bytes,
+independent heads, disabled locale refusal and duplicate addition. Full PostgreSQL
+race passed in 38.904 s. Formatting, source limits, sqlc drift and strict PostgreSQL
+lint passed. These tests use the schema owner. Restricted receipt/audit wiring and
+commit-stable locale eligibility remain open.
+
+## 2026-11-13 — Enforce receipts for external link editing
+
+**What** — Add operation 11 and typed audit actions 20–23 in Atlas 20261113000200.
+At commit PostgreSQL checks the active actor, selected current revision, matching
+change and audit. Localized commands also require an enabled locale and live link.
+
+**Why** — A receipt must identify the exact accepted write. An audit for another
+action or a disabled locale must roll back the revision and receipt together.
+
+**Verification** — The new test failed before operation 11 existed. The accepted
+title edit, missing or wrong audit, and disabled-locale rollback pass. The populated
+upgrade fixture preserves the existing receipt and audit ledger. Full PostgreSQL
+race passed in 24.456 s. Local Atlas apply/replay, sqlc drift and integration lint passed.
+MF101 remains visible. The old audit constraint excludes operation 11 while its
+partial unique index is built. Restricted adapter and GraphQL wiring remain open.
+
+## 2026-11-13 — Commit scoped external link writes under the API role
+
+**What** — Add the restricted writer, immutable replay, audit and retirement SQL.
+Atlas 20261113000300 pairs a shared transaction advisory lock on localized writes
+with an exclusive lock before registry changes. Readiness includes the exact
+SELECT grant on translation origin required by the deferred receipt check.
+
+**Why** — Locale eligibility must stay stable through commit without granting
+the API any write permission on the registry. Retirement must preserve history.
+
+**Verification** — The locale lock test failed before SQL generation. A concurrent
+registry update now times out on the lock and succeeds after release. Real API-role
+target edit, locale add, retirement and replay passed. Full PostgreSQL race passed
+in 23.930 s. Atlas replay and local apply, sqlc drift, format, source limits and
+strict PostgreSQL lint passed. GraphQL and P06 reference guards remain open.
+
+## 2026-11-13 — Expose scoped external link edits through GraphQL
+
+**What** — Wire shared target edit, exact-locale title edit and locale addition
+to the scoped writer. Return typed receipts, stale heads, input errors and rejections.
+
+**Why** — The editor needs the committed revision for its next write. Reusing
+the same authorization, optimistic checks and immutable receipts preserves that
+contract across a retry. Retirement still depends on the P06 published-reference guard.
+
+**Verification** — Go race, formatting, source limits, sqlc and gqlgen drift, and
+Atlas validation passed. The full native Ory race suite passed in 51.971 s and covers
+IDNA readback, exact title, replay, disabled locale and unauthenticated refusal.
+Full Go lint reports six `ireturn` diagnostics across creation, restore and edit
+resolvers. The lint gate and mixed resource acceptance remain open.
+
+## 2026-11-13 — Measure protected reads with link edit mutations mounted
+
+**What** — Run `task test:load:auth` in the matching Dev Container and save the
+observed metrics in `docs/reports/p04-link-write-protected-resource.json`.
+
+**Why** — The larger API binary and resolver wiring share the same process budget
+as authenticated reads. This probe checks the previous read workload with the
+current build before mixed acceptance.
+
+**Verification** — All 7,000 requests succeeded over 10 s warm-up plus 60 s
+measurement, at target 100 req/s and concurrency 20. The API peaked at 16,896,000
+bytes VmHWM, exceeding the 16 MiB limit by 118,784 bytes. The previous report
+was preserved. The read workload does not exercise the new mutations. The cause
+of the peak remains unverified, and full mixed resource acceptance remains open.
+
+## 2026-11-13 — Verify scoped external link conflicts through native Ory
+
+**What** — Extend the API integration case for altered retries, stale shared
+heads and zero expected versions. Verify the accepted address via public readback.
+
+**Why** — The editor must distinguish a retry conflict from a stale edit so
+it can display the current head and retain the user's pending changes.
+
+**Verification** — The full native Ory race suite passed in 52.095 s. The tagged
+strict Ory lint reported zero issues. Formatting and source limits passed. The
+existing full Go lint and protected resource gates remain open.
+
+## 2026-11-13 — Reproduce the link-write API memory miss
+
+**What** — Repeat the protected read workload in a fresh process with the
+default 9.5 MiB runtime target, then test a 9 MiB environment override.
+
+**Why** — Reproduce the kernel peak before tuning. Compare the candidate
+against the same 7,000 requests, concurrency 20 and target 100 req/s.
+
+**Verification** — The default repeat peaked at 16,941,056 bytes and failed the
+16 MiB gate. The first 9 MiB run peaked at 16,752,640 bytes, leaving 24,576 bytes
+of headroom. All requests passed in both runs. Final GC counts were 3,207 and
+4,934 and measurement p99 was 23.250 ms and 44.474 ms, respectively. The
+candidate failed on a fresh-process repeat at 16,846,848 bytes, with 5,277 GC
+cycles and 49.098 ms p99. All 7,000 responses were correct. Keep the existing
+runtime default and profile allocation or resident-memory sources before further
+tuning. Raw reports are `p04-link-write-protected-repeat.json`,
+`p04-link-write-protected-limit9.json` and
+`p04-link-write-protected-limit9-repeat.json`.
+
+## 2026-11-13 — Sample resident memory during protected reads
+
+**What** — Run the same protected read probe with the default runtime policy.
+Sample the owned API child's `/proc/<pid>/status` every second and
+`smaps_rollup` every fifth sample. Retain the aggregate counters in
+`docs/reports/p04-link-write-protected-rss*.{json,txt}`.
+
+**Why** — Go counters describe runtime-managed memory. Resident file mappings
+also contribute to the kernel budget. Use their breakdown to direct profiling.
+
+**Verification** — All 7,000 requests succeeded. VmHWM reached 17,526,784 bytes
+and the resource check failed. At the first sample with that high-water mark,
+current RSS was 16,676 KiB. The status counters recorded 10,764 KiB file-backed,
+5,912 KiB anonymous and zero shared memory. The corresponding smaps rollup
+recorded 10,748 KiB file PSS and 5,912 KiB anonymous PSS. These are snapshots
+near the peak. Attribution of the transient peak still requires evidence.
+Correct the earlier restore report summary to use the maximum across its
+observations. Preserve both raw reports and the unchanged kernel ceiling.
+
+## 2026-11-13 — Compare API binary size with inlining disabled
+
+**What** — Build Linux arm64 candidates with Go 1.27.3 and the production build
+tags. Change only the scope of compiler inlining. Compare sizes with the
+12,452,000-byte production baseline.
+
+**Why** — File-backed mappings accounted for most sampled RSS near the peak.
+A smaller binary is a candidate for more headroom under the kernel limit.
+
+**Verification** — The generated GraphQL package alone yielded 12,386,464 bytes.
+All first-party packages yielded 12,255,392 bytes. Disabling inlining for the
+API and all its dependencies yielded 11,337,888 bytes. That candidate passed
+the first protected read run at 16,068,608 bytes VmHWM, with 7,000 correct
+responses, 4,002 GC cycles and 28.583 ms measurement p99. The experiment used
+the same runtime settings and request mix. See
+`docs/reports/p04-link-write-protected-noinline.json`.
+
+**Decision** — Keep the explicit `-gcflags=all=-l` flag for API builds in Taskfile
+and Woodpecker. The experiment repeat passed at 15,953,920 bytes with p99
+26.647 ms. The default Taskfile build without environment overrides passed at
+15,982,592 bytes with p99 50.945 ms. All runs completed 7,000 correct responses.
+The p99 measurements varied and do not establish a latency improvement.
+`task ci:check` passed locally. Remote CI and P14 mixed acceptance remain open.
+See the raw `p04-link-write-protected-noinline-repeat.json` and
+`p04-link-write-protected-build-default.json` reports.
+
+## 2026-11-13 — Verify the API build and lock static admin dependencies
+
+**What** — Verify the API build after the inlining change and lock Next 16.4.5,
+React and React DOM 19.3.1, and their 19.3.0 type packages for the admin workspace.
+
+**Why** — The patched Next version has cleared the seven-day workspace rule.
+The latest bug-fix release, 16.4.6, reaches seven days on November 16. This
+unblocks the static export with an eligible version. See the
+[security release](https://github.com/vercel/next.js/releases/tag/v16.4.5) and
+[follow-up release](https://github.com/vercel/next.js/releases/tag/v16.4.6).
+
+**Verification** — Frozen pnpm installation passed. Full `pnpm audit` reported
+no known vulnerabilities. The Next CLI reported 16.4.5. TypeScript and all 70
+existing frontend tests passed. Codegen and Atlas validation passed. Full
+PostgreSQL integration race passed in 24.880 s. Full native Ory integration race
+passed in 55.757 s against the default API build with `-gcflags=all=-l`.
+The real Next export and browser checks remain open.
+
+## 2026-11-13 — Build the first static administration route
+
+**What** — Configure a Next.js export at `/admin/` with trailing-slash routes.
+Add a shadcn Card, a keyboard skip link, legacy neutral light/dark tokens and a
+session status that uses the existing same-origin GraphQL viewer query.
+Add `task build:admin` and typecheck handwritten TSX with the strict base config.
+
+**Why** — Verify a real export with browser JavaScript before wiring Go delivery.
+The system color scheme selects the palette on first paint without a theme script.
+
+**Verification** — Next emitted the root page, CSS, JS and a static 404. The
+existing manifest producer accepted the root HTML, six inline script hashes
+and 11 assets. Strict TypeScript, physical source limits and 70 frontend tests
+passed. Biome reports only the four framework-required default exports.
+A narrow applicability decision, Go bundle mount, client navigation, 404
+delivery, browser/CSP checks and mounted resource measurement remain open.
+
+## 2026-11-13 — Mount the real Next export in the API integration test
+
+**What** — Generate the manifest after `next build`, list the emitted static
+assets and hash them with the existing producer. Add an integration task that
+mounts the bundle in the standalone API with native Ory and PostgreSQL.
+
+**Why** — The deployable export needs the integrity and CSP metadata from the
+same build. The runtime test exercises the exact files the build produced.
+
+**Verification** — The test first failed because the build did not create
+`cms-admin.json`. After wiring, it passed under the race detector and verified
+the exact HTML, one referenced JavaScript asset and refusal to serve the
+manifest. Strict TypeScript and source limits passed. The build-only tool
+passes Biome's warning gate. Biome emits an informational diagnostic for its
+bounded sequential file read. Full admin lint still awaits the Next default
+export decision. Browser/CSP, 404 and navigation delivery remain open.
+
+## 2026-11-13 — Serve the exported Next 404 with the correct HTTP status
+
+**What** — Hash the exported 404 in the build manifest. Go serves it for
+unknown page paths with HTTP 404, no-store and the page's CSP hashes.
+Unlisted assets and malformed paths use the plain response.
+
+**Why** — A direct link to an unknown admin page should show the built error
+page while preserving its HTTP status and the asset allowlist.
+
+**Verification** — The executable integration test first received the plain
+404 instead of the built HTML. It now verifies exact 404 bytes and a plain
+404 for the private manifest. The real-export race test passed in 1.400 s.
+Focused transport race, strict lint for both changed Go packages, format,
+strict TypeScript and source limits passed. Browser execution of the page
+and client navigation remain open.
+
+## 2026-11-13 — Measure protected reads with the actual Next export mounted
+
+**What** — Add `task test:load:admin-export`. Build the export and pass its
+absolute path to the owned API process. Save the mounted probe's report
+separately from the existing API-only baseline.
+
+**Why** — Startup validation and the mounted bundle affect the process memory
+budget. Run the same protected read profile to measure that configuration.
+
+**Verification** — Fresh-process runs peaked at 16,117,760 and 16,060,416 bytes
+VmHWM against the 16 MiB gate. Each completed 1,000 warm-up and 6,000 measured
+requests at target 100 req/s and concurrency 20 with no failures. The final
+Taskfile run measured 99.993 req/s. Strict lint for the load and tagged Ory
+packages, focused validation race test, format and source limits passed.
+See `p04-admin-export-protected-first.json` and
+`p04-admin-export-protected-resource.json`. The load issues live, ready,
+publicLocales and viewer requests. Browser delivery and P14 mixed acceptance
+require their own verification.
+
+## 2026-11-13 — Verify the static admin in Chromium
+
+**What** — Pin Playwright 1.65.0 for development and add `task test:browser`.
+It builds and mounts the real export, starts the standalone API and opens
+the root page with headless Chromium at a 390-pixel viewport and dark preference.
+
+**Why** — HTTP checks prove delivery. Chromium verifies that the page scripts
+run under Go's CSP and complete the same-origin GraphQL viewer request.
+
+**Verification** — Chromium observed the viewer response and the Signed out
+state. The root response had script hashes without unsafe-inline. The keyboard
+skip link focused the main content, and the missing page rendered at HTTP 404.
+The browser task passed. Strict TypeScript, tagged Go lint, format and source
+limits passed. Client navigation, signed-in browser flows, accessibility audit
+and broader visual acceptance remain open.
+
+## 2026-11-13 — Verify responsive admin themes and axe accessibility
+
+**What** — Add desktop light and mobile dark profiles to the browser test.
+Check the rendered body palette and horizontal bounds. Pin the development-only
+axe Playwright integration at 4.14.0 and run it on the root page in both profiles.
+
+**Why** — The shell must follow the system theme and fit narrow screens. The axe
+gate catches serious and critical accessibility issues in the rendered DOM.
+
+**Verification** — Both profiles passed, with zero serious or critical axe
+findings, correct background pixels and no horizontal overflow. Chromium
+serialized the optimized CSS in LAB, so the test compares RGBA pixels. Existing
+hydration, keyboard, CSP and 404 assertions passed in both profiles. Strict
+TypeScript, scoped Biome and source limits passed. The dependency audit
+reported no known vulnerabilities. Signed-in flows and client navigation
+remain open.
+
+## 2026-11-13 — Verify password sign-in through the static admin
+
+**What** — Add the exported login route and render the allowlisted password
+fields from the existing Ory browser client. Use the same-origin gateway and
+return to the admin after a successful session response.
+
+**Why** — Chromium exposed a receiver error when native fetch was called as a
+method of the flow client context. Calling fetch as a function allows the
+validated browser exchange to reach the gateway.
+
+**Verification** — Chromium displayed the rejected-password message, accepted
+the corrected credentials, returned to the admin, and showed the EDITOR state
+from GraphQL. The test uses real Kratos with a matching loopback public origin
+and an owned PostgreSQL mapping. Build, strict TypeScript, 70 frontend tests,
+source limits, scoped Biome and tagged Go lint passed. Browser recovery, logout,
+client-side navigation payloads and the full admin lint gate remain open.
+
+## 2026-11-13 — Revoke an admin browser session from the shell
+
+**What** — Use the existing session controller for the shell viewer and
+the Sign out action. Keep the authenticated state visible with a retry
+message when revocation fails. Show the Sign in link for anonymous sessions.
+
+**Why** — The UI should change to Signed out only after Ory confirms
+revocation or reports an absent session.
+
+**Verification** — The browser test first failed at the absent action.
+Chromium now verifies HTTP 204 from the real same-origin Ory logout
+endpoint and the anonymous viewer state both immediately and after
+reload. Build, strict TypeScript, 70 frontend tests, scoped Biome and
+source limits passed. Recovery and client navigation remain open.
+
+## 2026-11-13 — Request a password recovery code from the static admin
+
+**What** — Export `/admin/recovery/` and link it from the login page.
+Render the allowlisted recovery email field and use the existing
+same-origin Ory client to request a code.
+
+**Why** — The recovery form must use Kratos's validated action and CSRF
+data. Show the email instruction only when Kratos returns the code stage.
+
+**Verification** — Chromium followed the login link, submitted the recovery
+email and reached the code stage. The owned Kratos PostgreSQL queue changed
+from zero to one message for the synthetic recipient. The browser regression
+initially failed at the missing recovery link. Strict TypeScript, scoped
+Biome, tagged Go lint, formatting and source limits passed. Code redemption
+and setting the new password in Chromium remain open.
+
+## 2026-11-13 — Complete password recovery in Chromium
+
+**What** — Render code entry and the password settings form on the exported
+recovery and account routes. Validate Kratos action and redirect targets through
+the existing same-origin flow client.
+
+**Why** — A delivered email must lead to a usable password reset while the
+browser keeps the recovery session and CSRF data scoped to the gateway.
+
+**Verification** — The browser requested the code, Kratos delivered it to the
+loopback SMTP fixture, and Chromium used it to reach the password form. Saving
+the password returned the mapped editor to the admin. A fresh browser session
+then signed in with the new password and signed out. Exactly one recovery
+message was recorded. Strict TypeScript, scoped Biome, tagged Go lint, format,
+source limits and 70 frontend tests passed. Production SMTP and other browser
+flows remain outside this verification.
+
+## 2026-11-13 — Serve static Next navigation payloads
+
+**What** — Hash route payloads in the export manifest and serve them through
+the Go allowlist as `text/x-component` with ETag revalidation. Use Next Link
+from login to recovery.
+
+**Why** — The exported client router requests payloads for each page. Serving
+them preserves the current document on navigation and keeps the static export
+self-contained.
+
+**Verification** — Chromium verified that the recovery heading appeared in
+the original document and completed password recovery. The first run without
+payload support did not reach the recovery SMTP request. The manifest tests
+reject arbitrary text names, undeclared routes and 404 payloads. All 73 frontend
+tests, strict TypeScript, Go transport lint, focused race tests, formatting and
+source limits passed.
+
+## 2026-11-13 — Confirm an email address through the static admin
+
+**What** — Export the verification route and use the existing typed Ory form
+to request and redeem a verification code.
+
+**Why** — The same-origin flow needs to handle Kratos's successful verification
+state and return the browser to the admin after confirmation.
+
+**Verification** — Chromium requested a second email from the real Kratos
+courier, submitted the code from the loopback SMTP fixture and returned to
+the admin. PostgreSQL recorded the address as verified. The combined recovery
+and verification test reached the shared account quota on its first run.
+The final test lets that quota refill without changing API settings.
+The browser test, 73 frontend tests, strict TypeScript, scoped Biome,
+tagged Go lint, format and source limits passed.
+
+## 2026-11-13 — Handle public authentication errors in the static admin
+
+**What** — Export `/admin/auth-error/`. Validate the single error ID before
+requesting the same-origin Kratos error endpoint. Show fixed messages and a
+link back to login.
+
+**Why** — Provider redirects need a recovery path that does not render raw
+provider content or forward malformed identifiers.
+
+**Verification** — Chromium confirmed that a malformed ID made no gateway
+request, an unknown valid ID made exactly one GET and received HTTP 404,
+and the return link opened the sign-in page. The static build, strict
+TypeScript, source limits and scoped Biome passed. The live lookup is verified
+in the later persisted-error browser entry.
+
+## 2026-11-13 — Recheck P04.05c3 external-link creation
+
+**What** — Ran the three native GraphQL creation tests with `-race`, verified
+sqlc/gqlgen drift and the Atlas checksum, ran tagged Ory lint, and measured the
+current API with the protected-read workload.
+
+**Why** — Confirm the restricted-role path and rollback on the current worktree
+before closing the creation gate. Preserve the earlier P03 result by storing
+this run under its own report path.
+
+**Verification** — `task test:integration:ory -- -race -v -run TestExternalLinkCreationNativeGraphQL`,
+`task generate:check`, tagged Ory lint and `task test:load:auth` passed. The
+[report](reports/p04-link-current-protected-recheck.json) records 7,000 successful
+requests, zero failures and 15,917,056 bytes maximum observed VmHWM.
+`task lint:go` still reports six `ireturn` findings for the generated link
+union contracts and their write helper. P04.05c3 strict lint and the full P14
+mixed workload remain open.
+
+## 2026-11-13 — Verify the static admin with a persisted Kratos error
+
+**What** — Exercise the real Kratos error redirect in Chromium. Use the
+checked-in Kratos browser URLs with the fixture's loopback origin. Align the
+configured URLs for login, settings, logout, recovery, verification and error
+with the static export's trailing slash convention.
+
+**Why** — A slashless error redirect misses the exported route and prevents
+users from getting back to sign-in. The browser must show a fixed message
+while keeping the provider's error reason out of the page. The browser suite
+uses an isolated CMS database so its multi-step flow does not hold the shared
+mapping lock while other integration tests run.
+
+**Verification** — The slashless error URL caused the test to time out before
+an error lookup. After the fix, the same-origin redirect and error lookup
+succeeded, the browser showed the fixed message and the provider reason stayed
+out of the UI. The return link reached login. Malformed and missing IDs still
+follow their existing paths. The full native Ory race suite with `adminbrowser`
+passed in 60.271 s after isolating the CMS database. Tagged Go lint, scoped
+Biome, strict TypeScript and source limits also passed.
+
+## 2026-11-13 — Connect the in-memory admin cache to session changes
+
+**What** — Mount one TanStack Query client in the static admin layout. Pass
+its cache reset to the session controller. Pin React Query 5.106.1 and keep
+the workspace's seven-day release-age policy.
+
+**Why** — Metadata queries need a cache that is cleared when the authenticated
+principal changes or signs out. Keep the viewer observation outside that
+cache so the authority check always reaches GraphQL.
+
+**Verification** — The test first failed at the missing cache binding. With
+an actual QueryClient it then preserved data for an unchanged viewer and
+removed data on role change and confirmed logout. All 74 frontend tests,
+strict TypeScript, source limits, scoped Biome, dependency audit and
+`task test:browser` passed. Cookie-changing flow coordination follows in P04.02c2.
+
+## 2026-11-13 — Serialize admin cookie changes across tabs
+
+**What** — Use one origin-scoped Web Lock for browser flow starts and submissions
+and hold it over both requests in the logout exchange. Leave read-only flow
+requests independent. Preserve early Chromium diagnostics in the Go fixture.
+
+**Why** — The tabs share Kratos cookies. Overlapping operations can replace the
+cookies or invalidate a flow while another operation uses them.
+
+**Verification** — `task test:browser` passed with the real Kratos and a second
+Chromium tab holding the lock. Logout waited for release and returned HTTP 204.
+The same run verified login, recovery, settings and verification. Strict
+TypeScript, source limits and scoped Biome passed.
+
+## 2026-11-13 — Refresh the admin session when its tab regains focus
+
+**What** — Recheck GraphQL viewer on window focus through the existing session
+controller and ignore superseded observations.
+
+**Why** — An open tab can retain the old viewer and query cache when another tab
+revokes the shared Kratos session. A fresh viewer observation confirms the change
+and runs the existing cache reset.
+
+**Verification** — Before the change, Chromium timed out waiting for the second
+admin tab to show signed out. After the change, `task test:browser` passed
+against native Kratos and PostgreSQL in 11.738 s. Both tabs showed signed out,
+and the second tab stayed on the existing document. The static build's strict
+TypeScript check, scoped Biome and source limits passed.
+
+## 2026-11-13 — Generate the external-link editor GraphQL contract
+
+**What** — Add the `CreateExternalLink` operation and generate immutable input
+and result types from the gqlgen SDL. Pin Codegen CLI 7.4.6, operations 6.2.0
+and GraphQL 16.15.0 as development dependencies. Run the same drift check
+through Taskfile and Woodpecker.
+
+**Why** — The static editor needs the API's current input and discriminated
+result types. The operation generator validates the query and emits type-only
+output without a browser GraphQL runtime dependency. Declarative JSON avoids
+a TypeScript default-export exception for the CLI config.
+
+**Verification** — `task generate:check`, strict TypeScript, source limits and
+scoped Biome passed. The generated file is 1,478 bytes with no explicit `any`.
+`pnpm audit --audit-level high` passed with one moderate advisory for the
+Codegen CLI's development-only `minimatch`. Its input in this workflow is the
+checked-in schema/document glob. Woodpecker execution and the editor UI remain
+open. See [Codegen configuration](https://the-guild.dev/graphql/codegen/docs/config-reference/codegen-config)
+and [the dependency advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).
+
+## 2026-11-13 — Validate external-link creation replies in the admin client
+
+**What** — Move the operation into the TypeScript client and let GraphQL Code
+Generator extract that exact document. Send typed variables to the same-origin
+API. Validate known result variants and all three UUIDv7 receipt identifiers.
+Keep transport and malformed-reply failures as unknown outcomes.
+
+**Why** — The static form needs a committed receipt or a typed rejection before
+it can discard its pending command. Unknown outcomes must stay retryable with
+the same command ID and input.
+
+**Verification** — `task generate:admin:check`, `task test:admin`, strict TypeScript,
+source limits and scoped Biome. The frontend suite includes five new contract
+tests. Form retry and live Chromium acceptance follow in P04.05e3.
+
+## 2026-11-13 — Create external links in the static admin
+
+**What** — Mount a creation form for a confirmed CMS viewer. While the result
+is unknown, keep the original command ID, URL, title and locale in memory and
+lock the form fields until retry completes. Remount the form when the viewer
+ID or role changes.
+
+**Why** — Losing a response after commit must not turn retry into a second
+command. Native validation and stable receipts remain owned by the API.
+
+**Verification** — The Chromium test first failed because the form was absent.
+After wiring, it created a link through native Kratos and PostgreSQL, discarded
+the first successful response, and replayed the identical request and receipt.
+The create form currently uses the schema's fixed locale choices. Registry-backed
+choices and the index, editing, history and restore UI were open after P04.05e3.
+
+## 2026-11-13 — Use the locale registry in external-link creation
+
+**What** — Read enabled locales, display names and the default from
+`publicLocales`. Validate the response and cache it in memory through TanStack
+Query. Only offer creation once the registry is available.
+
+**Why** — The GraphQL enum defines known locale codes. PostgreSQL determines
+which of those locales editors can use and which one the form selects first.
+A retry continues to use the original command and locale.
+
+**Verification** — Chromium first failed on the old fixed default. The test
+then passed with the isolated PostgreSQL registry defaulting to German,
+renaming its label, and disabling French. Ukrainian creation and exact receipt
+replay still passed. TypeScript, source limits, admin codegen drift and tagged
+Go lint passed.
+
+## 2026-11-13 — Add the protected external-link index
+
+**What** — Add `adminExternalLinks` using the existing metadata keyset reader,
+the restricted PostgreSQL role and exact-locale titles. Bind its cursor to the
+index and locale. Keep retired rows visible to editors.
+
+**Why** — Editors need to find links by browsing a bounded list before opening
+their current fields or history. Stable UUID order and scope-bound cursors prevent
+overlap between pages and accidental continuation under another locale.
+
+**Verification** — The native Ory race suite for link, author and tag reads
+passed. It covers anonymous refusal, ordered pages, cross-locale rejection,
+oversized pages, missing titles and retired links with disabled-locale titles.
+Go race and codegen checks passed. Strict lint reports the six existing
+mutation `ireturn` findings. The protected-read probe recorded 7,000 successes,
+zero failures and maximum observed VmHWM 15,851,520 bytes. It mounts the index
+without exercising list requests. See [the probe](reports/p04-link-index-protected-read.json).
+The browser index and full mixed workload remain open.
+
+## 2026-11-13 — Browse external links in the static admin
+
+**What** — Show the protected link index with a registry-backed locale selector,
+canonical URL, exact title, retirement state and bounded cursor navigation.
+Invalidate cached index pages after a confirmed creation receipt.
+
+**Why** — Editors need to find saved links and see missing translations. The
+selected locale is part of the query key and changing it starts at page one.
+
+**Verification** — Chromium first failed waiting for the missing list. With the
+list mounted, the real API and PostgreSQL returned the newly created canonical
+URL, a missing title in German and the stored Ukrainian title after switching
+the selector. TypeScript, source limits, scoped Biome and codegen drift passed.
+The native API integration test covers multiple pages. Browser pagination,
+editing, history and restore acceptance remain open.
+
+## 2026-11-13 — Open current external-link details in the static admin
+
+**What** — Add a detail action to each index row. Load the selected link and
+locale from the protected API and validate the response against the selector.
+Show the canonical URL, retirement state, and independent shared and locale
+revision versions. Close the detail when changing page or locale.
+
+**Why** — The index shows summary text. Editing and restore need the authoritative
+revision ID and version for the exact scope to enforce optimistic concurrency.
+
+**Verification** — The Chromium test reproduced the missing detail action.
+It opens the created Ukrainian link through the real API and checks the exact
+title, canonical URL and both revision versions. The write and history panels
+remain open.
+
+## 2026-11-13 — Edit localized external-link titles
+
+**What** — Save existing translations with the expected localized revision ID
+and version. Refresh the detail and index after a validated receipt. Preserve
+the draft on conflict and require the editor to accept the current version
+before another save. Keep the exact command in memory on unknown outcomes.
+
+**Why** — The editor must be able to review newer text without losing their
+draft or silently overwriting a concurrent translation change. Shared metadata
+and the localized title have independent revision heads.
+
+**Verification** — `task test:browser` passed in 12.666 s against native Kratos
+and PostgreSQL. Two tabs edited the same title. The stale write preserved its
+draft, the editor explicitly accepted the latest head, and the next save
+advanced only the translation to version 3. Strict TypeScript, source limits,
+scoped Biome and client codegen drift passed.
+
+## 2026-11-13 — Edit shared URLs and add exact-locale titles
+
+**What** — Use the same static edit form for the shared URL, an existing title,
+and the initial title of an absent locale. Existing fields use the observed
+revision. Adding a locale relies on the API's absent-head precondition.
+Keep pending commands intact on an unknown outcome.
+
+**Why** — Editors need to correct a destination without changing translations,
+and add a translation without moving the shared head. The editor keeps the
+existing conflict review and refreshes affected detail and index queries.
+
+**Verification** — The Chromium scenario reproduced the missing URL control
+before implementation. With native Kratos and PostgreSQL it changes the URL
+to shared version 2 while Ukrainian stays at version 3, then creates German
+version 1 while the shared head stays at version 2.
+
+## 2026-11-13 — Browse shared and localized link history
+
+**What** — Add a paginated history panel for the shared URL or the selected
+translation. Load immutable snapshots on selection and show restore provenance.
+Reset pagination when changing scope and refresh history after accepted edits.
+
+**Why** — Editors need to see the exact past value and scope before they can
+choose a restore source. The API owns revision ordering and cursor validation.
+
+**Verification** — The Chromium scenario first failed on the absent history
+action. It exercises the original shared URL and exact German title after
+editing and adding translations. Strict TypeScript, codegen drift and scoped
+Biome passed.
+
+## 2026-11-13 — Restore external links from an immutable snapshot
+
+**What** — Add explicit confirmation for the selected historical revision.
+Bind the command to the displayed current revision in the selected scope.
+Keep the same command for unknown outcomes and refresh detail, history and
+index after a validated receipt.
+
+**Why** — A restore must create a new revision with provenance and must
+reject a current head that changed after confirmation was opened.
+
+**Verification** — `task test:browser` passed against native Kratos and
+PostgreSQL. It restored the initial URL and the first German title in separate
+commands. Each advanced only its own scope to version 3. Both new snapshots
+showed version 1 as the restore source. TypeScript, source limits, scoped Biome
+and client codegen drift passed.
+
+## 2026-11-13 — Verify external-link restore conflicts and lost replies
+
+**What** — Exercise a shared restore confirmed after another tab edits the
+link. Drop the first committed response to a localized restore and retry
+through the same browser UI.
+
+**Why** — Restores must honor the head observed at confirmation and recover
+from lost responses without creating an additional revision.
+
+**Verification** — `task test:browser` passed in 14.616 s against real Kratos
+and PostgreSQL. The stale restore left the second tab's URL intact. A fresh
+confirmation restored the original URL as shared version 4. The localized
+retry sent the identical request and received the identical receipt. It
+advanced the translation once to version 3 and left the shared head at 4.
+Strict TypeScript, source limits and scoped Biome passed.
+
+## 2026-11-13 — Validate localized post text in the core
+
+**What** — Construct an exact-locale post translation with validated Markdown,
+an optional short-post title, and a derived numeric kind. Preserve valid
+text bytes and reject NUL or malformed UTF-8. Return a stable error per field.
+
+**Why** — Draft commands, the importer and future AI output need the same
+bounds. Keep the limits from the pinned legacy collection and use Unicode
+scalar counts as required by CMS-CONT-002–004.
+
+**Verification** — The focused test first failed because the constructor was
+absent. Tests cover 2/10,000 Markdown scalars, the 254/255 kind boundary, a
+100-scalar title, Unicode whitespace in long titles, invalid encoding and
+unknown locale. Strict core lint and `task test:race` passed. Canonical Markdown
+references and persistence remain open.
+
+## 2026-11-13 — Extract canonical Markdown references
+
+**What** — Parse CommonMark link nodes through the pinned Goldmark adapter.
+Validate reserved destinations in the dependency-free core and return
+occurrences in source order, including repeated destinations. Return the
+zero-based link index on invalid reserved syntax without exposing the URL.
+
+**Why** — Link nodes distinguish actual destinations from code examples,
+images, and unused definitions. Future revision writes can persist relations
+from the same Markdown without rewriting its bytes.
+
+**Verification** — Tests cover inline and reference-style links, repeated
+destinations, code, images, unused definitions, malformed UUIDs and
+noncanonical spellings. Strict scoped lint, Go race and module integrity
+checks passed. The adapter is not mounted in the API yet. SQL persistence and
+the API resource check follow when revision writes use it.
+See [Goldmark v1.8.7](https://github.com/yuin/goldmark/tree/v1.8.7).
+
+## 2026-11-13 — Persist exact-locale post revision heads
+
+**What** — Add stable posts, a change ledger, exact-locale draft and published
+heads, and immutable localized snapshots in Atlas `20261113000400`. Derive
+numeric post kind from the Unicode content length. Advance API readiness to
+this schema version.
+
+**Why** — PostgreSQL must keep each head within its owning post and locale,
+reject draft sequence jumps, and preserve historical values before draft writes
+are exposed. The readiness check ties the running API to the migrated schema.
+
+**Verification** — `task migration:replay` passed without Atlas diagnostics.
+Focused PostgreSQL race tests and integration lint passed. The first native
+GraphQL rerun caught the stale readiness version. After updating it, all three
+`TestExternalLinkCreationNativeGraphQL` cases passed under race detection,
+including OWNER rollback/retry and EDITOR creation. The protected read probe
+passed after local migration with 7,000 successes and 15,826,944 bytes VmHWM.
+Repository Go lint still reports six link union `ireturn` diagnostics.
+Global revision snapshots, ordered relations and restricted draft writes follow.
+
+## 2026-11-13 — Persist shared post revisions and ordered relations
+
+**What** — Add global draft and published pointers, immutable shared snapshots,
+attachment provenance, and ordered author/tag snapshots in Atlas `20261113000500`.
+Enforce scoped heads, one-step draft advancement, unique positions and members,
+complete relation sets at commit, and immutable membership while a revision survives.
+
+**Why** — One shared history lets locales publish independently while preserving
+exact attachment, author and tag data. Counts and bounded positions make ordering
+and completeness database invariants. Whole-revision retention can remove its own
+relations together.
+
+**Verification** — The first PostgreSQL run failed because the global revision
+relation was absent. Atlas replay and local apply passed. The full PostgreSQL
+race suite passed in 30.866 s. After test-only lint corrections, focused revision
+race tests and integration lint passed with zero diagnostics. All three native
+GraphQL link creation race cases passed on the new schema in 3.912 s. Localized
+Markdown relations, restricted writes and publication remain open.
+
+## 2026-11-13 — Store localized Markdown link occurrences
+
+**What** — Add `translation_revision_links` in Atlas `20261113000600` with
+one position key across internal and external links, typed target foreign keys,
+and a deferred check for complete occurrence sets. Generate typed sqlc insert
+and ordered read queries.
+
+**Why** — Repeated destinations are distinct occurrences. One position key
+preserves Markdown order across target kinds, and a complete immutable set is
+needed for history and publication guards.
+
+**Verification** — The initial PostgreSQL test failed on the missing relation.
+Atlas replay and local apply passed. MF101 on the composite revision key is
+explained in the data model. The full PostgreSQL race suite passed in 26.527 s.
+Focused race tests verified the generated query round-trip, duplicate positions,
+invalid targets and incomplete commits. Draft command wiring remains open.
+
+## 2026-11-13 — Append a localized draft with its Markdown links
+
+**What** — Generate `AppendPostTranslationDraft` from sqlc. Lock the live post,
+compare the expected locale revision, then append the change, localized snapshot
+and all link occurrences in one statement. Advance the head and timestamp together.
+
+**Why** — The adapter needs an atomic primitive for localized saves. A stale head
+must leave the previous revision intact. A rejected link must roll back the entire
+statement. The generated array parameters preserve the original occurrence order.
+
+**Verification** — RED failed on the missing query. PostgreSQL race tests verified
+ordered mixed/repeated links, stale rejection, and unchanged head and ledger after
+a foreign-key failure. The full PostgreSQL race suite passed in 27.167 s.
+Integration lint reported zero issues and sqlc drift passed. Slug reservations,
+restricted role, authorization, idempotency receipts and GraphQL remain open.
+
+## 2026-11-13 — Reserve localized draft slugs at commit
+
+**What** — Add the post slug registry and a deferred draft-head trigger in
+Atlas `20261113000700`. The migration backfills current draft and published
+reservations. The trigger reserves the new draft slug and releases the previous
+one when it is draft-only.
+
+**Why** — Two posts in the same locale cannot claim the same route. Checking in
+the same transaction keeps the head, revision, links and reservation atomic.
+A shared draft/published slug uses one row, and a draft move preserves the
+published route.
+
+**Verification** — RED failed on the missing registry. Atlas replay passed
+without diagnostics and local apply succeeded. Targeted PostgreSQL race tests
+verified locale isolation, release of the previous draft slug and collision
+rollback. The full PostgreSQL race suite passed in 26.857 s. Integration lint
+reported zero issues and sqlc drift passed. Publication and redirect transitions
+remain open.
+
+## 2026-11-13 — Bind localized saves to typed command fingerprints
+
+**What** — Add a core command for manual saves and autosaves of an existing
+locale. Validate exact translation, post/revision IDs, explicit normalized slug,
+SEO text and optional media ID. Hash framed payload fields with a versioned
+prefix and keep the command ID as a separate retry key.
+
+**Why** — A future receipt must distinguish changes in optimistic preconditions
+and exact content while accepting equivalent slug spellings. The pinned legacy
+MicroPosts formatter and author slug formatter use the same ASCII character
+mapping. The caller supplies the explicit slug at this command boundary.
+
+**Verification** — RED failed on the missing command. Focused race tests cover
+canonical slug equivalence, a separate retry key, changed locale/Markdown/SEO,
+changed expected revision and invalid slug. Receipt persistence follows below.
+
+## 2026-11-13 — Persist localized draft command receipts
+
+**What** — Add `post_draft_receipts` at Atlas `20261113000800` and generate
+sqlc insert and lookup methods. A deferred check binds the result to the exact
+human save, post, locale, revision and sequence. Receipt rows are immutable.
+
+**Why** — The database must reject mismatched results and preserve a committed
+retry result after autosave pruning. Store the revision ID and sequence as
+values and validate them against the snapshot when accepting the receipt.
+The actor/command key matches the post change ledger.
+
+**Verification** — RED failed on the missing sqlc methods. Atlas replay had
+zero diagnostics and local apply passed. Focused PostgreSQL race tests verified
+commit, wrong sequence, slug rollback, and receipt readback after an old
+snapshot was removed. Full PostgreSQL race passed in 32.982 s. Integration lint
+reported zero issues and sqlc drift passed. Application replay follows below.
+
+## 2026-11-13 — Authorize and replay localized draft saves
+
+**What** — Reuse the editorial command flow for localized draft saves. Check
+fresh actor authority before receipt lookup, compare the stored fingerprint,
+parse Markdown only for new saves, and expose a receipt only after commit.
+
+**Why** — A disabled actor must lose access to replay immediately. An identical
+retry returns its original revision without parsing or writing again. A failed
+commit must hide storage details and withhold the receipt.
+
+**Verification** — RED failed on the missing service. Application tests verify
+fresh authority before receipt lookup, replay, changed fingerprint conflict,
+and redacted commit failure. Strict application lint and `task test:race`
+passed. The restricted PostgreSQL adapter follows below.
+
+## 2026-11-13 — Wire restricted PostgreSQL draft saves
+
+**What** — Wire actor locking, locale eligibility, optimistic append, ordered
+Markdown links and receipt persistence on the restricted API pool. Store the
+request ID with the receipt. Grant exact columns and add them to API readiness.
+The deferred slug trigger updates reservations as the migration owner. The API
+role cannot execute the trigger directly or delete reservations.
+
+**Why** — All draft effects must commit under the API role, with the immutable
+receipt available for a retry. Keeping slug maintenance inside the trigger avoids
+opening arbitrary writes to draft, published or redirected routes.
+
+**Verification** — RED failed on the missing store. Atlas replay and local apply
+passed. Restricted PostgreSQL tests cover commit, replay, stale head, persisted
+link and request ID, and refusal of direct slug deletion. Full PostgreSQL race
+passed in 32.290 s. Integration lint and sqlc drift passed. The general audit
+stream follows below. GraphQL remains open.
+
+## 2026-11-13 — Add localized draft saves to the audit stream
+
+**What** — Atlas `20261113001000` records one redacted event when a draft receipt
+is inserted and validates its receipt at commit. Align the API column grants and
+readiness schema.
+
+**Why** — The draft, receipt and audit must succeed or roll back together. A
+replayed receipt must produce no additional audit event.
+
+**Verification** — RED exposed the missing audit target column. Atlas replay
+and local apply passed. MF101 is explained in the data model. PostgreSQL tests
+verify one event after replay, rejection of orphan events, and rollback of the
+event on failed commit. Full PostgreSQL race passed in 29.051 s, integration
+lint reported zero issues, and sqlc drift passed. GraphQL follows below.
+
+## 2026-11-13 — Expose localized draft save through GraphQL
+
+**What** — Mount `savePostTranslationDraft` on the existing editorial auth flow.
+Map the typed command and result to gqlgen, including the exact locale, decimal
+revision sequence, stale head, command conflict and malformed reference index.
+The API dependency allowlist includes the canonical Markdown adapter.
+
+**Why** — The editor needs a typed optimistic save with the same receipt and
+authorization guarantees as the application and PostgreSQL adapter.
+
+**Verification** — RED returned a GraphQL validation error for the missing
+mutation. Native Ory race passed for draft saves and external-link creation.
+Go race, API lint, Ory integration lint, repeatable gqlgen output and admin
+codegen passed. The protected-read probe served 7,000 requests without failures
+and peaked at 16,613,376 bytes VmHWM. It did not execute draft mutations. The
+new generated union signature adds one `ireturn` diagnostic alongside the six
+external-link diagnostics. The GraphQL working output remains ahead of the Git
+index. Initial post creation, shared saves and editor wiring remain open.
+
+## 2026-11-13 — Create both initial post drafts in one SQL statement
+
+**What** — Generate `CreatePostInitial` with an initial shared revision, exact-locale
+revision, ordered author/tag memberships and Markdown links, all tied to one change.
+The existing deferred slug trigger reserves the draft route at commit.
+
+**Why** — Post creation must expose neither partial history nor a draft without its
+slug reservation. The statement requires an enabled locale and at least one author.
+
+**Verification** — RED failed on the missing query. Focused PostgreSQL race tests
+passed for first revision heads and rollback on slug collision. Full PostgreSQL
+race passed in 39.847 s, including ordered authors and repeated link readback.
+Integration lint and sqlc drift passed. Restricted creation role, receipt/audit
+and GraphQL remain open.
+
+## 2026-11-13 — Bind post creation to a typed retry fingerprint
+
+**What** — Add a typed initial post command, normalize its slug and validate
+explicit author IDs, ordered tags, attachment and SEO media. Clone relation slices
+on ingress and access. Hash the exact initial content and ordered relations.
+
+**Why** — The creation receipt must compare the full payload independently of
+its retry key. Relation order affects presentation and cannot change after validation.
+The localized framing is shared with draft saves without changing their byte order.
+
+**Verification** — RED failed on the absent command. Tests cover equivalent slug
+spellings, independent retry keys, ordered authors and tags, duplicate/missing authors,
+and immutability of the validated input. Restricted creation and GraphQL remain open.
+
+## 2026-11-13 — Bind creation receipts to both initial post revisions
+
+**What** — Add actor/command creation receipts, generated insert/read queries,
+and one redacted `POST_CREATED` audit event at Atlas `20261113001100`.
+
+**Why** — A retry must return the original initial revision IDs after later
+edits. At acceptance both IDs must point to the initial drafts of the same
+post and change, with the matching actor and command. The audit shares that
+transaction and contains no body or other editorial payload.
+
+**Verification** — RED failed on the missing sqlc methods. Atlas replay and
+local apply passed. MF101 is documented in the data model. Focused PostgreSQL
+race tests verified creation, exact receipt readback, wrong-command rejection,
+and rollback of receipt and audit on slug collision. Full PostgreSQL race
+passed in 29.706 s. Integration lint and sqlc drift passed. Restricted wiring
+follows below.
+
+## 2026-11-13 — Execute post creation under the restricted API role
+
+**What** — Connect the creation command to the editorial authorization and
+receipt flow. Under one API transaction, fence locale changes, create the
+initial drafts with ordered relations and links, and persist the audited receipt.
+Extend the role and readiness checks with exact required column permissions.
+
+**Why** — Editor authority must remain fresh for creation and replay. The API
+must return the original revisions on an identical retry and hide all partial
+results when a slug conflict rejects commit.
+
+**Verification** — RED failed on the missing service and store. Restricted
+PostgreSQL verifies creation, stable replay, changed-input conflict, slug
+collision, and denial of replay after deactivation. Scoped strict lint and
+sqlc drift passed. Full PostgreSQL race passed in 36.185 s. GraphQL creation
+follows below.
+
+## 2026-11-13 — Expose initial post creation through GraphQL
+
+**What** — Mount `createPost` on the existing editorial authorization flow.
+Accept an exact-locale initial draft and explicit ordered relations. Return
+both committed revision IDs and map retries, slug conflicts and rejections.
+
+**Why** — Admin post creation needs one durable result for the shared and
+localized drafts. Editorial authority is required for both creation and replay.
+
+**Verification** — RED rejected the missing GraphQL operation. Native Ory
+race passed for create, stable replay, changed command, slug collision and
+anonymous refusal. Draft and external-link regressions, Go race, Ory lint,
+repeatable gqlgen generation and admin codegen passed. Strict GraphQL lint
+still reports eight union `ireturn` diagnostics. The protected-read probe served
+7,000 requests without failures at 16,752,640 bytes VmHWM, 24,576 bytes below the
+16 MiB ceiling. It did not exercise mutation traffic. Shared saves, admin wiring
+and full P14 remain open.
+
+## 2026-11-13 — Append shared post drafts independently of locale heads
+
+**What** — Generate `AppendPostSharedDraft` with an expected revision check.
+Advance the shared head, append the change and snapshot, and write ordered
+authors and tags in the same statement.
+
+**Why** — Editing authors, tags or attachment must preserve the localized drafts.
+An older observed shared head must leave all state intact.
+
+**Verification** — RED failed on the absent query. PostgreSQL verified the next
+sequence, changed author membership, stale rejection and the unchanged locale
+head. Full PostgreSQL race passed in 34.153 s. Strict integration lint and sqlc
+drift passed. Shared save receipts and restricted wiring follow.
+
+## 2026-11-13 — Validate and authorize shared post draft saves
+
+**What** — Add a typed command that binds the post, expected shared revision,
+attachment and ordered author/tag IDs. Reuse editorial authorization and replay
+before new writes, and validate the receipt before returning it after commit.
+
+**Why** — An identical retry must retain its result without rewriting history.
+Changing the expected head or relation order must change the fingerprint. A
+stale or disabled principal must lose access to replay.
+
+**Verification** — RED failed on the missing command. Tests cover independent
+retry keys, relation order and ownership, absent and duplicate authors, replay,
+fresh actor authority and withheld receipts after commit failure. Strict core
+and application lint and full Go race passed. PostgreSQL receipts follow below.
+
+## 2026-11-13 — Persist and audit shared draft save results
+
+**What** — Atlas `20261113001200` adds immutable actor/command receipts for
+shared draft saves. Generated sqlc queries insert and read the exact revision
+and sequence. Receipt insertion records a redacted `POST_SHARED_DRAFT_SAVED` event.
+
+**Why** — The first successful result must be replayable after later edits. Commit
+checks bind the result to the same actor, command and shared draft change. A failed
+acceptance must roll back the head, receipt and audit together.
+
+**Verification** — RED failed on the missing sqlc methods. Atlas replay and
+local apply passed. MF101 is explained in the data model. Focused race tests
+verified successful receipt readback and rollback on a wrong revision sequence
+or command. Full PostgreSQL race passed in 31.743 s. Strict integration lint
+and sqlc drift passed. Restricted adapter wiring follows below.
+
+## 2026-11-13 — Save shared drafts under the restricted API role
+
+**What** — Connect shared save transactions to actor locking, sqlc writes and
+receipt replay. Grant exact draft-head and receipt columns and update API readiness.
+
+**Why** — Shared saves must commit one auditable result while preserving the
+publication boundary. A stale expected head must fail without moving the draft.
+
+**Verification** — RED failed on the missing store. Restricted PostgreSQL tests
+verify commit, stable replay, stale rejection, one audit and denial of direct
+publication updates. Full PostgreSQL race passed in 34.496 s. Strict integration
+lint and sqlc drift passed. GraphQL follows below.
+
+## 2026-11-13 — Expose shared post draft saves through GraphQL
+
+**What** — Mount `savePostSharedDraft` through editorial authorization and the
+restricted PostgreSQL pool. Return the committed shared revision and sequence.
+
+**Why** — Editors need an independent optimistic save for ordered relations and
+attachment. An identical retry returns the original shared revision.
+
+**Verification** — RED rejected the missing mutation. Native Ory race passed for
+shared save, replay, stale rejection and the existing create/localized/link flows.
+Go race, repeatable gqlgen output, admin codegen and native Ory lint passed.
+GraphQL lint reports nine union `ireturn` diagnostics. Editor and P14 remain open.
+
+## 2026-11-13 — Import canonical Markdown into Lexical
+
+**What** — Pin `lexical` and `@lexical/markdown` to 0.43.0, matching the legacy
+lockfile. Register the node types from the Markdown transformers. Return the
+original Markdown when conversion changes it or when the source contains HTML
+or a table divider.
+
+**Why** — Switching into rich editing must preserve the source. The adapter
+leaves unsupported syntax available verbatim and never renders raw HTML.
+
+**Verification** — RED failed on the absent adapter. The tests verify links,
+inline formatting, the reimported Lexical tree and original HTML/table source.
+Frozen install, strict TypeScript, scoped Biome and all 82 frontend tests passed.
+`pnpm audit` reports one moderate finding in `graphql-config > minimatch`.
+React editor wiring follows below. Further Markdown fixtures remain open.
+
+## 2026-11-13 — Create drafts through the Lexical admin field
+
+**What** — Add a React field that switches between Lexical and source Markdown.
+Mount it in an authenticated post creation form with an explicit author ID,
+enabled locale and slug. Keep the exact pending command for retry on transport failure.
+
+**Why** — Verify that a static export can turn a browser edit into canonical Markdown
+and submit it through the existing GraphQL creation command. Preserve the source when
+switching modes and avoid duplicate drafts after an ambiguous response.
+
+**Verification** — Strict TypeScript, 82 frontend tests, scoped Biome and static
+export passed. Chromium exercises the real Ory session and PostgreSQL-backed API.
+Existing-post editing, author selection and autosave remain open.
+
+## 2026-11-13 — Recheck GraphQL external link creation
+
+**What** — Extend the browser scenario to require exactly one identical replay
+of a lost creation response and retain the entered fields after a duplicate URL.
+
+**Why** — Both outcomes must preserve the editor's intent. A lost response can
+hide a successful commit. A rejected command must leave the form editable.
+
+**Verification** — All three native Ory race cases, Chromium, TypeScript and
+scoped Biome passed. SQLc diff, repeated gqlgen file hashes, admin codegen and
+Atlas validation passed. The staged generated Go baseline still differs and
+`task generate:check` stops at that diff. Strict Go lint reports nine `ireturn`
+diagnostics. `task test:load:auth` recorded 7,000 successful requests and a peak
+of 17,121,280 bytes VmHWM. The memory and full P14 gates remain open.
+
+## 2026-11-13 — Limit the API's Markdown dependency to parsing
+
+**What** — Build the Goldmark parser with its default block, inline and paragraph
+rules directly. The API dependency graph now excludes Goldmark's HTML renderer.
+
+**Why** — The API extracts links from canonical Markdown. The top-level Goldmark
+package also initialized an unused renderer. Removing that import shrank the
+Linux arm64 executable from 12,058,784 to 11,993,248 bytes.
+
+**Verification** — Markdown race and scoped lint/format passed. Full Go race and
+native Ory race tests for post create, both draft saves and external link create passed.
+Two unchanged protected-read probes passed at 16,596,992 and 16,691,200 bytes VmHWM,
+compared with 17,121,280 and 16,891,904 before the change. Each served all 7,000
+requests. Full mixed P14 remains open.
+
+## 2026-11-13 — Read the current post draft for the editor
+
+**What** — Add a sqlc query for the current exact-locale Markdown/SEO snapshot
+and both draft/published pointers. Add column-level SELECT grants and include
+them in the exact API readiness check.
+
+**Why** — The editor needs an atomic starting point for optimistic saves. An
+unavailable locale or deleted post must not yield another locale's draft.
+
+**Verification** — RED failed on the missing query. Full PostgreSQL race passed
+in 31.572 s. Focused race, strict integration lint, sqlc drift and diff check
+passed. The restricted role can read the draft and cannot write its published
+pointer. Application authorization and GraphQL follow below.
+
+## 2026-11-13 — Expose the localized draft through protected GraphQL
+
+**What** — Add `adminPostDraft` and check `ReadDrafts` before looking up the
+post. Return exact-locale Markdown and SEO with both draft and published pointers.
+
+**Why** — The editor needs the expected revision for its first save and the
+current server text after a conflict. Missing locales return null without fallback.
+
+**Verification** — Native Ory RED rejected the unknown field. The native race
+suite passed exact-locale readback, anonymous refusal, post creation and draft
+save. Scoped strict lint and Go race passed. Browser autosave follows below.
+
+## 2026-11-13 — Autosave localized Markdown in static admin
+
+**What** — Open one draft by post ID and locale. Debounce Markdown edits for
+three seconds and serialize writes against the last confirmed revision. Retry an
+ambiguous result with the original command. Pause on stale revisions and offer
+server comparison, reload or an explicit new revision from local Markdown.
+
+**Why** — A late response or a competing editor must not overwrite newer work.
+
+**Verification** — Strict TypeScript, scoped Biome, admin codegen and all 84
+frontend tests passed. Chromium passed in 29.390 s against Ory and PostgreSQL.
+Earlier runs hit the SMTP deadline because the editor ran before mail workflows.
+The browser scenario now runs the editor after those workflows.
+
+## 2026-11-13 — Read the editorial post index through PostgreSQL
+
+**What** — Query the exact-locale draft title and kind, filter on title/Markdown,
+published heads and shared draft relations, and page by updated timestamp and ID.
+Grant SELECT on the three additional filter columns and update API readiness.
+
+**Why** — Editors need to find posts without knowing their IDs. The legacy list
+searches title and content and shows the last update time. A timestamp/ID pair
+gives a total order even when rows have the same timestamp.
+
+**Verification** — RED failed on the missing sqlc query. The restricted-role
+integration test verified search, cursor continuation, locale isolation and
+the publication, kind, author and tag filters. Full PostgreSQL race passed in
+28.337 s. Strict integration lint and sqlc drift passed. GraphQL and UI follow.
+
+## 2026-11-13 — Expose the protected editorial post list
+
+**What** — Add `adminPosts` with typed filters, a 50-entry page limit and a
+versioned cursor containing the update time, ID and filter fingerprint.
+
+**Why** — Editors need consistent continuation with the same search and
+filters. Authorize before reading drafts and charge pages against the
+GraphQL complexity budget.
+
+**Verification** — Native Ory RED rejected the missing field. The native race
+test passed continuation, changed-search rejection and anonymous refusal.
+The admin list and the full mixed P14 workload remain open.
+
+## 2026-11-13 — Open post drafts from the static admin list
+
+**What** — Add a protected post table with URL-backed search, locale, kind,
+publication, author and tag filters, and cursor navigation. Open the selected
+row in the existing exact-locale editor.
+
+**Why** — Editors can find a draft without knowing its ID. Filter and page
+state survive reload and browser history.
+
+**Verification** — Strict TypeScript, scoped Biome, admin codegen and all 85
+frontend tests passed. Chromium passed in 27.239 s against native Ory and
+PostgreSQL, including restored search, opening a row and autosave conflict.
+Browser pagination and author/tag selectors remain open.
+
+## 2026-11-13 — Refresh the post list and verify browser pagination
+
+**What** — Invalidate the post index after a confirmed create receipt. The
+Chromium scenario creates 21 additional drafts through GraphQL and verifies the
+next page, browser Back and clearing the cursor when the filter changes.
+
+**Why** — The previously cached list kept showing old results after creation.
+Navigation must restore the appropriate cursor and filter from the URL.
+
+**Verification** — Chromium RED reproduced a committed draft missing from the
+list. After invalidating the cache, the browser suite passed in 27.483 s
+against native Ory and PostgreSQL. Scoped strict Biome, TypeScript, admin codegen
+and all 85 frontend tests passed. Author/tag selectors remain open.
+
+## 2026-11-13 — Save localized draft fields together
+
+**What** — Include title, slug and text SEO in the same serial autosave payload as
+Markdown. Compare server and local fields on a stale revision. Explicit replay
+uses the latest displayed server revision and the retained local fields.
+
+**Why** — Independent save paths could race against the same localized revision.
+The editor needs to review the full change before replacing a newer server draft.
+
+**Verification** — Chromium RED reached the draft and failed on the missing
+title field. The updated suite passed in 28.277 s against Ory and PostgreSQL.
+The browser compared the competing draft, saved the local revision and reopened
+it to verify title, slug and SEO title. Strict TypeScript, scoped Biome, admin
+codegen and 85 frontend tests passed. Shared relations and media remain open.
+
+## 2026-11-13 — Read shared relations from the current draft
+
+**What** — Extend `adminPostDraft` with ordered author/tag IDs and nullable
+attachment. Read both revisions in one SQL statement. Add column-level SELECT
+grants and update the API readiness manifest.
+
+**Why** — Shared editing must load ordered relations and the revision they belong
+to together. A save based on an older revision then receives a conflict.
+
+**Verification** — Native Ory RED rejected the missing fields. Native Ory race
+passed the updated read and shared save. PostgreSQL verified tag order, attachment,
+the unchanged localized pointer, and the restricted role. Full PostgreSQL race
+passed in 28.218 s. Scoped lint, sqlc drift and admin codegen passed. Shared-field
+editing in the browser follows.
+
+## 2026-11-13 — Save shared post fields from the static admin
+
+**What** — Edit ordered author/tag IDs and the optional attachment ID through
+`savePostSharedDraft`. Keep the original command for ambiguous retries. On a stale
+revision, show the current server relations and require an explicit new save.
+
+**Why** — Shared relations and localized text have different revision heads.
+The editor must retain local relation choices through concurrent writes.
+
+**Verification** — Chromium passed in 27.718 s with real GraphQL, native Ory and
+PostgreSQL. Two tabs exercised tag save, stale refusal, comparison, retained local
+values and explicit resubmission. The same run verified localized autosave.
+Strict TypeScript, scoped Biome, admin codegen and all 85 frontend tests passed.
+Attachment selection by ID is wired. Browser attachment readback and media
+pickers remain open.
+
+## 2026-11-13 — Choose authors and tags by name in shared drafts
+
+**What** — Reuse protected author and tag indexes for paginated choices. Show
+the exact localized label or the stable slug/identifier when absent. Exclude
+retired options and append selections without duplicating existing IDs.
+
+**Why** — Editors can add relations without looking up IDs. Keep selected IDs
+and their order when changing choice pages or comparing a stale revision.
+
+**Verification** — Chromium passed in 29.857 s against native Ory and PostgreSQL.
+It selected an existing author without duplicating it and saved a tag by name
+before the shared revision conflict checks. Strict TypeScript, scoped Biome,
+admin codegen and all 85 frontend tests passed. Post-list filter pickers and
+media selection/upload remain open.
+
+## 2026-11-13 — Select post-list filters from the editorial indexes
+
+**What** — Reuse the paginated author/tag controls in single-selection mode.
+Applying the selected ID uses the existing URL filter and resets the page cursor.
+
+**Why** — Editors can filter posts without copying UUIDs. Deep links retain
+stable IDs and the server validates their scope.
+
+**Verification** — Chromium passed in 28.304 s. It selected an author from page
+two, applied the filter and checked that the URL lost the previous cursor.
+The same suite verifies the shared tag picker. Strict TypeScript, scoped Biome,
+admin codegen and all 85 frontend tests passed.
+
+## 2026-11-18 — Advance published post pointers atomically
+
+**What** — Add a sqlc statement that locks the live post, checks both draft
+revisions and updates the published locale pointer. The caller may also advance
+the shared pointer. First publication requires a shared revision and sets the
+first publication timestamp only once.
+
+**Why** — The legacy post collection assigns its publication timestamp on
+publish. The replacement must preserve the first timestamp while ensuring
+concurrent edits cannot silently change the snapshots being published.
+
+**Verification** — The RED test failed on the missing sqlc statement. The
+PostgreSQL test exercises stale heads, an absent locale, locale-only refusal
+before first publication, timestamp stability, and rollback. Publication is
+still an internal primitive. Route, receipt, audit and API acceptance follow.
+
+Scoped strict PostgreSQL lint and sqlc drift passed. The full race suite
+initially found the restarted Dev Container's tmpfs database empty.
+After applying all 41 migrations to that local database, the full
+PostgreSQL race suite passed in 35.173 s.
+
+## 2026-11-18 — Activate published post routes atomically
+
+**What** — Require the selected revision's existing locale-specific draft slug
+reservation. Activate it in the same statement as publication and retarget old
+published slugs directly to the new route.
+
+**Why** — A published revision and its canonical route must become visible
+together. Two or more renames should preserve existing URLs without redirect
+chains.
+
+**Verification** — RED found the first published slug still marked draft-only.
+The PostgreSQL test now checks first activation, a private draft reservation
+before each rename, and two former slugs pointing directly at the latest route.
+Public route lookup and the restricted publication command remain open.
+Full PostgreSQL race passed in 36.267 s. Scoped strict lint and sqlc drift
+also passed.
+
+## 2026-11-18 — Resolve published post routes in PostgreSQL
+
+**What** — Add the exact-locale query for an active slug or redirect. Join
+only through the active route and the published shared and localized pointers.
+Grant column-level read access to the route and publication timestamp.
+
+**Why** — Serving the current draft or falling back to another locale would
+expose editorial content. A redirect must resolve to a live published route
+for the same post and locale.
+
+**Verification** — RED failed on the missing sqlc query. The restricted-role
+test verifies canonical lookup, redirect, missing locale, private draft routes,
+published content during draft edits, and deleted-post refusal. Full PostgreSQL
+race passed in 31.180 s. Scoped strict lint and sqlc drift passed. The public
+GraphQL result and authenticated publication command remain open.
+
+## 2026-11-18 — Expose published post routes through GraphQL
+
+**What** — Add `publicPostBySlug` with a published post or a redirect to the
+canonical slug in the requested locale. Map the published projection through a
+public application port and the restricted PostgreSQL reader.
+
+**Why** — Public clients need one exact-locale lookup for canonical and older
+URLs. An old URL should return redirect metadata only. Draft routes and
+unavailable translations remain private.
+
+**Verification** — Native Ory RED rejected the missing field. The standalone
+API with the restricted database role returned a published post anonymously,
+returned a redirect without content, and returned null for a draft and a
+missing locale. Admin codegen drift and repeat gqlgen hashes passed. GraphQL
+package lint reports only the nine previously recorded mutation `ireturn`
+diagnostics. Public reference resolution and authenticated publication follow.
+
+## 2026-11-18 — Bind publication commands to the observed revisions
+
+**What** — Define the typed locale and shared publication modes and bind both
+expected draft revisions to the retry fingerprint. Reuse the editorial
+command flow to check current authority and return the immutable result
+after the transaction commits.
+
+**Why** — A retry must refer to the publication the editor originally
+requested. Advancing shared fields changes all published locales, so
+selecting that mode after an earlier attempt is a different request.
+
+**Verification** — Focused tests initially failed to compile on the missing
+command. Focused and full Go race tests, format check, and strict content
+and application lint passed in the cms-go Dev Container. This closes
+P06.01b. P06.01c still needs the real PostgreSQL transaction and acceptance.
+A separate GraphQL lint run reproduced nine existing union return findings.
+
+## 2026-11-18 — Close external-link GraphQL lint and recheck creation
+
+**What** — Record the owner's Q-018 approval and add six exact lint rules for
+the nine named generated-union signatures. Verify creation against the
+standalone API, native Ory and restricted PostgreSQL. Recheck generation and
+the protected-read workload in the existing Dev Container.
+
+**Why** — gqlgen requires the resolver methods to return generated union
+interfaces. The exact diagnostic rules preserve the GraphQL contract and
+keep default-all lint in force for other code.
+
+**Verification** — `task lint:go` passed with zero findings in the default,
+PostgreSQL integration and Ory resource runs. All three native Ory
+`ExternalLinkCreation` race cases and the real PostgreSQL pointer publication
+race test passed. `task generate:check` passed using a temporary Git index
+seeded with the current Go outputs before generation. Existing staged files
+were preserved. The protected-read probe passed with 1,000 warm-up responses,
+6,000 measured responses and zero failures. The largest sampled VmHWM was
+16,564,224 bytes. `task test:browser` passed on the freshly built export,
+including the lost-response retry, exact locale and duplicate field retention.
+Full P14 remains open.
+
+## 2026-11-18 — Persist immutable publication acceptance and audit
+
+**What** — Add the actor-scoped, typed publication receipt and a redacted audit
+entry. A deferred check compares the recorded outcome to the post and exact
+locale heads at commit. The audit has its own operation code and requires a
+matching receipt.
+
+**Why** — An idempotent publish must return the original accepted revisions
+and publication time even if the heads move later. A failure at commit must
+roll back the route, pointers, receipt and audit together.
+
+**Verification** — RED failed on the missing receipt table. Atlas replay and
+local apply succeeded. All four focused PostgreSQL race cases passed,
+including a populated upgrade from `20261113001200`. The full PostgreSQL race
+suite passed in 30.352 s. Strict PostgreSQL integration lint passed with zero
+findings, and sqlc reported no drift. Atlas reports unsuppressed MF101
+on the partial unique audit index. The previous audit constraint rejected
+operation 15, so the index predicate cannot match existing rows.
+P06.01c1 verifies the schema as migration owner. P08.01c and P06.01c2 still
+need to prove search fan-out and the restricted-role write/replay path.
+
+## 2026-11-18 — Add typed POST search storage
+
+**What** — Extend the existing PostgreSQL search projection with exclusive
+POST keys for the shared and localized revisions, legacy priority 10 and a
+post-only SEO field. Keep the generated weighted vector and exact dictionary
+reference.
+
+**Why** — Post search needs the same typed source guarantees as authors and
+tags. The compound foreign keys reject revisions from a different post or
+locale and retain the exact source snapshots while a document references them.
+
+**Verification** — RED failed on the missing POST column. Real PostgreSQL
+verified title/body/SEO weights and rejected mismatched revision keys, rank,
+locale and mixed ownership. A populated Atlas upgrade preserved an author and
+a tag projection including their generated vectors. Atlas replay reported no
+diagnostics. Local apply, strict PostgreSQL integration lint, sqlc drift and
+the full PostgreSQL race suite (30.367 s) passed. The writer and restricted
+publication transaction remain open.
+
+## 2026-11-18 — Refresh search from published post revisions
+
+**What** — Add typed SQL to load current published sources, upsert documents
+only for matching published revisions, and prune documents that are no longer
+eligible. The query scope is one exact locale or all locales of one locked
+post. Title and SEO are read from the matched revision.
+
+**Why** — Publication and rebuild need the same exact-revision checks. A draft,
+stale projection input, or disabled locale must never supply a public
+document. Rollback has to discard both the publication pointers and the
+search changes.
+
+**Verification** — RED failed on missing generated queries. PostgreSQL race
+tests passed for draft exclusion, two locales, disabled-locale pruning, and
+rolling back a publication plus its search document. The full PostgreSQL
+race suite passed in 29.275 s. Strict integration lint reported zero findings
+and sqlc reported no drift. The queries are verified using the migration-owner
+fixture. The shared writer, restricted role grants and call from publication
+remain open.
+
+## 2026-11-18 — Refresh post search under the locale fence and owning post lock
+
+**What** — Extract display text from the shared default Markdown AST. Preserve
+formatting-adjacent words, labels, code and entities while omitting raw HTML
+blocks, reference definitions and undisplayed link targets. Connect extraction
+to the SQL writer under the locale fence and owning post lock. Add the
+projection's exact grants to the API role template and readiness matrix.
+
+**Why** — Publication and rebuild need one writer that derives search text
+from the exact public revision. Lock ordering keeps locale eligibility and
+post heads consistent until commit. Fan-out must roll back with the command.
+
+**Verification** — RED failed on the missing Markdown extraction and writer.
+Markdown race and focused PostgreSQL race passed. The real API role wrote the
+two locale documents, and a migration-owner transaction verified the new
+shared revision reached both before rollback restored the old state.
+The protected application command and rebuild scheduling remain open.
+
+Full strict Go lint, the Go race suite and the PostgreSQL race suite
+(29.521 s) passed. sqlc reported no drift. Native Ory acceptance for
+`TestExternalLinkCreationNativeGraphQL` passed against the rebuilt API and
+the revised role template, confirming startup through the exact grant probe.
+
+## 2026-11-18 — Commit protected post publication through the API role
+
+**What** — Connect the publication command to the restricted SQL transaction.
+Under the locale fence and post lock, validate both expected drafts, move
+published pointers and the route, update the scoped search projection and
+write the immutable receipt that emits redacted audit. Check the exact
+publication grants in the existing startup probe.
+
+**Why** — A reader must see a published route and its search documents
+together. The editor can safely retry a failed or lost response and receive
+the originally accepted revisions and first publication time.
+
+**Verification** — RED failed on the missing adapter. Focused PostgreSQL race
+verified the first publication rule, replay, changed-request conflict, stale
+rejection, a forced deferred commit failure and successful retry. It also
+verified scope over two locales: locale-only retains the published shared
+revision, while shared publication refreshes both documents. GraphQL
+publication exposure and the two-editor API race remain open.
+
+Full strict Go lint, Go race, PostgreSQL race (27.585 s) and sqlc drift
+passed. `TestPostEditorNativeGraphQL` passed against the rebuilt standalone
+API with the exact updated grants. That native test verifies existing editor
+readback and API startup; the publication mutation is tracked separately.
+
+## 2026-11-18 — Expose protected post publication through gqlgen
+
+**What** — Add the exact-locale GraphQL mutation, two explicit publication
+modes, and a typed receipt/rejection/conflict union. Reuse existing Ory
+operation authentication, origin rules, write timeout and application store.
+
+**Why** — Editors need to choose whether to advance shared fields without
+publishing a stale local or shared draft. An identical retry must return the
+same accepted publication and first timestamp.
+
+**Verification** — RED rejected the absent mutation in the standalone API.
+Native Ory verified anonymous denial, first-publish rules, replay,
+changed-input conflict, and anonymous readback of the published post.
+The two-editor test observed both requests blocked on the owning post,
+committed an in-flight draft, and verified stale refusal and the accepted new
+revision. `task generate:check` passed with a temporary Git index seeded
+before regeneration. The default-all lint check reported the exact generated
+`PublishPostResult` return, which requires its own approved exception.
+
+The Go race suite and integration/resource lint for Ory passed. Both native
+publication cases passed three consecutive runs. Normal GraphQL lint reports
+only the single `PublishPost returns interface` diagnostic.
+
+The production-default API served 7,000 protected-read requests without
+failures at concurrency 20 and target 100 req/s. Peak VmHWM was 17,276,928
+bytes, 499,712 over the limit. Measurement p99 was 35.858 ms. The result is
+[recorded separately](reports/p06-publication-protected-read-2026-11-18.json).
+The resource gate remains open.
+
+An independent run with explicit `GOMEMLIMIT=9MiB` also served all 7,000
+responses, but peaked at 16,867,328 bytes, 90,112 over the limit. Measurement
+p99 rose to 50.449 ms and the final GC count reached 4,838. The candidate did
+not replace the defaults. See [the diagnostic report](reports/p06-publication-protected-read-limit9.json).
+
+## 2026-11-18 — Read exact post revision history through the API role
+
+**What** — Add sqlc pages for shared and localized history, plus exact
+snapshot queries for comparing revision content. Pages sort by descending
+sequence and use an exclusive continuation boundary. Add only the three history
+column reads to the runtime grants and readiness matrix.
+
+**Why** — An editor must compare retained snapshots without widening locale
+scope or treating the current draft as the active public revision. The
+history remains available after a locale is disabled. A continuation can
+remain valid across pruned sequence gaps.
+
+**Verification** — RED failed on the missing generated queries. The focused
+PostgreSQL race test passed against the restricted role for exact locale,
+draft/published markers, page boundaries, exact snapshot selection and retained
+history for a disabled locale. The full PostgreSQL race suite passed in
+30.113 s. Strict PostgreSQL integration lint had zero findings and sqlc had
+no drift. The application authorization, scope-bound cursors, restore and retention
+follow in separate slices.
+
+## 2026-11-18 — Authorize scoped post revision history reads
+
+**What** — Add protected post history page and snapshot use cases. Reuse the
+existing canonical cursor codec with a separate post format identifier.
+Bind each cursor to the post and exact locale or shared scope. Convert the
+restricted PostgreSQL rows to typed application summaries and snapshots.
+
+**Why** — Only users with `ReadDrafts` can inspect retained editorial
+snapshots. A cursor from another post or locale cannot move the continuation
+boundary. Descending sequence pagination remains usable across a pruned gap.
+
+**Verification** — RED failed on the absent application port and PostgreSQL
+reader. Focused Go and PostgreSQL race tests passed for the new read path.
+The API transport, restore and retention remain separate acceptance steps.
+
+The full Go and PostgreSQL race suites passed (PostgreSQL 30.545 s). Scoped
+strict application and PostgreSQL lint had zero findings, and sqlc reported
+no drift. The application integration test read both snapshot scopes through
+the restricted database role.
+
+## 2026-11-18 — Expose protected post history through GraphQL
+
+**What** — Add `adminPostHistory` and `adminPostRevision` with a bounded page,
+typed origin/save kind, draft/published markers, and scope-specific snapshots.
+Wire both queries to the existing authenticated PostgreSQL reader and price
+history lists by requested page size.
+
+**Why** — The admin editor needs exact retained content for comparison before
+restore. A cursor or snapshot selector must remain within the post and locale
+for which it was issued.
+
+**Verification** — RED failed with the history query absent from the real API.
+The native Ory history and publication tests passed three runs. History tests
+cover anonymous denial, continuation, exact shared and localized snapshots,
+and cursor rejection across shared and localized scopes. The Go race suite,
+Ory/PostgreSQL integration lint and complete codegen check passed. Codegen used
+a temporary index. Scoped transport lint reported only the previously open
+`PublishPost` signature. No new resource acceptance is claimed by these tests.
+
+## 2026-11-18 — Restore retained post revisions as new drafts
+
+**What** — Add stored-source restore queries for the shared and localized
+draft heads. The localized restore copies Markdown, SEO media and ordered
+internal/external occurrences. Shared restore copies attachment and relation
+positions. Both record the source change. Localized revisions also record
+their exact source revision and sequence.
+
+**Why** — Restore must preserve the selected snapshot and historical context
+without changing the live post. The caller supplies the observed draft head;
+a stale head or a source from the wrong scope produces no new revision.
+
+**Verification** — RED failed on the missing generated restore statements.
+Both focused PostgreSQL race cases passed for exact copied data, new
+sequences, source provenance, optimistic refusal and stable published
+heads. The queries were tested as the migration owner. Restricted command
+acceptance, receipt/audit and GraphQL are still pending.
+
+Full PostgreSQL race passed in 29.959 s. Strict integration lint reported
+zero findings and sqlc reported no drift.
+
+## 2026-11-18 — Protect restore commands with scoped idempotency
+
+**What** — Add a typed restore target for shared or localized revisions.
+Bind the post, exact scope, observed draft and retained source to a
+domain-separated fingerprint. Use the existing editorial transaction flow
+for fresh authority, replay and committed receipt validation.
+
+**Why** — A retry must restore the same snapshot into the same scope under
+the same precondition. Returning a receipt requires a successful commit and
+a new draft linked to the requested snapshot.
+
+**Verification** — RED failed on the missing command and service. Go tests
+verify the fingerprint, changed-input conflict, fresh actor checks, commit
+failure withholding the receipt and rejection of a mismatched source.
+These tests exercise the application port. PostgreSQL receipt/audit and
+the real restricted transaction remain open.
+
+The full `task test:race` suite passed. Strict lint for the content and
+application packages reported zero findings.
+
+## 2026-11-18 — Persist scoped post restore receipts and audit
+
+**What** — Add immutable actor/command receipts with mutually exclusive
+shared and localized revision keys. A deferred check binds the exact source,
+new draft and restore change. Receipt insertion records redacted audit, and
+the audit requires the matching receipt. Add the generated insert and read
+queries for replay.
+
+**Why** — Replay must return the accepted historical source and new draft.
+A false source or orphan audit must fail the transaction, leaving the
+previous draft and audit history intact.
+
+**Verification** — RED failed on the missing receipt table. Real PostgreSQL
+rejected an incorrect source at commit, rolled back the draft and audit, and
+accepted retry with the correct source. Shared receipt, immutability,
+orphan-audit refusal, and a populated upgrade were tested. Atlas replay and
+local apply passed. Atlas MF101 remains visible on the partial unique index;
+the previous constraint forbids operation 16 when the index is built.
+The restricted runtime adapter remains open.
+
+Strict PostgreSQL integration lint had zero findings. The full PostgreSQL
+race suite passed in 32.470 s, including generated receipt write/read
+acceptance and the populated upgrade. sqlc reported no drift.
+
+## 2026-11-18 — Accept post restore through the restricted database role
+
+**What** — Bind the post restore application service to the restricted
+PostgreSQL pool. Lock the locale registry and owning post before checking
+the exact draft head. Write the new draft and immutable receipt in the same
+transaction. Extend the API role and exact readiness probe with the
+column grants required to copy retained snapshots and record accepted commands.
+
+**Why** — A retained revision can be restored only against the observed
+head. The transaction must reject an occupied historical slug, withhold
+the result on a failed commit, and return the original receipt on replay.
+
+**Verification** — Focused PostgreSQL race tests passed under the restricted
+role for both scopes, deferred commit failure and retry, identical replay,
+changed input, stale draft, unavailable source and an occupied historical slug.
+
+The full PostgreSQL race suite passed in 104.508 s. Strict integration lint
+reported zero findings. sqlc reported no generated SQL drift.
+
+## 2026-11-18 — Restore post drafts through GraphQL
+
+**What** — Add `restorePost` to the gqlgen mutation root and compose the
+restricted PostgreSQL service. The result carries the source revision and
+the newly committed draft head. Shared and exact-locale restores use the
+same command service. Map a reused post change key to `CommandConflict`.
+
+**Why** — Editors need to restore a retained snapshot against the observed
+draft head while preserving the live version. The caller receives the
+same receipt on retry and receives no receipt if commit fails.
+
+**Verification** — RED received BAD_REQUEST because the schema lacked the
+mutation. Native Ory tests with an isolated restricted database passed
+with the race detector in 3.771 s, covering shared and English restore,
+anonymous refusal, a stale head, replay, key conflicts, and redacted deferred
+commit failure followed by retry. The publication and history cases also
+passed in that run. The Go race suite and full SQL/gqlgen/admin/Atlas drift
+check passed. An isolated Git index preserved the existing staged files.
+Strict tagged lint reports only the two outstanding generated-union
+signatures for `PublishPost` and `RestorePost`.
+
+The protected-read subset served all 7,000 requests at concurrency 20 and
+the 100 req/s target. VmHWM reached 17,297,408 bytes against 16,777,216 bytes.
+The p99 in the 60 s measurement window was 54.442 ms. The resource gate
+remains open. This probe exercised live, ready, publicLocales and viewer
+on the new binary. It did not send restore mutations.
+
+## 2026-11-18 — Scope the two remaining gqlgen lint exceptions
+
+**What** — Record Q-019 for the exact `PublishPost` and `RestorePost`
+signatures. Match each resolver file, method and generated result type.
+Commit `97e487f` preserves the existing staged GraphQL files.
+
+**Why** — gqlgen requires the typed union interface for both mutations.
+The owner approved these two diagnostics. Q-018 retains its original scope.
+
+**Verification** — All three `task lint:go` passes reported zero issues. The
+Go race suite passed.
+
+## 2026-11-18 — Prune old autosaves in a single post scope
+
+**What** — Atlas `20261113001600` adds the owner-only
+`prune_post_autosaves` function and indexed provenance checks. The sqlc
+call deletes up to 100 eligible revisions per batch for shared history
+or one exact locale. It locks the post before reading candidate heads.
+
+**Why** — Legacy MicroPosts uses `maxPerDoc: 50`. The rewrite retains
+the latest 50 snapshots independently per scope, and permanently keeps
+manual and published revisions. Source snapshots and current pointers
+prevent deletion. A pruned autosave's immutable receipt remains replayable.
+
+**Verification** — RED failed on the absent PostgreSQL function. Focused
+race tests passed for both scopes, retry of a pruned autosave, preserved
+history and media references, refusal by the API role, post lock
+contention and populated upgrade. Atlas lint/replay and local apply
+passed. sqlc reported no drift. Worker scheduling is the next task.
+
+The full PostgreSQL race suite passed in 33.711 s against the final schema.
+The retention migration remains in the working tree with its unpublished
+prerequisite migrations.
+
+## 2026-11-18 — Fence retention batches with durable leases
+
+**What** — Atlas `20261113001700` adds job kind 12,
+`PRUNE_POST_AUTOSAVES`, a canonical UUIDv7 and exact-locale payload, and a
+semantic key scoped to the post and locale or shared history. A private
+SQL function resolves scope from the stored payload. It takes the same
+post lock as the editor, rechecks the matching job and retained attempt,
+and rolls back the batch if the lease expires while the batch runs.
+The dedicated worker grant has EXECUTE on this action.
+
+**Why** — The worker must resume committed progress after interruption
+and stale ownership must never authorize deletion. Using the post lock
+before the job lock lets the future scheduler coalesce new work without
+reversing editorial lock order.
+
+**Verification** — RED rejected job kind 12. Focused PostgreSQL race tests
+passed for the typed payload, duplicate active scope, restricted execution,
+direct DELETE and API denial, and reclaim after a committed batch.
+Atlas replay and local apply passed. sqlc reported no drift.
+
+The upgrade fixture preserved a queued identity job at the old Atlas
+version and claimed it on the new version. The full PostgreSQL race suite
+passed in 38.829 s. All tagged Go lint passes and the full Go race suite
+passed. The native Ory provisioning and identity worker startup process
+tests passed with the race detector in 2.365 s.
+
+## 2026-11-18 — Schedule and settle autosave pruning with the post transaction
+
+**What** — Atlas `20261113001800` queues kind 12 after a new shared or
+localized revision crosses sequence 50. The trigger runs in the editorial
+transaction and coalesces active jobs by scope. The migration backfills
+existing scopes above the threshold. A leased empty batch closes the job
+and retained attempt atomically under the post lock.
+
+**Why** — An edit rolled back by the caller must leave no cleanup work.
+A committed edit behind a draining worker must join the active scope or
+create a successor after settlement. Only an empty batch proves that
+no additional revisions became eligible when references were removed.
+
+**Verification** — RED proved the editor could commit a revision without
+scheduling cleanup. Focused PostgreSQL race tests passed for rollback,
+coalescing, shared and localized scope, and a restricted API-role write
+blocked by live worker settlement. The waiting write committed a distinct
+queued job after the original attempt closed. Atlas replay and local
+apply passed, and sqlc reported no drift.
+
+The populated upgrade test verified backfill of an existing localized
+scope. The full PostgreSQL race suite passed in 37.768 s. All tagged
+Go lint passes reported zero issues, and Go race plus the native Ory
+provisioning, history and restore tests passed. The migration remains in
+the worktree with its prerequisite migrations.
+
+## 2026-11-18 — Bind retention execution to a dedicated PostgreSQL login
+
+**What** — Atlas `20261113001900` adds fixed-kind claim and heartbeat
+routines. Add typed sqlc ports, the Go batch executor and read-only
+startup readiness for the dedicated retention LOGIN. The role can claim
+and renew kind 12 and call the fenced batch action. Its only direct table
+access reads the Atlas readiness columns.
+
+**Why** — Reusing the identity role would give a retention process
+unrelated queue and identity access. The private retention role needs
+only three bounded actions. The executor keeps running until a committed
+empty batch closes the job, including when a partial batch removes a
+provenance reference and makes another revision eligible.
+
+**Verification** — RED failed on missing scoped claim. The restricted LOGIN
+and Go adapter acceptance passed with separate claim and renewal
+connections. Missing EXECUTE, a grant on the jobs table and database-owner
+credentials were rejected. Atlas replay, local apply, and sqlc drift
+checks passed.
+
+The full PostgreSQL race suite passed in 35.542 s. The final restricted
+LOGIN cases passed after cleanup of their fixture. All tagged Go lint
+checks and the Go race suite passed. The migration remains in the working
+tree with its prerequisite migrations.
+
+## 2026-11-18 — Run post retention in the private worker process
+
+**What** — Add `cms-worker retention` to bind the dedicated role, bounded
+poller, typed executor and separate lease heartbeat. Use the same
+readiness-before-polling and joined signal shutdown path as the identity
+worker. Add aggregate failure counters for retention kind 12.
+
+**Why** — Retention needs independent credentials without an Ory provider.
+The previous process could only claim identity work. A crashed retention
+attempt must remain reclaimable without keeping a post lock or claiming
+a successful result before PostgreSQL commits.
+
+**Verification** — RED timed out waiting for the binary to claim retention.
+GREEN observed the first process waiting on a real post lock, killed it,
+then verified lease expiry and a second successful attempt. Exactly the
+50 newest locale revisions plus the manual baseline remained. The restarted
+process stopped on SIGTERM. Owner and Ory configuration rejection and the
+previous identity/provisioning process cases also passed.
+
+All three strict Go lint passes and the Go race suite passed. The full
+PostgreSQL race suite passed in 35.372 s and sqlc reported no drift.
+Final retention process tests passed in 3.064 s after fixture cleanup.
+The worker changes remain in the worktree with the prerequisite queue
+migrations and adapter.
+
+## 2026-11-18 — Publish saved revisions from the static editor
+
+**What** — Add the publication panel and generated operation. It displays
+the current locale state, offers the two publication scopes, and uses two
+locally confirmed draft IDs. Localized autosave exposes a head only when
+its current content is committed. Shared-field edits also block a fresh
+publish until saved. Retries retain the original command and scope.
+
+**Why** — Fetching a new draft head at click time could publish someone
+else's unseen edits. Keeping the expected heads local leaves concurrent
+changes to the server's optimistic checks. A short autosave queue must
+never expose its previous head as ready to publish.
+
+**Verification** — RED failed on the missing publication module. The
+static Chromium scenario covered first publication, scope selection,
+dirty-state blocking and locale-only publication after autosave. All 88
+admin unit tests, TypeScript and generated operation drift passed.
+Q-020 limits the approved Biome rule exception to nine required Next.js
+default exports. Commit `da88aee` contains that exception. Existing
+editor components were split at the same behaviors to pass source limits.
+
+Final Chromium passed in 31.458 s and verified the public route returned
+the locale-only revision after publication. Full `lint:admin` passed
+with the physical source checker and Q-020. The editor changes remain
+in the working tree with the preceding static admin implementation.
+
+## 2026-11-18 — Compare and restore post revisions in the static editor
+
+**What** — Add independent shared and exact-locale history, cursor
+continuation, and side-by-side current and historical snapshots. Restore
+submits the compared head and source revision, retains the command for
+ambiguous retries and locks editing until the committed revision is read
+back. The restored editor reports completion and receives keyboard focus
+at the status message.
+
+**Why** — Editors need to see the actual historical fields before
+replacing a draft. Binding the visible comparison to the command keeps
+an unseen later edit from being silently overwritten. Checking the
+receipt and fetching the committed head also preserves the distinction
+between restored draft and currently published content.
+
+**Verification** — RED failed on the missing history module. Typed tests
+verify scope isolation, the compared head and exact restore receipts.
+Chromium restored a historical localized slug and an earlier shared tag
+snapshot against the native API, Ory and PostgreSQL. The published locale
+still returned the title from its earlier publication.
+
+Final Chromium passed in 31.883 s, including status focus, both restore
+scopes and the public readback. Strict Biome, physical source checks,
+TypeScript, GraphQL operation drift and all 90 admin tests passed. The
+editor changes remain in the worktree with the static admin prerequisites.
+
+## 2026-11-18 — Withdraw an exact locale while retaining route ownership
+
+**What** — Add Atlas `20261113002000` and a scoped unpublish statement.
+Clear one locale’s public revision and search row in the same transaction.
+Keep the last public slug reserved and aliases dormant while unpublished.
+Republishing activates the chosen draft slug and retargets those aliases.
+Bind the Go command fingerprint to the exact locale and both observed
+published heads.
+
+**Why** — Withdrawal should hide the requested translation without
+losing history, changing another language, or letting another post take
+over the last public URL. Matching the public heads protects against an
+editor withdrawing a publication that changed after they observed it.
+
+**Verification** — RED failed on the absent SQL or Go command. Atlas replay
+and local apply passed. The populated upgrade preserved a published post
+and its prior audit. PostgreSQL checked stale refusal, rollback, public and
+search removal, reserved URL ownership, history and unaffected other locale.
+Strict Go lint and Go race passed. The current SQL and readiness grants
+are generated without drift. Protected API and receipt work stays open.
+
+The full PostgreSQL race suite passed in 51.019 s. The focused final
+suite observed unpublish waiting for a publishing transaction, then
+rejecting the old observed head after publication committed. Native
+publication, restore and retention process regression tests passed
+in 5.683 s. The route migration remains in the worktree with its
+prerequisite migrations.
+
+## 2026-11-18 — Commit and expose exact-locale withdrawal
+
+**What** — Persist a scoped withdrawal receipt and audit in Atlas
+`20261113002100`. Connect the restricted store to `unpublishPost` with
+typed acceptance, rejection and conflict results. Preserve snapshots
+referenced by those receipts during autosave retention.
+
+**Why** — The client needs a stable result when the response is lost.
+Returning the original receipt after republication avoids withdrawing
+the newly published content. A deferred database check binds the
+receipt to the exact withdrawal before the result can leave the API.
+
+**Verification** — RED returned HTTP 400 before the schema supported
+`unpublishPost`. The native Ory race tests passed in 4.165 s, covering
+authentication, stale published IDs, removal of the public route,
+republication, exact replay and a changed-command conflict. The focused
+PostgreSQL race tests passed in 2.053 s, including rollback, audit and
+preservation of a receipt's historical autosave. The Go race suite passed.
+
+All three strict Go lint passes returned zero findings after Q-021 was
+applied. Commit `5412447` records the exact gqlgen exception and the
+owner's delegation for future justified lint exceptions. sqlc, gqlgen,
+admin operation generation and Atlas validation passed with a temporary
+Git index for the codegen baseline. The protected-read probe served 7,000
+requests with no failures but reached 17,387,520 bytes VmHWM.
+
+## 2026-11-18 — Withdraw the selected language from the static editor
+
+**What** — Add confirmation for the visible locale, submit the two
+published revision IDs, preserve the exact command on ambiguous response
+and refresh the current published pointers after the committed receipt.
+
+**Why** — The editor should be able to withdraw the observed publication
+without exposing its draft or withdrawing a later publication. A replay
+can return a historical receipt, so the UI refreshes current state before
+displaying whether the locale is public.
+
+**Verification** — RED failed on the missing withdrawal module. All
+92 admin unit tests, strict TypeScript and physical source checks passed.
+The Chromium test passed in 37.556 s. It cancelled the first confirmation,
+discarded a committed reply, compared the retry payload and checked that
+the public locale resolved to null. The source remains in the working
+tree with the static editor and publication prerequisites.
+
+Final static admin lint and operation drift passed. The first full
+PostgreSQL race run overlapped the native resource probe and timed out
+on advisory lock `(763002, 1)` shared by their fixtures. The isolated
+full run passed in 53.468 s.
+
+## 2026-11-18 — Enforce the enabled locale on withdrawal
+
+**What** — Check the current locale registry in the scoped head read and
+the SQL transition while holding the shared locale fence.
+
+**Why** — A locale can be disabled with a publication pointer still
+retained. Exact-locale editorial commands require an enabled locale.
+The new check rejects the command without a receipt, audit, or projection
+mutation.
+
+**Verification** — The restricted PostgreSQL regression first accepted
+a disabled locale. After the guard it passed with the entire focused
+withdrawal race suite in 2.609 s. sqlc diff passed.
+
+The unchanged Go lint and full PostgreSQL race suite passed after the
+scope guard. PostgreSQL took 52.888 s and the native Ory withdrawal
+test took 2.802 s. Final Chromium passed in 38.857 s on that API.
+
+## 2026-11-18 — Match and withdraw a complete post publication
+
+**What** — Add a Go command with an immutable, canonical set of observed
+locale heads, and a typed sqlc transition that locks through the existing
+locale fence and post lock. The query checks the complete observed set
+before clearing locale publication heads, public routes and search rows.
+It keeps the last public slugs reserved, the shared snapshot and the
+original first publication timestamp.
+
+**Why** — A whole-post command must reject an unseen publication or a
+new language. It includes disabled-but-still-published locales so
+enabling one later cannot expose a withdrawal that was only partial.
+
+**Verification** — The initial tests failed on the missing core type and
+SQL query. The Go core race test verifies canonical order, stable replay
+fingerprints, independent snapshots, duplicates and scope validation.
+Focused PostgreSQL race tests passed in 2.275 s and sqlc reported no drift.
+They cover a missing locale, rollback, a disabled locale, and an actual
+post lock held by a competing publisher. The SQL remains internal until
+receipt, audit and application wiring land in P06.05b2.
+
+The final suite also checked both retained routes, absence of all public
+locale heads, and preservation of the shared snapshot and timestamp.
+All three Go lint passes and the Go race suite passed. The full
+PostgreSQL race suite passed in 38.747 s with no sqlc drift.
+
+## 2026-11-18 — Commit a complete whole-post withdrawal receipt
+
+**What** — Atlas `20261113002200` adds one immutable receipt and one
+immutable row per withdrawn locale. One batch marker links the affected
+translation heads to the receipt. Deferred checks compare the entire
+batch, reserved slugs, and the public and search projections. The
+matching API grants and retention exclusions preserve that history.
+
+**Why** — Retry must recover the exact accepted set even after a later
+publication. The database must reject a partial or missing receipt and
+roll back routes, projections and audit together.
+
+**Verification** — RED failed on the absent receipt table. Atlas replay
+and localhost apply passed. Atlas emitted MF101 for the audit partial
+unique index. Its predicate uses new operation 18, which the preceding
+schema's check excludes. The populated upgrade preserved publication and
+prior audit. Native PostgreSQL verified that missing or incomplete
+receipts fail their expected constraints and leave both locales intact.
+
+## 2026-11-18 — Expose protected whole-post withdrawal
+
+**What** — Connect the restricted PostgreSQL store and editorial command
+flow to `unpublishAllPostLocales`. Resolve the complete observed set
+under the locale fence and post lock, and return the committed receipt.
+
+**Why** — An old or partial selection must not hide a newer translation.
+Exact replay returns historical facts and preserves any later publication.
+
+**Verification** — RED failed on the missing Go service and, separately,
+the missing gqlgen mutation. Focused PostgreSQL race checks passed,
+including canonical replay, changed-command conflict and disabled actor
+rejection. The native Ory race check for both withdrawal mutations
+passed in 2.291 s. The protected publication read and browser action
+remain in the next slice.
+
+The protected publication read returns the complete set from one SQL
+snapshot. A restricted-role test verified that disabled locales are
+included with their registry flag. Native Ory verified the read before
+withdrawal, its absence afterwards, and anonymous refusal. The final
+native pair passed in 2.434 s. Go race, strict Go lint and all codegen
+drift checks passed, and the full PostgreSQL race suite passed in
+31.939 s. Q-022 is in commit `8cf2fa9`. The feature remains in the
+working tree with its prerequisite migrations and generated API.
+
+The current protected-read process served 7,000 requests with zero
+failures and achieved 99.997 req/s in the measurement window with
+concurrency 20. VmHWM was 17,686,528 bytes, above the 16,777,216-byte
+limit. The full mixed-workload gate remains open. See the
+[whole-post withdrawal report](reports/p06-whole-post-unpublish-protected-read-2026-11-18.json).
+
+## 2026-11-18 — Confirm all published languages in the static admin
+
+**What** — Add whole-post withdrawal to the publication panel. Read one
+complete publication snapshot and display its languages before confirmation.
+Keep the original command in memory through an ambiguous response and
+refresh the current public pointers after acceptance.
+
+**Why** — Editors should see every affected language, including disabled
+languages with a published head. Retrying must preserve the confirmed
+revisions and command UUID. Publication commands pause until the pending
+withdrawal resolves.
+
+**Verification** — RED failed on the missing client module and browser
+action. The first browser implementation committed and retried the
+withdrawal but failed to refresh because the draft selector included
+extra fields. Sending only the post ID and locale fixed the request.
+All 95 admin tests, strict TypeScript, Biome, source limits and admin
+operation drift passed. Chromium passed in 32.641 s against real Go, Ory
+and PostgreSQL. It verified cancel, confirmation, a dropped reply after
+commit, byte-identical retry, and the public route before and after
+withdrawal. Disabled-locale payloads are covered by the client tests
+and restricted PostgreSQL test. The admin changes remain with their
+uncommitted editor and API prerequisites.
+
+## 2026-11-18 — Protect live post targets from concurrent deletion
+
+**What** — Atlas `20261113002300` derives the live target key from
+`posts.deleted_at` and makes every retained internal link reference it.
+The restricted API uses the same queries and column grants as before.
+The FK's name identifies a reference conflict for the deletion adapter.
+
+**Why** — An application precheck can miss a reference inserted after
+its snapshot. One PostgreSQL referential constraint arbitrates both
+commit orders. The same rule preserves references held in retained
+history and also covers self-links.
+
+**Verification** — RED observed neither competing backend waiting.
+The fixed schema observed both waits using PostgreSQL activity.
+When the reference committed first, deletion failed with `23001`.
+When deletion committed first, the new reference failed with `23503`
+and its draft revision rolled back. Both identify
+`translation_revision_links_live_post_target_fk`.
+A populated upgrade preserved an existing link and marked an already
+retired, unreferenced post as non-referenceable. Atlas replay and
+local apply passed. MF103 flags the stored non-null column, which
+always computes a Boolean on existing rows. MF101 flags the key that
+includes the already-unique post ID. CD101 records replacement of the
+old FK after the stronger key has been validated.
+Full PostgreSQL race passed in 35.491 s. Native Ory create, autosave,
+restore and whole-post withdrawal passed in 5.313 s.
+
+## 2026-11-18 — Bind deletion confirmation to all editorial heads
+
+**What** — Add a core deletion token covering the post UUID, the two
+shared heads and both heads of every translation. The command
+fingerprint binds the token and target separately from the retry key.
+
+**Why** — Concurrent draft changes and publication changes must both
+invalidate an old deletion confirmation. Sorting the exact locales
+lets the same state replay consistently regardless of read order.
+
+**Verification** — RED failed on the missing core type. The core tests
+check canonical ordering, all head changes, duplicate locale refusal
+and stable fingerprint across retry keys. The restricted deletion
+transaction and GraphQL/editor paths are pending.
+
+Final strict Go lint returned zero findings. The PostgreSQL reference
+race and populated-upgrade tests passed in 1.992 s, the Go deletion
+token race tests passed in 1.009 s, and sqlc showed no drift.
+The slice remains with its prerequisite migrations in the worktree.
+
+## 2026-11-18 — Commit post deletion and remove its projections
+
+**What** — Atlas `20261113002400` adds a typed immutable receipt. The
+restricted API inserts the receipt and a scoped trigger soft-deletes
+the post, clears published heads and removes slugs and search rows.
+The same transaction writes redacted audit operation 19/action 31.
+
+**Why** — A failed commit must leave the post and every public
+projection intact. The receipt gives an exact retry a stable result.
+Scoping cleanup to the receipt keeps general slug deletion and direct
+updates to the retirement timestamp outside the API role's grants.
+
+**Verification** — RED failed on the missing receipt table. A forced
+deferred failure rolled back both locale publications, routes and
+search. The successful path preserved revision rows and the first
+publication timestamp. The restricted role cannot issue either direct
+slug deletion or retirement timestamp updates. Atlas replay and local
+apply passed. The partial unique audit index has MF101 because Atlas
+does not infer that the preceding check excludes operation 19.
+The populated upgrade preserved an existing canonical link. Full
+PostgreSQL race passed in 38.461 s.
+
+## 2026-11-18 — Expose protected optimistic post deletion
+
+**What** — Add the exact editorial state read, the restricted Go store
+and `adminPostDeletion`/`deletePost` on GraphQL. The store locks the post
+before comparing every draft/public head, including disabled locales.
+
+**Why** — A confirmation must expire when the post changes after it is
+viewed. A reference conflict needs a typed result. A transport retry
+must return the original committed UTC timestamp.
+
+**Verification** — Store RED reported missing service methods. Native
+RED returned HTTP 400 before the schema was extended. Restricted
+PostgreSQL verified the complete token, stale partial set, retained
+reference conflict, exact replay and changed-command conflict.
+Native Ory verified anonymous refusal, stale rejection after
+publication, exact replay and public route removal. Both native
+withdrawal/deletion cases passed in 2.367 s.
+
+Final strict Go lint had zero findings. Go race and gqlgen, sqlc, admin
+codegen and Atlas validation passed. The final native pair passed in
+2.759 s. The exact gqlgen union rule is in Q-023, commit `5f22630`.
+The feature stays with its prerequisite migrations in the worktree.
+
+The protected-read process served 7,000 requests without failures at
+approximately 100 req/s and concurrency 20. Its highest recorded VmHWM
+was 17,084,416 bytes during warm-up. The final sample was 16,633,856.
+The higher sample fails the 16,777,216-byte ceiling. The full mixed
+workload remains pending. See the
+[post deletion report](reports/p06-post-delete-protected-read-2026-11-18.json).
+
+## 2026-11-18 — Confirm post deletion in the static editor
+
+**What** — Add the post deletion confirmation, exact command retry,
+typed stale/reference feedback and return to the refreshed post list.
+Focus moves to Cancel on confirmation and to the success message when
+the editor closes. Conflicting draft, publication and restore controls
+pause while deletion is pending.
+
+**Why** — A post-wide action affects every language and draft. Editors
+need an explicit confirmation and a stable retry when a committed
+response is lost.
+
+**Verification** — Unit RED failed on the missing client module. The
+Chromium RED could not find the action. Strict TypeScript, Biome and
+physical source checks passed with 97 unit tests and clean admin
+operation generation. Chromium passed in 32.684 s using the static
+export, real Go API, PostgreSQL and native Ory. It cancelled the first
+confirmation, dropped the original committed response, compared the
+retried body and verified focused feedback after returning to the list.
+The slice stays with the uncommitted editor and API prerequisites.
+
+## 2026-11-18 — Protect authors referenced by retained posts
+
+**What** — Atlas version `20261113002500` adds a restrictive live-author
+key to canonical post-author memberships. Retirement and a shared
+restore to a retired snapshot return the typed `REFERENCED` rejection
+when a retained post revision uses the author.
+
+**Why** — Retirement must keep retained drafts and revision history
+consistent. PostgreSQL enforces both transition directions under
+concurrent writes and rolls back the failed author command and receipt.
+
+**Verification** — The RED test showed retirement succeeding with a
+retained membership. PostgreSQL race tests then verified rejection,
+rollback, concurrent canonical membership and an upgrade retaining
+existing membership. Native Ory and GraphQL verified `REFERENCED`.
+Strict Go lint, Go race and codegen drift checks passed in the Dev Container. Atlas
+replay and local apply passed with MF103, MF101 and CD101 advisories.
+The generated boolean is populated from the existing row, the unique
+key includes the existing primary key, and the new foreign key is
+validated before the previous key is removed. A pre-existing reference
+to a retired author would block migration and needs a data decision.
+The slice stays in the worktree with its prerequisite migrations and
+API changes.
+
+## 2026-11-18 — Protect external links used by current publications
+
+**What** — Atlas `20261113002600` derives one active external-link
+membership per post and published locale. A restrictive live-link
+foreign key guards publication and retirement, including restoration
+to a retired snapshot. Withdrawal releases the membership. Drafts
+and revision history keep their immutable link references.
+
+**Why** — A current publication must resolve its external links across
+concurrent publish and retire commands. A foreign key coordinates both
+writes in PostgreSQL. The publication trigger owns membership rows
+without giving the API role a direct write grant. Publications in
+disabled locales keep their guard because the locale can be re-enabled.
+
+**Verification** — The initial integration test failed because retirement
+succeeded after publication. The final targeted race run verified both
+transaction orders, a populated upgrade, withdrawal, retirement,
+refusal to republish a retired link and refusal to restore the link to
+its retired version once republished. The restricted role published
+successfully and direct deletion of the membership returned SQLSTATE
+`42501`. The full PostgreSQL integration suite passed with the race
+detector in 50.785 s. Go race, strict Go lint and sqlc drift passed.
+Atlas replay and local apply passed with MF103 and MF101 advisories.
+The live flag is generated from the stored retirement state. The
+composite key includes the existing primary key. If current publications point to retired links, backfill
+fails and rolls back for an explicit data decision.
+
+The migration stays in the worktree with its prerequisite migrations.
+P06.05d2b still needs typed publication, retirement and restore results,
+protected GraphQL retirement and static admin acceptance.
+
+## 2026-11-18 — Return typed publication and retirement conflicts
+
+**What** — Add the protected `retireExternalLink` mutation using the
+observed shared head. Its successful receipt includes the retirement
+state. An in-use link returns `REFERENCED` on retirement or restore to
+a retired snapshot. Publication with a retired link returns
+`EXTERNAL_LINK_UNAVAILABLE`.
+
+**Why** — The editor needs to distinguish a blocked editorial change
+from an infrastructure failure. A failed transition rolls back the
+command claim, so the same command can succeed once the blocking
+publication is withdrawn or the link is live again. A committed
+retirement replays its original receipt.
+
+**Verification** — The first native test failed because retirement
+was absent from the schema. The final four native Ory cases passed in
+4.559 s under the restricted PostgreSQL role. The lifecycle test
+verified unauthenticated refusal, the two typed conflicts, successful
+same-command retry after unpublication, exact receipt replay, and
+publication after restoring a live link. Go race, strict Go lint,
+TypeScript, gqlgen/sqlc/admin drift and Atlas validation passed. Q-024
+records the exact gqlgen union diagnostic in commit `d20f4e8`.
+The GraphQL slice remains with its prerequisite migrations in the
+worktree. The static editor action and Chromium remain P06.05d2b2.
+
+## 2026-11-18 — Confirm external link retirement in the static admin
+
+**What** — Add an inline shadcn confirmation card in external link
+details. Retirement binds to the shared head observed on confirmation.
+The client preserves the original request for an unknown outcome and
+validates the link, scope, next head and retirement flag in the receipt.
+It displays separate stale and published-reference feedback, refreshes
+details, history and list, and focuses the result.
+
+**Why** — The link can still appear in editorial history after retirement.
+Editors need to distinguish a publication that blocks retirement from a
+lost response to a committed command. The matching replay receipt resolves
+that uncertainty without adding another revision.
+
+**Verification** — Unit RED failed on the missing client. Chromium RED
+reached the link detail and could not find retirement. The final static
+export passed Chromium against Go, PostgreSQL and native Ory in 36.888 s.
+It cancelled the first confirmation, verified Cancel focus, dropped the
+committed response and compared the retry body and receipt byte for
+byte. The link details refreshed and focused the confirmation message.
+TypeScript, strict Biome, source limits, admin codegen drift and 99 unit
+tests passed. The P06 native regression selection passed with the race
+detector in 15.410 s. This slice stays in the worktree with its UI, API
+and migration prerequisites. VmHWM was not measured again for this slice.
+
+## 2026-11-18 — Define the direct image upload declaration
+
+**What** — Add a Go core value for the original display basename,
+declared image MIME, exact byte count through 20 MiB and optional
+SHA-256. Copy the checksum, preserve display bytes and derive the
+temporary object key from the upload UUIDv7. Produce a versioned
+fingerprint for replay comparison within the future scoped command.
+
+**Why** — An object key must stay independent of the display name.
+A command UUID must distinguish changed bytes or metadata from a safe
+retry. The legacy Payload collection accepted `image/*`. The rewrite
+keeps the image-family declaration, excludes SVG and leaves byte
+identification and decoder support to the verification worker.
+
+**Verification** — RED failed on the absent core package. Core race
+tests then passed with 96.6% statement coverage. Strict Go lint and the
+full Go race suite passed in the Dev Container. The core also passed
+against an isolated archive of Git HEAD with only this patch applied.
+Commit `6ca3064` preserves the earlier staged GraphQL files. P07.01b
+owns durable intent and expiry. Real S3 verification remains pending.
+
+## 2026-11-18 — Persist actor-scoped media upload intents
+
+**What** — Add Atlas version `20261113002700`, sqlc operations and a
+Go application service for immutable upload declarations. PostgreSQL
+generates the UUIDv7 and object key and fixes expiry at creation plus
+15 minutes. An exact retry replays the committed receipt without extending
+expiry. A changed declaration under the same actor and command conflicts.
+
+**Why** — The future signer needs a committed temporary key and an
+absolute expiry. Separate actors may use the same command UUID. Locking
+the local actor before receipt lookup stops a revoked session from
+obtaining an existing intent. The role manifest grants only column-level
+insertion and receipt reads.
+
+**Verification** — RED failed on the missing table. The restricted role
+verified unchanged replay, conflict, access revocation and SQLSTATE
+`42501` for mutation of an existing declaration. A deferred failure at
+COMMIT returned no receipt, and retry succeeded after removing the test
+trigger. Schema tests checked actor scoping, validation in PostgreSQL and
+upgrade preserving existing media. Targeted PostgreSQL tests ran under
+`-race` in 3.881 s. Full PostgreSQL race regression passed in 36.229 s.
+The native Ory publication smoke passed in 2.503 s.
+Strict Go lint, Go race, sqlc drift, Atlas replay and
+local apply passed. The schema depends on earlier uncommitted migrations,
+so the slice stays in the worktree. The S3 signer and native transfer
+acceptance remain P07.01c.
+
+## 2026-11-18 — Sign direct media PUTs and verify on RustFS
+
+**What** — Add an AWS Go SDK v2 SigV4 upload signer and compose it after
+the committed intent in the application. Sign the path-style object
+key, exact length, MIME and optional SHA-256. Clamp the grant deadline
+to the earlier of the durable intent and temporary credentials. The
+grant redacts the URL in Go diagnostic formatting.
+
+**Why** — The upload should go directly from browser to storage. A
+known-length File carries the signed length, the returned Content-Type
+and any checksum header. PostgreSQL releases its transaction before
+credential retrieval. A signing failure can be retried within the
+same original window. See [AWS SigV4](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-query-string-auth.html)
+and the [Fetch header rules](https://fetch.spec.whatwg.org/#forbidden-request-header).
+
+**Verification** — RED failed on the absent adapter and application
+composition. The post-commit application test verified a failed commit
+never calls the signer. `task test:integration:s3` passed in 1.163 s
+against the checksum-pinned [RustFS 1.0.5 release](https://github.com/rustfs/rustfs/releases/tag/1.0.5)
+on Linux arm64. The real service accepted the signed upload and HEAD
+metadata and rejected changed length, MIME, checksum and expired
+signatures. The allowed preflight got the configured origin; the
+unlisted origin received no CORS grant. Strict Go lint, including the
+S3 integration tag, and Go race passed. The native process uses loopback
+and a temporary directory. No Dev Container lifecycle change was needed.
+
+The slice stays in the worktree with the preceding upload-intent
+changes. The API exposure, browser transfer and atomic verification
+queue remain pending.
+
+## 2026-11-18 — Atomically queue verification for an observed upload
+
+**What** — Atlas `20261113002800` adds an immutable storage-observation
+receipt and permits kind 11 `VERIFY_MEDIA_UPLOAD`. Inserting a correctly
+scoped receipt validates the active actor, expiry and declared metadata,
+then advances the upload to `UPLOADED` and queues a single job. The
+observation retains ETag and optional version for the worker. The job
+payload consists of the upload UUID alone.
+
+**Why** — The queue must never see an upload without a committed
+observation. PostgreSQL links the upload, receipt and job in one
+transaction and rejects orphan jobs through deferred validation. The
+API grant supplies a receipt insert and scoped receipt fields. Trigger
+functions and direct updates to the upload stay outside the API role.
+
+**Verification** — RED failed because the finalization table was absent.
+Targeted real PostgreSQL verified a successful transition, duplicate
+replay, a second connection blocked on the uncommitted first receipt,
+rollback, orphan job rejection, rejected mismatch and expiry, and a
+populated upgrade. The declared-checksum test rejected absent and mismatched
+SHA-256 and accepted the same verified digest. The full PostgreSQL race
+suite passed in 45.365 s. Strict Go lint, sqlc drift, Go race and the
+native Ory API/worker smoke passed. Live RustFS returned the stored
+SHA-256 on a signed HEAD with checksum mode enabled. Atlas replay and
+local apply passed with the MF101
+advisory for the composite unique key, which includes the existing
+primary key. The old identity and post-retention kinds remain unchanged.
+
+This migration stays in the worktree with its prerequisite migrations.
+The application still needs the real S3 HEAD-to-receipt path and replay
+read. GraphQL, browser transfer and the verification worker remain open.
+
+## 2026-11-18 — Connect S3 HEAD to the verification receipt
+
+**What** — Add a bounded signed HEAD adapter and apply its metadata to
+the scoped PostgreSQL finalization path. The first transaction returns
+an existing job, checks expiry or supplies the declaration for HEAD.
+The second transaction rechecks actor, replay and expiry before
+inserting the immutable observation. The HTTP adapter keeps provider
+responses out of diagnostics and reads metadata only.
+
+**Why** — A retried finalization must still report its queued job when
+S3 is unavailable. The external request must not hold the actor lock
+or allow an actor revoked during HEAD to enqueue work. The worker
+receives ETag or the available S3 version for a conditional read.
+
+**Verification** — RED failed on the absent service/store and HEAD
+adapter. Restricted PostgreSQL verified a mismatched HEAD leaves the
+declaration untouched, valid observations create a job, and replay
+returns it without a second storage call. A test revoked the editor
+through a distinct PostgreSQL connection during HEAD and verified the
+subsequent refusal and rollback. The live RustFS test verified length,
+MIME, SHA-256, ETag and a missing key in 1.243 s. The full PostgreSQL race
+suite passed in 44.266 s. Strict Go lint, Go race, sqlc drift and the
+native Ory API/worker smoke passed. No new Atlas migration was needed.
+The implementation stays in the worktree with prerequisite migrations.
+GraphQL and browser acceptance remain open.
+
+## 2026-11-18 — Expose direct uploads through GraphQL
+
+**What** — Compose the S3 PUT signer and HEAD reader into the API behind
+explicit media configuration. Expose typed upload and finalization results
+through gqlgen and add a GraphQL test with native Ory, restricted PostgreSQL
+and the checksum-pinned RustFS process. The architecture check explicitly
+requires the S3 adapter for the API's signed metadata path. Q-025 records
+the two exact generated union return types.
+
+**Why** — The static admin needs a protected grant for direct PUT and a
+stable receipt for a queued verification. The upload's bytes belong in S3,
+and a committed finalization must survive deletion of the temporary object.
+
+**Verification** — RED returned HTTP 400 against the absent mutation.
+The integration test passed in 2.465 s. It exercised anonymous rejection,
+exact create replay, changed-input conflict, missing object, direct PUT,
+and finalization replay after deleting the object. RustFS integration
+passed in 1.135 s. Strict Go lint, Go race, sqlc/gqlgen/admin drift and Atlas
+validation passed. The protected-read probe with storage disabled served
+7,000 requests without request failures, but peaked at 17,346,560 bytes
+against the 16 MiB VmHWM limit. Browser transfer, worker validation and the
+full mixed resource gate remain open.
+
+## 2026-11-18 — Bind verification reads to the accepted S3 object
+
+**What** — Add signed conditional GET for the temporary upload key. Send
+the observed ETag as If-Match and select the persisted version when present.
+Validate identity, length, MIME and any observed checksum before giving the
+caller the bounded stream. Reuse request signing with the metadata-only HEAD.
+
+**Why** — A presigned PUT can be replayed until it expires. Verification
+needs the specific accepted generation or an explicit mismatch. Bucket
+versioning allows an accepted generation to be read after a replacement.
+
+**Verification** — RED failed on the missing reader. The focused
+HTTP race tests passed for signing, version selection, metadata mismatch,
+missing object and refusal to redirect. The pinned RustFS race suite
+passed in 1.297 s with actual unversioned replacement/deletion and
+versioned read-after-replacement. The Ory/PostgreSQL/RustFS GraphQL
+regression passed in 3.488 s. Full Go race and strict lint passed.
+Code and documentation remain with their existing prerequisites in the
+worktree. P07.02 still needs the private worker path and byte validation.
+
 ## 2026-11-18 — Stage and hash bounded media payloads
 
 **What** — Stream exactly the expected byte count to a staging sink and
@@ -4363,6 +7103,75 @@ suite passed in 1.448 s. Strict Go lint, full Go race and the native
 media GraphQL regression passed. Only the independent core identity
 is in this commit. The S3 and worker operation stay with their
 prerequisites in the worktree.
+
+## 2026-11-18 — Settle verified media under a PostgreSQL lease
+
+**What** — Register verified blobs and media through one kind-11 completion
+function. Write an immutable upload-to-media receipt, advance the upload
+to finalized and close the attempt and job with one settlement time.
+Add the generated sqlc call and grant only function execution to the
+dedicated media role.
+
+**Why** — S3 reuse after interruption must produce independent media
+records only for distinct uploads. If a worker loses its lease while
+waiting on a shared blob, its transaction must roll back before any
+media record becomes visible.
+
+**Verification** — RED reached PostgreSQL and failed with the missing
+function. Targeted PostgreSQL race tests passed in 4.478 s. They verified
+direct role denials, stale replay, shared blob reuse, incompatible blob
+metadata, rollback when the lease expires during a database lock wait
+and upgrade of an accepted upload from Atlas 20261113002800.
+Atlas replay found no diagnostics and local apply succeeded. The full
+PostgreSQL race suite passed in 54.006 s. Strict Go lint, sqlc drift
+and the full Go race suite also passed. Migration,
+adapter and generated code remain in the worktree with their existing
+prerequisites. The compiled worker has yet to claim and settle the job.
+
+## 2026-11-18 — Fence the private media worker lease and observation
+
+**What** — Add kind-11 claim, heartbeat, accepted-observation read and
+known-failure settlement. Media and retention claim/heartbeat use one
+ungranted implementation with fixed-kind wrappers. The typed sqlc store
+returns a committed lease or maps an absent current observation to lost
+ownership. The media role grants only named actions and schema readiness.
+
+**Why** — A lost or expired worker must not act on new observation data
+or finish another job. The existing local lease policy already supports
+crash recovery before durable settlement and caps attempts. Sharing it
+preserves one implementation while keeping role authority separate.
+
+**Verification** — RED reported the missing claim function. Focused
+PostgreSQL race tests passed in 4.466 s, including SKIP LOCKED, expiry,
+five-attempt exhaustion, renewal, accepted receipt read, terminal
+failure, restricted role and retention compatibility. Atlas replay and
+local apply succeeded without diagnostics. The full PostgreSQL race
+suite passed in 38.194 s. Strict Go lint, Go race and sqlc drift checks
+passed. Migration, role, store and
+sqlc output remain with their existing prerequisites in the worktree.
+The compiled media worker and restart acceptance remain open.
+
+## 2026-11-18 — Run the private media worker and verify crash recovery
+
+**What** — Add the media process mode, a restricted startup grant
+probe and supervised execution for verification jobs. Reuse the local
+worker polling loop and record bounded numerical failure counts. The
+media process uses private S3 credentials, stores verified bytes and
+settles through the existing lease-fenced SQL command.
+
+**Why** — The background lifecycle needs to survive losing the process
+between the S3 and PostgreSQL commits. It also needs to settle known
+invalid content without publishing a final object.
+
+**Verification** — The compiled worker passed live PostgreSQL and
+RustFS tests for restart after SIGKILL with an unchanged S3 version and
+one registered media ID, malformed PNG rejection, and missing/excess
+database grants in 5.458 s. The retention and media lease regression
+passed in 2.645 s. Strict Go lint, Go race and sqlc drift passed.
+SIGKILL does not by itself cancel a PostgreSQL statement
+that is already executing, so the recovery test holds the actual blob
+lock until the killed process has lost its lease. Code and tests remain
+with their existing prerequisites in the worktree.
 
 ## 2026-11-18 — Add localized media text and revision history
 
@@ -4439,6 +7248,562 @@ same locale. The new commands preserve those fields and their exact values.
 nullable text, exact scopes and head/source identity. The core race suite
 passed with 98.3% statement coverage across the media package.
 
+## 2026-11-18 — Read exact editorial media revisions
+
+**What** — Add protected current text and its optimistic head, cursor-paged
+history and single-revision lookup with restore provenance. The application
+checks ManageMedia and the API grants the named head and snapshot columns.
+The history cursor binds to one media ID and locale.
+
+**Why** — The editor needs a current revision token and an exact historical
+snapshot before it can submit an edit or restore. Public media responses
+remain limited to the current presentation text and image properties.
+
+**Verification** — RED rejected the absent GraphQL fields. The native Ory and
+PostgreSQL editor/read suite passed in 2.702 s, including denied anonymous
+reads, current head, two history pages and cross-locale cursor/revision
+isolation. Restricted PostgreSQL tests passed in 1.668 s and checked exact
+restoredFrom, hidden current text after soft deletion and retained history.
+Strict Go lint, Go race and SQL/GraphQL/admin drift passed. Native admin
+tag detail/history/revision regression passed in 3.993 s. Runtime and
+generated code stay with prerequisite changes in the worktree. Editor
+writes and browser integration remain open.
+
+### P07.04b4 — Transactional media translation commands
+
+**What.** Atlas migration `20261113003300` adds insert-only command
+submission and immutable receipts for add-locale, edit and restore.
+The SQL boundary locks the live media, checks the actor, enabled locale,
+expected head and exact source scope, and inserts an editorial audit for
+each changed head. The typed sqlc replay query compares the complete
+request, preserving NULL versus empty text and the original request ID.
+
+**Why.** Competing writers need a single version decision, including the
+first write to an absent locale. A no-op edit retains the current snapshot
+and has a durable response without adding editorial history. A restore
+copies immutable source text and records its provenance even when the
+current text matches. Editorial commands use a separate metadata change
+scope so an upload command ID cannot collide with an add-locale command ID.
+
+**Verification.** The initial PostgreSQL test failed with SQLSTATE 42P01.
+Restricted-role integration under the race detector passed, including
+rollback visibility from a second connection, historical replay, invalid
+restore scope, stale writes and populated upgrade. The full Go race
+suite, strict Go lint, sqlc drift and native media API tests passed.
+The migration applied in the local Dev Container database. Atlas replay completed with MF101
+on the new partial unique audit index. Its predicate matches only
+operation 20, which the preceding audit constraint forbids.
+
+**Gate.** Database command boundary implemented. The Go service, adapter
+transaction, GraphQL mutations and browser editorial workflow are pending.
+
+### P07.04b5 — Go media translation service and exact expected head
+
+**What.** Add the commit-fenced application service and pgx/sqlc adapter.
+Each attempt requires ManageMedia and checks the active CMS actor under
+lock, including exact replays. The adapter maps database rejections by
+constraint and exposes the original result only after commit. Atlas
+`20261113003400` adds the expected revision ID to edit and restore command
+identity and enforces that it belongs to the exact version and locale.
+
+**Why.** An expected version alone cannot identify the editor's observed
+revision. The scoped foreign key and locked version check enforce
+the mutation contract together. The upgrade derives earlier accepted
+receipts' expected IDs from existing immutable history.
+
+**Verification.** Under the restricted API role, Go integration covers
+add/edit/restore, original replay, changed request, stale version, wrong
+ID with the correct version, actor deactivation and a deferred commit
+failure followed by safe retry. Atlas replay found no diagnostics for
+`20261113003400`, populated receipt backfill passed, and the migration
+applied in the local Dev Container database. Strict Go lint, Go race,
+sqlc drift and the existing native media API scenarios passed.
+
+**Gate.** Core and Go write path verified. GraphQL mutations and browser
+acceptance are pending.
+
+### P07.04b6 — GraphQL media translation writes
+
+**What.** Expose `addMediaLocale`, `editMediaTranslation` and
+`restoreMediaTranslation` as a typed GraphQL union. Bind the Go service
+to the restricted API pool independently of the S3 upload endpoints.
+The API passes exact scope, nullable text, expected revision and version
+to the command boundary.
+
+**Why.** Editors need a stable committed head for immediate metadata
+editing and safe restore. The version and ID prevent stale writes.
+The same command can be retried after a lost response while changing
+null to an empty string remains a distinct request.
+
+**Verification.** Before implementation, the native test failed GraphQL
+validation. The compiled API then passed the native Ory/PostgreSQL media
+tests in 2.733 s, including upload with RustFS, unauthenticated denial,
+localized write and restore, noncanonical version, stale revision,
+wrong-scope source, original replay and changed-input conflict.
+Public reads returned the restored alt and empty caption. Strict Go lint,
+Go race and sqlc, gqlgen, admin GraphQL and Atlas drift checks passed.
+Q-026 limits the gqlgen union exception to four exact signatures.
+
+**Resource evidence.** `task test:load:auth` completed 1,000 warm-up and
+6,000 measured requests without errors at 20 concurrent and 100 req/s.
+Peak VmHWM was 18,051,072 bytes (17.21 MiB), above 16 MiB. This is the
+protected read probe. Its logs do not isolate the cause of the peak.
+See `docs/reports/p07-media-translation-protected-resource.json`.
+The complete mixed workload gate remains open.
+
+**Gate.** GraphQL write acceptance passed. Browser media editing,
+reference-safe delete, binary delivery, and the resource gate remain open.
+
+### P07.04c — Protect media used by retained post revisions
+
+**What.** Atlas `20261113003500` points post attachment and localized SEO
+references at the existing `media(id, available)` key. Partial indexes
+support the restrictive checks on both retained revision tables.
+
+**Why.** An ID-only foreign key allowed both the reference and a concurrent
+soft deletion to commit. The shared live key serializes those operations
+and preserves the bytes needed to read or restore retained revisions.
+A new constraint is validated before its predecessor is dropped.
+
+**Verification.** On the previous schema all four real PostgreSQL race
+cases admitted both writes. On the new schema, attachment and SEO races
+block the second transaction. The loser receives the expected named
+restriction or foreign-key violation. A populated upgrade retained both
+references, and a separate media record with only text history could
+still be soft-deleted. Existing historical and current author avatar
+protection, API readiness, Go race, strict Go lint, and sqlc drift passed.
+Atlas applied locally. Full replay reported two CD101 warnings for the
+old foreign keys, which were replaced by stricter validated keys.
+
+**Gate.** Retained references are protected at the database boundary.
+Media delete commands and delayed blob cleanup are pending.
+
+### P07 resource follow-up — Linux process memory breakdown
+
+**What.** Repeat the unchanged protected read probe and sample the owned
+API child's Linux `/proc/<pid>/status` every 250 ms. The temporary observer
+selects the exact executable and confirms its ancestry under the current
+test process. The previous resource report is preserved.
+
+**Why.** Attribute the 16 MiB miss before changing runtime or the workload.
+
+**Verification.** Again 6,000 measured requests passed. The sampled peak
+RSS was 18,096,128 bytes: 6,160,384 anonymous bytes and 11,935,744
+file-backed bytes. At the final sample RSS was 14,888,960 bytes. The
+probe itself failed with warm/final VmHWM of 17,874,944/17,661,952 bytes.
+See `docs/reports/p07-protected-resource-memory-breakdown.json`.
+The file-backed share at the sampled peak is about 66%. These process
+counters identify the memory category. They do not locate a specific
+mapped segment or allocation site. The probe and 16 MiB limit remain
+unchanged. Runtime/code footprint and the final mixed workload need
+further investigation.
+
+The Dev Container stopped during the follow-up verification (exit 143,
+OOMKilled=false). The authorized devcontainer up reused the same container.
+PostgreSQL tmpfs was empty after restart, so the native fixture initially
+failed on the missing Atlas schema. Applying the complete 64-migration
+chain restored local prerequisites. Native media API acceptance then
+passed in 2.555 s. No lifecycle configuration was changed.
+
+### P07.04d — Committed media deletion receipts and Go service
+
+**What.** Atlas `20261113003600` accepts a media deletion request under
+the restricted API role and atomically retires the media record, writes
+the immutable original receipt and records audit operation 21/action 35.
+The Go service rechecks ManageMedia and locks the actor. pgx/sqlc maps
+the exact media result to application types. A reused command targeting
+different media returns a conflict.
+
+**Why.** Retiring a media identity must preserve its localized history,
+serialize against retained references and publish its result after
+commit. Other active media records can share the blob. Deletion of
+object bytes needs the later cleanup worker's reference checks.
+
+**Verification.** RED first failed on the absent receipt table, then
+the Go test failed on the absent service. Restricted-role PostgreSQL
+tests cover original replay, one retirement per media, denied direct
+canonical writes and receipt deletion, retained references, actor
+deactivation, observer visibility, rollback, immutable accepted results
+and a populated Atlas upgrade. The Go path also verifies deferred commit
+failure and safe retry with the same command ID. Strict Go lint, Go
+race, sqlc drift, migration replay and local apply were run. Replay
+reported MF101 for the partial unique index on operation 21. The prior
+audit constraint rejects all rows matching that predicate.
+
+**Gate.** Database and Go deletion boundary implemented. The GraphQL
+mutation, durable blob-deletion scheduling and S3 cleanup remain pending.
+
+Final P07.04d checks passed: strict Go lint in all configured build-tag
+sets, Go race suite, sqlc drift, restricted-role media deletion acceptance
+(2.945 s), and the existing native media API scenarios (2.950 s).
+The migration applied locally. This slice remains in the worktree with
+its uncommitted migration and media-command prerequisites.
+
+### P07.04e — GraphQL media deletion
+
+**What.** Add the `deleteMedia` mutation, generated result union and
+composition of the Go deletion service into the existing API.
+`MediaDeleted` returns media ID and original deletion timestamp.
+The rejection union distinguishes invalid input, absent authentication,
+forbidden authority, missing media and retained references.
+
+**Why.** Editors need to retire an unused media identity through the same
+authenticated API as uploads and metadata changes, while history
+preserves the referenced binary.
+
+**Verification.** RED failed GraphQL validation before the field existed.
+Native Ory and the compiled API under the restricted PostgreSQL role
+passed the media scenarios in 2.848 s. The test creates a retained post
+attachment, verifies its refusal, deletes an unreferenced media record,
+replays the original result and rejects a changed target. Anonymous
+public reads return null after deletion; protected history still returns
+revision three. Go race, strict lint and sqlc/gqlgen/admin GraphQL/Atlas
+drift checks passed. Q-027 scopes the generated union return exception
+to `DeleteMedia` in its exact resolver file.
+
+**Gate.** GraphQL retirement is verified. Durable blob deletion and
+temporary-upload reconciliation remain open. The observed API RAM
+budget miss still requires optimization and final mixed-workload proof.
+
+### P07.05a1 — Durable blob cleanup scheduling
+
+**What.** Atlas `20261113003700` enables typed job kind 7 with one
+`blobId` payload and a blob-scoped semantic key. Last-reference retirement
+and job submission commit together. Registration takes the same blob lock,
+cancels queued cleanup, and refuses an actively leased cleanup. Verification
+completion uses that same blob lock mode before registering new media.
+The migration schedules eligible previously retired blobs.
+
+**Why.** Media records can share an object. Removing the first record
+must preserve it while another record is active. The durable job retains
+the cleanup request through process restarts. A later registration
+invalidates queued cleanup before the new media can commit.
+
+**Decision.** Use an initial 24-hour recovery delay from submission.
+This is a routine implementation default chosen here. The worker must
+recheck eligibility immediately before the external operation.
+
+**Verification.** RED found zero jobs after the last retirement. PostgreSQL
+tests cover shared references, cancellation and rescheduling, rollback,
+both actual blocking/commit orders and populated upgrade. Atlas replay
+reported no diagnostics. Local apply and sqlc drift passed. Go race and
+strict lint were run.
+
+**Gate.** Scheduling implemented. The full P07.05a execution fence and
+P07.05b worker remain open. There is no kind-7 executor in the runtime yet.
+The next step must fence S3 publication and deletion across process
+interruption, including an upload already copied before cleanup begins.
+
+Final scheduling checks passed: strict Go lint, Go race, sqlc drift,
+real PostgreSQL registration/deletion ordering and populated upgrade.
+The compiled media worker kill/restart acceptance passed in 5.223 s.
+Migration replay had no diagnostics. The change remains in the worktree
+with its pending media prerequisites.
+
+### P07.05a2 — Carry the confirmed final object observation
+
+**What.** The blob writer returns the verified final HEAD observation
+after either initial PUT or conditional reuse. The media pipeline carries
+that observation alongside the digest and dimensions, including ETag,
+checksum and optional version ID.
+
+**Why.** Cleanup needs an exact stored object identity. The writer already
+verified the final HEAD and previously discarded its metadata. Returning
+the same observation avoids another metadata request. The pending
+execution protocol can use the stored identity after registration.
+
+**Verification.** RED rejected the old error-only signature. The native
+RustFS pipeline verified that returned version ID equals the final object
+version, checksum matches the verified bytes, and conditional replay
+preserves the same version. Go race and the compiled media worker
+kill/restart acceptance passed (5.060 s). Strict Go lint passed.
+
+**Decision pending.** The owner was asked whether the final blob bucket
+must use versioning or storage keys should include generations. This
+changes the storage contract. Version-specific DELETE addresses an
+immutable stored version. The decision is pending, and the delete executor
+and persistence of the observation await it. S3 semantics are documented
+at https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html.
+
+### P07.06a — Protected upload progress query
+
+**What.** Add `mediaUploadStatus(uploadId)` with the closed states
+WAITING_FOR_UPLOAD, VERIFYING, READY, FAILED and EXPIRED. The application
+requires ManageMedia and reads the local actor's declaration, associated
+job and immutable completion in one PostgreSQL snapshot. It returns the
+upload ID, expiry and optional job/media IDs. The role template adds
+only upload state and completion ID reads.
+
+**Why.** The administration needs to resume observing asynchronous
+verification after reload. Scope the progress query to the original
+uploader, matching actor-scoped creation and finalization. Verified
+media remains available to the shared editorial media APIs.
+
+**Verification.** RED rejected the absent service and then the missing
+GraphQL query. Real restricted-role PostgreSQL tests cover waiting,
+running verification, successful completion, failure, expiry, unknown
+upload and another actor's declaration. Native Ory/API/RustFS acceptance
+passed in 2.899 s and verified unauthenticated refusal plus waiting and
+verifying through GraphQL. SQL/gqlgen/admin codegen drift and Atlas
+validation passed. Go race and strict lint were run. Q-028 limits the
+generated UUID import exception to the exact resolver diagnostic.
+
+**Gate.** Progress reads implemented. Media list and browser upload/editor
+integration remain open. Final-bucket versioning versus generation-scoped
+keys remains pending owner input for physical cleanup.
+
+Final P07.06a checks passed: strict Go lint in all configured tag sets,
+Go race suite, SQL/GraphQL/admin codegen drift, PostgreSQL progress
+acceptance (2.066 s) and native media API (2.899 s). Runtime API grants
+remain provisioned through the explicit role template. This feature is
+in the worktree with its pending media prerequisites.
+
+### P07.06b — Bounded editorial media library
+
+**What.** Add `adminMedia(locale, first, after)` over live finalized
+media. Return stable media IDs, original filenames, exact-locale alt
+text and verified MIME, length and dimensions. Bound pages to 100 and
+bind the cursor to media kind and locale. Reuse metadata pagination
+after the explicit ManageMedia check. Add only original filename to
+the API's named media read grant.
+
+**Why.** The media library and attachment/avatar/SEO pickers need stable
+IDs and labels even when a translation is absent. A missing exact-locale
+alt remains null. Deleted media cannot be selected from this list.
+Authorization is checked before cursor parsing and database reads.
+
+**Verification.** RED rejected the absent Go List method and the missing
+GraphQL field. Restricted-role PostgreSQL tests cover two keyset pages,
+exact locale and cross-locale cursor rejection, absent translations,
+page limit and exclusion after soft deletion. Native Ory/compiled API
+passed in 2.953 s and checked anonymous denial and exact locale output.
+SQL, gqlgen, admin GraphQL and Atlas drift passed. Strict Go lint,
+Go race and neighboring index checks were run.
+
+**Gate.** Read API implemented. Static media-library page, upload UI,
+binary presentation and media pickers remain pending.
+
+Final P07.06b checks passed: strict Go lint in every configured build-tag
+set, Go race, SQL/GraphQL/admin codegen drift, PostgreSQL index/readiness
+acceptance (11.440 s) and native media API (2.953 s). The change remains
+in the worktree with the earlier media prerequisites.
+
+### P07.06c — Static editorial media library
+
+**What.** Add /admin/media/, shared navigation, strict media response decoding,
+exact-locale text and 20-item cursor pagination. Locale selection remounts
+the page to reset the cursor. Reuse the authenticated query boundary and
+Card primitive. Extract existing browser appearance checks to keep the
+main scenario below 250 lines. Extend the real browser fixture to 21 media
+records and make its shared media seed helpers available to adminbrowser.
+Q-029 limits the Next.js default-export exception to the one new route;
+the delegated lint authority and Q-020 scope remain unchanged.
+
+**Why.** Editors need a usable inventory of committed files before upload
+controls and attachment/avatar/SEO pickers. Filenames remain available
+when a localized alternative text is missing. A fixed-layout table keeps
+long labels inside the narrow viewport. No image preview is fabricated
+before binary delivery exists.
+
+**Verification.** RED failed on the absent Media library navigation.
+The completed native Ory/compiled API/PostgreSQL browser test passed
+in 34.977 s: default locale, twenty first-page records, one next-page
+record, cursor reset on locale change and twenty missing translations.
+The 390px dark viewport fits and axe reports no serious/critical findings.
+Static export and manifest validation passed in the same task.
+Strict admin lint, both TypeScript projects, 99 frontend unit tests,
+admin GraphQL codegen drift and strict Go lint passed.
+
+**Gate.** Library browsing is implemented in the worktree with its media
+prerequisites. Upload/editor controls, binary delivery and media pickers
+remain pending. Cleanup awaits the final-object storage decision.
+The previously measured API VmHWM still exceeds 16 MiB; this UI check
+does not constitute resource acceptance or completion of P07.
+
+### P07.01e2a — Permit the exact direct-upload origin in CSP
+
+**What.** Static administration derives connect-src from self and the
+configured temporary-upload endpoint. Validate canonical HTTPS origins
+or loopback HTTP origins before opening the listener. Reject wildcard,
+credentials, path, query, fragment, unsafe characters and directive
+injection. Keep script hashes and the other CSP directives intact.
+The API composition passes the existing media endpoint into the static
+export constructor. No additional environment setting is introduced.
+
+**Why.** The existing default-src self policy blocks a direct browser PUT
+to S3. The server must permit the configured object origin explicitly;
+the browser must not need wildcard connection access or proxy file bytes
+through the API. Bucket CORS remains an independent requirement.
+
+**Verification.** RED rejected the new constructor contract. Transport
+race tests passed (1.522 s), including valid origins and unsafe-source
+rejections. The compiled API with native Ory/PostgreSQL propagated the
+configured origin in its actual HTTP response and still served the
+manifest-verified bundle (1.527 s). Strict Go lint caught a test-formatting
+issue, corrected before the final lint run.
+
+**Gate.** CSP prerequisite implemented. The browser File PUT, upload
+form, finalize action and progress display still require their native
+S3/browser acceptance. Cleanup and resource acceptance remain open.
+
+Final P07.01e2a Go checks passed: strict lint in every configured build-tag
+set and the full Go race suite. The native process assertion confirms
+configuration reaches the served HTTP policy. The changes remain in
+the worktree with the earlier static-admin and upload prerequisites.
+
+Static export, manifest validation and the full native Chromium administration
+regression passed after the explicit connection policy (34.914 s). This
+checks existing protected workflows; it does not yet prove a browser PUT.
+
+### P07.01e2b — Direct browser upload and verified progress
+
+**What.** Add the media upload form with enabled locale, required alt and
+optional description/caption. Send the selected File directly to the
+S3 grant with omitted credentials, no referrer and refused redirects.
+Retain one command UUID and completed declaration/transfer stages for
+retry. Finalize then observe the actor-scoped status with bounded polling.
+Persist only the opaque finalized upload ID in the URL for reload.
+Clear the attempt through New upload and refresh library queries at READY.
+The form exposes the currently supported PNG/JPEG/WebP decoder set and
+the 20 MiB limit. It reports phase progress, failure and unknown outcomes.
+
+**Why.** Editors need the actual upload-to-verified-media path without
+proxying object bodies through the API. A lost finalize response must
+not create another declaration, object transfer or verification job.
+Opaque-ID observation avoids storing file data or signed URLs. Reload
+restores finalized observation; a transfer in progress is not persisted.
+
+**Source.** Read-only cms/src/payload/collections/Media.ts preserves required
+localized alt and optional localized description/caption. Its history
+includes a1e0790 (localization) and 47e6da5 (R2 storage). Legacy accepts
+image/*; the narrower current decoder set remains an explicit parity gap
+from the existing media validation specification.
+
+**Verification.** RED explicitly failed on the absent Upload media form.
+The real Chromium/Ory/compiled API/PostgreSQL/RustFS/compiled media worker
+scenario passed in 36.973 s. It discards a real committed finalize response,
+then verifies exact request replay with only one cookie-free PUT. READY
+survives reload; public metadata has exact Ukrainian alt and decoder-checked
+3x2 dimensions. A second upload containing invalid PNG bytes becomes FAILED.
+Static export/manifest validation passed in the same task. Strict admin
+lint, both TypeScript projects, 99 frontend tests, admin codegen drift and
+the full Go race suite passed. Strict Go lint includes the exact browser
+fixture tags, in addition to all previous tag sets. No new lint exception
+was needed.
+
+**Fixtures.** RustFS accepts the exact isolated browser origin. A dedicated
+role receives only media-worker.sql grants. Extract browser process setup
+to keep the scenario within the statement limit. The browser fixture
+retires its valid media through the real API before the next login pass.
+The test fault drops a real response; it does not replace persistence or
+object storage with a mock.
+
+**Gate.** The initial browser upload/progress path is implemented in the
+worktree with earlier media and static-admin prerequisites. Full media
+acceptance still requires editor/picker controls, binary delivery, other
+legacy formats and physical cleanup. The final-bucket storage decision
+is pending; the previously failing 16 MiB API gate remains open.
+
+### P07.06d — Exact-locale media metadata editing
+
+**What.** Open media text editing from the filename row button. Read
+current exact-locale text, save with the captured revision ID/version,
+and add a missing locale through its explicit mutation. Include toggles
+preserve the distinction between absent and empty description/caption.
+Keep the editing snapshot stable across query refreshes. Unknown results
+lock fields and retain the exact command for retry. Stale writes keep
+the draft and require an explicit reload; successful writes invalidate
+current text and library reads. Isolate each selected media ID with a
+component key. Restore row focus after close and heading focus after
+loading or explicit reload. Extract the shared media GraphQL transport
+from upload protocol without changing its request policy.
+
+**Why.** Required localized alt and optional localized text come from the
+legacy Media collection and the approved strict metadata model. Editors
+need optimistic writes that never silently overwrite another edit. A
+retry after a missing response must replay the original snapshot and
+command, even when the database has already accepted it. Incoming data
+must not silently replace an unsaved local editing snapshot.
+
+**Visual verification.** Inspected a real 390px dark screenshot. The
+initial native form labels ran together and five table columns split
+filenames excessively. Add scoped media styles using existing tokens,
+stack labelled fields and group MIME/dimensions/bytes into File details.
+Move media-only rules out of the shared shell. The corrected screenshot
+has readable rows and separate controls, with no document overflow.
+
+**Verification.** RED failed explicitly on the missing media editor.
+The completed native Chromium/Ory/compiled API/PostgreSQL/RustFS/media
+worker suite passed in 39.188 s. It edits uploaded Ukrainian text,
+discards the real edit response after commit and retries an identical
+command. Version stays 2; empty description and null caption remain
+distinct. A separate real API write creates version 3; the stale UI
+write is rejected, retains its draft and cannot save again until explicit
+reload. Adding German text creates its independent version 1. Closing
+restores row focus. The 390px dark view fits and axe reports no serious
+or critical findings. Strict admin lint/source limits, both TypeScript
+projects, 99 frontend tests and admin codegen drift passed. Static
+export/manifest verification passed in the browser task. No Go, database
+schema or lint exceptions were changed by this slice.
+
+**Gate.** Current text editing and locale creation are implemented in
+the worktree with their existing media prerequisites. Media history,
+compare/restore, deletion controls and attachment/avatar/SEO pickers
+remain pending. Binary delivery, other image formats, physical cleanup
+and the API memory gate remain open.
+
+### P07.06e — Media text history, comparison and restore
+
+**What.** Add actor-authorized media history and immutable revision
+queries to the static admin, in 20-item cursor pages. Compare all three
+localized fields with a freshly read current head, explicitly preserving
+null versus empty text. Display the selected version/action, creation
+time and restore source. Capture the source, expected head and command
+at confirmation. Retry an unknown response with that same input. A
+stale target remains blocked until an explicit successful reload.
+
+History review locks the editing fields and media/locale selection.
+Closing history preserves the draft and restores heading focus. An
+accepted restore reloads the committed text, refreshing library/history
+reads. Restore result or retry focus follows the actual outcome. Keep
+already loaded editor state mounted on transient list-read errors.
+
+**Why.** History must distinguish viewing an immutable snapshot, issuing
+a new restore and retrying a previously committed restore. The existing
+contract (api-auth.md and migration 20261113003300) treats unchanged edit
+as a no-op, but always records provenance for a new restore command.
+The browser follows that contract without changing SQL or Go behavior.
+A command replay returns the original receipt, so response loss cannot
+append another restore. Fresh read failures cannot silently advance the
+expected head. Review also avoids competing form saves during restore.
+
+**Verification.** RED failed on the absent media history control. The
+real Chromium/Ory/compiled API/PostgreSQL/RustFS/media-worker suite passed
+in 39.280 s. It compares original and edited text (including null/empty),
+rejects a restore after a separate real API write, then drops a real
+committed restore response and retries the exact request. The replayed
+head stays version 5 with source version 1; a separately confirmed new
+restore becomes version 6. An unchanged edit retained version 2.
+Fifteen more real edits produce 21 revisions: first/next/first pagination
+returns 20/1/20 entries. Reopening history reads current version 21 for
+comparison, while the captured editing draft remains intact.
+
+The 390px dark view has no document overflow and no serious/critical axe
+findings; its actual screenshot was inspected. Static export/manifest
+checks, strict admin lint/source limits, both TypeScript projects,
+99 frontend tests and admin codegen drift passed. No new lint exceptions
+or Go/database changes were introduced.
+
+**Test sequencing.** Run the expanding media editorial path once, after
+identity/courier checks, alongside the final post-editor path. Retain
+the original SMTP/request timeouts and real boundaries. The suite still
+checks library reads in the earlier login/recovery passes.
+
+**Gate.** Media text history/compare/restore is implemented in the worktree
+with its prior media/UI dependencies. Deletion controls, binary delivery,
+media pickers, remaining formats and physical cleanup are pending. The
+final-bucket storage decision and failing 16 MiB resource gate remain open.
+
 ### Q-029 — Static admin Biome boundary
 
 **What.** Exclude generated Next.js output and next-env.d.ts from source
@@ -4454,6 +7819,93 @@ static-admin browser acceptance passed with this configuration.
 
 **Gate.** Configuration-only checkpoint. Media application code and its
 existing uncommitted prerequisites remain in the worktree.
+
+### P07.06f — Confirmed media removal and retained history
+
+**What.** Add removal confirmation with the selected filename and media
+ID. Capture one immutable command for retry. Decode typed refusal or
+accepted receipts, checking the returned ID and timestamp. Lock competing
+metadata/history/selection controls while confirmation or an unknown
+result is active. A retained-reference refusal has a specific message.
+Successful removal invalidates live media and current-text reads, hides
+write/restore controls and keeps retained history accessible. Move focus
+to results if the removed row cannot receive it after editor close.
+
+Split the editor controller and view to retain the function-size limit.
+Use a native fieldset/legend for confirmation. Its cancellation ref is
+explicitly Boolean. Wrap long display filenames within the editor.
+
+**Why.** Removal is a global media command, distinct from editing one
+localized text head. The existing API atomically rechecks authority and
+retained references. Unknown delivery must replay the same command and
+original committed receipt. Retained text history is evidence; it must
+not offer to recreate a retired file. The UI reports removal from the
+library without claiming that delayed S3 cleanup has already run.
+
+**Verification.** RED failed explicitly on the absent removal control.
+The real Chromium/Ory/compiled API/PostgreSQL/RustFS/media-worker suite
+passed in 39.299 s. The fixture retains protected.png through an actual
+post revision. Its removal is refused. The uploaded media can be removed;
+the test drops the first real committed response, retries an identical
+request and receives the identical receipt body. Its live row disappears
+and publicMedia returns null. Retained revision 21 remains readable with
+no restore action; closing the retired editor focuses library results.
+
+The native 390px dark confirmation has no document overflow and no
+serious/critical axe findings. Its screenshot was inspected. Static
+export/manifest checks, strict admin source/lint, every strict Go lint
+tag set (including adminbrowser), both TypeScript projects, 99 frontend
+regression tests and admin codegen drift passed. No Go runtime or SQL
+behavior, schema, resource threshold or lint exception was changed.
+
+**Gate.** Removal UI is implemented in the worktree with its prior media
+prerequisites. The browser now retires its valid uploaded fixture through
+the UI. Binary delivery, selection controls, other formats and physical
+cleanup remain pending. The unresolved final-bucket storage decision and
+previously failing 16 MiB API gate remain open.
+
+## P07.06g1/g2: selected media lookup and post references
+
+**What.** Added authenticated adminMediaFile with the same live filename,
+exact-locale alt and verified blob metadata as the bounded library. Added
+attachment and SEO media choice pages and selected-reference summaries.
+The shared form no longer requires a media UUID. Localized autosave now
+retains and compares seoMediaId; it previously discarded the field and
+reinserted the original ID at save time. Server comparisons show current
+media metadata. Selected-file caches refresh after text writes/restores and
+removal. Choice state resets by locale and closes after selection/clear;
+choosing the same ID makes no edit. Missing live references are explicit.
+
+**Why.** Reload must resolve the actual referenced file independently of
+the first library page. Attachment belongs to the shared snapshot; SEO
+image belongs to the localized snapshot, matching the accepted data model.
+The pinned legacy MicroPosts/index.tsx attachment remains an optional
+media upload relation. Read-only history (b74f635, 36cb7b8, 0d67367) and the
+existing specification informed the boundary; Payload GraphQL is not copied.
+The new read adds no migration, grant or production operation. Transactional
+post services still reject references that become unavailable after browsing.
+No signed object URL is exposed and binary thumbnails remain pending.
+
+**Verification.** Two pure tests first failed on dropped/ignored SEO media;
+all 101 frontend tests now pass. The native browser first failed on absent
+controls, then exposed a label containing option text. An explicit React
+htmlFor/useId association fixed that accessible name without weakening the
+selector assertion. Native Chromium/Ory/API/PostgreSQL/RustFS/worker passed
+in 52.096 s: real PNG upload, second-page choice, shared attachment save,
+localized SEO autosave, null clear command, reselection and reload summaries
+with no German fallback. The 390px dark layout and serious/critical axe gate
+passed. Native API race passed in 2.848 s, including anonymous/malformed
+requests, nullable missing/retired records and exact-locale alt. PostgreSQL
+lookup/list race passed in 1.710 s, including selected IDs outside page one.
+Strict Go lint, admin lint/source limits, both TypeScript projects, full Go
+race, SQL/gqlgen/admin codegen drift and Atlas migration validation passed.
+The real index still contains only its two pre-existing generated Go files.
+
+**Gate.** Implemented and verified in the worktree with prior media/editor
+prerequisites. This does not complete P07 or the goal. Avatar selection,
+binary delivery, format parity and physical deletion remain open; the
+final-bucket decision is still unanswered. No resource rerun or improvement
+of the previously failing 16 MiB API gate is claimed. No push/deploy.
 
 ## Q-030 checkpoint: exact React label contract
 
@@ -4471,6 +7923,66 @@ API and prior media/editor prerequisites remain verified in the worktree;
 this commit does not assert their availability in HEAD or phase completion.
 The two existing staged generated Go files are preserved. No push.
 
+## P07.06g3: author creation with an avatar
+
+**What.** Added a static New author form using existing typed createAuthor
+and locale registry. Required linked CMS user, slug, localized name and
+optional biography are submitted with one command; avatar uses live bounded
+media choices and selected-file lookup. Success returns the stable author
+ID, resets fields and refreshes author choices. A lost response preserves
+and locks the exact original command until a definite replay outcome.
+
+**Why.** The avatar picker needs a real author write path. Legacy Authors
+has the optional media relation; commits 36cb7b8, c7ee3bd and e01840b retain
+the shared avatar/localized text boundary. The accepted backend already
+provides authority, reference checks and receipts. The frontend preserves
+those contracts instead of duplicating write policy. Biography remains
+plain text; no rich-text conversion is introduced. Linked user UUID input
+is explicit until the directory picker is implemented. Author editing,
+history and retirement controls are not claimed complete.
+
+**Verification.** RED failed on missing New author controls. Native browser
+acceptance passed in 57.945 s against compiled API, native Ory, PostgreSQL,
+RustFS and worker: real uploaded avatar selected on page two, lost committed
+create response, identical command and receipt on retry, locked input and
+public avatar/name readback. The 390px dark viewport fits and axe reports
+no serious/critical violations. Strict admin lint/source limits, both TS
+projects, all 101 frontend tests and admin codegen drift passed. No new
+lint exception, database migration, API grant or Go runtime change.
+
+## P07.07a: private blob GET signing
+
+**What.** Recorded the owner's private-bucket / 60-second decision. Added
+an application signer port and bearer-safe grant, then a SigV4 GET adapter
+bound to one configured final bucket and canonical verified blob key. It
+does no object I/O or API proxying. Deadlines round down and expire no later
+than credentials. The signed cache-control override is private/no-store.
+fmt, JSON and structured diagnostics cannot reveal the private grant.
+
+**Why.** Signing enables direct private-bucket delivery without granting
+anonymous bucket access or buffering bodies in the memory-constrained API.
+[AWS presigned URL guidance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
+binds the operation and object, limits temporary-credential lifetime and
+checks expiry at request start. A transfer begun before expiry can finish
+afterwards; this is not immediate revocation. Signed response overrides
+follow [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html).
+Read-only final-bucket credentials and live-media eligibility are required
+when composing the API. This adapter alone cannot authorize a media ID.
+
+**Verification.** The new signer tests initially failed to compile before
+implementation. Scope, 60-second maximum, earlier credential expiry, token,
+invalid/cancelled input and redacted diagnostics pass under race. The real
+private RustFS fixture returns exact stored bytes only for the signed GET;
+anonymous and expired requests, HEAD substitution, altered cache-control
+and another key return 403. S3/raster integration race passed in 1.214 and
+1.349 s. Full Go race and every strict Go lint tag set passed without a new
+exception. New grant JSON has an explicit expiry field and excludes its URL.
+
+**Gate.** API storage configuration/eligibility, SQL and wire delivery are
+next; binary presentation is still absent. No API memory rerun/improvement
+is claimed. Physical deletion still awaits its separate version/key
+contract. The approved delivery decision does not resolve that question.
+
 ## P07.07a1 checkpoint: private download grant contract
 
 **What.** Commit the application GET signer port, 60-second maximum and
@@ -4486,6 +7998,60 @@ also passed. The actual S3 adapter and real RustFS acceptance are verified
 in the worktree but are not part of this commit; no API endpoint, byte
 presentation, production policy or phase completion is claimed. Existing
 two staged generated Go files are preserved. No push.
+
+## P07.07b1/b2/c: live media grant through the public API
+
+**What.** Added one sqlc lookup of a live file's SHA-256/length into the
+existing typed core blob identity. The API role gains only the named digest
+SELECT; readiness detects both missing digest and excess object-key access.
+Added a live eligibility service, separate optional five-key download S3
+configuration and mediaDownload(selector:{id}) {url expiresAt}. It preserves
+legacy Media.ts read:anyone for shared file bytes. Localized metadata keeps
+its exact-locale behavior. Missing/retired IDs return null; absent download
+configuration reports MEDIA_UNAVAILABLE with no upload/worker fallback.
+
+**Why.** The signer must never accept client-supplied object keys. The
+application first reads live file identity, then signs without object I/O.
+Its clock starts before eligibility lookup, so an overlapping retirement
+cannot extend expiry by delaying signing. Existing grants can remain valid
+until the owner's accepted deadline. Production uses a dedicated GetObject
+identity; local fixtures use isolated synthetic credentials. Read-service
+composition now performs the same existing startup readiness check before
+binding any query service, preserving strict Run size/complexity. No limit
+or lint exception was added. No schema/data migration is needed; changing
+the exact role manifest requires coordinated apply/rollback with the binary.
+The role/configuration runbooks record those operational boundaries.
+
+**Verification.** PostgreSQL TDD first failed on the absent reader; the
+native HTTP test then failed BAD_REQUEST on the absent query. Final PG race
+passed in 4.445 s: no-translation live blob, derived key, retirement, missing
+ID, forbidden object key/creator/write/delete, and missing/excess readiness.
+Config race passed in 1.007 s: independent settings, partial rejection,
+unsafe production HTTP rejection and formatted-secret redaction.
+
+The native compiled API/Ory/PostgreSQL/RustFS download/upload/translation
+race subset passed in 4.028 s. The fixture stores real PNG bytes through
+the final blob writer, obtains an anonymous API grant and reads matching
+bytes directly from S3. Retirement blocks a later lookup, while its original
+grant still reads bytes. Missing/malformed selectors and unconfigured
+storage are safe; no metadata locale is needed for shared file bytes.
+Full Go race, every strict Go lint tag set, sqlc/gqlgen/admin drift and Atlas
+validation passed. Native browser regression of the existing static editor
+passed in 52.607 s. New image presentation is not part of that browser proof.
+
+**Resource failure.** task test:load:auth failed the unchanged 16 MiB gate:
+VmHWM 17,928,192 bytes (17.09765625 MiB). All 7000 requests succeeded; the
+6000-request measurement achieved 99.998 req/s, concurrency cap 20. The
+preserved report is docs/reports/p07-media-download-protected-read-2026-11-19.json.
+It is the health/locales/viewer read subset; no full media/mutation load or
+new memory attribution is claimed. The gate stays failed.
+
+**Gate.** The end-to-end grant works in the worktree. API/runtime integration
+remains outside its acceptance gate until memory and the full media workload
+are satisfied. Browser image delivery/CSP, production credential-policy
+validation and physical deletion remain open. No production role or storage
+policy was changed; no deploy or push was performed. The original two staged
+generated GraphQL entries remain preserved.
 
 ## P07.07b0 checkpoint: application live-file eligibility
 
@@ -4504,6 +8070,61 @@ worktree integration still fails the 16 MiB read probe (17.09765625 MiB),
 and full mixed-media resource acceptance remains open. Existing staged Go
 GraphQL files are preserved. No push or production action.
 
+## P07.07d: direct private image preview and recovery
+
+**What.** Runtime CSP now validates separate upload and image origins;
+connect-src and img-src each include only self and their configured origin.
+The pure origin validator lives in internal/transport/admin_media_policy.go;
+admin_static.go and internal/api/admin.go/run.go carry the separate download
+origin. Native process/header fixtures prove distinct providers cannot
+silently merge capabilities. Public-boundary tests retain complete rejection
+of wildcard, userinfo, unsafe scheme, directive, whitespace and path injection.
+
+Selected references and the media editor use media-preview.tsx with a static,
+unoptimized Next Image, verified dimensions, anonymous CORS and no-referrer.
+media-preview-grant.ts validates unknown input, safe URLs and fresh deadlines;
+read-media-preview.ts owns the typed GraphQL operation separately. Refresh
+and every retry request new live eligibility, with component-only grants and
+abort-on-unmount. A failed grant/image read cannot reset or submit metadata.
+The bitmap may remain displayed after grant expiry; a later fetch needs a
+fresh capability. Exact alt is used when present, otherwise its filename
+labels this preview without inventing another language's text.
+
+**Why.** API bytes must stay out of the process memory budget. Public S3
+access and a Next optimizer proxy would change the approved delivery contract.
+An explicit preview avoids speculative image transfers from paginated lists.
+Distinct CSP directives prevent granting upload-fetch authority to a separate
+image host. Retry must recheck live identity instead of recycling a failed
+bearer URL. Pure validation is independent of fetching and framework state,
+so its security boundary can be tested and committed without the UI runtime.
+
+**Verification.** CSP and browser tests first failed on missing image-origin
+support and Preview image controls. Parser tests first failed on its missing
+module. The final native Chromium/Ory/API/PostgreSQL/RustFS/media-worker test
+passed in 53.864 s. It drops the first actual grant response, aborts the first
+actual image attempt and succeeds with a fresh grant/read. Each helper
+observes three grant requests and two object requests. No image request
+contains CMS cookies or Referer. Natural dimensions are 3x2 from real PNG
+bytes; the unsaved media alt survives both failure/retry paths. The 390px
+dark preview/choices fit and axe finds no serious/critical violations. The
+native screenshot /tmp/cms-go-media-preview.png was inspected.
+
+Configured standalone CSP acceptance passed in 1.460 s. Real S3/CORS race
+passed in 1.452 s (raster neighbor 1.222 s), including an approved GET origin
+and no CORS permission for an outside origin. Full Go race, every strict Go
+lint tag set, strict admin lint/source limits, both TypeScript projects,
+all 105 frontend tests and admin generation drift passed. No suppression,
+exception, schema/grant change or threshold change was added in this slice.
+
+**Gate.** Functional image delivery is verified in the worktree. The pure
+grant validator also passes four tests and strict TypeScript in clean HEAD
+plus only its two new files, inside the Dev Container using the same pinned
+Vitest 5.0.5 / TypeScript 6.0.3. Runtime/UI prerequisites remain in the worktree.
+Production storage policy/CORS has not been touched or validated; remaining
+format parity and physical deletion are open. No new memory measurement or
+resource improvement is claimed: the last 17.09765625 MiB read probe remains
+failed and the full mixed workload remains unverified. No push/deploy.
+
 ## P07.07d0 checkpoint: expiring preview grant validation
 
 **What.** Commit only pure preview grant validation and its four tests.
@@ -4520,6 +8141,61 @@ drift pass. The broader native preview/recovery works in the worktree but
 is outside this commit. Its API resource gate remains failed at the last
 17.09765625 MiB measurement; no new memory claim. Two staged generated Go
 GraphQL files are preserved. No push, deploy or production operation.
+
+## P07.02b3: complete bounded GIF validation and upload
+
+**What.** Added GIF preflight and complete-frame decoding in the raster
+adapter. It validates framing and all descriptors before DecodeAll retains
+frames. Limits are the owner's approved 1024 frames and 16,777,216 cumulative
+logical-canvas pixels, retaining the 8192 side cap. Full decoding catches
+corrupt later frames; return dimensions are the logical canvas even when the
+first image is a partial rectangle. Original bytes/animation are copied
+unchanged through the shared final-blob pipeline. The file picker and attempt
+validation now accept GIF and describe these limits accessibly.
+
+**Why.** Legacy Media.ts declares image/*; commit 50875af added that policy
+while changing storage, not a three-format image restriction. Current source
+and history retain it. gif.Decode would validate only an initial frame.
+[Go GIF documentation](https://pkg.go.dev/image/gif#DecodeAll) explains that
+DecodeAll retains frames; the [decoder source](https://go.dev/src/image/gif/reader.go)
+allocates from per-frame descriptors and can copy palettes. Preflight bounds
+both canvas/frame work and retained frames before decoding. This intentionally
+bounded compatibility difference was explicitly approved on 2026-11-19. No
+GIF codec dependency, API image decoding or format flattening was introduced.
+
+**Verification.** TDD first failed with unsupported raster MIME. Tests now
+accept static/animated GIF, partial first frames and exact 64x512x512 /
+1024x1x1 budget boundaries. They reject a broken later LZW stream, missing
+later data/trailer, out-of-canvas descriptors, 1025 frames and excessive total
+canvas pixels. Budget tests deliberately corrupt an earlier stream and still
+receive the preflight budget rejection, proving allocation/decode ordering.
+
+Real S3 raster integration passed in 1.182 s (S3 neighbor 1.255 s): stage,
+verify and conditionally store, then read matching digest, exact original
+bytes, MIME and both decoded frames. Native browser RED failed on the missing
+GIF picker. Its final Chromium/Ory/API/PostgreSQL/RustFS/worker acceptance
+passed in 67.652 s: upload GIF, READY, image/gif and logical 3x2 metadata,
+then direct private preview with the existing grant/object retry checks.
+The fixture was generated by the pinned standard-library GIF encoder.
+
+Five-second local fuzzing executed 317,219 mutations without a failure.
+An exact source-only candidate reused the 86-case cached corpus and completed
+19,658 mutations in a configured 5 s (6.011 s wall time) without failure.
+That clean candidate passed all Go race tests and strict existing HEAD lint.
+Full worktree strict Go/admin lint, race, both TS projects, all 105 frontend
+tests and admin codegen drift passed; no schema migration, dependency change,
+new lint exception or lowered limit was needed.
+
+**Gate.** GIF support is functional in the worktree. Other formats and
+animation containers, physical cleanup and the P07 resource gate remain
+open. No new API memory measurement or full mixed-load proof is claimed;
+last read probe remains failed at 17.09765625 MiB. Native checks do not claim
+production storage-policy acceptance. No production writes/deploy or push.
+
+**Environment note.** Auto-review rejected reading the external Codex memory
+file under the outside-project-file rule. Work continued from repository
+sources and official decoder docs; no workaround or external memory access
+was used. That rejection did not block implementation or verification.
 
 ## P07.02b3 source checkpoint: complete bounded GIF decoding
 
@@ -5240,3 +8916,34 @@ passes118 tests; full lint has zero errors/warnings (existing infos remain),
 passes after tag labels and responsive table styling were fixed. No rule disabled,
 no coverage threshold changed. These are current-working-tree results.
 **Gate:** Discovery correction verified; tag edit/history implementation continues.
+
+## P04.04f1/f2a: real tag create/list and optimistic editing
+
+**What:** Add typed tag transport, shadcn creation/list/detail/edit views and
+in-memory tag/history/relation cache invalidation. Preserve exact pending
+commands, typed errors, locale-null semantics and independent shared/local heads.
+**Why:** Complete tag administration using the existing authoritative API and
+legacy case-sensitive identifier decisions. Do not fake success after lost replies.
+**Verification:** Create/list full browser54.248s, two-tab edit browser57.581s pass
+with native Ory/PostgreSQL/API; initial missing UI RED and real responsive/label
+failures were fixed. Focused32 transport/cache cases pass; six more history cases
+RED/GREEN. Strict generated types and source limits pass. Earlier complete admin
+118 tests and zero lint errors/warnings pass; infos remain visible.
+**Gate:** Current-tree functional checkpoints, history/restore/retirement and final
+acceptance in progress. Broader uncommitted frontend/codegen baseline remains;
+land dependency-ordered commits without absorbing unrelated source/index changes.
+[Evidence and exact limits](reports/p04-tag-admin-2026-11-19.md).
+
+## 2026-12-12: owner-requested GitHub WIP checkpoint
+
+**What:** Save all accumulated tracked/nonignored CMS-Go source and existing
+local history in an explicit GitHub checkpoint branch. Ignore OS `.DS_Store`
+metadata; preserve the legacy gitlink and all unfinished feature source.
+**Why:** Explicit owner instruction to save everything to GitHub. A WIP branch
+keeps the incomplete state distinct from a finished main release.
+**Verification:** Origin fetched; Git whitespace checks and read-only strong
+secret-marker inspection performed. No current runtime/lint/browser/scanner
+rerun: matching container and Dev Container CLI are absent. Known incomplete
+history/restore UI and final gates stay explicit. Verify remote SHA after push.
+[Checkpoint scope and limits](reports/github-checkpoint-2026-12-12.md).
+**Gate:** Backup checkpoint only; no completion, main merge or production action.

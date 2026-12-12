@@ -15,6 +15,29 @@ const (
 	tagRetireMutation             = "retireTag"
 )
 
+func externalLinkWriteInputPath(path ast.Path) bool {
+	if externalLinkRestoreInputPath(path) {
+		return true
+	}
+
+	return len(path) == 1 && slices.Contains([]ast.PathElement{
+		ast.PathName("linkId"), ast.PathName("locale"), ast.PathName("title"), ast.PathName("targetUrl"),
+	}, path[0])
+}
+
+func externalLinkRestoreInputPath(path ast.Path) bool {
+	if len(path) == 2 && path[0] == ast.PathName("target") {
+		switch path[1] {
+		case ast.PathName("linkId"), ast.PathName("locale"), ast.PathName("expectedRevisionId"),
+			ast.PathName("expectedVersion"):
+			return true
+		}
+	}
+
+	return len(path) == 1 && (path[0] == ast.PathName("commandId") ||
+		path[0] == ast.PathName("sourceRevisionId") || path[0] == ast.PathName("target"))
+}
+
 func tagWriteInputPath(name string, path ast.Path) bool {
 	if len(path) == 2 && path[0] == ast.PathName("target") {
 		return slices.Contains(tagWriteTargetFields(name), path[1])

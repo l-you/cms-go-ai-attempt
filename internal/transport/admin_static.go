@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"net/http"
 	"path"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -18,6 +19,7 @@ var errAdminBundle = errors.New("invalid static admin bundle")
 type StaticAdmin struct {
 	bundle  fs.FS
 	entries map[string]adminEntry
+	missing adminEntry
 }
 
 type adminEntry struct {
@@ -29,13 +31,28 @@ type adminEntry struct {
 }
 
 // NewStaticAdmin validates the bundle before an API can open its listener.
-func NewStaticAdmin(bundle fs.FS) (*StaticAdmin, error) {
+func NewStaticAdmin(bundle fs.FS, uploadOrigin, downloadOrigin string) (*StaticAdmin, error) {
+	policy, err := adminMediaPolicy(uploadOrigin, downloadOrigin)
+	if err != nil {
+		return nil, err
+	}
+
 	entries, err := loadAdminEntries(bundle)
 	if err != nil {
 		return nil, err
 	}
 
-	return &StaticAdmin{bundle: bundle, entries: entries}, nil
+	for route, entry := range entries {
+		if entry.csp != "" {
+			entry.csp += policy
+			entries[route] = entry
+		}
+	}
+
+	missing := entries["/404/"]
+	delete(entries, "/404/")
+
+	return &StaticAdmin{bundle: bundle, entries: entries, missing: missing}, nil
 }
 
 // ServeHTTP never delegates missing or malformed admin requests.
@@ -55,17 +72,27 @@ func (admin *StaticAdmin) ServeHTTP(writer http.ResponseWriter, request *http.Re
 		return
 	}
 
-	entry, found := admin.entries[strings.TrimPrefix(request.URL.Path, adminPrefix)]
-	if !found {
-		rejectRoute(writer, request)
+	route := strings.TrimPrefix(request.URL.Path, adminPrefix)
+
+	entry, found := admin.entries[route]
+	if found {
+		admin.serveEntry(writer, request, entry, http.StatusOK)
 
 		return
 	}
 
-	admin.serveEntry(writer, request, entry)
+	if admin.missing.file != "" && !strings.HasPrefix(route, "/_next/") && path.Ext(route) == "" {
+		admin.serveEntry(writer, request, admin.missing, http.StatusNotFound)
+
+		return
+	}
+
+	rejectRoute(writer, request)
 }
 
-func (admin *StaticAdmin) serveEntry(writer http.ResponseWriter, request *http.Request, entry adminEntry) {
+func (admin *StaticAdmin) serveEntry(
+	writer http.ResponseWriter, request *http.Request, entry adminEntry, status int,
+) {
 	file, err := admin.bundle.Open(entry.file)
 	if err != nil {
 		rejectRoute(writer, request)
@@ -97,6 +124,19 @@ func (admin *StaticAdmin) serveEntry(writer http.ResponseWriter, request *http.R
 
 	if entry.csp != "" {
 		header.Set("Content-Security-Policy", entry.csp)
+	}
+
+	if status == http.StatusNotFound {
+		header.Del("ETag")
+		header.Set("Cache-Control", "no-store")
+		header.Set("Content-Length", strconv.FormatInt(info.Size(), 10))
+		writer.WriteHeader(status)
+
+		if request.Method == http.MethodGet {
+			_, _ = io.CopyN(writer, content, info.Size())
+		}
+
+		return
 	}
 
 	http.ServeContent(writer, request, path.Base(entry.file), time.Time{}, content)

@@ -39,7 +39,11 @@ func tagListComplexity(child int, _ model.Locale, first int, _ *string) int {
 }
 
 func tagPageComplexity(child, first int) int {
-	if first < 1 || first > application.MaxTagPageSize {
+	return metadataPageComplexity(child, first, application.MaxTagPageSize)
+}
+
+func metadataPageComplexity(child, first, maxSize int) int {
+	if first < 1 || first > maxSize {
 		return 1 + child
 	}
 

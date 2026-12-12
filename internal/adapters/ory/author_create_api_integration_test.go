@@ -95,17 +95,30 @@ type authorCreationHTTP struct {
 func (fixture authorCreationHTTP) reply(t *testing.T, query string) fixtureReply {
 	t.Helper()
 
+	reply, err := fixture.exchange(t.Context(), query)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusOK, reply.status, "GraphQL response must execute: %s", reply.body)
+
+	return reply
+}
+
+func (fixture authorCreationHTTP) exchange(parent context.Context, query string) (fixtureReply, error) {
 	body, err := json.Marshal(struct {
 		Query string `json:"query"`
 	}{Query: query})
-	require.NoError(t, err)
+	if err != nil {
+		return fixtureReply{}, fmt.Errorf("encode GraphQL fixture: %w", err)
+	}
 
-	ctx, cancel := context.WithTimeout(t.Context(), fixtureHTTPTimeout)
+	ctx, cancel := context.WithTimeout(parent, fixtureHTTPTimeout)
 	defer cancel()
 
 	request, err := http.NewRequestWithContext(ctx, http.MethodPost, fixture.endpoint+"/graphql",
 		bytes.NewReader(body))
-	require.NoError(t, err)
+	if err != nil {
+		return fixtureReply{}, fmt.Errorf("create GraphQL fixture request: %w", err)
+	}
+
 	request.Header.Set("Content-Type", "application/json")
 
 	if fixture.origin != "" {
@@ -120,11 +133,7 @@ func (fixture authorCreationHTTP) reply(t *testing.T, query string) fixtureReply
 		request.AddCookie(cookie)
 	}
 
-	reply, err := sendFixtureRequest(request)
-	require.NoError(t, err)
-	require.Equal(t, http.StatusOK, reply.status, "GraphQL response must execute: %s", reply.body)
-
-	return reply
+	return sendFixtureRequest(request)
 }
 
 func nativeAuthorCreateQuery(actor, command, slug, name string) string {

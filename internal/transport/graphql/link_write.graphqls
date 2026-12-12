@@ -1,0 +1,72 @@
+input RetireExternalLinkInput {
+  commandId: UUID!
+  target: ExternalLinkRestoreTarget!
+}
+
+input EditExternalLinkTargetInput {
+  commandId: UUID!
+  target: ExternalLinkRestoreTarget!
+  targetUrl: String!
+}
+
+input EditExternalLinkTitleInput {
+  commandId: UUID!
+  target: ExternalLinkRestoreTarget!
+  title: String!
+}
+
+input AddExternalLinkLocaleInput {
+  commandId: UUID!
+  linkId: UUID!
+  locale: Locale!
+  title: String!
+}
+
+enum ExternalLinkWriteInputField {
+  COMMAND_ID
+  LINK_ID
+  LOCALE
+  EXPECTED_REVISION_ID
+  EXPECTED_VERSION
+  TARGET_URL
+  TITLE
+}
+
+enum ExternalLinkWriteRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_NOT_FOUND
+  LINK_RETIRED
+  LOCALE_DISABLED
+  TARGET_URL_TAKEN
+  REFERENCED
+}
+
+type ExternalLinkWritten {
+  linkId: UUID!
+  locale: Locale
+  head: ExternalLinkHead!
+  retired: Boolean!
+}
+
+type ExternalLinkWriteInvalidInput {
+  field: ExternalLinkWriteInputField!
+}
+
+type ExternalLinkWriteRejected {
+  code: ExternalLinkWriteRejectionCode!
+}
+
+type ExternalLinkWriteStale {
+  current: ExternalLinkHead!
+}
+
+union ExternalLinkWriteResult = ExternalLinkWritten | ExternalLinkWriteInvalidInput
+  | ExternalLinkWriteRejected | ExternalLinkWriteStale | CommandConflict
+
+extend type Mutation {
+  retireExternalLink(input: RetireExternalLinkInput!): ExternalLinkWriteResult!
+  editExternalLinkTarget(input: EditExternalLinkTargetInput!): ExternalLinkWriteResult!
+  editExternalLinkTitle(input: EditExternalLinkTitleInput!): ExternalLinkWriteResult!
+  addExternalLinkLocale(input: AddExternalLinkLocaleInput!): ExternalLinkWriteResult!
+}

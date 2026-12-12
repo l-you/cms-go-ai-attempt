@@ -24,6 +24,8 @@ import (
 var errResourceDestination = errors.New("protected workload requires literal loopback HTTP")
 
 func TestAPIProtectedResourceProbe(t *testing.T) {
+	bundle, reportPath := protectedResourceExport(t)
+
 	root, err := filepath.Abs("../../..")
 	require.NoError(t, err)
 
@@ -51,10 +53,11 @@ func TestAPIProtectedResourceProbe(t *testing.T) {
 	report, runErr := load.RunProtectedProbe(t.Context(), fixture.database.apiURL, load.ProtectedProbe{
 		OryPublicOrigin: fixture.publicURL,
 		Expected:        load.ExpectedViewer{ID: userID, Role: identity.Editor},
+		AdminExportPath: bundle,
 	}, &client)
 	encoded, err := json.MarshalIndent(report, "", "  ")
 	require.NoError(t, err)
-	require.NoError(t, os.WriteFile("docs/reports/p03-protected-provision-resource.json",
+	require.NoError(t, os.WriteFile(reportPath,
 		append(encoded, '\n'), fixturePermissions))
 	assert.NoError(t, runErr)
 	assert.True(t, report.Passed)
@@ -63,6 +66,20 @@ func TestAPIProtectedResourceProbe(t *testing.T) {
 	assert.Zero(t, report.Warmup.Failures)
 	assert.Zero(t, report.Measurement.Failures)
 	fixture.assertSessionLogsRedacted(t, account, authenticated)
+}
+
+func protectedResourceExport(t *testing.T) (string, string) {
+	t.Helper()
+
+	if os.Getenv("CMS_TEST_ADMIN_EXPORT") != "1" {
+		return "", "docs/reports/p03-protected-provision-resource.json"
+	}
+
+	bundle, err := filepath.Abs("../../../admin/out")
+	require.NoError(t, err)
+	require.FileExists(t, "../../../admin/out/cms-admin.json")
+
+	return bundle, "docs/reports/p04-admin-export-protected-resource.json"
 }
 
 type protectedResourceTransport struct {

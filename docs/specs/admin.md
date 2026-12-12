@@ -80,7 +80,10 @@ session tokens in localStorage.
 ## Post list and editor
 
 The post list supports search, locale, publication state, post kind, author, and tag filters with
-URL-backed state. Pagination uses server cursors. Bulk actions are excluded until their atomic and
+URL-backed state. Pagination uses server cursors ordered by updated timestamp and post ID,
+both descending. Search matches case-insensitive substrings in the current locale's draft title
+and Markdown. Kind comes from that draft and author/tag membership from the current shared draft.
+A row counts as published when both its locale and shared published pointers exist. Bulk actions are excluded until their atomic and
 authorization semantics are specified.
 
 The editor loads one locale translation plus its current global and translation draft/published
@@ -100,6 +103,38 @@ save rather than parallel writes.
 On conflict, autosave stops. The UI displays current server content, local content, and revision
 metadata. The editor may copy local Markdown, reload current, or deliberately create a new revision
 after explicit comparison. It never silently overwrites.
+
+Revision history switches between shared details and the editor’s exact locale.
+It loads retained entries by cursor and compares the selected snapshot with the
+last confirmed draft of that scope. Restore sends the compared draft ID and the
+historical source ID. It pauses editing until the committed head is verified,
+keeps the same command on ambiguous responses, and requires a new comparison
+after a stale rejection. The published pointers stay unchanged.
+
+The publication panel shows the selected locale’s current public state.
+Withdrawal asks for confirmation of that locale and binds the command to
+the published shared and locale revisions visible when confirmation opens.
+During an ambiguous result the editor retains the original command and
+pauses publication until retry resolves. After acceptance it re-reads the
+current published pointers without replacing local draft fields. A later
+publication can therefore remain visible after replay of an earlier withdrawal.
+
+Whole-post withdrawal reads the complete published set before opening
+confirmation. It lists each affected locale and marks disabled locales
+that still have a published head. Confirm sends that exact set and shared
+revision. Publication and exact-locale withdrawal pause while the
+whole-post command is pending. A stale result requires a fresh review;
+an ambiguous result keeps the exact command available for retry. Successful
+withdrawal refreshes the selected locale's public pointers and preserves
+the editor's local draft fields.
+
+Post deletion asks for explicit confirmation after loading the current
+editorial state token. It pauses draft editing, publication, withdrawal
+and restore until the command resolves. A stale state requires a fresh
+confirmation. A retained-reference conflict explains why deletion was
+refused. On an ambiguous response the editor keeps the original command
+UUID and token in memory. An accepted receipt closes the draft, refreshes
+the post list and moves focus to the deletion confirmation.
 
 ## Lexical and Markdown
 
@@ -139,11 +174,80 @@ creates/selects an external-link record and stores `external_link://<uuid>`.
 - Users: owner-only provisioning, disablement, and role change.
 - Audit: owner/editor-filtered event list without secret or content-body exposure.
 
+Static administration adds the configured temporary-upload S3 origin only to
+connect-src, alongside self. Invalid or wildcard origins are rejected at
+startup. Script hashes, form-action and frame restrictions are unchanged.
+
+The media upload form captures enabled locale, required alt and optional
+description/caption. Empty optional inputs declare null. Its current picker
+accepts PNG, JPEG, WebP and GIF up to 20 MiB, matching the implemented worker
+decoders. This is narrower than legacy image/*; additional format parity
+remains an explicit media acceptance gap. Retry keeps the same command and
+completed transfer stages after an unknown response. Finalized progress uses
+an opaque upload ID in the URL, so reload resumes status observation; files,
+signed grants and commands stay in memory. Reload does not resume a transfer
+that was not yet finalized. Phase progress is shown without invented byte
+percentages. Terminal failure and expiry offer New upload; status failures
+have a separate retry. Successful verification refreshes the media list.
+
+The media library uses /admin/media/ with a default-registry locale selector,
+20-item keyset pages, filenames and verified MIME, dimensions and byte counts.
+Missing exact-locale alt text is labelled No translation. Changing locale
+returns to the first page. Protected media queries use the session-scoped
+in-memory cache and are cleared on logout or principal change. Until binary
+delivery is requested, the table remains metadata-only; selected records provide on-demand previews.
+
+Media row buttons open exact-locale text editing. A missing translation
+uses Add media translation; existing text uses its captured revision ID
+and row version. Include description and Include caption distinguish
+null from an explicit empty value. Incoming query refreshes do not replace
+the current editing snapshot. A stale save retains the draft, blocks another
+save and offers an explicit Reload current media text action. Unknown
+responses lock the fields and retry the exact command. Closing the panel
+returns keyboard focus to the selected row. The table groups MIME, dimensions
+and byte count into File details so filenames remain readable on narrow
+screens. Media forms reuse the existing light/dark tokens.
+
+Media history reads 20 revisions per cursor page and compares immutable
+selected text with a freshly read current head. The comparison preserves
+Not set versus Empty text and displays the current version. The selected
+revision shows its action, creation time and restore provenance. History
+review locks editing, row selection, pagination and locale changes until
+closed. It preserves the unsaved editing snapshot; confirmed restore
+replaces it only after a fresh committed read. Close history returns focus
+to the metadata heading. Opening history focuses its heading.
+
+Restore confirmation captures the selected source and current expected
+revision/version. Unknown results keep that command and lock selection
+until retry. A stale restore requires an explicit successful reload before
+another attempt. A rejected or failed read does not silently advance the
+expected head. Identical edit is a no-op; a new restore command appends
+provenance even when text is identical. Retrying the same accepted restore
+returns its original receipt without another revision.
+
+Media removal requires confirmation of the selected filename. Confirmation
+captures the media ID and one command UUID; unknown responses keep that
+input and only offer exact retry. Competing edits, history actions and
+selection controls remain locked until the outcome is known. Retained
+references produce a specific refusal and leave the media available.
+Accepted removal refreshes the live library and current-text queries.
+The editor then exposes only retained history, without write or restore
+controls. Closing a removed record focuses the library results when its
+old row is no longer present. The message describes removal from the
+library; physical object cleanup is a separate delayed worker operation.
+
 Metadata editors expose immediate Save plus typed history/compare/restore. They do not show post
 publication controls. Restore shows the affected global/localized fields and uses expected row
 versions; uniqueness or missing-reference conflicts leave current data unchanged. Media text
 history cannot restore a deleted file. Post restore changes its own snapshot and references only,
 not the current name/bio/title of referenced authors or tags.
+
+External link details ask for confirmation before retiring the shared link. The
+command uses the shared revision visible when confirmation opens. A current
+publication blocks retirement and the editor explains that the reference must
+be removed or the publication withdrawn. After a lost response, Retry sends
+the same command and expected revision. A committed retirement refreshes the
+details, list and history, and moves keyboard focus to the result.
 
 ## Accessibility
 
@@ -198,8 +302,13 @@ reads because Kratos may change the browser cookie before returning a response.
 
 The logout client validates the exact same-origin nonce URL and consumes it using a JSON
 request with automatic redirects disabled. It accepts the pinned Kratos 204 confirmation
-or an already absent session. The static UI must coordinate logout with login and recovery
-and connect the reset callback to the query cache.
+or an already absent session. The static layout owns one in-memory TanStack Query client.
+The session controller clears both query and mutation caches through that client. The viewer
+observation itself goes directly to GraphQL. Browser flow starts and submissions use one
+origin-scoped Web Lock shared with the complete two-request logout exchange. Ordinary
+flow reads do not take the lock. The admin requires Web Locks in a secure browser context
+for cookie-changing operations. The session view rechecks GraphQL viewer when its tab
+regains focus, so a logout from another tab clears this tab's cache at the next observation.
 
 [Kratos v26.2.0 logout protocol](https://github.com/ory/kratos/blob/v26.2.0/selfservice/flow/logout/handler.go)
 
@@ -213,3 +322,70 @@ without contacting an external recipient or provider. Production SMTP configurat
 real-browser acceptance have separate verification gates.
 
 [Kratos v26.2.0 SMTP courier](https://github.com/ory/kratos/blob/v26.2.0/courier/smtp_channel.go)
+
+### Post media selection
+
+Post attachment and localized SEO image use the live media library through
+20-item keyset choice pages. Selection displays filename, exact-locale alt
+or No translation, MIME, dimensions and byte count. Existing references use
+`adminMediaFile` so reload does not depend on the selected file occurring on
+the first page. Missing/deleted selections are reported explicitly without
+silently clearing a stored reference. No manual media ID is required.
+
+Attachment changes mark the shared draft dirty and require its explicit
+save; SEO image changes and clearing participate in localized autosave,
+equality, conflict comparison and exact retry snapshots. Choosing the same
+ID leaves the draft unchanged. Clear media writes null. The backend remains
+authoritative if a file disappears between browsing and saving. Metadata
+writes/restore/removal invalidate selected-file cache entries across locales.
+All authenticated data stays in the existing in-memory session cache. Binary
+thumbnails, avatar selection and other media surfaces remain separate work.
+
+### Author creation
+
+The New author form binds a required CMS user, global slug and one enabled
+locale with required name and optional plain-text biography. Empty biography
+creates null. Avatar is optional and uses the verified live media picker;
+its exact-locale summary follows the selected author language. Shared avatar
+identity remains unchanged when changing locale. Creation failures distinguish
+taken slug, unavailable user/avatar, denied authority and invalid input.
+
+The form retains the command and exact input after an unknown response and
+locks editing until exact retry returns a definite result. Success clears
+the form/avatar, restores the registry default language, displays the stable
+author ID and refreshes author choices. Input and grants are not persisted.
+The linked user is currently entered as a UUID; a user directory picker and
+author edit/history surfaces remain separate P04/P12 work.
+
+### Direct image preview
+
+Selected media references (including post/author pickers and the media text
+editor) expose Preview image. Opening/refreshing requests a fresh same-origin
+mediaDownload grant, then a static unoptimized Next Image reads the actual
+bytes directly from the configured private storage origin. It omits CMS
+cookies and Referrer, using anonymous CORS. CSP allows only that exact origin
+in img-src; upload connect-src remains separately scoped. The table does not
+prefetch image bodies or placeholder thumbnails.
+
+Grant parsing rejects expired/malformed deadlines, URL credentials/fragments
+and unsafe schemes. Development permits numeric loopback HTTP; production
+uses HTTPS. Grant URLs stay in component memory, are not query-cached, and
+are cleared/aborted on unmount. Refresh and every retry read fresh eligibility;
+a previous failed URL is not reused. An already-loaded bitmap can remain
+visible after grant expiry; expiry controls new S3 requests, not local pixels.
+
+A missing file, failed grant request or image read has an explicit state and
+retry. Preview does not submit/reset the metadata form or author/post draft.
+The image uses exact-locale alt when available, otherwise the filename as its
+preview label; No translation remains visible and no locale text is borrowed.
+Images keep verified dimensions, fit narrow screens and preserve intrinsic
+content. Actual browser acceptance covers response loss and S3 interruption.
+
+### Animated GIF upload
+
+The file picker exposes image/gif and describes the approved 1024-frame and
+16,777,216 cumulative-canvas-pixel limits. MIME, dimensions, all image frames
+and framing are verified by the worker before READY. The original bytes and
+animation are preserved. A malformed later frame or exceeded budget fails
+verification without publishing a final blob. Other image/animation formats
+remain separate parity work; SVG remains excluded by the approved contract.

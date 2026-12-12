@@ -1,0 +1,33 @@
+input UnpublishPostInput {
+  commandId: UUID!
+  postId: UUID!
+  locale: Locale!
+  expectedSharedRevisionId: UUID!
+  expectedLocaleRevisionId: UUID!
+}
+
+type PostUnpublished {
+  postId: UUID!
+  locale: Locale!
+  sharedRevisionId: UUID!
+  localeRevisionId: UUID!
+  firstPublishedAt: Time!
+}
+
+enum PostUnpublishRejectionCode {
+  INVALID_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  SCOPE_UNAVAILABLE
+  STALE_REVISION
+}
+
+type PostUnpublishRejected {
+  code: PostUnpublishRejectionCode!
+}
+
+union UnpublishPostResult = PostUnpublished | PostUnpublishRejected | CommandConflict
+
+extend type Mutation {
+  unpublishPost(input: UnpublishPostInput!): UnpublishPostResult!
+}

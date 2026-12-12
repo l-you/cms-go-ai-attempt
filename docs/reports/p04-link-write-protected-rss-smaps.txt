@@ -1,0 +1,14 @@
+Rss:16352 Pss_Anon:5644 Pss_File:10692 Private_Dirty:5644 Anonymous:5644 sample=5
+Rss:16336 Pss_Anon:5568 Pss_File:10752 Private_Dirty:5568 Anonymous:5568 sample=10
+Rss:16528 Pss_Anon:5760 Pss_File:10752 Private_Dirty:5760 Anonymous:5760 sample=15
+Rss:16472 Pss_Anon:5704 Pss_File:10752 Private_Dirty:5704 Anonymous:5704 sample=20
+Rss:16424 Pss_Anon:5656 Pss_File:10752 Private_Dirty:5656 Anonymous:5656 sample=25
+Rss:16488 Pss_Anon:5720 Pss_File:10752 Private_Dirty:5720 Anonymous:5720 sample=30
+Rss:16676 Pss_Anon:5912 Pss_File:10748 Private_Dirty:5912 Anonymous:5912 sample=35
+Rss:16496 Pss_Anon:5732 Pss_File:10748 Private_Dirty:5732 Anonymous:5732 sample=40
+Rss:16416 Pss_Anon:5652 Pss_File:10748 Private_Dirty:5652 Anonymous:5652 sample=45
+Rss:16516 Pss_Anon:5752 Pss_File:10748 Private_Dirty:5752 Anonymous:5752 sample=50
+Rss:16524 Pss_Anon:5760 Pss_File:10748 Private_Dirty:5760 Anonymous:5760 sample=55
+Rss:16524 Pss_Anon:5760 Pss_File:10748 Private_Dirty:5760 Anonymous:5760 sample=60
+Rss:16504 Pss_Anon:5740 Pss_File:10748 Private_Dirty:5740 Anonymous:5740 sample=65
+Rss:13980 Pss_Anon:5740 Pss_File:8224 Private_Dirty:5740 Anonymous:5740 sample=70

@@ -20,6 +20,7 @@ func TestProtectedProbeRequiresLocalOriginAndPrincipal(t *testing.T) {
 	probe := load.ProtectedProbe{
 		OryPublicOrigin: "http://127.0.0.1:4433",
 		Expected:        load.ExpectedViewer{ID: userID, Role: identity.Editor},
+		AdminExportPath: "",
 	}
 	require.NoError(t, probe.Validate())
 
@@ -40,6 +41,11 @@ func TestProtectedProbeRequiresLocalOriginAndPrincipal(t *testing.T) {
 	require.Error(t, err)
 	_, err = load.RunProtectedProbe(t.Context(), "", probe, nil)
 	require.Error(t, err)
+
+	probe.AdminExportPath = "admin/out"
+	require.Error(t, probe.Validate())
+	probe.AdminExportPath = t.TempDir()
+	require.NoError(t, probe.Validate())
 
 	probe.Expected.Role = 0
 	require.Error(t, probe.Validate())

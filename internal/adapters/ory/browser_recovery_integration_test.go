@@ -27,7 +27,7 @@ func TestProvisionedIdentityBrowserRecoveryThroughAPI(t *testing.T) {
 	t.Parallel()
 
 	listener := listenRecoverySMTP(t)
-	native := startOryFixtureProcess(t, "", listener.Addr().String())
+	native := startOryFixtureProcess(t, "", listener.Addr().String(), "")
 	fixture, endpoint, account, localID := provisionRecoveryIdentity(t, native)
 	connection := legacyCredentialDatabase(t, fixture)
 	assertStoredPasswordCount(t, connection, account.id, 0)
@@ -136,7 +136,7 @@ func browserSettingsFlow(t *testing.T, body []byte) string {
 	require.True(t, parsed, "Kratos must supply a parseable settings redirect")
 
 	allowed := target.Scheme == fixtureBrowserScheme && target.Host == fixtureBrowserHost &&
-		target.Path == "/admin/account" && target.User == nil && target.Fragment == "" && target.RawPath == ""
+		target.Path == "/admin/account/" && target.User == nil && target.Fragment == "" && target.RawPath == ""
 	require.True(t, allowed, "settings redirect must stay on the admin origin")
 
 	flow := exactRecoveryFlow(t, target.RawQuery)

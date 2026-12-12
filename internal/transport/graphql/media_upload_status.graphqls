@@ -1,0 +1,19 @@
+enum MediaUploadPhase {
+  WAITING_FOR_UPLOAD
+  VERIFYING
+  READY
+  FAILED
+  EXPIRED
+}
+
+type MediaUploadStatus {
+  uploadId: UUID!
+  state: MediaUploadPhase!
+  expiresAt: Time!
+  jobId: UUID
+  mediaId: UUID
+}
+
+extend type Query {
+  mediaUploadStatus(uploadId: UUID!): MediaUploadStatus
+}

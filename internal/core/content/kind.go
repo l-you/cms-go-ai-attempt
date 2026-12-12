@@ -17,7 +17,11 @@ const (
 
 // KindFromContent derives the kind of already validated UTF-8 content.
 func KindFromContent(body string) PostKind {
-	if utf8.RuneCountInString(body) < longPostMinLength {
+	return kindFromLength(utf8.RuneCountInString(body))
+}
+
+func kindFromLength(length int) PostKind {
+	if length < longPostMinLength {
 		return KindShort
 	}
 

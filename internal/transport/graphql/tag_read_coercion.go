@@ -6,11 +6,11 @@ func tagReadInputPath(name string, path ast.Path) bool {
 	var container ast.PathName
 
 	switch name {
-	case "adminTag":
+	case "adminTag", "adminExternalLink", "publicExternalLink", "adminMediaFile", "mediaDownload":
 		container = "selector"
-	case "adminTagRevision":
+	case "adminTagRevision", "adminExternalLinkRevision", "adminMediaRevision":
 		return tagRevisionInputPath(path)
-	case "adminTagHistory":
+	case "adminTagHistory", "adminExternalLinkHistory", "adminMediaText", "adminMediaHistory":
 		container = "scope"
 	default:
 		return false

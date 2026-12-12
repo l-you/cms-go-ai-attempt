@@ -43,6 +43,12 @@ func parseKnownEnvironment(environment []string, known func(string) bool) (map[s
 
 func knownKey(key string) bool {
 	switch key {
+	case "CMS_MEDIA_DOWNLOAD_S3_ENDPOINT", "CMS_MEDIA_DOWNLOAD_S3_BUCKET", "CMS_MEDIA_DOWNLOAD_S3_REGION",
+		"CMS_MEDIA_DOWNLOAD_S3_ACCESS_KEY_ID", "CMS_MEDIA_DOWNLOAD_S3_SECRET_ACCESS_KEY":
+		return true
+	case "CMS_MEDIA_S3_ENDPOINT", "CMS_MEDIA_S3_BUCKET", "CMS_MEDIA_S3_REGION",
+		"CMS_MEDIA_S3_ACCESS_KEY_ID", "CMS_MEDIA_S3_SECRET_ACCESS_KEY":
+		return true
 	case "CMS_ADMIN_EXPORT_PATH":
 		return true
 	case "CMS_ENV", "CMS_LISTEN", "CMS_DATABASE_URL", "CMS_DATABASE_URL_FILE", "CMS_ALLOWED_ORIGINS":

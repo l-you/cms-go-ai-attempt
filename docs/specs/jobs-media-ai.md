@@ -105,8 +105,8 @@ locale. Limits may increase only after provider-rate, correctness, cost, and wor
 
 ## Media upload flow
 
-1. `createMediaUpload` validates actor, filename, declared MIME, and byte length.
-2. The API inserts a `CREATED` upload with a random temporary key and 15-minute expiry.
+1. `createMediaUpload` validates actor, filename, MIME, byte length and initial localized text.
+2. The API inserts a `CREATED` upload with that text, a random temporary key and 15-minute expiry.
 3. The API returns a short-lived presigned PUT URL restricted to the expected key, content length,
    checksum when supported, and MIME metadata. S3 may technically accept replay before expiry;
    only one successful application finalization is accepted.
@@ -120,6 +120,15 @@ locale. Limits may increase only after provider-rate, correctness, cost, and wor
    unreferenced object for cleanup.
 8. The browser observes job/media state and receives stable metadata, never storage credentials.
 
+The initial static admin uses an in-memory attempt with one command UUID.
+It sends a File body directly to the returned URL with omitted credentials,
+no referrer, refused redirects and the signed content type/checksum headers.
+It retains completed declaration/transfer stages for retry after a lost
+finalization response. After finalization, the upload ID in the page URL
+restores status polling after reload. No file body, signed grant or command
+is persisted in browser storage. The current picker exposes the implemented
+PNG/JPEG/WebP/GIF decoders; other legacy image formats remain pending.
+
 The initial upload declaration preserves the exact UTF-8 display basename
 up to 255 bytes and rejects paths, control characters and blank or dot names.
 Declared MIME is a lowercase `image/` label of at most 127 bytes without parameters.
@@ -128,10 +137,26 @@ SVG is excluded and the worker verifies the actual decoder and bytes. Length is
 
 The temporary key is `uploads/<uuidv7>`, generated independently of the filename.
 A scoped command UUID binds to the filename, MIME, length and optional digest.
-The fingerprint is SHA-256 over the `cms.media.upload/v1` namespace plus a zero
+The base fingerprint is SHA-256 over the `cms.media.upload/v1` namespace plus a zero
 byte, then the filename and MIME each prefixed by the Go signed varint of
 their UTF-8 lengths, the length as a signed varint, and the 32 digest bytes
-when present.
+when present. Localized declarations hash the base digest with
+`cms.media.upload.localized/v1`, a zero byte and length-prefixed locale, alt,
+description and caption. The length is a signed varint, with -1 for null.
+The old base digest remains valid for declarations stored before this change.
+
+The application requests a SigV4 PUT grant after the intent transaction commits.
+The configured path-style HTTPS endpoint determines the signed Host and key.
+The signature covers the exact Content-Length and Content-Type, plus
+`X-Amz-Checksum-Sha256` when supplied. The browser sends the selected file as a
+known-length File body and sets the returned Content-Type and checksum header.
+The browser supplies Content-Length from that body. See the
+[Fetch header rules](https://fetch.spec.whatwg.org/#forbidden-request-header).
+
+The grant rounds the earlier of the stored intent expiry and expiring provider
+credentials down to whole seconds. A replay cannot renew that deadline. The
+object store CORS policy allows only configured browser origins for the PUT
+preflight. Keep grants out of logs. See [S3 SigV4 query authentication](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-query-string-auth.html).
 
 The API never proxies upload/download bodies. Multipart upload is excluded initially because the
 20 MiB cap does not require it. Raising the cap requires a multipart lifecycle and abandoned-part
@@ -145,17 +170,44 @@ decoded pixel bound, and metadata limits. SVG is excluded initially because it i
 Object reads use bounded buffers and timeouts. Generated and uploaded files share the same
 verification pipeline.
 
-The raster adapter currently verifies the legacy generation formats PNG, JPEG,
-and WebP. It scans up to 1 MiB for decode configuration, caps each side at
+The raster adapter verifies PNG, JPEG, WebP and bounded GIF animation. It scans up to 1 MiB for decode configuration, caps each side at
 8192 pixels and caps the decoded image at 16,777,216 pixels. It fully decodes
 the staged image and compares its dimensions to the configuration before
 returning dimensions. These are worker budgets; the API still never decodes
 image bodies. Legacy uploads accepted any image MIME. Additional formats and
 animation coverage remain part of the media parity gate.
 
+The temporary-object reader sends a signed `If-Match` for the persisted ETag
+and selects `versionId` when finalization recorded a version. Before exposing
+the response body, it checks the version, ETag, byte length, MIME and any
+persisted SHA-256. It declines redirects, encoded content and ranged
+responses. The request has a 30-second deadline that covers body reads.
+Without a version, a changed ETag produces a mismatch and a missing object
+produces a missing-object result. With versioning, the accepted version can
+still be read after replacement of the current object. The worker must still
+validate the actual bytes before publication. See the
+[S3 GetObject contract](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html).
+
+The verification operation stages the accepted bytes in a private temporary
+file and removes it when the attempt returns. After a valid decode it rewinds
+the staged file and sends a signed conditional PUT with `If-None-Match: *`
+and SHA-256 to the final digest/length key. A successful write or an existing
+key must pass a checksum-enabled HEAD check for SHA-256, length and MIME.
+The operation can reuse an identical object and does not overwrite an
+occupied key. PostgreSQL registration and job completion remain a separate
+lease-fenced operation. See the [S3 PutObject contract](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html).
+
 Delete first checks all retained revision and author references. An accepted delete marks the media
 unavailable. When no media record references its blob, it emits a blob-deletion job with a recovery
 delay. The job rechecks references before deleting. Failure remains visible and retryable.
+
+
+The current kind-7 queue uses an initial recovery delay of 24 hours.
+A last-media retirement and its cleanup request commit together. A new
+registration sharing the blob cancels pending cleanup while holding
+the blob lock. The execution protocol must also fence uploads that have
+already written S3 bytes but have not yet registered a media identity.
+Process recovery and external delete require further implementation.
 
 Expired temporary uploads are listed from database state, not an unbounded bucket scan. S3
 lifecycle rules provide defense in depth but do not replace application reconciliation.

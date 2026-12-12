@@ -46,7 +46,7 @@ func (service *AdminTags) List(
 		return AdminTagListPage{}, fmt.Errorf("list editorial tags: %w", err)
 	}
 
-	return AdminTagListPage{Entries: page.entries, EndCursor: page.cursor, HasNextPage: page.more}, nil
+	return AdminTagListPage(page), nil
 }
 
 func (entry AdminTagListEntry) metadataIndexID() identifier.ID { return entry.ID }

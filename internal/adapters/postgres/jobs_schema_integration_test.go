@@ -17,7 +17,7 @@ func TestJobSchemaTypedPayload(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct{ name, change string }{
-		{name: "unknown kind", change: "job_kind = 12"},
+		{name: "unknown kind", change: "job_kind = 13"},
 		{name: "unsupported kind", change: "job_kind = 1"},
 		{name: "unknown state", change: "job_state = 7"},
 		{name: "wrong payload type", change: "payload = '[]'::jsonb"},

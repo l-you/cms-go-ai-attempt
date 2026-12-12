@@ -42,12 +42,22 @@ func startWorkerProcess(t *testing.T, address, origin string, settings ...string
 func startWorkerProcessEnvironment(t *testing.T, environment []string) *nativeWorkerProcess {
 	t.Helper()
 
+	return startWorkerProcessMode(t, environment, false)
+}
+
+func startWorkerProcessMode(t *testing.T, environment []string, retention bool) *nativeWorkerProcess {
+	t.Helper()
+
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(t.Context()), fixtureProcessDeadline)
 	t.Cleanup(cancel)
 
 	var process nativeWorkerProcess
 
 	process.command = exec.CommandContext(ctx, "../../../bin/cms-worker")
+	if retention {
+		process.command = exec.CommandContext(ctx, "../../../bin/cms-worker", "retention")
+	}
+
 	process.done = make(chan struct{})
 
 	process.command.Env = environment

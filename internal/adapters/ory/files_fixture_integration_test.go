@@ -19,7 +19,7 @@ import (
 
 const fixtureExecutableMode = 0o700
 
-func prepareFixtureFiles(t *testing.T, repository, directory, additionalSchema string) {
+func prepareFixtureFiles(t *testing.T, repository, directory, additionalSchema, browserOrigin string) {
 	t.Helper()
 
 	source, err := os.OpenRoot(repository)
@@ -39,6 +39,9 @@ func prepareFixtureFiles(t *testing.T, repository, directory, additionalSchema s
 
 	configuration = []byte(strings.ReplaceAll(string(configuration),
 		"file:///etc/cms/ory/identity.schema.json", schemaURL))
+	if browserOrigin != "" {
+		configuration = []byte(strings.ReplaceAll(string(configuration), "https://cms.example.test", browserOrigin))
+	}
 
 	if additionalSchema != "" {
 		entry := struct {

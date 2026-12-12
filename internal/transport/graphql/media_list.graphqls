@@ -1,0 +1,25 @@
+input AdminMediaFileSelector {
+  id: UUID!
+  locale: Locale!
+}
+
+type AdminMediaListEntry {
+  id: UUID!
+  filename: String!
+  alt: String
+  contentType: String!
+  byteLength: String!
+  width: Int!
+  height: Int!
+}
+
+type AdminMediaListPage {
+  entries: [AdminMediaListEntry!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+extend type Query {
+  adminMediaFile(selector: AdminMediaFileSelector!): AdminMediaListEntry
+  adminMedia(locale: Locale!, first: Int! = 20, after: String): AdminMediaListPage
+}

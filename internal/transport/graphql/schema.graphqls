@@ -384,6 +384,7 @@ enum AuthorSharedRejectionCode {
   AUTHOR_RETIRED
   SLUG_TAKEN
   REFERENCE_UNAVAILABLE
+  REFERENCED
 }
 
 type AuthorSharedAccepted {
@@ -443,8 +444,45 @@ type TagCreationRejected {
 }
 
 union CreateTagResult = TagCreated | TagCreationInvalidInput | TagCreationRejected | CommandConflict
+input CreateExternalLinkInput {
+  commandId: UUID!
+  targetUrl: String!
+  locale: Locale!
+  title: String!
+}
+
+enum ExternalLinkCreationInputField {
+  COMMAND_ID
+  TARGET_URL
+  LOCALE
+  TITLE
+}
+
+enum ExternalLinkCreationRejectionCode {
+  UNAUTHENTICATED
+  FORBIDDEN
+  TARGET_URL_TAKEN
+}
+
+type ExternalLinkCreated {
+  externalLinkId: UUID!
+  globalRevisionId: UUID!
+  localeRevisionId: UUID!
+}
+
+type ExternalLinkCreationInvalidInput {
+  field: ExternalLinkCreationInputField!
+}
+
+type ExternalLinkCreationRejected {
+  code: ExternalLinkCreationRejectionCode!
+}
+
+union CreateExternalLinkResult = ExternalLinkCreated | ExternalLinkCreationInvalidInput | ExternalLinkCreationRejected | CommandConflict
+
 
 type Mutation {
+  createExternalLink(input: CreateExternalLinkInput!): CreateExternalLinkResult!
   createTag(input: CreateTagInput!): CreateTagResult!
   editAuthorShared(input: EditAuthorSharedInput!): AuthorSharedResult!
   restoreAuthorShared(input: RestoreAuthorSharedInput!): AuthorSharedResult!

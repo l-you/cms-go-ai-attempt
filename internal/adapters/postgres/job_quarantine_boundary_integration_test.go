@@ -52,7 +52,7 @@ func TestJobQuarantineRequiresIdleConnectionKindAndActiveContext(t *testing.T) {
 	waitJobLeaseExpiry(t, connection, lease)
 
 	manager := postgres.NewJobLeaseManager(connection)
-	for _, kind := range []jobs.Kind{0, 12} {
+	for _, kind := range []jobs.Kind{0, 13} {
 		applied, err := manager.QuarantineExpired(t.Context(), kind)
 		require.Error(t, err)
 		assert.False(t, applied)
