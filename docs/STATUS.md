@@ -4,7 +4,7 @@
 
 The owner decided to archive this CMS-Go rewrite and use ordinary Excel with a
 simpler personal architecture instead of reproducing the CMS one for one.
-The owner describes this as a fully vibe-coded project, with an attempt to do
+The owner describes this as a fully AI-generated project, with an attempt to do
 almost everything through a single prompt. Active implementation is discontinued;
 the unfinished tasks and verification records below remain historical evidence.
 The checkpoint branch is approved for merge into main with this notice.

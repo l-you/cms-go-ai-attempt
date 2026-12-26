@@ -8953,7 +8953,7 @@ history/restore UI and final gates stay explicit. Verify remote SHA after push.
 **What:** Add the owner's archival explanation to README and mark implementation
 as discontinued in STATUS. The owner chose ordinary Excel with a simpler personal
 architecture and abandoned the one-for-one CMS rewrite. Preserve the description
-of this as a fully vibe-coded project attempting almost everything in one prompt.
+of this as a fully AI-generated project attempting almost everything in one prompt.
 Merge the saved checkpoint branch into main as explicitly requested.
 
 **Why:** Record the owner's final direction and publish the accumulated work in
@@ -8963,3 +8963,13 @@ the main branch with its unfinished state clearly documented.
 checks. No application/runtime test is needed for this notice. Historical failed,
 pending and passing implementation checks remain unchanged; merge is not product
 completion or production deployment.
+
+## Archival notice wording and presentation
+
+**What:** Translate the README archival notice into English, describe the project
+as fully AI-generated, and use GitHub's yellow WARNING alert. Align the archival
+wording in STATUS and this log with the owner's correction.
+**Why:** Explicit owner request for English wording, AI attribution and a yellow
+notice. Keep the Excel decision and single-prompt attempt as stated by the owner.
+**Verification:** Documentation-only diff and Git whitespace checks; application
+behavior is unchanged.
