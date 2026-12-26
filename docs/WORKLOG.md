@@ -8947,3 +8947,19 @@ rerun: matching container and Dev Container CLI are absent. Known incomplete
 history/restore UI and final gates stay explicit. Verify remote SHA after push.
 [Checkpoint scope and limits](reports/github-checkpoint-2026-12-12.md).
 **Gate:** Backup checkpoint only; no completion, main merge or production action.
+
+## Owner decision: archival notice and main merge
+
+**What:** Add the owner's archival explanation to README and mark implementation
+as discontinued in STATUS. The owner chose ordinary Excel with a simpler personal
+architecture and abandoned the one-for-one CMS rewrite. Preserve the description
+of this as a fully vibe-coded project attempting almost everything in one prompt.
+Merge the saved checkpoint branch into main as explicitly requested.
+
+**Why:** Record the owner's final direction and publish the accumulated work in
+the main branch with its unfinished state clearly documented.
+
+**Verification:** Documentation-only edit, reviewed wording and Git whitespace
+checks. No application/runtime test is needed for this notice. Historical failed,
+pending and passing implementation checks remain unchanged; merge is not product
+completion or production deployment.

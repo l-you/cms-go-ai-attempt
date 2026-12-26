@@ -1,5 +1,12 @@
 # RevoTale CMS Go
 
+## Архівація
+
+Цей репозиторій архівується. Я вирішив піти простішим шляхом — використовувати
+звичайний Excel зі своєю простою архітектурою й не переписувати CMS один в один.
+
+Це був повністю вайбкод-проєкт зі спробою зробити майже все одним промптом.
+
 A strict Go CMS with a static Next.js administration application. The rewrite is in its foundation
 stage; a read-only locale/health API probe runs, while the production admin and importer are pending.
 
